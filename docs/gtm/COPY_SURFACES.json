@@ -1,0 +1,20 @@
+{
+  "_note": "CPY 1.0 receipt. Fill after the copy review ran on the current surfaces; stamp text_sha256 with `python3 $SGPS_CORE/tools/sgps_copy_gate.py hash .`. A seat that could not run is recorded NOT RUN in its step evidence, never swapped for a weaker one.",
+  "needs_chinese": true,
+  "copy_pipeline": {
+    "text_sha256": "REPLACE",
+    "steps": {
+      "R1": { "status": "NOT VERIFIED", "evidence": "truth check against code, screen and claims register" },
+      "R2": { "status": "NOT VERIFIED", "evidence": "who reads it, on what device, what they do next" },
+      "R3": { "status": "NOT VERIFIED", "evidence": "inversion: how the text fails" },
+      "R4": { "status": "NOT VERIFIED", "evidence": "four seats: GLM latest, Mistral Large latest, platform frontier, rotating pool seat" },
+      "R5": { "status": "NOT VERIFIED", "evidence": "humanizer pin and project copy lint" },
+      "R6": { "status": "NOT VERIFIED", "evidence": "each finding accepted or rejected with a reason" },
+      "R7": { "status": "NOT VERIFIED", "evidence": "confirm round on the rewrite" }
+    },
+    "red_team_lanes": [],
+    "chinese_pass": { "model": "", "ledger": "" },
+    "humanizer_pin": "",
+    "manager_final": { "model": "", "date": "" }
+  }
+}
