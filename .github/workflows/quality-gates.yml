@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Set up Node 24.20.0
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.20.0
       - name: Merge policy (protected paths need the owner-approved label)
@@ -161,7 +161,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Set up Node 24.20.0
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.20.0
       - name: Activate project package manager
@@ -207,7 +207,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Set up Node 24.20.0
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.20.0
       - name: Activate project package manager
@@ -254,7 +254,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - name: Set up Node 24.20.0
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24.20.0
       - name: Activate project package manager
