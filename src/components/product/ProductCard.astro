@@ -125,9 +125,9 @@ const nativeRoadmap = (
         ) : sceneArt ? (
           <>
             <img
-              src={`${sceneArt.mobile.day}-720.webp`}
-              width="720"
-              height="900"
+              src={`${sceneArt.mobile.day}-480.webp`}
+              width="480"
+              height="600"
               alt=""
               class="product-thumb__scene product-thumb__scene--light"
               loading={thumbLoading}
@@ -135,13 +135,12 @@ const nativeRoadmap = (
               decoding="async"
             />
             <img
-              src={`${sceneArt.mobile.night}-720.webp`}
-              width="720"
-              height="900"
+              src={`${sceneArt.mobile.night}-480.webp`}
+              width="480"
+              height="600"
               alt=""
               class="product-thumb__scene product-thumb__scene--dark"
-              loading={thumbLoading}
-              fetchpriority={thumbFetchPriority}
+              loading="lazy"
               decoding="async"
             />
             <img
@@ -363,7 +362,8 @@ const nativeRoadmap = (
     box-shadow: 0 14px 36px -10px rgba(11, 16, 32, 0.4);
     outline: 1px solid var(--border-subtle);
   }
-  /* Scene art fills the thumb box edge to edge (mobile crop, lower third
+  /* The dark plate is always lazy: hidden in light theme it would only
+     compete with the LCP image. Scene art fills the thumb box edge to edge (mobile crop, lower third
      kept in frame); the product icon rides as a small badge on top. */
   .product-thumb__scene {
     position: absolute;

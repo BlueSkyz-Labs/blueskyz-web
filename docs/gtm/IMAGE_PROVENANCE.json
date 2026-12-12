@@ -511,6 +511,66 @@
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
+    },
+    {
+      "path": "public/products/sotam/scene/m-night-lit-480.webp",
+      "origin": "ai-generated",
+      "model": "gemini-nano-banana-3",
+      "provider": "google_vertex_ai",
+      "source_file": "/mnt/project-files/gtm/website/nb3/site/out/s04-sotam-doc-dem.png",
+      "source_sha256": "7e97136d02807971c13725bd067d73b630ded36937cb6ca4f058431b618d9b7b",
+      "created_utc": "2026-12-12T14:59:14+00:00",
+      "prompt": "Dựng lại cảnh trong ảnh tham chiếu thứ nhất thành khung DỌC 4:5 cho màn hình điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): cùng góc bàn gỗ cạnh cửa sổ, cuốn sổ mở hai trang TRẮNG TRƠN, cây bút, tách trà, chậu cây nhỏ, cùng phong cách tranh mực và màu nước đêm, cùng khung giấy viền xé ở mép. Bàn chiếm nửa DƯỚI khung hình; nửa trên là tường tối trống, yên, để đặt chữ. CHỈ MỘT ngọn đèn bàn sáng vàng ấm #C9A867.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, điện thoại, màn hình, máy tính, giao diện app.",
+      "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12",
+      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "c2pa_kept": false,
+      "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
+      "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
+    },
+    {
+      "path": "public/products/sotam/scene/m-day-480.webp",
+      "origin": "ai-generated",
+      "model": "gemini-nano-banana-3",
+      "provider": "google_vertex_ai",
+      "source_file": "/mnt/project-files/gtm/website/nb3/site/out/s05-sotam-doc-ngay.png",
+      "source_sha256": "10cefa7636f15da9cd0d6e0f600a8adc32c191036559525a23bca4efc254ce13",
+      "created_utc": "2026-12-12T14:59:40+00:00",
+      "prompt": "Dựng lại cảnh trong ảnh tham chiếu thứ nhất thành khung DỌC 4:5 cho màn hình điện thoại (bố cục dựng mới, không cắt): cùng góc bàn gỗ cạnh cửa sổ, cuốn sổ mở hai trang TRẮNG TRƠN, tách trà, chậu cây, bản BAN NGÀY nét mực mảnh #0E1624 trên giấy ngà ngọc trai #F6F3EC giống hệt ảnh tham chiếu thứ nhất, gần như không tô màu, chỉ chậu cây tô màu nước xanh xám #8A9A7B. Bàn chiếm nửa DƯỚI khung hình; nửa trên là giấy trống để đặt chữ.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, điện thoại, màn hình, máy tính, giao diện app.",
+      "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12",
+      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "c2pa_kept": false,
+      "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
+      "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
+    },
+    {
+      "path": "public/products/vungtaylai/scene/m-night-lit-480.webp",
+      "origin": "ai-generated",
+      "model": "gemini-nano-banana-3",
+      "provider": "google_vertex_ai",
+      "source_file": "/mnt/project-files/gtm/website/nb3/site/out/t04-vtl-doc-xanh.png",
+      "source_sha256": "7b9104828ae49a3f25ed48ffc1c653ac1175d1304f446f42562c8307347a82fd",
+      "created_utc": "2026-12-12T15:04:31+00:00",
+      "prompt": "Dựng lại cảnh trong ảnh tham chiếu thứ nhất thành khung DỌC 4:5 cho màn hình điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): cùng ngã tư phố Việt Nam vắng lúc rạng sáng, vạch dừng, vạch người đi bộ, nhà ống cửa cuốn đóng, cột đèn giao thông với đèn XANH đang sáng, cùng phong cách tranh mực màu nước, cùng khung giấy viền xé. Cảnh chiếm nửa DƯỚI khung hình; nửa trên là bầu trời rạng sáng trống, yên, để đặt chữ. Không xe, không người.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, điện thoại, màn hình, máy tính, giao diện app.",
+      "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12",
+      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "c2pa_kept": false,
+      "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
+      "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
+    },
+    {
+      "path": "public/products/vungtaylai/scene/m-day-480.webp",
+      "origin": "ai-generated",
+      "model": "gemini-nano-banana-3",
+      "provider": "google_vertex_ai",
+      "source_file": "/mnt/project-files/gtm/website/nb3/site/out/t05-vtl-doc-ngay.png",
+      "source_sha256": "f08be057af8f8aa917bfae8313b311f384d8eda89dcca50960fa283cb5663ee9",
+      "created_utc": "2026-12-12T15:05:59+00:00",
+      "prompt": "Dựng lại cảnh trong ảnh tham chiếu thứ nhất thành khung DỌC 4:5 cho màn hình điện thoại (bố cục dựng mới, không cắt): cùng ngã tư phố, bản BAN NGÀY nét mực mảnh #0E1624 trên giấy ngà ngọc trai #F6F3EC giống hệt ảnh tham chiếu thứ nhất, gần như không tô màu; CHỈ đèn tín hiệu xanh tô màu nước xanh #3FAE8C. Cảnh chiếm nửa DƯỚI khung hình; nửa trên là giấy trống để đặt chữ. Không xe, không người.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, điện thoại, màn hình, máy tính, giao diện app.",
+      "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12",
+      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "c2pa_kept": false,
+      "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
+      "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     }
   ]
 }
