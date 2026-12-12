@@ -14,6 +14,7 @@ import NoCaptureStage from "@/components/empty-state/NoCaptureStage.astro";
 import ProductVisual from "@/components/product/ProductVisual.astro";
 import ProductSides from "@/components/product/ProductSides.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
+import ProductScene from "@/components/product/ProductScene.astro";
 import {
   AVAILABILITY,
   PAGE_LABELS,
@@ -281,6 +282,8 @@ const awaitingScreens = !showcase && isIdentityArt;
           {labelFor(EMPTY_STATE_COPY.noCaptures, "zh")}
         </p>
       ) : null}
+
+      <ProductScene slug={data.slug} lang="zh" />
 
       {page.whatItDoes.length > 0 ? (
         <section class="profile-jobs mt-14" aria-labelledby="profile-jobs">

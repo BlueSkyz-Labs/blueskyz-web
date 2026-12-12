@@ -13,11 +13,10 @@ type Lang = (typeof LANGS)[number];
 
 // First sentence of `guide.intro` in src/content/showcases/sotro.yaml.
 const SIDES: Record<Lang, string> = {
-  en: "YENLUME has two sides: the owner sets things up on a computer, and family members do the daily work on a paired phone.",
-  vi: "YENLUME có hai phía: chủ nhà thiết lập trên máy tính, người nhà làm việc hằng ngày trên điện thoại đã kết nối.",
-  zh: "YENLUME 分两端：房东在电脑上设置，家人在已配对的手机上处理日常事务。",
-  "zh-hant":
-    "YENLUME 分兩端：房東在電腦上設定，家人在已配對的手機上處理日常事務。",
+  en: "Each month comes down to four jobs: see what is still owed, record the meters, collect the rent, check your rooms.",
+  vi: "Mỗi tháng gói trong bốn việc: xem còn phải thu bao nhiêu, ghi số điện nước, thu tiền, xem lại các phòng.",
+  zh: "每月就四件事：看还有多少没收、抄水电表、收租、查看房间。",
+  "zh-hant": "每月就四件事：看還有多少沒收、抄水電表、收租、查看房間。",
 };
 
 // Full-page heights at origin/main 441bb03, reduced motion (before numbers).

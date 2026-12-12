@@ -89,13 +89,13 @@ for (const lang of LANGS) {
   });
 }
 
-// Open product: captures are described as taken under the old name; the
+// Open product: captures are described as the YENLUME app on a test build; the
 // other products keep the development-build wording (Lead 2026-11-23).
 const SHOWCASE_NOTE = {
-  en: "when the product was still named Sổ Trọ. Sample data only",
-  vi: "khi sản phẩm còn tên Sổ Trọ. Chỉ dùng dữ liệu mẫu",
-  zh: "当时产品名为 Sổ Trọ。仅使用示例数据",
-  "zh-hant": "當時產品名為 Sổ Trọ。僅使用範例資料",
+  en: "from the YENLUME app on a test build. Sample data only",
+  vi: "từ app YENLUME bản thử. Chỉ dùng dữ liệu mẫu",
+  zh: "在 YENLUME 应用测试版本上截取。仅使用示例数据",
+  "zh-hant": "在 YENLUME 應用測試版本上擷取。僅使用範例資料",
 } as const;
 const OLD_SHOWCASE = {
   en: "Screens from the development build",
@@ -110,10 +110,10 @@ const GUIDE_STATUS = {
   "zh-hant": "步驟可能會在後續更新中調整。",
 } as const;
 const GUIDE_NOTE = {
-  en: "when the product was still named Sổ Trọ.",
-  vi: "khi sản phẩm còn tên Sổ Trọ.",
-  zh: "当时产品名为 Sổ Trọ。",
-  "zh-hant": "當時產品名為 Sổ Trọ。",
+  en: "from the YENLUME app on a test build, with sample data.",
+  vi: "từ app YENLUME bản thử, dùng dữ liệu mẫu.",
+  zh: "来自 YENLUME 应用测试版本，使用示例数据。",
+  "zh-hant": "來自 YENLUME 應用測試版本，使用範例資料。",
 } as const;
 const OLD_GUIDE_STATUS = /Preview\.|Bản xem trước|预览版|預覽版/;
 

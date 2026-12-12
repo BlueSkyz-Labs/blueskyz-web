@@ -1,43 +1,17 @@
-# YENLUME showcase — real screens of the running application.
-# Captured 2026-10-25 (GMT+7) from a local test build of BlueSkyz-Labs/sotro at the
-# revision below, with the repository's synthetic demo seed (db/seeds): no real
-# tenant, payment or identity data. Phone screens: 390x844 CSS px at 2x,
-# cropped above the bottom navigation bar; desktop screens: 1440x900 CSS px.
-# Wording below describes only what each screen shows at that revision.
-# zh-hant text: machine-assisted (OpenCC s2twp), pending native review.
+# YENLUME showcase: real screens of the running app.
+# Captured 2026-12-12 (GMT+7) from an Expo web export of BlueSkyz-Labs/sotro-mobile
+# at the revision below, running its built-in sample data (no real tenant,
+# payment or identity data). Phone screens: 390x844 CSS px at 2x, cropped above
+# the tab bar; desktop screens: 1440x900 CSS px. Wording describes only what each
+# screen shows at that revision. zh-hant: model-drafted, pending native review.
 product: sotro
 capture:
   kind: ui-screenshot
   data: synthetic-demo
   environment: local-test-build
-  sourceRepository: https://github.com/BlueSkyz-Labs/sotro
-  sourceRevision: 19cba63502446ea9ef1cbc71f88772458b0c1271
-  capturedAt: 2026-10-25
-
-# Silent 49.5 s intro built from the 2026-09-30 screens at sotro b2b3388
-# (Vietnamese text burned in); not yet rebuilt from the capture above.
-# A narrated voice-over is an Owner step: no approved TTS or recording exists.
-video:
-  src: /products/sotro/showcase/intro.mp4
-  webm: /products/sotro/showcase/intro.webm
-  poster: /products/sotro/showcase/intro-poster.webp
-  width: 1920
-  height: 1080
-  durationSeconds: 49.5
-  audio: false
-  captions:
-    - lang: en
-      label: English
-      src: /products/sotro/showcase/intro.en.vtt
-    - lang: vi
-      label: Tiếng Việt
-      src: /products/sotro/showcase/intro.vi.vtt
-    - lang: zh-Hans
-      label: 简体中文
-      src: /products/sotro/showcase/intro.zh-hans.vtt
-    - lang: zh-Hant
-      label: 繁體中文
-      src: /products/sotro/showcase/intro.zh-hant.vtt
+  sourceRepository: https://github.com/BlueSkyz-Labs/sotro-mobile
+  sourceRevision: 1963bc2a44bfdced133f1392adf185c3059081cb
+  capturedAt: 2026-12-12
 
 screens:
   - id: today
@@ -51,15 +25,15 @@ screens:
       zh: "今天"
       zh-hant: "今天"
     caption:
-      en: "only what needs remembering, and what is unpaid this month."
-      vi: "chỉ hiện việc cần nhớ và khoản chưa thu tháng này."
-      zh: "只显示需要记住的事，以及本月未收款项。"
-      zh-hant: "只顯示需要記住的事，以及本月未收款項。"
+      en: "see what is still owed this month, hear the amount, and go collect it"
+      vi: "xem còn nợ bao nhiêu trong tháng, nghe đọc số tiền, rồi đi thu"
+      zh: "查看本月还欠多少、听播报金额，然后去收款"
+      zh-hant: "查看本月還欠多少、聽播報金額，然後去收款"
     alt:
-      en: YENLUME phone home screen titled “Hôm nay cần làm gì?” with a “Việc cần làm ngay” list of urgent tasks.
-      vi: Màn hình chính YENLUME trên điện thoại với tiêu đề “Hôm nay cần làm gì?” và danh sách “Việc cần làm ngay”.
-      zh: YENLUME 手机首页，标题为“Hôm nay cần làm gì?”，并显示“Việc cần làm ngay”紧急事项列表。
-      zh-hant: YENLUME 手機首頁，標題為「Hôm nay cần làm gì?」，並顯示「Việc cần làm ngay」緊急事項列表。
+      en: "Phone screen “Dãy An Bình” with “Còn phải thu” “7.300.000 đ”, a “Nghe” button, “Đã thu 4.000.000 đ”, “2 phòng chưa thu” and “Đi thu tiền”."
+      vi: "Màn hình điện thoại “Dãy An Bình” hiện “Còn phải thu” “7.300.000 đ”, nút “Nghe”, “Đã thu 4.000.000 đ”, “2 phòng chưa thu” và nút “Đi thu tiền”."
+      zh: "手机屏幕“Dãy An Bình”显示“Còn phải thu”“7.300.000 đ”，带“Nghe”按钮、“Đã thu 4.000.000 đ”、“2 phòng chưa thu”和“Đi thu tiền”。"
+      zh-hant: "手機螢幕「Dãy An Bình」顯示「Còn phải thu」「7.300.000 đ」，帶「Nghe」按鈕、「Đã thu 4.000.000 đ」、「2 phòng chưa thu」和「Đi thu tiền」。"
   - id: utilities
     surface: phone
     src: /products/sotro/showcase/op-03-utilities.webp
@@ -71,15 +45,15 @@ screens:
       zh: "读数"
       zh-hant: "度數"
     caption:
-      en: "pick a room, enter readings, move to the next."
-      vi: "chọn phòng, nhập số, sang phòng kế tiếp."
-      zh: "选一间房，输入读数，再到下一间。"
-      zh-hant: "選一間房，輸入度數，再到下一間。"
+      en: "log electricity and water for each room, then send bills or take payment"
+      vi: "ghi điện nước từng phòng, rồi gửi hóa đơn hoặc nhận tiền"
+      zh: "逐间记录水电读数，然后发送账单或收款"
+      zh-hant: "逐間記錄水電讀數，然後發送賬單或收款"
     alt:
-      en: YENLUME phone screen “Nhập điện nước” with a “Ghi phòng tiếp theo” button, an offline preparation card and the list of rooms.
-      vi: Màn hình “Nhập điện nước” trên điện thoại với nút “Ghi phòng tiếp theo”, thẻ chuẩn bị khi mất mạng và danh sách phòng.
-      zh: YENLUME 手机“Nhập điện nước”页面，含“Ghi phòng tiếp theo”按钮、离线准备卡片和房间列表。
-      zh-hant: YENLUME 手機「Nhập điện nước」頁面，含「Ghi phòng tiếp theo」按鈕、離線準備卡片和房間清單。
+      en: "Screen “Ghi số” with tabs “Ghi số · Còn 3”, “Gửi hóa đơn”, “Nhận tiền”, and list “Chưa ghi (3)”: Phòng A01, A02, A04."
+      vi: "Màn hình “Ghi số” có các thẻ “Ghi số · Còn 3”, “Gửi hóa đơn”, “Nhận tiền” và danh sách “Chưa ghi (3)”: Phòng A01, A02, A04."
+      zh: "屏幕“Ghi số”含“Ghi số · Còn 3”“Gửi hóa đơn”“Nhận tiền”标签和“Chưa ghi (3)”列表：Phòng A01、A02、A04。"
+      zh-hant: "螢幕「Ghi số」含「Ghi số · Còn 3」「Gửi hóa đơn」「Nhận tiền」標籤和「Chưa ghi (3)」列表：Phòng A01、A02、A04。"
   - id: collect
     surface: phone
     src: /products/sotro/showcase/op-02-payments.webp
@@ -91,15 +65,15 @@ screens:
       zh: "收租"
       zh-hant: "收租"
     caption:
-      en: "see who owes, most urgent first, then mark the money received or send a Zalo message with a bank-transfer QR code."
-      vi: "xem ai còn nợ, việc gấp xếp trước, rồi bấm “Đã nhận tiền” hoặc gửi Zalo kèm mã QR chuyển khoản."
-      zh: "先看谁还欠款，最紧急的排在前面，再记录已收款，或通过 Zalo 发送附转账二维码的消息。"
-      zh-hant: "先看誰還欠款，最緊急的排在前面，再記錄已收款，或透過 Zalo 傳送附轉帳 QR 碼的訊息。"
+      en: "see what each room still owes and mark it paid when you receive the money"
+      vi: "xem từng phòng còn nợ bao nhiêu và đánh dấu đã nhận khi có tiền"
+      zh: "查看每间房还欠多少，收到钱后标记已收"
+      zh-hant: "查看每間房還欠多少，收到錢後標記已收"
     alt:
-      en: YENLUME phone screen “Thu tiền”; in the “Cần thu” list, Phòng P13 shows an old debt of 5.160.500đ, a “Đã nhận tiền” button and a Zalo send button.
-      vi: Màn hình “Thu tiền” trên điện thoại; trong danh sách “Cần thu”, thẻ Phòng P13 hiện nợ cũ 5.160.500đ, nút “Đã nhận tiền” và nút gửi qua Zalo.
-      zh: YENLUME 手机“Thu tiền”页面，含“Bàn giao tiền mặt”按钮和“Cần thu”列表；第一张卡片 Phòng P13 显示旧欠款 5.160.500đ，并有“Đã nhận tiền”按钮和通过 Zalo 发送的按钮。
-      zh-hant: YENLUME 手機「Thu tiền」頁面，含「Bàn giao tiền mặt」按鈕和「Cần thu」清單；第一張卡片 Phòng P13 顯示舊欠款 5.160.500đ，並有「Đã nhận tiền」按鈕和透過 Zalo 傳送的按鈕。
+      en: "Screen “Thu tiền” with “Cần thu 7.300.000 đ · 2 phòng” and a dark card “Phòng A01 · Còn nợ · 3.500.000 đ” with button “Đã nhận tiền”."
+      vi: "Màn hình “Thu tiền” hiện “Cần thu 7.300.000 đ · 2 phòng” và thẻ “Phòng A01 · Còn nợ · 3.500.000 đ” có nút “Đã nhận tiền”."
+      zh: "屏幕“Thu tiền”显示“Cần thu 7.300.000 đ · 2 phòng”，还有深色卡片“Phòng A01 · Còn nợ · 3.500.000 đ”和按钮“Đã nhận tiền”。"
+      zh-hant: "螢幕「Thu tiền」顯示「Cần thu 7.300.000 đ · 2 phòng」，還有深色卡片「Phòng A01 · Còn nợ · 3.500.000 đ」和按鈕「Đã nhận tiền」。"
   - id: rooms
     surface: phone
     src: /products/sotro/showcase/op-04-rooms.webp
@@ -111,35 +85,35 @@ screens:
       zh: "房间"
       zh-hant: "房間"
     caption:
-      en: "occupied and vacant counts, filtered by status."
-      vi: "số phòng đang thuê và phòng trống, lọc theo trạng thái."
-      zh: "在租与空房数量，可按状态筛选。"
-      zh-hant: "在租與空房數量，可按狀態篩選。"
+      en: "see which rooms are occupied, empty, or still owe money"
+      vi: "xem phòng nào đang ở, phòng trống, phòng còn nợ"
+      zh: "查看哪些房间已入住、空置或欠款"
+      zh-hant: "查看哪些房間已入住、空置或欠款"
     alt:
-      en: YENLUME phone screen “Phòng trọ” with occupied and vacant room counts and status filters.
-      vi: Màn hình “Phòng trọ” trên điện thoại với số phòng đang thuê, phòng trống và bộ lọc theo trạng thái.
-      zh: YENLUME 手机“Phòng trọ”页面，显示在租与空房数量及状态筛选。
-      zh-hant: YENLUME 手機「Phòng trọ」頁面，顯示在租與空房數量及狀態篩選。
+      en: "Screen “Phòng” with filters “Tất cả 4”, “Đang ở 3”, “Trống 1”, “Còn nợ 2” and tiles A01 “Còn nợ”, A02 “Đang ở”, A03 “Trống”, A04 “Còn nợ”."
+      vi: "Màn hình “Phòng” với bộ lọc “Tất cả 4”, “Đang ở 3”, “Trống 1”, “Còn nợ 2” và các ô A01 “Còn nợ”, A02 “Đang ở”, A03 “Trống”, A04 “Còn nợ”."
+      zh: "屏幕“Phòng”带筛选“Tất cả 4”“Đang ở 3”“Trống 1”“Còn nợ 2”和房间卡 A01“Còn nợ”、A02“Đang ở”、A03“Trống”、A04“Còn nợ”。"
+      zh-hant: "螢幕「Phòng」帶篩選「Tất cả 4」「Đang ở 3」「Trống 1」「Còn nợ 2」和房間卡 A01「Còn nợ」、A02「Đang ở」、A03「Trống」、A04「Còn nợ」。"
   - id: pair
     surface: phone
     src: /products/sotro/showcase/op-00-pair.webp
     width: 780
     height: 1440
     title:
-      en: "Pair a phone"
-      vi: "Kết nối điện thoại"
-      zh: "配对手机"
-      zh-hant: "配對手機"
+      en: "Settings made easy to read and hear"
+      vi: "Cài đặt dễ đọc, dễ nghe"
+      zh: "设置读起来、听起来都清楚"
+      zh-hant: "設定讀起來、聽起來都清楚"
     caption:
-      en: "open the owner's link and tap once. No account or password to type."
-      vi: "mở liên kết của chủ nhà, chạm một lần. Không cần tài khoản hay mật khẩu."
-      zh: "打开房东的链接，点一下即可。无需账号或密码。"
-      zh-hant: "開啟房東的連結，點一下即可。不需帳號或密碼。"
+      en: "make text bigger, choose a slower voice, and pick your language"
+      vi: "chỉnh chữ to hơn, chọn giọng đọc chậm hơn, và chọn ngôn ngữ"
+      zh: "把字调大，选更慢的语音，再选语言"
+      zh-hant: "把字調大，選更慢的語音，再選語言"
     alt:
-      en: YENLUME phone screen “Ghép nối điện thoại với Sổ Trọ” with a “Kết nối điện thoại này” button.
-      vi: Màn hình “Ghép nối điện thoại với Sổ Trọ” trên điện thoại với nút “Kết nối điện thoại này”.
-      zh: YENLUME 手机“Ghép nối điện thoại với Sổ Trọ”页面，含“Kết nối điện thoại này”按钮。
-      zh-hant: YENLUME 手機「Ghép nối điện thoại với Sổ Trọ」頁面，含「Kết nối điện thoại này」按鈕。
+      en: "Screen “Cài đặt” with group “Dễ đọc, dễ nghe” showing “Cỡ chữ Vừa · 100%” and “Giọng đọc Thùy Dung · miền Nam”, plus “Ứng dụng đang hiển thị dữ liệu mẫu”."
+      vi: "Màn hình “Cài đặt” có nhóm “Dễ đọc, dễ nghe” với “Cỡ chữ Vừa · 100%” và “Giọng đọc Thùy Dung · miền Nam”, cùng dòng “Ứng dụng đang hiển thị dữ liệu mẫu”."
+      zh: "屏幕“Cài đặt”含“Dễ đọc, dễ nghe”组，显示“Cỡ chữ Vừa · 100%”“Giọng đọc Thùy Dung · miền Nam”，还有“Ứng dụng đang hiển thị dữ liệu mẫu”。"
+      zh-hant: "螢幕「Cài đặt」含「Dễ đọc, dễ nghe」組，顯示「Cỡ chữ Vừa · 100%」「Giọng đọc Thùy Dung · miền Nam」，還有「Ứng dụng đang hiển thị dữ liệu mẫu」。"
   - id: candlelight
     surface: phone
     src: /products/sotro/showcase/op-05-candlelight.webp
@@ -151,95 +125,95 @@ screens:
       zh: "夜间暖色"
       zh-hant: "夜間暖色"
     caption:
-      en: "an optional warm display for the evening: choose automatic from 9 pm, always on, or off."
-      vi: "màn hình màu ấm tùy chọn cho buổi tối: chọn tự động từ 21:00, luôn bật hoặc tắt."
-      zh: "可选的暖色夜间显示：可选择晚上 9 点起自动、始终开启或关闭。"
-      zh-hant: "可選的暖色夜間顯示：可選擇晚上 9 點起自動、一律開啟或關閉。"
+      en: "the same today screen in dark colors, for reading before sleep"
+      vi: "cùng màn hình hôm nay nhưng nền tối, để xem trước khi ngủ"
+      zh: "同样的今日屏幕换成深色，睡前也能看"
+      zh-hant: "同樣的今日螢幕換成深色，睡前也能看"
     alt:
-      en: YENLUME phone home screen in the warm, dark candlelight display.
-      vi: Màn hình chính YENLUME ở chế độ đèn nến tối, tông ấm.
-      zh: YENLUME 手机首页的暖色深色烛光显示。
-      zh-hant: YENLUME 手機首頁的暖色深色燭光顯示。
+      en: "The “Dãy An Bình” today screen in dark appearance: “Còn phải thu” “7.300.000 đ” with “Nghe” button and “Đi thu tiền”."
+      vi: "Màn hình “Dãy An Bình” ở giao diện tối: “Còn phải thu” “7.300.000 đ” với nút “Nghe” và “Đi thu tiền”."
+      zh: "深色外观的“Dãy An Bình”今日屏幕：“Còn phải thu”“7.300.000 đ”，带“Nghe”按钮和“Đi thu tiền”。"
+      zh-hant: "深色外觀的「Dãy An Bình」今日螢幕：「Còn phải thu」「7.300.000 đ」，帶「Nghe」按鈕和「Đi thu tiền」。"
   - id: property
     surface: desktop
     src: /products/sotro/showcase/mgr-01-property.webp
     width: 1920
     height: 1200
     title:
-      en: "Buildings and rooms"
-      vi: "Nhà cho thuê và phòng"
-      zh: "楼栋与房间"
-      zh-hant: "樓棟與房間"
+      en: "Rooms overview on a big screen"
+      vi: "Xem phòng trên màn hình lớn"
+      zh: "大屏幕看房间总览"
+      zh-hant: "大螢幕看房間總覽"
     caption:
-      en: "occupancy, vacant rooms, meters and tariffs."
-      vi: "tình trạng phòng, phòng trống, công tơ, giá."
-      zh: "入住情况、空房、电表水表与价格。"
-      zh-hant: "入住情況、空房、電表水表與費率。"
+      en: "pick a room on the left, see its status and collect or log meters on the right"
+      vi: "chọn phòng bên trái, xem tình trạng và thu tiền hoặc ghi số bên phải"
+      zh: "左边选房间，右边看状态、收款或抄表"
+      zh-hant: "左邊選房間，右邊看狀態、收款或抄表"
     alt:
-      en: YENLUME owner console “Dãy trọ & phòng” showing occupancy badges for a sample building.
-      vi: Khu quản trị YENLUME, trang “Dãy trọ & phòng” với các nhãn tình trạng phòng của một nhà cho thuê mẫu.
-      zh: YENLUME 房东后台“Dãy trọ & phòng”页面，显示示例楼栋的入住标签。
-      zh-hant: YENLUME 房東後台「Dãy trọ & phòng」頁面，顯示範例樓棟的入住標籤。
+      en: "Wide screen: side rail “Hôm nay”, “Phòng”, “Ghi số”, “Thu tiền”, “Cài đặt”; tiles left, selected “Phòng A01 · Còn nợ” with “Thu tiền” and “Ghi điện nước”."
+      vi: "Màn hình rộng với thanh bên “Hôm nay”, “Phòng”, “Ghi số”, “Thu tiền”, “Cài đặt”, ô phòng bên trái, “Phòng A01 · Còn nợ” và nút “Thu tiền”, “Ghi điện nước”."
+      zh: "宽屏：侧栏“Hôm nay”“Phòng”“Ghi số”“Thu tiền”“Cài đặt”，左侧房间卡，右侧选中“Phòng A01 · Còn nợ”，带“Thu tiền”“Ghi điện nước”。"
+      zh-hant: "寬螢幕：側欄「Hôm nay」「Phòng」「Ghi số」「Thu tiền」「Cài đặt」，左側房間卡，右側選中「Phòng A01 · Còn nợ」，帶「Thu tiền」「Ghi điện nước」。"
   - id: owner-collect
     surface: desktop
     src: /products/sotro/showcase/mgr-02-payments.webp
     width: 1920
     height: 1200
     title:
-      en: "Collections"
-      vi: "Thu tiền"
-      zh: "收款总览"
-      zh-hant: "收款總覽"
+      en: "Collect rent on a big screen"
+      vi: "Thu tiền trên màn hình lớn"
+      zh: "大屏幕收租金"
+      zh-hant: "大螢幕收租金"
     caption:
-      en: "a queue of rooms that owe, with the selected room's amount and payment check beside it."
-      vi: "danh sách phòng còn nợ, kèm số tiền và phần đối soát thanh toán của phòng đang chọn."
-      zh: "欠款房间队列，旁边是所选房间的金额与付款核对。"
-      zh-hant: "欠款房間佇列，旁邊是所選房間的金額與付款核對。"
+      en: "rooms that still owe on the left, rooms already paid on the right"
+      vi: "phòng còn nợ bên trái, phòng đã thu bên phải"
+      zh: "左边是还欠款的房间，右边是已收款的房间"
+      zh-hant: "左邊是還欠款的房間，右邊是已收款的房間"
     alt:
-      en: YENLUME owner console “Thu tiền” with the “Cần thu” list and Phòng P13 detail, total 5.160.500đ, with a “Chưa có tài khoản nhận tiền” notice.
-      vi: Khu quản trị YENLUME, trang “Thu tiền” với danh sách “Cần thu” và chi tiết Phòng P13, tổng 5.160.500đ, kèm “Chưa có tài khoản nhận tiền”.
-      zh: YENLUME 房东后台“Thu tiền”页面：左侧为“Cần thu”列表，右侧为 Phòng P13 详情，含合计 5.160.500đ、“Chưa có tài khoản nhận tiền”提示和“Đối soát thanh toán”面板。
-      zh-hant: YENLUME 房東後台「Thu tiền」頁面：左側為「Cần thu」清單，右側為 Phòng P13 詳情，含合計 5.160.500đ、「Chưa có tài khoản nhận tiền」提示和「Đối soát thanh toán」面板。
+      en: "Wide “Thu tiền” screen: left “Cần thu 7.300.000 đ” with Phòng A01 and A04 cards, right “Đã thu (1)” with Phòng A02 “Đã thu” “Tiền mặt · 21/12/2026” 4.000.000 đ."
+      vi: "Màn hình rộng “Thu tiền”: trái là “Cần thu 7.300.000 đ” với Phòng A01, A04; phải là “Đã thu (1)” với Phòng A02 “Tiền mặt · 21/12/2026” 4.000.000 đ."
+      zh: "宽屏“Thu tiền”：左侧“Cần thu 7.300.000 đ”带 Phòng A01、A04 卡片，右侧“Đã thu (1)”显示 Phòng A02“Đã thu”“Tiền mặt · 21/12/2026”4.000.000 đ。"
+      zh-hant: "寬螢幕「Thu tiền」：左側「Cần thu 7.300.000 đ」帶 Phòng A01、A04 卡片，右側「Đã thu (1)」顯示 Phòng A02「Đã thu」「Tiền mặt · 21/12/2026」4.000.000 đ。"
   - id: family
     surface: desktop
     src: /products/sotro/showcase/mgr-03-devices.webp
     width: 1920
     height: 1200
     title:
-      en: "Family and devices"
-      vi: "Gia đình và thiết bị"
-      zh: "家人与设备"
-      zh-hant: "家人與裝置"
+      en: "Settings on a big screen"
+      vi: "Cài đặt trên màn hình lớn"
+      zh: "大屏幕里的设置"
+      zh-hant: "大螢幕裡的設定"
     caption:
-      en: "the owner chooses who uses which paired phone."
-      vi: "chủ nhà chọn ai dùng điện thoại nào."
-      zh: "由房东决定谁用哪部配对手机。"
-      zh-hant: "由房東決定誰用哪支配對手機。"
+      en: "same reading and voice options, laid out in two columns"
+      vi: "cùng các tùy chọn chữ và giọng đọc, chia hai cột"
+      zh: "同样的文字和语音选项，分两栏排列"
+      zh-hant: "同樣的文字和語音選項，分兩欄排列"
     alt:
-      en: YENLUME owner console “Gia đình & thiết bị” with family member cards for Ba and Mẹ.
-      vi: Khu quản trị YENLUME, trang “Gia đình & thiết bị” với thẻ người nhà Ba và Mẹ.
-      zh: YENLUME 后台“Gia đình & thiết bị”页面，显示“Ba”和“Mẹ”家人卡片。
-      zh-hant: YENLUME 後台「Gia đình & thiết bị」頁面，顯示「Ba」和「Mẹ」家人卡片。
+      en: "Wide “Cài đặt” screen with side rail, groups “Nhà cho thuê” and “Dễ đọc, dễ nghe” (“Cỡ chữ Vừa · 100%”, “Giọng đọc Thùy Dung · miền Nam”) in two columns."
+      vi: "Màn hình rộng “Cài đặt” có thanh bên và các nhóm “Nhà cho thuê”, “Dễ đọc, dễ nghe” (“Cỡ chữ Vừa · 100%”, “Giọng đọc Thùy Dung · miền Nam”) chia hai cột."
+      zh: "宽屏“Cài đặt”带侧栏，分两栏显示“Nhà cho thuê”“Dễ đọc, dễ nghe”（“Cỡ chữ Vừa · 100%”“Giọng đọc Thùy Dung · miền Nam”）。"
+      zh-hant: "寬螢幕「Cài đặt」帶側欄，分兩欄顯示「Nhà cho thuê」「Dễ đọc, dễ nghe」（「Cỡ chữ Vừa · 100%」「Giọng đọc Thùy Dung · miền Nam」）。"
   - id: setup
     surface: desktop
     src: /products/sotro/showcase/mgr-04-onboarding.webp
     width: 1920
     height: 1200
     title:
-      en: "Setup in four steps"
-      vi: "Cài đặt 4 bước"
-      zh: "四步设置"
-      zh-hant: "四步設定"
+      en: "Today and to-dos side by side"
+      vi: "Hôm nay và việc cần làm cạnh nhau"
+      zh: "今日待办并排显示"
+      zh-hant: "今日待辦並排顯示"
     caption:
-      en: "building, rooms, electricity and water prices."
-      vi: "nhà cho thuê, phòng, giá điện nước."
-      zh: "楼栋、房间、水电价格。"
-      zh-hant: "樓棟、房間、水電價格。"
+      en: "the month's amount on the left, today's tasks like overdue rent on the right"
+      vi: "số tiền của tháng bên trái, việc hôm nay như phòng trễ tiền bên phải"
+      zh: "左边是本月金额，右边是今日事项如逾期房租"
+      zh-hant: "左邊是本月金額，右邊是今日事項如逾期房租"
     alt:
-      en: YENLUME owner console setup wizard “Khởi tạo dãy trọ mới”, step 1 of 4.
-      vi: Trình khởi tạo “Khởi tạo dãy trọ mới” trong khu quản trị YENLUME, bước 1/4.
-      zh: YENLUME 后台设置向导“Khởi tạo dãy trọ mới”，第 1/4 步。
-      zh-hant: YENLUME 後台設定精靈「Khởi tạo dãy trọ mới」，第 1/4 步。
+      en: "Wide today screen: left “Còn phải thu” “7.300.000 đ”; right “Việc cần làm hôm nay” with “Nhắc thu tiền phòng A01 · Trễ 5 ngày” and “Kiểm tra số điện nước”."
+      vi: "Màn hình rộng hôm nay: trái “Còn phải thu” “7.300.000 đ”, phải “Việc cần làm hôm nay” với “Nhắc thu tiền phòng A01 · Trễ 5 ngày” và “Kiểm tra số điện nước”."
+      zh: "宽屏今日页：左侧卡片“Còn phải thu”“7.300.000 đ”，右侧“Việc cần làm hôm nay”列出“Nhắc thu tiền phòng A01 · Trễ 5 ngày”“Kiểm tra số điện nước”。"
+      zh-hant: "寬螢幕今日頁：左側卡片「Còn phải thu」「7.300.000 đ」，右側「Việc cần làm hôm nay」列出「Nhắc thu tiền phòng A01 · Trễ 5 ngày」「Kiểm tra số điện nước」。"
 
 # Feature story (v12 S1): a landlord's month told with the screens above, in
 # the order the month runs. Each chapter names one phone screen; `fact` binds
@@ -261,117 +235,78 @@ story:
 
 guide:
   title:
-    en: Getting started with YENLUME
-    vi: Bắt đầu với YENLUME
-    zh: YENLUME 入门指南
-    zh-hant: YENLUME 入門指南
+    en: "How to use YENLUME in a month"
+    vi: "Dùng YENLUME trong một tháng"
+    zh: "一个月里怎么用 YENLUME"
+    zh-hant: "一個月裡怎麼用 YENLUME"
   intro:
-    en: "YENLUME has two sides: the owner sets things up on a computer, and family members do the daily work on a paired phone. These steps follow the screens of the current release."
-    vi: "YENLUME có hai phía: chủ nhà thiết lập trên máy tính, người nhà làm việc hằng ngày trên điện thoại đã kết nối. Các bước dưới đây theo đúng màn hình của bản đang chạy."
-    zh: YENLUME 分两端：房东在电脑上设置，家人在已配对的手机上处理日常事务。以下步骤按照当前版本的界面编写。
-    zh-hant: YENLUME 分兩端：房東在電腦上設定，家人在已配對的手機上處理日常事務。以下步驟依照目前版本的介面編寫。
+    en: "Each month comes down to four jobs: see what is still owed, record the meters, collect the rent, check your rooms. The last step makes text and voice easier. Everything here is sample data."
+    vi: "Mỗi tháng gói trong bốn việc: xem còn phải thu bao nhiêu, ghi số điện nước, thu tiền, xem lại các phòng. Bước cuối giúp chữ và giọng đọc dễ dùng hơn. Mọi số ở đây là dữ liệu mẫu."
+    zh: "每月就四件事：看还有多少没收、抄水电表、收租、查看房间。最后一步让文字和语音更好用。这里的数字都是示例数据。"
+    zh-hant: "每月就四件事：看還有多少沒收、抄水電表、收租、查看房間。最後一步讓文字和語音更好用。這裡的數字都是範例資料。"
   steps:
-    - id: create-building
-      screen: setup
-      role: owner
-      title:
-        en: Create your building
-        vi: Tạo nhà cho thuê
-        zh: 创建楼栋
-        zh-hant: 建立樓棟
-      body:
-        en: "Sign in to the owner console and follow the four-step setup: name and address, the list of rooms, starting electricity and water prices, then finish."
-        vi: "Đăng nhập khu quản trị và làm theo 4 bước: tên và địa chỉ nhà cho thuê, danh sách phòng, giá điện nước ban đầu, rồi hoàn tất."
-        zh: 登录房东后台，按四步完成设置：名称与地址、房间列表、初始水电价格，然后完成。
-        zh-hant: 登入房東後台，按四步完成設定：名稱與地址、房間列表、初始水電價格，然後完成。
-    - id: check-rooms
-      screen: property
-      role: owner
-      title:
-        en: Check rooms, meters and tariffs
-        vi: Kiểm tra phòng, công tơ, biểu giá
-        zh: 核对房间、电表与价目
-        zh-hant: 核對房間、電表與價目
-      body:
-        en: Under “Dãy trọ & phòng”, review the room map, meters and price table. The badges show occupied rooms, vacant rooms and what needs handling.
-        vi: Trong “Dãy trọ & phòng”, xem sơ đồ phòng, công tơ và biểu giá. Các nhãn cho biết phòng đang thuê, phòng trống và việc cần xử lý.
-        zh: 在“Dãy trọ & phòng”中查看房间图、电表和价目表。标签显示在租、空房及待处理事项。
-        zh-hant: 在「Dãy trọ & phòng」中檢視房間圖、電表和價目表。標籤顯示在租、空房及待處理事項。
-    - id: add-family
-      screen: family
-      role: owner
-      title:
-        en: Prepare a phone for each family member
-        vi: Chuẩn bị điện thoại cho người nhà
-        zh: 为每位家人准备手机
-        zh-hant: 為每位家人準備手機
-      body:
-        en: Under “Gia đình & thiết bị”, set up each family member who will use YENLUME day to day and create a pairing code or link for their phone.
-        vi: Trong “Gia đình & thiết bị”, thiết lập từng người nhà sẽ dùng YENLUME hằng ngày và tạo mã hoặc liên kết ghép nối cho điện thoại của họ.
-        zh: 在“Gia đình & thiết bị”中设置每位日常使用 YENLUME 的家人，并为其手机创建配对码或链接。
-        zh-hant: 在「Gia đình & thiết bị」中設定每位日常使用 YENLUME 的家人，並為其手機建立配對碼或連結。
-    - id: pair-phone
-      screen: pair
-      role: family
-      title:
-        en: Connect the phone
-        vi: Kết nối điện thoại
-        zh: 连接手机
-        zh-hant: 連線手機
-      body:
-        en: The family member opens the link on their own phone and taps “Kết nối điện thoại này”. If the code has expired, the owner simply creates a new one.
-        vi: Người nhà mở liên kết trên điện thoại của mình và bấm “Kết nối điện thoại này”. Nếu mã đã hết hạn, chủ nhà chỉ cần tạo mã mới.
-        zh: 家人在自己的手机上打开链接并点击“Kết nối điện thoại này”。如配对码过期，房东重新创建即可。
-        zh-hant: 家人在自己的手機上開啟連結並點選「Kết nối điện thoại này」。如配對碼過期，房東重新建立即可。
-    - id: daily
+    - id: open-today
       screen: today
-      role: family
+      role: owner
       title:
-        en: Start each day on the home screen
-        vi: Mỗi ngày bắt đầu từ màn hình chính
-        zh: 每天从首页开始
-        zh-hant: 每天從首頁開始
+        en: "Open Today to see what is owed"
+        vi: "Mở Hôm nay để xem còn nợ bao nhiêu"
+        zh: "打开今日查看欠款"
+        zh-hant: "打開今日查看欠款"
       body:
-        en: The home screen lists only what needs doing today. Finished items disappear on their own.
-        vi: Màn hình chính chỉ liệt kê việc cần làm hôm nay. Làm xong, việc sẽ tự biến mất.
-        zh: 首页只列出今天要做的事，完成后会自动消失。
-        zh-hant: 首頁只列出今天要做的事，完成後會自動消失。
-    - id: meters
+        en: "The “Dãy An Bình” screen shows “Còn phải thu” “7.300.000 đ” for “Tháng 12/2026”, “Đã thu 4.000.000 đ”, and “2 phòng chưa thu”. Tap “Nghe” to hear the amount."
+        vi: "Màn hình “Dãy An Bình” hiện “Còn phải thu” “7.300.000 đ” cho “Tháng 12/2026”, “Đã thu 4.000.000 đ” và “2 phòng chưa thu”. Chạm “Nghe” để nghe đọc số tiền."
+        zh: "“Dãy An Bình”屏幕显示“Tháng 12/2026”的“Còn phải thu”“7.300.000 đ”、“Đã thu 4.000.000 đ”和“2 phòng chưa thu”。点“Nghe”听播报金额。"
+        zh-hant: "「Dãy An Bình」螢幕顯示「Tháng 12/2026」的「Còn phải thu」「7.300.000 đ」、「Đã thu 4.000.000 đ」和「2 phòng chưa thu」。點「Nghe」聽播報金額。"
+    - id: meter-readings
       screen: utilities
-      role: family
+      role: owner
       title:
-        en: Record meter readings at month end
-        vi: Ghi điện nước cuối tháng
-        zh: 月底记录水电
-        zh-hant: 月底記錄水電
+        en: "Record meter readings"
+        vi: "Ghi số điện nước"
+        zh: "抄录水电读数"
+        zh-hant: "抄錄水電讀數"
       body:
-        en: Open “Điện nước”, choose an occupied room and enter the readings. After saving, YENLUME can take you straight to the next room. The screen also offers to prepare for working offline.
-        vi: Mở “Điện nước”, chọn phòng đang thuê và nhập chỉ số. Lưu xong, YENLUME có thể chuyển thẳng sang phòng kế tiếp. Màn hình cũng cho phép chuẩn bị để làm việc khi không có mạng.
-        zh: 打开“Điện nước”，选择在租房间并录入读数。保存后可直接进入下一间。该页面还可预先准备离线工作。
-        zh-hant: 開啟「Điện nước」，選擇在租房間並輸入讀數。儲存後可直接進入下一間。該頁面還可預先準備離線工作。
+        en: "Open “Ghi số”, tab “Ghi số · Còn 3”. Under “Chưa ghi (3)” pick a room, then tap “Ghi phòng tiếp theo” until all rooms are logged."
+        vi: "Vào “Ghi số”, thẻ “Ghi số · Còn 3”. Trong “Chưa ghi (3)” chọn một phòng, rồi chạm “Ghi phòng tiếp theo” cho đến khi ghi xong các phòng."
+        zh: "打开“Ghi số”，点“Ghi số · Còn 3”标签。在“Chưa ghi (3)”里选一个房间，再点“Ghi phòng tiếp theo”，直到全部记完。"
+        zh-hant: "打開「Ghi số」，點「Ghi số · Còn 3」標籤。在「Chưa ghi (3)」裡選一個房間，再點「Ghi phòng tiếp theo」，直到全部記完。"
     - id: collect-rent
       screen: collect
-      role: family
-      title:
-        en: Collect rent
-        vi: Thu tiền phòng
-        zh: 收取房租
-        zh-hant: 收取房租
-      body:
-        en: Open “Thu tiền” to see who still owes. Confirm the amount first, then record what was received. Opening the screen does not close anything out by itself.
-        vi: Mở “Thu tiền” để xem ai còn nợ. Chốt số tiền trước rồi mới ghi nhận đã thu; chỉ mở xem thì YENLUME không tự chốt.
-        zh: 打开“Thu tiền”查看谁还欠款。先确认金额再记录已收；仅打开查看不会自动结账。
-        zh-hant: 開啟「Thu tiền」檢視誰還欠款。先確認金額再記錄已收；僅開啟檢視不會自動結帳。
-    - id: review
-      screen: owner-collect
       role: owner
       title:
-        en: Follow along from the owner console
-        vi: Theo dõi từ khu quản trị
-        zh: 在后台同步查看
-        zh-hant: 在後台同步檢視
+        en: "Collect rent and mark it received"
+        vi: "Thu tiền và đánh dấu đã nhận"
+        zh: "收租金并标记已收"
+        zh-hant: "收租金並標記已收"
       body:
-        en: The owner sees the same list of rooms that still owe on a computer, with the selected room's amount and payment check.
-        vi: Chủ trọ thấy cùng danh sách phòng còn nợ trên máy tính, kèm số tiền và phần đối soát thanh toán của phòng đang chọn.
-        zh: 房东在电脑上看到同样的欠款房间列表，以及所选房间的金额与付款核对。
-        zh-hant: 房東在電腦上看到同樣的欠款房間清單，以及所選房間的金額與付款核對。
+        en: "Open “Thu tiền”, tab “Nhận tiền · Còn 2”. See “Cần thu 7.300.000 đ · 2 phòng”. On the room card tap “Đã nhận tiền” when you get the money."
+        vi: "Vào “Thu tiền”, thẻ “Nhận tiền · Còn 2”. Xem “Cần thu 7.300.000 đ · 2 phòng”. Khi nhận tiền, chạm “Đã nhận tiền” trên thẻ phòng."
+        zh: "打开“Thu tiền”，点“Nhận tiền · Còn 2”标签。看到“Cần thu 7.300.000 đ · 2 phòng”。收到钱后，在房间卡片上点“Đã nhận tiền”。"
+        zh-hant: "打開「Thu tiền」，點「Nhận tiền · Còn 2」標籤。看到「Cần thu 7.300.000 đ · 2 phòng」。收到錢後，在房間卡片上點「Đã nhận tiền」。"
+    - id: check-rooms
+      screen: rooms
+      role: owner
+      title:
+        en: "Check your rooms"
+        vi: "Xem lại các phòng"
+        zh: "查看房间"
+        zh-hant: "查看房間"
+      body:
+        en: "Open “Phòng” and use the filters “Tất cả 4”, “Đang ở 3”, “Trống 1”, “Còn nợ 2” to find rooms that still owe money or are empty."
+        vi: "Vào “Phòng” và dùng bộ lọc “Tất cả 4”, “Đang ở 3”, “Trống 1”, “Còn nợ 2” để tìm phòng còn nợ hoặc phòng trống."
+        zh: "打开“Phòng”，用筛选“Tất cả 4”“Đang ở 3”“Trống 1”“Còn nợ 2”找出还欠款或空置的房间。"
+        zh-hant: "打開「Phòng」，用篩選「Tất cả 4」「Đang ở 3」「Trống 1」「Còn nợ 2」找出還欠款或空置的房間。"
+    - id: reading-settings
+      screen: pair
+      role: owner
+      title:
+        en: "Adjust text size and voice"
+        vi: "Chỉnh cỡ chữ và giọng đọc"
+        zh: "调整字号和语音"
+        zh-hant: "調整字號和語音"
+      body:
+        en: "Open “Cài đặt”, group “Dễ đọc, dễ nghe”. Set “Cỡ chữ” larger and pick “Giọng đọc” and “Tốc độ đọc” that suit you."
+        vi: "Vào “Cài đặt”, nhóm “Dễ đọc, dễ nghe”. Chỉnh “Cỡ chữ” to hơn và chọn “Giọng đọc” cùng “Tốc độ đọc” cho hợp tai."
+        zh: "打开“Cài đặt”里的“Dễ đọc, dễ nghe”。把“Cỡ chữ”调大，选适合自己的“Giọng đọc”和“Tốc độ đọc”。"
+        zh-hant: "打開「Cài đặt」裡的「Dễ đọc, dễ nghe」。把「Cỡ chữ」調大，選適合自己的「Giọng đọc」和「Tốc độ đọc」。"

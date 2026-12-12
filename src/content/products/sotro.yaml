@@ -60,7 +60,7 @@ proof:
 # commit production served when this record was reviewed.
 releaseGate:
   record: https://github.com/BlueSkyz-Labs/Sotro/blob/main/docs/release/2026-11-23-YENLUME-PUBLIC-AVAILABILITY-GATE.md
-  deployedSha: 4fb7b750c52e1bbec53c4e2db0d99b5bd5b7c6b6
+  deployedSha: 1545aa6b8b3257e6c7dfacd5848253716d0a3922
 endorsement: A BlueSkyz Labs product
 featuredTier: hero
 displayOrder: 1
@@ -68,7 +68,7 @@ public: true
 # Sotro revision of the vendored public profile (src/data/upstream/README.md):
 # the squash merge of BlueSkyz-Labs/Sotro#2427 on main.
 sourceRevision: 6c4b8ef9a6f2bce1c7b34d8bf82471f22b412066
-lastReviewedAt: 2026-11-23
+lastReviewedAt: 2026-12-12
 # Localized copy: faithful translations of the English claims above; the
 # English record stays canonical for claim/proof binding. Native VI/ZH review
 # is an Owner feedback checkpoint (plan v5 W3.4).
