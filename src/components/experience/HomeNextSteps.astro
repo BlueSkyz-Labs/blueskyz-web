@@ -49,17 +49,25 @@ const statement = heading && intro ? { heading, intro } : null;
     data-home-close
   >
     <div class="home-close__art" aria-hidden="true">
-      <img
-        class="home-close__sea"
-        src="/scene/close/night-1200.webp"
-        srcset="/scene/close/night-720.webp 720w, /scene/close/night-1200.webp 1200w, /scene/close/night-2400.webp 2400w"
-        sizes="100vw"
-        alt=""
-        width="1200"
-        height="514"
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        <source
+          media="(max-width: 767px)"
+          srcset="/scene/close/night-720.webp"
+          width="720"
+          height="312"
+        />
+        <img
+          class="home-close__sea"
+          src="/scene/close/night-1200.webp"
+          srcset="/scene/close/night-1200.webp 1200w, /scene/close/night-2400.webp 2400w"
+          sizes="100vw"
+          alt=""
+          width="1200"
+          height="514"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <svg viewBox="0 0 512 512" focusable="false">
         <defs>
           <linearGradient id="close-sail-a" x1="0" y1="0" x2="1" y2="1">
@@ -151,6 +159,10 @@ const statement = heading && intro ? { heading, intro } : null;
     /* Puts the painted horizon on the line the sail stands on (~76% of the band). */
     object-position: 50% 55%;
   }
+  .home-close__art picture {
+    position: absolute;
+    inset: 0;
+  }
   .home-close__art svg {
     position: absolute;
     right: 4%;
@@ -201,7 +213,7 @@ const statement = heading && intro ? { heading, intro } : null;
       translate: 50% 0;
     }
     .home-close__sea {
-      object-position: 80% 60%;
+      object-position: 50% 50%;
     }
     .home-close :global(.home-close__inner) {
       min-height: 0;

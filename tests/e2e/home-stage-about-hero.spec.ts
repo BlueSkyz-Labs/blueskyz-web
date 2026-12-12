@@ -38,7 +38,7 @@ for (const lang of LANGS) {
     // decorative, and the painting loads lazily so the home's first-load
     // byte budget is unchanged.
     await expect(close.locator('[aria-hidden="true"] > svg')).toHaveCount(1);
-    const sea = close.locator('[aria-hidden="true"] > img');
+    const sea = close.locator('[aria-hidden="true"] > picture > img');
     await expect(sea).toHaveCount(1);
     await expect(sea).toHaveAttribute("loading", "lazy");
     await expect(sea).toHaveAttribute("alt", "");
