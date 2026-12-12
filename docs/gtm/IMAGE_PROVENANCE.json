@@ -12,7 +12,7 @@
       "created_utc": "2026-12-12T15:50:22+00:00",
       "prompt": "Tranh đêm: một dãy nhà cho thuê hai tầng kiểu Việt Nam nhìn chéo từ sân trong, lan can sắt, hành lang tầng hai, vài chậu cây, dây phơi trống. Mọi ô cửa tối, CHỈ MỘT ô cửa ở tầng hai sáng đèn vàng ấm #C9A867, ánh hắt nhẹ xuống lan can và mặt sân. Bảng màu đêm mực #090D14 và #0E1624, xanh xám dịu cho cây.\nBố cục khổ ngang 16:9: chủ thể nằm trong khoảng 55% bên PHẢI khung hình; 45% bên TRÁI là khoảng thở được VẼ bằng nước loang mật độ vừa (trời hoặc tường), không có nét chi tiết, để đặt chữ lên trên. Đường chân trời hoặc mặt bàn nằm ở một phần ba dưới.\nÁnh sáng duy nhất được vẽ như một quầng màu nước loang ra vân giấy, ấm và mềm, không phải vòng sáng phun sơn.\nPhong cách: tranh màu nước và mực trên giấy thô của một bàn tay họa sĩ, như tranh nền phim hoạt hình Ghibli và tranh bìa sách Folio Society. Nét mực mảnh, có nhịp tay; màu nước loang tự nhiên, thấm vào vân giấy; mảng lớn vẽ bằng nước loang chứ không bằng nét. TRÀN VIỀN: tranh phủ kín khung tới sát cả bốn mép, KHÔNG viền giấy trắng, KHÔNG mép giấy xé, KHÔNG khung, KHÔNG bo góc, KHÔNG vignette đen.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng, pháo hoa, hiệu ứng phát sáng kiểu airbrush.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -27,7 +27,7 @@
       "created_utc": "2026-12-12T15:50:22+00:00",
       "prompt": "Tranh đêm: một dãy nhà cho thuê hai tầng kiểu Việt Nam nhìn chéo từ sân trong, lan can sắt, hành lang tầng hai, vài chậu cây, dây phơi trống. Mọi ô cửa tối, CHỈ MỘT ô cửa ở tầng hai sáng đèn vàng ấm #C9A867, ánh hắt nhẹ xuống lan can và mặt sân. Bảng màu đêm mực #090D14 và #0E1624, xanh xám dịu cho cây.\nBố cục khổ ngang 16:9: chủ thể nằm trong khoảng 55% bên PHẢI khung hình; 45% bên TRÁI là khoảng thở được VẼ bằng nước loang mật độ vừa (trời hoặc tường), không có nét chi tiết, để đặt chữ lên trên. Đường chân trời hoặc mặt bàn nằm ở một phần ba dưới.\nÁnh sáng duy nhất được vẽ như một quầng màu nước loang ra vân giấy, ấm và mềm, không phải vòng sáng phun sơn.\nPhong cách: tranh màu nước và mực trên giấy thô của một bàn tay họa sĩ, như tranh nền phim hoạt hình Ghibli và tranh bìa sách Folio Society. Nét mực mảnh, có nhịp tay; màu nước loang tự nhiên, thấm vào vân giấy; mảng lớn vẽ bằng nước loang chứ không bằng nét. TRÀN VIỀN: tranh phủ kín khung tới sát cả bốn mép, KHÔNG viền giấy trắng, KHÔNG mép giấy xé, KHÔNG khung, KHÔNG bo góc, KHÔNG vignette đen.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng, pháo hoa, hiệu ứng phát sáng kiểu airbrush.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -42,7 +42,7 @@
       "created_utc": "2026-12-12T15:52:45+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, màu và chất giấy của ảnh tham chiếu, chỉ đổi một điều: ô cửa đang sáng đèn ở tầng hai nay TẮT, tối như mọi ô cửa khác, không còn ánh hắt trên lan can và mặt sân. Không thêm, bớt hay dời bất kỳ vật nào khác.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -57,7 +57,7 @@
       "created_utc": "2026-12-12T15:52:45+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, màu và chất giấy của ảnh tham chiếu, chỉ đổi một điều: ô cửa đang sáng đèn ở tầng hai nay TẮT, tối như mọi ô cửa khác, không còn ánh hắt trên lan can và mặt sân. Không thêm, bớt hay dời bất kỳ vật nào khác.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -72,7 +72,7 @@
       "created_utc": "2026-12-12T17:01:58+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC; khoảng 45% bên TRÁI là MỘT lớp nước loang ngà ấm rất nhạt, phẳng và đều, chuyển sắc mềm một tông, KHÔNG vết loang, KHÔNG đốm màu, KHÔNG mảng hồng hay xanh, chỉ còn vân giấy; phần cảnh vật bên phải tô nước loang nhạt độ bão hòa thấp (khoảng 15%), bóng đổ xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Ô cửa sáng đèn vàng ấm #C9A867 ở tầng hai vẫn sáng, là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm. Khoảng thở bên trái phải sáng, sạch, đều màu để đặt chữ màu mực.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -87,7 +87,7 @@
       "created_utc": "2026-12-12T17:01:58+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC; khoảng 45% bên TRÁI là MỘT lớp nước loang ngà ấm rất nhạt, phẳng và đều, chuyển sắc mềm một tông, KHÔNG vết loang, KHÔNG đốm màu, KHÔNG mảng hồng hay xanh, chỉ còn vân giấy; phần cảnh vật bên phải tô nước loang nhạt độ bão hòa thấp (khoảng 15%), bóng đổ xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Ô cửa sáng đèn vàng ấm #C9A867 ở tầng hai vẫn sáng, là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm. Khoảng thở bên trái phải sáng, sạch, đều màu để đặt chữ màu mực.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -102,7 +102,7 @@
       "created_utc": "2026-12-12T15:57:21+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): dãy nhà cho thuê hai tầng với ô cửa sáng đèn nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Ô cửa sáng đèn vàng ấm #C9A867 ở tầng hai là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -117,7 +117,7 @@
       "created_utc": "2026-12-12T15:57:21+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): dãy nhà cho thuê hai tầng với ô cửa sáng đèn nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Ô cửa sáng đèn vàng ấm #C9A867 ở tầng hai là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -132,7 +132,7 @@
       "created_utc": "2026-12-12T15:57:34+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Ô cửa sáng đèn vàng ấm #C9A867 ở tầng hai vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -147,7 +147,7 @@
       "created_utc": "2026-12-12T15:57:34+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Ô cửa sáng đèn vàng ấm #C9A867 ở tầng hai vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -162,7 +162,7 @@
       "created_utc": "2026-12-12T15:50:37+00:00",
       "prompt": "Tranh đêm cùng phong cách với ảnh tham chiếu (chỉ lấy phong cách, nét, chất giấy và bảng màu, KHÔNG lấy cảnh vật): một góc phòng nhỏ trong căn hộ Việt Nam, bàn gỗ mộc kê sát cửa sổ, trên bàn một cuốn sổ mở hai trang giấy TRẮNG TRƠN, một cây bút, một tách trà, một chậu cây nhỏ lá xanh xám. CHỈ MỘT ngọn đèn bàn sáng vàng ấm #C9A867, quầng sáng rơi lên trang sổ. Ngoài cửa sổ là đêm mực, vài ô cửa xa tối. Góc nhìn ngang tầm mắt người ngồi, phối cảnh đúng, mặt bàn phẳng.\nBố cục khổ ngang 16:9: chủ thể nằm trong khoảng 55% bên PHẢI khung hình; 45% bên TRÁI là khoảng thở được VẼ bằng nước loang mật độ vừa (trời hoặc tường), không có nét chi tiết, để đặt chữ lên trên. Đường chân trời hoặc mặt bàn nằm ở một phần ba dưới.\nÁnh sáng duy nhất được vẽ như một quầng màu nước loang ra vân giấy, ấm và mềm, không phải vòng sáng phun sơn.\nPhong cách: tranh màu nước và mực trên giấy thô của một bàn tay họa sĩ, như tranh nền phim hoạt hình Ghibli và tranh bìa sách Folio Society. Nét mực mảnh, có nhịp tay; màu nước loang tự nhiên, thấm vào vân giấy; mảng lớn vẽ bằng nước loang chứ không bằng nét. TRÀN VIỀN: tranh phủ kín khung tới sát cả bốn mép, KHÔNG viền giấy trắng, KHÔNG mép giấy xé, KHÔNG khung, KHÔNG bo góc, KHÔNG vignette đen.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng, pháo hoa, hiệu ứng phát sáng kiểu airbrush.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -177,7 +177,7 @@
       "created_utc": "2026-12-12T15:50:37+00:00",
       "prompt": "Tranh đêm cùng phong cách với ảnh tham chiếu (chỉ lấy phong cách, nét, chất giấy và bảng màu, KHÔNG lấy cảnh vật): một góc phòng nhỏ trong căn hộ Việt Nam, bàn gỗ mộc kê sát cửa sổ, trên bàn một cuốn sổ mở hai trang giấy TRẮNG TRƠN, một cây bút, một tách trà, một chậu cây nhỏ lá xanh xám. CHỈ MỘT ngọn đèn bàn sáng vàng ấm #C9A867, quầng sáng rơi lên trang sổ. Ngoài cửa sổ là đêm mực, vài ô cửa xa tối. Góc nhìn ngang tầm mắt người ngồi, phối cảnh đúng, mặt bàn phẳng.\nBố cục khổ ngang 16:9: chủ thể nằm trong khoảng 55% bên PHẢI khung hình; 45% bên TRÁI là khoảng thở được VẼ bằng nước loang mật độ vừa (trời hoặc tường), không có nét chi tiết, để đặt chữ lên trên. Đường chân trời hoặc mặt bàn nằm ở một phần ba dưới.\nÁnh sáng duy nhất được vẽ như một quầng màu nước loang ra vân giấy, ấm và mềm, không phải vòng sáng phun sơn.\nPhong cách: tranh màu nước và mực trên giấy thô của một bàn tay họa sĩ, như tranh nền phim hoạt hình Ghibli và tranh bìa sách Folio Society. Nét mực mảnh, có nhịp tay; màu nước loang tự nhiên, thấm vào vân giấy; mảng lớn vẽ bằng nước loang chứ không bằng nét. TRÀN VIỀN: tranh phủ kín khung tới sát cả bốn mép, KHÔNG viền giấy trắng, KHÔNG mép giấy xé, KHÔNG khung, KHÔNG bo góc, KHÔNG vignette đen.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng, pháo hoa, hiệu ứng phát sáng kiểu airbrush.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -192,7 +192,7 @@
       "created_utc": "2026-12-12T15:58:50+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, màu và chất giấy của ảnh tham chiếu, chỉ đổi một điều: ngọn đèn bàn TẮT, không còn quầng sáng vàng trên trang sổ; căn phòng chỉ còn ánh đêm xanh mực rất nhẹ từ cửa sổ. Không thêm, bớt hay dời bất kỳ vật nào khác.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -207,7 +207,7 @@
       "created_utc": "2026-12-12T15:58:50+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, màu và chất giấy của ảnh tham chiếu, chỉ đổi một điều: ngọn đèn bàn TẮT, không còn quầng sáng vàng trên trang sổ; căn phòng chỉ còn ánh đêm xanh mực rất nhẹ từ cửa sổ. Không thêm, bớt hay dời bất kỳ vật nào khác.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -222,7 +222,7 @@
       "created_utc": "2026-12-12T17:02:18+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC; khoảng 45% bên TRÁI là MỘT lớp nước loang ngà ấm rất nhạt, phẳng và đều, chuyển sắc mềm một tông, KHÔNG vết loang, KHÔNG đốm màu, KHÔNG mảng hồng hay xanh, chỉ còn vân giấy; phần cảnh vật bên phải tô nước loang nhạt độ bão hòa thấp (khoảng 15%), bóng đổ xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Ngọn đèn bàn vàng ấm #C9A867 vẫn sáng, là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm. Khoảng thở bên trái phải sáng, sạch, đều màu để đặt chữ màu mực.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -237,7 +237,7 @@
       "created_utc": "2026-12-12T17:02:18+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC; khoảng 45% bên TRÁI là MỘT lớp nước loang ngà ấm rất nhạt, phẳng và đều, chuyển sắc mềm một tông, KHÔNG vết loang, KHÔNG đốm màu, KHÔNG mảng hồng hay xanh, chỉ còn vân giấy; phần cảnh vật bên phải tô nước loang nhạt độ bão hòa thấp (khoảng 15%), bóng đổ xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Ngọn đèn bàn vàng ấm #C9A867 vẫn sáng, là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm. Khoảng thở bên trái phải sáng, sạch, đều màu để đặt chữ màu mực.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -252,7 +252,7 @@
       "created_utc": "2026-12-12T16:01:21+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): góc bàn gỗ cạnh cửa sổ với cuốn sổ mở trang trắng, đèn bàn, tách trà, chậu cây nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Ngọn đèn bàn vàng ấm #C9A867 là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -267,7 +267,7 @@
       "created_utc": "2026-12-12T16:01:21+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): góc bàn gỗ cạnh cửa sổ với cuốn sổ mở trang trắng, đèn bàn, tách trà, chậu cây nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Ngọn đèn bàn vàng ấm #C9A867 là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -282,7 +282,7 @@
       "created_utc": "2026-12-12T16:01:21+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): góc bàn gỗ cạnh cửa sổ với cuốn sổ mở trang trắng, đèn bàn, tách trà, chậu cây nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Ngọn đèn bàn vàng ấm #C9A867 là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -297,7 +297,7 @@
       "created_utc": "2026-12-12T16:01:36+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Ngọn đèn bàn vàng ấm #C9A867 vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -312,7 +312,7 @@
       "created_utc": "2026-12-12T16:01:36+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Ngọn đèn bàn vàng ấm #C9A867 vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -327,7 +327,7 @@
       "created_utc": "2026-12-12T16:01:36+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Ngọn đèn bàn vàng ấm #C9A867 vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -342,7 +342,7 @@
       "created_utc": "2026-12-12T17:11:19+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, kiến trúc và bảng màu đêm của ảnh tham chiếu, chỉ đổi hai điều. Một: khoảng 45% bên TRÁI từ đỉnh xuống tới khoảng 70% chiều cao là trời đêm mực #0E1624 tối, đều, loang nhẹ; dải sương sáng phía cuối phố chỉ còn thấp sát mặt đường, nằm dưới 70% chiều cao. Hai: Mỗi cột đèn giao thông CHỈ đèn XANH #3FAE8C sáng; đèn đỏ và đèn vàng TẮT hẳn, tô xám mực tối, không chút màu đỏ hay vàng. Vệt phản chiếu xanh trên mặt đường ướt giữ nguyên.\nGiữ TRÀN VIỀN: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -357,7 +357,7 @@
       "created_utc": "2026-12-12T17:11:19+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, kiến trúc và bảng màu đêm của ảnh tham chiếu, chỉ đổi hai điều. Một: khoảng 45% bên TRÁI từ đỉnh xuống tới khoảng 70% chiều cao là trời đêm mực #0E1624 tối, đều, loang nhẹ; dải sương sáng phía cuối phố chỉ còn thấp sát mặt đường, nằm dưới 70% chiều cao. Hai: Mỗi cột đèn giao thông CHỈ đèn XANH #3FAE8C sáng; đèn đỏ và đèn vàng TẮT hẳn, tô xám mực tối, không chút màu đỏ hay vàng. Vệt phản chiếu xanh trên mặt đường ướt giữ nguyên.\nGiữ TRÀN VIỀN: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -372,7 +372,7 @@
       "created_utc": "2026-12-12T17:11:45+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, màu và chất giấy của ảnh tham chiếu, chỉ đổi một điều: đèn tín hiệu XANH cũng TẮT; cả ba đèn đều tắt, tô xám mực tối, không còn vệt phản chiếu xanh trên mặt đường. Không thêm, bớt hay dời vật nào khác.\nGiữ TRÀN VIỀN: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -387,7 +387,7 @@
       "created_utc": "2026-12-12T17:11:45+00:00",
       "prompt": "Giữ NGUYÊN từng nét mực, bố cục, góc nhìn, màu và chất giấy của ảnh tham chiếu, chỉ đổi một điều: đèn tín hiệu XANH cũng TẮT; cả ba đèn đều tắt, tô xám mực tối, không còn vệt phản chiếu xanh trên mặt đường. Không thêm, bớt hay dời vật nào khác.\nGiữ TRÀN VIỀN: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -402,7 +402,7 @@
       "created_utc": "2026-12-12T17:12:09+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC; khoảng 45% bên TRÁI là MỘT lớp nước loang ngà ấm rất nhạt, phẳng và đều, chuyển sắc mềm một tông, KHÔNG vết loang, KHÔNG đốm màu, KHÔNG mảng hồng hay xanh, chỉ còn vân giấy; phần cảnh vật bên phải tô nước loang nhạt độ bão hòa thấp (khoảng 15%), bóng đổ xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Chỉ đèn tín hiệu XANH #3FAE8C sáng, đèn đỏ và vàng tắt hẳn (xám), là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm. Khoảng thở bên trái phải sáng, sạch, đều màu để đặt chữ màu mực.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -417,7 +417,7 @@
       "created_utc": "2026-12-12T17:12:09+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC; khoảng 45% bên TRÁI là MỘT lớp nước loang ngà ấm rất nhạt, phẳng và đều, chuyển sắc mềm một tông, KHÔNG vết loang, KHÔNG đốm màu, KHÔNG mảng hồng hay xanh, chỉ còn vân giấy; phần cảnh vật bên phải tô nước loang nhạt độ bão hòa thấp (khoảng 15%), bóng đổ xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Chỉ đèn tín hiệu XANH #3FAE8C sáng, đèn đỏ và vàng tắt hẳn (xám), là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm. Khoảng thở bên trái phải sáng, sạch, đều màu để đặt chữ màu mực.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -432,7 +432,7 @@
       "created_utc": "2026-12-12T16:04:28+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): cột đèn giao thông lớn ở ngã tư phố vắng, mặt đường ướt có vệt phản chiếu nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Đèn tín hiệu XANH #3FAE8C là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -447,7 +447,7 @@
       "created_utc": "2026-12-12T16:04:28+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): cột đèn giao thông lớn ở ngã tư phố vắng, mặt đường ướt có vệt phản chiếu nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Đèn tín hiệu XANH #3FAE8C là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -462,7 +462,7 @@
       "created_utc": "2026-12-12T16:04:28+00:00",
       "prompt": "Dựng lại CHÍNH cảnh trong ảnh tham chiếu thành khung DỌC 4:5 cho điện thoại (bố cục dựng mới cho khung dọc, không cắt từ khung ngang): cột đèn giao thông lớn ở ngã tư phố vắng, mặt đường ướt có vệt phản chiếu nằm ở GIỮA khung, chiếm khoảng 80% khung hình, nhìn rõ. Cùng nét mực, cùng màu nước, cùng ánh sáng đêm; Đèn tín hiệu XANH #3FAE8C là điểm sáng duy nhất, quầng loang vào vân giấy.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -477,7 +477,7 @@
       "created_utc": "2026-12-12T16:04:45+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Đèn tín hiệu XANH #3FAE8C vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -492,7 +492,7 @@
       "created_utc": "2026-12-12T16:04:45+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Đèn tín hiệu XANH #3FAE8C vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -507,7 +507,7 @@
       "created_utc": "2026-12-12T16:04:45+00:00",
       "prompt": "Vẽ bản BAN NGÀY của CHÍNH bức tranh dọc ở ảnh tham chiếu thứ nhất: giữ NGUYÊN từng nét mực, bố cục và mọi vật. Màu và ánh sáng lấy theo ảnh tham chiếu thứ hai (bình minh nhạt, giấy ngà, nước loang độ bão hòa thấp). Đèn tín hiệu XANH #3FAE8C vẫn sáng, là điểm màu nổi nhất tranh.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the opening illustration (ProductScene disclosure line)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -522,7 +522,7 @@
       "created_utc": "2026-12-12T17:01:09+00:00",
       "prompt": "Tranh chạng vạng cùng phong cách với ảnh tham chiếu (chỉ lấy phong cách, nét, chất giấy và bảng màu, KHÔNG lấy cảnh vật): toàn cảnh rộng, một con đường đất nhỏ giữa đồng lúa CHIA RÕ làm HAI NGẢ hình chữ Y nhìn từ trên cao xuống một chút; ở ngay chỗ rẽ một cây cột tre treo MỘT ngọn đèn dầu nhỏ kiểu Việt Nam (đèn dầu hỏa có bóng thủy tinh) sáng vàng ấm #C9A867; ánh đèn được vẽ như một lớp nước loang ấm trên cỏ và mặt đường, KHÔNG quầng hào quang tròn quanh đèn, KHÔNG đèn lồng giấy. Hai ngả đường tách hẳn và chạy về hai phía xa. Xa xa là dãy đồi thấp. Bảng màu đêm mực #090D14 và #0E1624, vàng trầm #C9A867.\nBố cục dải ngang rất rộng: toàn bộ cảnh vật (ngã ba, đèn lồng, đồi) nằm trong dải GIỮA khung hình theo chiều dọc, chỗ rẽ và đèn lồng ở khoảng 60% từ trái sang; một phần năm trên cùng là trời loang, một phần năm dưới cùng là ruộng loang, để cắt khung dải 21:9 không mất gì. Phần bên trái của dải là đồng lúa và trời loang, ít chi tiết.\nÁnh sáng duy nhất được vẽ như một quầng màu nước loang ra vân giấy, ấm và mềm, không phải vòng sáng phun sơn.\nPhong cách: tranh màu nước và mực trên giấy thô của một bàn tay họa sĩ, như tranh nền phim hoạt hình Ghibli và tranh bìa sách Folio Society. Nét mực mảnh, có nhịp tay; màu nước loang tự nhiên, thấm vào vân giấy; mảng lớn vẽ bằng nước loang chứ không bằng nét. TRÀN VIỀN: vẽ tới tận mép, tranh phủ kín khung tới sát cả bốn mép, KHÔNG viền giấy, KHÔNG mép răng cưa, KHÔNG viền giấy trắng, KHÔNG mép giấy xé, KHÔNG khung, KHÔNG bo góc, KHÔNG vignette đen.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng, pháo hoa, hiệu ứng phát sáng kiểu airbrush.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the illustration (NotFoundScene figcaption)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -537,7 +537,7 @@
       "created_utc": "2026-12-12T17:01:09+00:00",
       "prompt": "Tranh chạng vạng cùng phong cách với ảnh tham chiếu (chỉ lấy phong cách, nét, chất giấy và bảng màu, KHÔNG lấy cảnh vật): toàn cảnh rộng, một con đường đất nhỏ giữa đồng lúa CHIA RÕ làm HAI NGẢ hình chữ Y nhìn từ trên cao xuống một chút; ở ngay chỗ rẽ một cây cột tre treo MỘT ngọn đèn dầu nhỏ kiểu Việt Nam (đèn dầu hỏa có bóng thủy tinh) sáng vàng ấm #C9A867; ánh đèn được vẽ như một lớp nước loang ấm trên cỏ và mặt đường, KHÔNG quầng hào quang tròn quanh đèn, KHÔNG đèn lồng giấy. Hai ngả đường tách hẳn và chạy về hai phía xa. Xa xa là dãy đồi thấp. Bảng màu đêm mực #090D14 và #0E1624, vàng trầm #C9A867.\nBố cục dải ngang rất rộng: toàn bộ cảnh vật (ngã ba, đèn lồng, đồi) nằm trong dải GIỮA khung hình theo chiều dọc, chỗ rẽ và đèn lồng ở khoảng 60% từ trái sang; một phần năm trên cùng là trời loang, một phần năm dưới cùng là ruộng loang, để cắt khung dải 21:9 không mất gì. Phần bên trái của dải là đồng lúa và trời loang, ít chi tiết.\nÁnh sáng duy nhất được vẽ như một quầng màu nước loang ra vân giấy, ấm và mềm, không phải vòng sáng phun sơn.\nPhong cách: tranh màu nước và mực trên giấy thô của một bàn tay họa sĩ, như tranh nền phim hoạt hình Ghibli và tranh bìa sách Folio Society. Nét mực mảnh, có nhịp tay; màu nước loang tự nhiên, thấm vào vân giấy; mảng lớn vẽ bằng nước loang chứ không bằng nét. TRÀN VIỀN: vẽ tới tận mép, tranh phủ kín khung tới sát cả bốn mép, KHÔNG viền giấy, KHÔNG mép răng cưa, KHÔNG viền giấy trắng, KHÔNG mép giấy xé, KHÔNG khung, KHÔNG bo góc, KHÔNG vignette đen.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng, pháo hoa, hiệu ứng phát sáng kiểu airbrush.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the illustration (NotFoundScene figcaption)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -552,7 +552,7 @@
       "created_utc": "2026-12-12T17:01:32+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn, ngã ba đường hình chữ Y, cột tre, đèn dầu và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC, trời là nước loang rất nhạt (xanh xám và hồng đào, độ bão hòa thấp, khoảng 15%), ruộng lúa xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Ngọn đèn dầu vàng ấm #C9A867 vẫn sáng, là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the illustration (NotFoundScene figcaption)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
@@ -567,7 +567,7 @@
       "created_utc": "2026-12-12T17:01:32+00:00",
       "prompt": "Vẽ bản BAN NGÀY lúc bình minh nhạt của CHÍNH bức tranh tham chiếu: giữ NGUYÊN từng nét mực, bố cục, góc nhìn, ngã ba đường hình chữ Y, cột tre, đèn dầu và mọi vật. Chỉ đổi ánh sáng và màu: nền giấy ngà ngọc trai #F6F3EC, trời là nước loang rất nhạt (xanh xám và hồng đào, độ bão hòa thấp, khoảng 15%), ruộng lúa xanh xám nhạt, nét mực xanh đen #0E1624 vẫn rõ. Toàn tranh vẫn được TÔ màu nước nhẹ, không phải bản chì trắng đen. Ngọn đèn dầu vàng ấm #C9A867 vẫn sáng, là điểm màu nổi nhất tranh, quầng loang nhẹ hơn bản đêm.\nGiữ TRÀN VIỀN như ảnh tham chiếu: phủ kín khung tới sát mép, KHÔNG viền giấy, KHÔNG mép xé, KHÔNG khung.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự, biển hiệu, biển số xe, logo, người, khuôn mặt, bóng người, xe cộ, điện thoại, màn hình, máy tính, giao diện app, mặt trăng.\n",
       "approved_by": "Opus lead, thread Opus lead chuẩn bị GTM trên website BlueSkyz, 2026-12-12 (vòng 2)",
-      "disclosure": "on page under the illustration (NotFoundScene figcaption)",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
