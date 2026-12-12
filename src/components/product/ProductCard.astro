@@ -143,16 +143,6 @@ const nativeRoadmap = (
               loading="lazy"
               decoding="async"
             />
-            <img
-              src={iconHref}
-              width="40"
-              height="40"
-              alt=""
-              class="product-thumb__badge"
-              loading={thumbLoading}
-              fetchpriority={thumbFetchPriority}
-              decoding="async"
-            />
           </>
         ) : (
           <img
@@ -364,7 +354,7 @@ const nativeRoadmap = (
   }
   /* The dark plate is always lazy: hidden in light theme it would only
      compete with the LCP image. Scene art fills the thumb box edge to edge (mobile crop, lower third
-     kept in frame); the product icon rides as a small badge on top. */
+     kept in frame); no icon badge over the art: the card title names the product. */
   .product-thumb__scene {
     position: absolute;
     inset: 0;
@@ -372,15 +362,6 @@ const nativeRoadmap = (
     height: 100%;
     object-fit: cover;
     object-position: center 70%;
-  }
-  .product-thumb__badge {
-    position: absolute;
-    bottom: 0.5rem;
-    left: 0.5rem;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--radius-card);
-    box-shadow: 0 4px 12px -4px rgba(11, 16, 32, 0.45);
   }
   /* Theme art swap, same contract as ProductScene: exactly one scene plate
      is displayed; display:none also removes it from the a11y tree. */

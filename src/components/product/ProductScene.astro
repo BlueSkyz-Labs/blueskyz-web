@@ -132,10 +132,10 @@ const SIZES_WIDE = "(min-width: 80rem) 76rem, 100vw";
 </script>
 
 <style>
+  /* The art runs to the plate edge: no matte, no radius, no frame. */
   .pscene__figure {
     margin: 0;
     overflow: hidden;
-    border-radius: var(--radius-card);
   }
   .pscene__art {
     display: block;
@@ -216,19 +216,10 @@ const SIZES_WIDE = "(min-width: 80rem) 76rem, 100vw";
     padding: 0 0 1.25rem;
   }
   @media (min-width: 40.0625rem) {
-    /* The day plate draws a wall on its left: a paper-toned veil, fading
-       right, keeps the hook legible over the linework (light theme only). */
+    /* The day plate paints a pale dawn sky on its left (no drawn detail
+       there), so the ink hook sits on the art itself: no veil. */
     .pscene__text {
       color: #0b1020;
-      background: linear-gradient(
-        90deg,
-        rgb(246 240 226 / 0.94) 0%,
-        rgb(246 240 226 / 0.86) 62%,
-        rgb(246 240 226 / 0) 100%
-      );
-    }
-    :global([data-theme="dark"]) .pscene__text {
-      background: none;
     }
     :global([data-theme="dark"]) .pscene__text {
       color: #f7f8fa;
@@ -237,7 +228,6 @@ const SIZES_WIDE = "(min-width: 80rem) 76rem, 100vw";
   @media (min-width: 40.0625rem) and (prefers-color-scheme: dark) {
     :global(:root:not([data-theme="light"])) .pscene__text {
       color: #f7f8fa;
-      background: none;
     }
   }
   /* Wide screens: the text overlays the left 42% of the art (the art leaves
@@ -261,6 +251,21 @@ const SIZES_WIDE = "(min-width: 80rem) 76rem, 100vw";
   .pscene__heading {
     margin: 0;
     text-wrap: balance;
+  }
+  /* From 64rem the hook grows to a display size and sits on the horizon:
+     the art puts its horizon at the lower third, so the text block ends
+     just above it (padding in % of the plate width: 16:9 lower third is
+     about 19% of the width). Below 64rem it stays centred at d2 size, so
+     200% text still fits the 42% column. */
+  @media (min-width: 64rem) {
+    .pscene__text {
+      width: 46%;
+      justify-content: flex-end;
+      padding-block-end: 19%;
+    }
+    .pscene__heading {
+      font-size: var(--size-8);
+    }
   }
   .pscene__hook {
     margin: 1rem 0 0;
