@@ -16,8 +16,10 @@ type Thumb = { top: number; loading: string; priority: string | null };
 export const lazyAboveFold = (thumbs: Thumb[], viewportHeight: number) =>
   thumbs.filter((t) => t.top < viewportHeight && t.loading === "lazy");
 
+// One entry per thumbnail: its first image (a scene thumb also carries the
+// dark-theme plate and the icon badge, which follow the same loading policy).
 const readThumbs = (page: import("@playwright/test").Page) =>
-  page.locator("[data-product-thumb] img").evaluateAll((imgs) =>
+  page.locator("[data-product-thumb] > img:first-of-type").evaluateAll((imgs) =>
     imgs.map((img) => ({
       top: img.getBoundingClientRect().top + window.scrollY,
       loading: img.getAttribute("loading") ?? "auto",
@@ -56,7 +58,7 @@ test("negative proof: a lazy thumbnail in the first viewport is reported", async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en/products/");
   await page
-    .locator("[data-product-thumb] img")
+    .locator("[data-product-thumb] > img:first-of-type")
     .first()
     .evaluate((img) => img.setAttribute("loading", "lazy"));
   expect(lazyAboveFold(await readThumbs(page), 844)).toHaveLength(1);

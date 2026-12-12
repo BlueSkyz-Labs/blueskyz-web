@@ -15,6 +15,7 @@ import ProductVisual from "@/components/product/ProductVisual.astro";
 import ProductJournalLink from "@/components/product/ProductJournalLink.astro";
 import ProductSides from "@/components/product/ProductSides.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
+import ProductScene from "@/components/product/ProductScene.astro";
 import {
   AVAILABILITY,
   PAGE_LABELS,
@@ -289,6 +290,8 @@ const awaitingScreens = !showcase && isIdentityArt;
           {labelFor(EMPTY_STATE_COPY.noCaptures, "en")}
         </p>
       ) : null}
+
+      <ProductScene slug={data.slug} lang="en" />
 
       {page.whatItDoes.length > 0 ? (
         <section class="profile-jobs mt-14" aria-labelledby="profile-jobs">
