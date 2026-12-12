@@ -60,4 +60,4 @@ Nghị định 141/2026/NĐ-CP yêu cầu hộ, cá nhân kinh doanh có doanh t
 
 ## Ghi chép rõ ràng giúp bạn chủ động
 
-Dù dưới hay trên ngưỡng, ghi đủ từng khoản thu là cách đơn giản để biết doanh thu năm của mình. [Sổ Trọ](/vi/products/sotro/), sản phẩm của BlueSkyz Labs đang mở xem trước, giúp chủ trọ thu tiền và ghi mỗi khoản đúng một lần.
+Dù dưới hay trên ngưỡng, ghi đủ từng khoản thu là cách đơn giản để biết doanh thu năm của mình. [YENLUME](/vi/products/sotro/), sản phẩm của BlueSkyz Labs, giúp chủ trọ thu tiền và ghi mỗi khoản đúng một lần.

@@ -12,40 +12,44 @@ import NotFoundScene from "@/components/layout/NotFoundScene.astro";
   path="/en/404/"
   noindex={true}
 >
-  <section class="py-20 lg:py-28">
+  <section class="py-20 lg:py-16">
     <Container>
-      <PageHeader
-        eyebrow="404"
-        eyebrowVariant="numeral"
-        horizon="stage"
-        title="Page not found"
-        lede="The page you requested does not exist or has been moved. Here are working paths instead."
-      />
-      <p class="mt-4 max-w-2xl text-sm text-[var(--text-muted)]" lang="vi">
-        Không tìm thấy trang bạn yêu cầu — hãy bắt đầu lại từ một trong các
-        đường dẫn bên dưới.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <ButtonLink href="/en/" variant="primary">
-          Go home
-        </ButtonLink>
-        <ButtonLink href="/vi/" variant="secondary" lang="vi">
-          Trang chủ (VI)
-        </ButtonLink>
-        <ButtonLink href="/en/products/" variant="secondary">
-          Browse products
-        </ButtonLink>
-        <ButtonLink href="/en/security/" variant="secondary">
-          Security
-        </ButtonLink>
-        <ButtonLink href="/vi/products/" variant="secondary" lang="vi">
-          Sản phẩm (VI)
-        </ButtonLink>
-        <ButtonLink href="/vi/security/" variant="secondary" lang="vi">
-          Bảo mật (VI)
-        </ButtonLink>
+      <div class="nf-layout">
+        <div class="nf-layout__copy">
+          <PageHeader
+            eyebrow="404"
+            eyebrowVariant="numeral"
+            horizon="stage"
+            title="Page not found"
+            lede="The page you requested does not exist or has been moved. Here are working paths instead."
+          />
+          <p class="mt-4 max-w-2xl text-sm text-[var(--text-muted)]" lang="vi">
+            Không tìm thấy trang bạn yêu cầu — hãy bắt đầu lại từ một trong các
+            đường dẫn bên dưới.
+          </p>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="/en/" variant="primary">
+              Go home
+            </ButtonLink>
+            <ButtonLink href="/vi/" variant="secondary" lang="vi">
+              Trang chủ (VI)
+            </ButtonLink>
+            <ButtonLink href="/en/products/" variant="secondary">
+              Browse products
+            </ButtonLink>
+            <ButtonLink href="/en/security/" variant="secondary">
+              Security
+            </ButtonLink>
+            <ButtonLink href="/vi/products/" variant="secondary" lang="vi">
+              Sản phẩm (VI)
+            </ButtonLink>
+            <ButtonLink href="/vi/security/" variant="secondary" lang="vi">
+              Bảo mật (VI)
+            </ButtonLink>
+          </div>
+        </div>
+        <NotFoundScene lang="en" />
       </div>
-      <NotFoundScene lang="en" />
     </Container>
   </section>
 </BaseLayout>

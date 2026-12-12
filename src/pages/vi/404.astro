@@ -12,24 +12,28 @@ import NotFoundScene from "@/components/layout/NotFoundScene.astro";
   path="/vi/404/"
   noindex={true}
 >
-  <section class="py-20 lg:py-28">
+  <section class="py-20 lg:py-16">
     <Container>
-      <PageHeader
-        eyebrow="404"
-        eyebrowVariant="numeral"
-        horizon="stage"
-        title="Không tìm thấy trang này"
-        lede="Có thể trang đã được chuyển sang địa chỉ khác. Bạn thử một trong các liên kết dưới đây."
-      />
-      <div class="mt-10 flex flex-wrap gap-3">
-        <ButtonLink href="/vi/" variant="primary">
-          Về trang chủ
-        </ButtonLink>
-        <ButtonLink href="/vi/products/" variant="secondary">
-          Xem sản phẩm
-        </ButtonLink>
+      <div class="nf-layout">
+        <div class="nf-layout__copy">
+          <PageHeader
+            eyebrow="404"
+            eyebrowVariant="numeral"
+            horizon="stage"
+            title="Không tìm thấy trang này"
+            lede="Có thể trang đã được chuyển sang địa chỉ khác. Bạn thử một trong các liên kết dưới đây."
+          />
+          <div class="mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="/vi/" variant="primary">
+              Về trang chủ
+            </ButtonLink>
+            <ButtonLink href="/vi/products/" variant="secondary">
+              Xem sản phẩm
+            </ButtonLink>
+          </div>
+        </div>
+        <NotFoundScene lang="vi" />
       </div>
-      <NotFoundScene lang="vi" />
     </Container>
   </section>
 </BaseLayout>

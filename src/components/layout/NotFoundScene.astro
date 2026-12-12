@@ -4,7 +4,7 @@ import type { Language } from "@/data/site";
 /**
  * Decorative AI-illustration band (21:9, edge to edge, no frame) on the 404
  * pages: the day plate in light
- * theme, the night plate in dark theme, plus the AI disclosure note below.
+ * theme, the night plate in dark theme (no caption, Owner 2026-12-12).
  */
 interface Props {
   lang: Language;
@@ -12,22 +12,18 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const COPY: Record<Language, { alt: string; note: string }> = {
+const COPY: Record<Language, { alt: string }> = {
   en: {
-    alt: "A small dirt path through rice fields splits in two at dusk. At the fork, a paper lantern hangs from a wooden post.",
-    note: "Illustration made with AI, chosen by the BlueSkyz Labs team.",
+    alt: "A small dirt path through rice fields splits in two. At the fork, a kerosene lamp hangs from a post.",
   },
   vi: {
-    alt: "Con đường đất nhỏ giữa đồng lúa lúc chạng vạng chia hai ngả. Ở chỗ rẽ, một chiếc đèn lồng giấy treo trên cột gỗ.",
-    note: "Tranh minh họa làm bằng AI, đội BlueSkyz Labs chọn.",
+    alt: "Con đường đất nhỏ giữa đồng lúa chia hai ngả. Ở chỗ rẽ, một ngọn đèn dầu treo trên cây cột.",
   },
   zh: {
-    alt: "黄昏时稻田间的小土路分成两岔，岔口的木柱上挂着一盏纸灯笼。",
-    note: "插画借助 AI 绘制，由 BlueSkyz Labs 团队挑选。",
+    alt: "稻田间的小土路分成两岔，岔口的柱子上挂着一盏煤油灯。",
   },
   "zh-hant": {
-    alt: "黃昏時稻田間的小土路分成兩岔，岔口的木柱上掛著一盞紙燈籠。",
-    note: "插畫借助 AI 繪製，由 BlueSkyz Labs 團隊挑選。",
+    alt: "稻田間的小土路分成兩岔，岔口的柱子上掛著一盞煤油燈。",
   },
 };
 const copy = COPY[lang];
@@ -57,12 +53,32 @@ const SIZES = "(min-width: 80rem) 76rem, 100vw";
     alt={copy.alt}
     class="nfscene__art nfscene__art--dark"
   />
-  <figcaption class="nfscene__note">{copy.note}</figcaption>
 </figure>
 
 <style>
   .nfscene {
     margin-inline: 0;
+  }
+  /* From 64rem the page sets copy and art side by side (wrapper in each
+     404 page), so the lamp is in the first screen next to the way back;
+     the band is cropped to the fork and the lamp. Phones keep it below
+     the buttons: the next step stays first. */
+  @media (min-width: 64rem) {
+    :global(.nf-layout) {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+    .nfscene {
+      margin-block-start: 0;
+    }
+    .nfscene__art {
+      aspect-ratio: 4 / 3;
+      height: auto;
+      object-fit: cover;
+      object-position: 62% 72%;
+    }
   }
   .nfscene__art {
     display: block;
@@ -88,11 +104,5 @@ const SIZES = "(min-width: 80rem) 76rem, 100vw";
     :global(:root:not([data-theme="light"])) .nfscene__art--dark {
       display: block;
     }
-  }
-  .nfscene__note {
-    margin: 0.75rem 0 0;
-    font-size: var(--size-2);
-    line-height: 1.5;
-    color: var(--text-muted);
   }
 </style>

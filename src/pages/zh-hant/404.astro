@@ -4,6 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Container from "@/components/layout/Container.astro";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
+import NotFoundScene from "@/components/layout/NotFoundScene.astro";
 ---
 
 <BaseLayout
@@ -12,22 +13,27 @@ import PageHeader from "@/components/layout/PageHeader.astro";
   path="/zh-hant/404/"
   noindex={true}
 >
-  <section class="py-20 lg:py-28">
+  <section class="py-20 lg:py-16">
     <Container>
-      <PageHeader
-        eyebrow="404"
-        eyebrowVariant="numeral"
-        horizon="stage"
-        title="找不到頁面"
-        lede="頁面可能已經移動。你可以試試下面的連結。"
-      />
-      <div class="mt-10 flex flex-wrap gap-3">
-        <ButtonLink href="/zh-hant/" variant="primary">
-          返回首頁
-        </ButtonLink>
-        <ButtonLink href="/zh-hant/products/" variant="secondary">
-          瀏覽產品
-        </ButtonLink>
+      <div class="nf-layout">
+        <div class="nf-layout__copy">
+          <PageHeader
+            eyebrow="404"
+            eyebrowVariant="numeral"
+            horizon="stage"
+            title="找不到頁面"
+            lede="頁面可能已經移動。你可以試試下面的連結。"
+          />
+          <div class="mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="/zh-hant/" variant="primary">
+              返回首頁
+            </ButtonLink>
+            <ButtonLink href="/zh-hant/products/" variant="secondary">
+              瀏覽產品
+            </ButtonLink>
+          </div>
+        </div>
+        <NotFoundScene lang="zh-hant" />
       </div>
     </Container>
   </section>

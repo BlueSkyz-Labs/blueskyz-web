@@ -60,4 +60,4 @@ Decree 141/2026/NĐ-CP requires household and individual businesses with annual 
 
 ## Clear records keep you in control
 
-Below or above the threshold, recording every payment is a simple way to know your annual revenue. [Sổ Trọ](/en/products/sotro/), a BlueSkyz Labs product now in preview, helps landlords collect rent and record each payment once.
+Below or above the threshold, recording every payment is a simple way to know your annual revenue. [YENLUME](/en/products/sotro/), a BlueSkyz Labs product, helps landlords collect rent and record each payment once.

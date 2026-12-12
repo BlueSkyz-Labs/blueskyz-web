@@ -12,24 +12,28 @@ import NotFoundScene from "@/components/layout/NotFoundScene.astro";
   path="/en/404/"
   noindex={true}
 >
-  <section class="py-20 lg:py-28">
+  <section class="py-20 lg:py-16">
     <Container>
-      <PageHeader
-        eyebrow="404"
-        eyebrowVariant="numeral"
-        horizon="stage"
-        title="Page not found"
-        lede="We can't find that page. It may have moved. Try one of these."
-      />
-      <div class="mt-10 flex flex-wrap gap-3">
-        <ButtonLink href="/en/" variant="primary">
-          Go home
-        </ButtonLink>
-        <ButtonLink href="/en/products/" variant="secondary">
-          Browse products
-        </ButtonLink>
+      <div class="nf-layout">
+        <div class="nf-layout__copy">
+          <PageHeader
+            eyebrow="404"
+            eyebrowVariant="numeral"
+            horizon="stage"
+            title="Page not found"
+            lede="We can't find that page. It may have moved. Try one of these."
+          />
+          <div class="mt-10 flex flex-wrap gap-3">
+            <ButtonLink href="/en/" variant="primary">
+              Go home
+            </ButtonLink>
+            <ButtonLink href="/en/products/" variant="secondary">
+              Browse products
+            </ButtonLink>
+          </div>
+        </div>
+        <NotFoundScene lang="en" />
       </div>
-      <NotFoundScene lang="en" />
     </Container>
   </section>
 </BaseLayout>
