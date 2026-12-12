@@ -43,7 +43,7 @@ for (const lang of LOCALES) {
   });
 }
 
-test("YENLUME shows its real capture, Sổ Tâm the icon composition", async ({
+test("YENLUME shows its real capture, Sổ Tâm its scene art", async ({
   page,
 }) => {
   await page.goto("/en/products/");
@@ -63,7 +63,7 @@ test("YENLUME shows its real capture, Sổ Tâm the icon composition", async ({
     .filter({ hasText: "Sổ Tâm" });
   await expect(sotam.locator("[data-product-thumb]")).toHaveAttribute(
     "data-product-thumb",
-    "icon",
+    "scene",
   );
   await expect(sotro.locator("[data-product-cta]")).toContainText(
     "See YENLUME",

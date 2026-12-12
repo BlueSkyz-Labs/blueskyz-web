@@ -1,0 +1,98 @@
+---
+import type { Language } from "@/data/site";
+
+/**
+ * Decorative AI-illustration scene on the 404 pages: the day plate in light
+ * theme, the night plate in dark theme, plus the AI disclosure note below.
+ */
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+
+const COPY: Record<Language, { alt: string; note: string }> = {
+  en: {
+    alt: "A small dirt path through rice fields splits in two at dusk. At the fork, a paper lantern hangs from a wooden post.",
+    note: "Illustration drawn with an AI image model (Nano Banana 3), chosen by the BlueSkyz Labs team.",
+  },
+  vi: {
+    alt: "Con đường đất nhỏ giữa đồng lúa lúc chạng vạng chia hai ngả. Ở chỗ rẽ, một chiếc đèn lồng giấy treo trên cột gỗ.",
+    note: "Tranh minh họa do mô hình AI (Nano Banana 3) vẽ, đội BlueSkyz Labs chọn.",
+  },
+  zh: {
+    alt: "黄昏时稻田间的小土路分成两岔，岔口的木柱上挂着一盏纸灯笼。",
+    note: "插画由 AI 图像模型（Nano Banana 3）绘制，由 BlueSkyz Labs 团队挑选。",
+  },
+  "zh-hant": {
+    alt: "黃昏時稻田間的小土路分成兩岔，岔口的木柱上掛著一盞紙燈籠。",
+    note: "插畫由 AI 影像模型（Nano Banana 3）繪製，由 BlueSkyz Labs 團隊挑選。",
+  },
+};
+const copy = COPY[lang];
+const SIZES = "(min-width: 80rem) 76rem, 100vw";
+---
+
+<figure class="nfscene mt-12">
+  <img
+    src="/scene/notfound/day-1200.webp"
+    srcset="/scene/notfound/day-1200.webp 1200w, /scene/notfound/day-2400.webp 2400w"
+    sizes={SIZES}
+    width="2400"
+    height="1350"
+    loading="lazy"
+    decoding="async"
+    alt={copy.alt}
+    class="nfscene__art nfscene__art--light"
+  />
+  <img
+    src="/scene/notfound/night-1200.webp"
+    srcset="/scene/notfound/night-1200.webp 1200w, /scene/notfound/night-2400.webp 2400w"
+    sizes={SIZES}
+    width="2400"
+    height="1350"
+    loading="lazy"
+    decoding="async"
+    alt={copy.alt}
+    class="nfscene__art nfscene__art--dark"
+  />
+  <figcaption class="nfscene__note">{copy.note}</figcaption>
+</figure>
+
+<style>
+  .nfscene {
+    margin-inline: 0;
+  }
+  .nfscene__art {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+  /* Theme art swap, same contract as ProductScene: exactly one plate is
+     displayed; display:none also removes it from the a11y tree, so the two
+     alts are never announced together. */
+  .nfscene__art--dark {
+    display: none;
+  }
+  :global([data-theme="dark"]) .nfscene__art--light {
+    display: none;
+  }
+  :global([data-theme="dark"]) .nfscene__art--dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .nfscene__art--light {
+      display: none;
+    }
+    :global(:root:not([data-theme="light"])) .nfscene__art--dark {
+      display: block;
+    }
+  }
+  .nfscene__note {
+    margin: 0.75rem 0 0;
+    font-size: var(--size-2);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+</style>

@@ -15,6 +15,7 @@ import {
   resolveLifecycleCta,
 } from "@/lib/lifecycle-cta";
 import { productTransitionStyle } from "@/lib/product-transition";
+import { SCENE_ART } from "@/components/product/product-scene-copy";
 
 interface Props {
   product: CollectionEntry<"products">;
@@ -70,6 +71,10 @@ const CAPTURES: Record<string, { src: string; width: number; height: number }> =
     },
   };
 const capture = showThumb ? CAPTURES[data.slug] : undefined;
+// Scene art per slug: the products-index thumb for a product without a real
+// capture, when scene art exists; anything else keeps the icon composition.
+const sceneArt = showThumb && !capture ? SCENE_ART[data.slug] : undefined;
+const thumbKind = capture ? "capture" : sceneArt ? "scene" : "icon";
 const showProfileLink = cta.href !== profileHref;
 const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
 // Owner 2026-10-25: native apps on the roadmap show on the card as their own
@@ -103,7 +108,7 @@ const nativeRoadmap = (
     {showThumb && (
       <div
         class="product-thumb mb-4"
-        data-product-thumb={capture ? "capture" : "icon"}
+        data-product-thumb={thumbKind}
         aria-hidden="true"
       >
         {capture ? (
@@ -117,6 +122,39 @@ const nativeRoadmap = (
             fetchpriority={thumbFetchPriority}
             decoding="async"
           />
+        ) : sceneArt ? (
+          <>
+            <img
+              src={`${sceneArt.mobile.day}-720.webp`}
+              width="720"
+              height="900"
+              alt=""
+              class="product-thumb__scene product-thumb__scene--light"
+              loading={thumbLoading}
+              fetchpriority={thumbFetchPriority}
+              decoding="async"
+            />
+            <img
+              src={`${sceneArt.mobile.night}-720.webp`}
+              width="720"
+              height="900"
+              alt=""
+              class="product-thumb__scene product-thumb__scene--dark"
+              loading={thumbLoading}
+              fetchpriority={thumbFetchPriority}
+              decoding="async"
+            />
+            <img
+              src={iconHref}
+              width="40"
+              height="40"
+              alt=""
+              class="product-thumb__badge"
+              loading={thumbLoading}
+              fetchpriority={thumbFetchPriority}
+              decoding="async"
+            />
+          </>
         ) : (
           <img
             src={iconHref}
@@ -324,6 +362,44 @@ const nativeRoadmap = (
     border-radius: var(--radius-media);
     box-shadow: 0 14px 36px -10px rgba(11, 16, 32, 0.4);
     outline: 1px solid var(--border-subtle);
+  }
+  /* Scene art fills the thumb box edge to edge (mobile crop, lower third
+     kept in frame); the product icon rides as a small badge on top. */
+  .product-thumb__scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%;
+  }
+  .product-thumb__badge {
+    position: absolute;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-card);
+    box-shadow: 0 4px 12px -4px rgba(11, 16, 32, 0.45);
+  }
+  /* Theme art swap, same contract as ProductScene: exactly one scene plate
+     is displayed; display:none also removes it from the a11y tree. */
+  .product-thumb__scene--dark {
+    display: none;
+  }
+  :global([data-theme="dark"]) .product-thumb__scene--light {
+    display: none;
+  }
+  :global([data-theme="dark"]) .product-thumb__scene--dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .product-thumb__scene--light {
+      display: none;
+    }
+    :global(:root:not([data-theme="light"])) .product-thumb__scene--dark {
+      display: block;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .product-thumb__capture,

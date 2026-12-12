@@ -9,7 +9,8 @@ import {
  * The cinematic "scene" plate on a product profile: one full-width art plate
  * with the hook over the empty left side of the art (wide) or above the
  * vertical art (phones): the day plate in light theme, the night plate in
- * dark theme with a one-time "light up" of one window on wide screens. A
+ * dark theme with a one-time "light up" — one light switches on (a window, a
+ * desk lamp, a traffic signal, depending on the scene) — on wide screens. A
  * slug without a `PRODUCT_SCENE` entry renders nothing. One plate only: the
  * profile height ratchet (ux-u4) leaves no room for a closing plate.
  */
@@ -104,8 +105,8 @@ const SIZES_WIDE = "(min-width: 80rem) 76rem, 100vw";
 ) : null}
 
 <script>
-  // One-time "light up": the lit night plate fades in over the dark one the
-  // first time an open scene reaches 45% visibility, then the observer is
+  // One-time "light up" (one light switches on): the lit night plate fades
+  // in over the dark one the first time an open scene reaches 45% visibility, then the observer is
   // gone. Without JS the plate stays lit (no is-armed class); reduced motion
   // and automation (webdriver) skip straight to lit.
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
