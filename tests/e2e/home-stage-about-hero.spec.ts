@@ -34,10 +34,14 @@ for (const lang of LANGS) {
     await expect(close).toHaveCount(1);
     await expect(close.locator("h2")).toHaveCount(1);
     await expect(close.locator("h2")).not.toHaveText("");
-    // The artwork is the brand sail drawn inline: decorative, and no image
-    // request is added to the home's byte budget.
+    // The artwork is the brand sail drawn inline on a painted sea: both
+    // decorative, and the painting loads lazily so the home's first-load
+    // byte budget is unchanged.
     await expect(close.locator('[aria-hidden="true"] > svg')).toHaveCount(1);
-    await expect(close.locator("img")).toHaveCount(0);
+    const sea = close.locator('[aria-hidden="true"] > img');
+    await expect(sea).toHaveCount(1);
+    await expect(sea).toHaveAttribute("loading", "lazy");
+    await expect(sea).toHaveAttribute("alt", "");
     const links = close.locator("nav[data-home-next-steps] a");
     await expect(links).toHaveCount(3);
     expect(

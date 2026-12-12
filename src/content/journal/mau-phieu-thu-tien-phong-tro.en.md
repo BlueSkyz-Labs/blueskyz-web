@@ -12,8 +12,7 @@ sources:
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/762
 hero:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/hero.en.webp
-  alt: "YENLUME screenshots: the Collect rent page on desktop and two phone screens, taken from a test build with sample data."
-  caption: "Screenshots from a test build with sample data."
+  alt: "Watercolour seen from above: an open receipt book, a pen, an envelope, a cup of tea and a small plant on a wooden table in morning light."
 infographic:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/infographic.en.webp
   alt: "Summary infographic: the four main parts of a boarding-room rent receipt (tenant and period, each charge, total, due date and how to pay)."

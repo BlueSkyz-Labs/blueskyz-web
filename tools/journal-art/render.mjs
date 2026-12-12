@@ -8,6 +8,7 @@
  * Chromium at 2x, encodes WebP with the BlueSkyz Labs XMP rights packet and
  * writes public/images/journal/<post>/<name>.<lang>.webp plus the SHA-256
  * manifest src/data/journal-art.json. The stamp is part of the rendered pixels.
+ * A figure may set `quality` (painted plates carry paper grain and need less).
  */
 import { createHash } from "node:crypto";
 import {
@@ -68,22 +69,31 @@ for (const fig of figures) {
       (img) =>
         img
           .resize({ width: Math.min(fig.width * 2, 2400) })
-          .webp({ quality: 86, effort: 6 }),
+          .webp({ quality: fig.quality ?? 86, effort: 6 }),
     ],
     [
       out.replace(/\.webp$/, "-1200.webp"),
-      (img) => img.resize({ width: 1200 }).webp({ quality: 84, effort: 6 }),
+      (img) =>
+        img
+          .resize({ width: 1200 })
+          .webp({ quality: fig.quality ?? 84, effort: 6 }),
     ],
     // Phones (100vw at 1.75-2x) pick this instead of the 1200 px cut.
     [
       out.replace(/\.webp$/, "-800.webp"),
-      (img) => img.resize({ width: 800 }).webp({ quality: 84, effort: 6 }),
+      (img) =>
+        img
+          .resize({ width: 800 })
+          .webp({ quality: fig.quality ?? 84, effort: 6 }),
     ],
   ];
   if (fig.name === "hero") {
     variants.push([
       out.replace(/\.webp$/, ".og.jpg"),
-      (img) => img.resize({ width: 1200 }).jpeg({ quality: 86, mozjpeg: true }),
+      (img) =>
+        img
+          .resize({ width: 1200 })
+          .jpeg({ quality: fig.quality ?? 86, mozjpeg: true }),
     ]);
   }
   rmSync(tmp);

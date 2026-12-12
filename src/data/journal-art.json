@@ -1,55 +1,55 @@
 {
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.en-1200.webp": {
-    "sha256": "24df37c43cbbb4aec64815f7badf22e63676ece6b088998a3b5f96fac00d49bc",
+    "sha256": "cd716b3a6c76f7cfc03284d87fcce5cfad80acf8d4ec6d33316743151d1d89cc",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.en-800.webp": {
-    "sha256": "33f5144e1df77c35cb1c96919e64095a7628052b54e75d2c6bd8f9b3073a68e3",
+    "sha256": "54b735df7ee149b08e3b51d3c6900c4c4e18ae4852cdcee8285cf697fb1f2d0c",
     "width": 800,
     "height": 450,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.en.og.jpg": {
-    "sha256": "043f6f06a7aee5f38282ad13d72be121b2691a1051669d1744bad4877d0907dc",
+    "sha256": "600c4b0959301aec3f049548b695713f2c808d6321e1e7b137ad8f44c4c02fc9",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.en.webp": {
-    "sha256": "4d283376fd16f02132724b737e2141d0253b773ad946771cfe5d0f42e88be510",
+    "sha256": "40e3e1e91d1e12fa882dfbcfc95aef8197572566fddae1695a87c1c113b52bd1",
     "width": 2400,
     "height": 1350,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.vi-1200.webp": {
-    "sha256": "7ae582aacaed66040c2b9d5735a97024b00aac6fc4d92dc3d846cf4b007fa498",
+    "sha256": "989be3d3d1032ddc0ce63b9ef9d61830e82c7e87b840eae8f674a14b6b0e72bc",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.vi-800.webp": {
-    "sha256": "e5f89802ad6dbcf219f3550fec220fa98408e8dde66da73a5ed37eef0c1c95f0",
+    "sha256": "ad0d73d84e294c4f9e10595895be938fdc277e16f42f6589810e09b457858558",
     "width": 800,
     "height": 450,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.vi.og.jpg": {
-    "sha256": "86bc49407e2e01d9d73b1765cd780597a1f77e14ab5f21b5e3647b72f9be0f10",
+    "sha256": "e88c3a9be2574d88bb962a45b37dbf60e5026811d0ba3bb66a93bbf1fe02a570",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/mau-phieu-thu-tien-phong-tro/hero.vi.webp": {
-    "sha256": "65e7064ce35b4509f2c6a3888e9ac6135fd14f5581598464cdd1150ba19d28c2",
+    "sha256": "8ce2a03d99a6faf7d8006c32692597e983640a033858bf94ea8cb7794cebaa60",
     "width": 2400,
     "height": 1350,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
@@ -392,56 +392,56 @@
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.en-1200.webp": {
-    "sha256": "bdd2be0f7b7bad0ae54c6233d8df317e39540751daaa39d1c0ec9592f34d3b74",
+    "sha256": "6992c6b4235f2755039f4b19e6da8f7e499d0782e327ba1da91d401ae1954417",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.en-800.webp": {
-    "sha256": "ecc588e28b6619ebef1caa8068baee23f5c74e7da1a41cee2cae810f3e0249cb",
+    "sha256": "179da1c44f71a60b31519956a8efb8b22b4911d0ce2d16239b452635c61e47b8",
     "width": 800,
     "height": 450,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.en.og.jpg": {
-    "sha256": "6e3354aa136b6169e101eb8f03891d8dc04a92335134315d57aee6a4e39a9fc2",
+    "sha256": "5347369504e736ea366040ad9706910b6b93238b7e20d5fb1b11171d0b7ab8fb",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.en.webp": {
-    "sha256": "9aab88a9da0fb697b5a8c4ec6eb0facb89bbca44a15dbf7de14384ee4aee409a",
+    "sha256": "d56301146078fdd1c258ca89dd9585bb54d047c44949ae61c90b3ebeec7f962a",
     "width": 2400,
     "height": 1350,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.vi-1200.webp": {
-    "sha256": "1e351ac26b88c0d2e08014e88ad64aa4eb9169b36b0835d36c9b0d44a937f607",
+    "sha256": "3c44622c76cb1d0dd075a006efdede29b28395e1ce12cc50e33dd613288f5da8",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.vi-800.webp": {
-    "sha256": "8e95b6f119c48ae31b396d6fdbea46d55492416e7b978f37ee40245ac5eb30fd",
+    "sha256": "7a0d901c21125e220cb1184e2463de72b38a8dce47341776500a5cb3dc4af35b",
     "width": 800,
     "height": 450,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.vi.og.jpg": {
-    "sha256": "b5501ae8b80cf7849200e52974529372026bd4a1963428bd46b3ecf397ad0cc9",
+    "sha256": "d87d4f908c362bc7882bc754ae4767aea26e4f040940b18a4b7397039668cfb5",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.vi.webp": {
-    "sha256": "ffe7b662758fe98fdd7814c9f41109af108f593fce8e46d0eebb34a638e04b92",
+    "sha256": "47188a1342dcede334f996f137f84a9b614e1aafac10b7daa783690a55b8edde",
     "width": 2400,
     "height": 1350,
     "template": "tools/journal-art/figures/thue-cho-thue-tro-2026.mjs",
