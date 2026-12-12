@@ -32,8 +32,16 @@ test("tooling graph excludes known traversal and resource-exhaustion advisories"
   assertAllLockedAt("uuid", "11.1.1");
   assertAllLockedAt("qs", "6.16.1");
   assertAllLockedAt("sharp", "0.35.5");
-  // Issue #715: CVE-2026-118764 fixed from minimatch 11.0.1 onward.
-  assert.match(workspace, /\n\s+minimatch: 11\.0\.1/);
-  assertAllLockedAt("minimatch", "11.0.1");
-  assert.match(lockfile, /'@isaacs\/nonrecursive-glob-match@1\.0\.3'/);
+  // Issue #715: CVE-2026-118764 fixed from minimatch 11.0.1 onward; the
+  // 2026-12-12 advisories cover <=11.0.7, so the pin moved to 11.0.12.
+  assert.match(workspace, /\n\s+minimatch: 11\.0\.12/);
+  assertAllLockedAt("minimatch", "11.0.12");
+  // 2026-12-12 batch: cross-spawn (critical), ws, css-what.
+  assertAllLockedAt("cross-spawn", "7.1.1");
+  assertAllLockedAt("css-what", "8.1.0");
+  assert.doesNotMatch(
+    lockfile,
+    /\n\s*ws@(?:8\.(?:[0-9]|1[0-9]|2[0-2])\.|7\.(?:[0-4]\.|5\.(?:[0-9]|1[0-3])(?:\D|$)))/,
+  );
+  assert.match(lockfile, /'@isaacs\/nonrecursive-glob-match@1\.1\.0'/);
 });

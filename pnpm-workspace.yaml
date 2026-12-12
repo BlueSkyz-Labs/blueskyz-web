@@ -15,7 +15,16 @@ overrides:
   uuid: 11.1.1
   qs: 6.16.1
   # Issue #715: pin the advisory's fixed release across the tool graph.
-  minimatch: 11.0.1
+  # 2026-12-12: 11.0.1 falls in GHSA ranges <=11.0.6 (high) and <=11.0.7
+  # (moderate); 11.0.12 is the latest 11.x.
+  minimatch: 11.0.12
+  # 2026-12-12 advisory batch: cross-spawn command/argument injection on
+  # Windows (critical, fixed 7.1.1), ws pong memory DoS (high, fixed 8.23.0 /
+  # 7.5.14), css-what parser and serializer issues (moderate, fixed 8.1.0).
+  cross-spawn: 7.1.1
+  "ws@>=8.0.0 <8.23.0": 8.23.2
+  "ws@>=7.0.0 <7.5.14": 7.5.15
+  css-what: 8.1.0
   # LHCI's old launcher requires glob@7 internals that minimatch 11 removed.
   # Match it to the launcher version already used by Lighthouse.
   "@lhci/cli>chrome-launcher": 1.2.1
