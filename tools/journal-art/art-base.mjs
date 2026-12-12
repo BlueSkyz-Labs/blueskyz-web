@@ -1,5 +1,5 @@
 /** Shared page shell for journal art: brand fonts, palette, engraving hatches. */
-import { STAMP_CSS } from "./stamp.mjs";
+import { STAMP_CSS, stampHtml } from "./stamp.mjs";
 
 const FONT_DIR = new URL("../../public/fonts/", import.meta.url).href;
 
@@ -28,4 +28,17 @@ body { position: relative; overflow: hidden; background: ${PORCELAIN}; color: ${
 ${STAMP_CSS}
 ${css}
 </style></head><body>${body}</body></html>`;
+}
+
+const PAINT_DIR = new URL("./paint/", import.meta.url).href;
+
+/**
+ * Lead image from a painted plate in tools/journal-art/paint/ (the site's
+ * watercolour family; provenance in docs/gtm/IMAGE_PROVENANCE.json). The plate
+ * fills the frame; the stamp is rendered over it like every other figure.
+ */
+export function paintedHero({ paint, year, position }) {
+  const css = `.paint { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }`;
+  const body = `<img class="paint" src="${PAINT_DIR}${paint}.webp" alt="">${stampHtml({ year, position })}`;
+  return page({ width: 1600, height: 900, css, body });
 }

@@ -17,8 +17,7 @@ sources:
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/671
 hero:
   src: /images/journal/thue-cho-thue-tro-2026/hero.vi.webp
-  alt: "Minh họa nét khắc: dãy phòng trọ hai tầng, cuốn sổ ghi chép và thước đo có vạch ngưỡng 1 tỷ đồng."
-  caption: "Minh họa: ngưỡng doanh thu 1 tỷ đồng/năm, áp dụng từ ngày 1/1/2026."
+  alt: "Tranh màu nước: quầy gỗ với cuốn sổ cái đang mở, chiếc cân đĩa nhỏ bằng đồng, vài tờ tiền gấp và chùm chìa khóa phòng; phía sau là hành lang một dãy phòng trọ hai tầng."
 infographic:
   src: /images/journal/thue-cho-thue-tro-2026/infographic.vi.webp
   alt: "Infographic tóm tắt: ngưỡng 1 tỷ đồng/năm từ 1/1/2026; các mốc 10/12/2025 và 29/4/2026; trên ngưỡng, thuế TNCN 5% phần vượt và thuế GTGT 5% trên doanh thu; ví dụ doanh thu 1,2 tỷ đồng thì thuế TNCN 10 triệu đồng; cho thuê bất động sản không bắt buộc dùng hóa đơn điện tử."

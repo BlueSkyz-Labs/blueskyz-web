@@ -123,7 +123,9 @@ const founderLocation =
       </div>
       <div class="about-founder__art" aria-hidden="true">
         <img
-          src="/images/about/founder-elevation.webp"
+          src="/images/about/sail-dawn-960.webp"
+          srcset="/images/about/sail-dawn-960.webp 960w, /images/about/sail-dawn-1280.webp 1280w"
+          sizes="(min-width: 48rem) 40rem, 100vw"
           alt=""
           width="960"
           height="1200"
@@ -315,8 +317,8 @@ const founderLocation =
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    /* Keep the sail tip and base inside the square crop (art spans ~5-83% of the height). */
-    object-position: 50% 19%;
+    /* The boat sits in the lower third: keep it and some sky in the square crop. */
+    object-position: 50% 78%;
   }
   @media (min-width: 48rem) {
     .about-hero :global(.about-hero__inner) {

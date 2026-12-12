@@ -1,9 +1,17 @@
 /**
- * Art for the 2026-11-22 YENLUME posts. The lead image composes real Sổ Trọ screenshots
+ * Art for the 2026-11-22 YENLUME posts. The receipt guide leads with a painted
+ * plate (tools/journal-art/paint/phieu-thu.webp); the YENLUME post's lead image composes real screenshots
  * already published on the product page (captured 2026-09-30 from a test build
  * with sample data, as the post says); the infographic restates the post body.
  */
-import { COBALT, HATCH_DEFS, INK, TINT, page } from "../art-base.mjs";
+import {
+  COBALT,
+  HATCH_DEFS,
+  INK,
+  TINT,
+  page,
+  paintedHero,
+} from "../art-base.mjs";
 import { stampHtml } from "../stamp.mjs";
 
 const YEAR = 2026;
@@ -210,7 +218,15 @@ export const FIGURES = Object.entries(POSTS).flatMap(([post, T]) =>
       height: 900,
       year: YEAR,
       title: T[lang].heroTitle,
-      html: () => hero(),
+      quality: post === "mau-phieu-thu-tien-phong-tro" ? 72 : undefined,
+      html: () =>
+        post === "mau-phieu-thu-tien-phong-tro"
+          ? paintedHero({
+              paint: "phieu-thu",
+              year: YEAR,
+              position: "left: 6%; bottom: 8%;",
+            })
+          : hero(),
     },
     {
       post,

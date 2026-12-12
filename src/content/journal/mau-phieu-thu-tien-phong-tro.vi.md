@@ -12,8 +12,7 @@ sources:
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/762
 hero:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/hero.vi.webp
-  alt: "Ảnh màn hình trang Thu tiền trên máy tính và hai màn hình điện thoại của YENLUME, chụp từ bản chạy thử với dữ liệu mẫu."
-  caption: "Ảnh màn hình chụp từ bản chạy thử, dùng dữ liệu mẫu."
+  alt: "Tranh màu nước nhìn từ trên xuống: cuốn sổ phiếu thu đang mở, cây bút, phong bì, tách trà và chậu cây nhỏ trên mặt bàn gỗ có nắng sớm."
 infographic:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/infographic.vi.webp
   alt: "Infographic tóm tắt: bốn mục chính của một phiếu thu tiền phòng trọ (người thuê và kỳ thu, từng khoản, tổng tiền, hạn và cách đóng)."
