@@ -50,7 +50,7 @@ screens:
       en: "log electricity and water for each room, then send bills or take payment"
       vi: "ghi điện nước từng phòng, rồi gửi hóa đơn hoặc nhận tiền"
       zh: "逐间记录水电读数，然后发送账单或收款"
-      zh-hant: "逐間記錄水電讀數，然後發送賬單或收款"
+      zh-hant: "逐間記錄水電讀數，然後發送帳單或收款"
     alt:
       en: "Screen “Meters” with tabs “Read meters · 3 left”, “Send bills”, “Get paid” and the list “Not recorded (3)”: Room A01, A02, A04."
       vi: "Màn hình “Ghi số” có các thẻ “Ghi số · Còn 3”, “Gửi hóa đơn”, “Nhận tiền” và danh sách “Chưa ghi (3)”: Phòng A01, A02, A04."
@@ -94,23 +94,23 @@ screens:
     alt:
       en: "Screen “Rooms” with filters “All 4”, “Occupied 3”, “Vacant 1”, “Owes 2” and tiles A01 “Owes”, A02 “Occupied”, A03 “Vacant”, A04 “Owes”."
       vi: "Màn hình “Phòng” với bộ lọc “Tất cả 4”, “Đang ở 3”, “Trống 1”, “Còn nợ 2” và các ô A01 “Còn nợ”, A02 “Đang ở”, A03 “Trống”, A04 “Còn nợ”."
-      zh: "屏幕“房间”含筛选“全部 4”“有人住 3”“空房 1”“欠款 2”，以及房间块 A01“欠款”、A02“有人住”、A03“空房”、A04“欠款”。"
-      zh-hant: "螢幕「房間」含篩選「全部 4」「有人住 3」「空房 1」「欠款 2」，以及房間塊 A01「欠款」、A02「有人住」、A03「空房」、A04「欠款」。"
+      zh: "屏幕“房间”含筛选“全部 4”“有人住 3”“空房 1”“欠款 2”，以及房间卡片 A01“欠款”、A02“有人住”、A03“空房”、A04“欠款”。"
+      zh-hant: "螢幕「房間」含篩選「全部 4」「有人住 3」「空房 1」「欠款 2」，以及房間卡片 A01「欠款」、A02「有人住」、A03「空房」、A04「欠款」。"
   - id: pair
     surface: phone
     src: /products/sotro/showcase/op-00-pair.webp
     width: 780
-    height: 1440
+    height: 1688
     title:
       en: "Settings made easy to read and hear"
       vi: "Cài đặt dễ đọc, dễ nghe"
       zh: "设置读起来、听起来都清楚"
       zh-hant: "設定讀起來、聽起來都清楚"
     caption:
-      en: "make text bigger, choose a slower voice, and pick your language"
-      vi: "chỉnh chữ to hơn, chọn giọng đọc chậm hơn, và chọn ngôn ngữ"
-      zh: "把字调大，选更慢的语音，再选语言"
-      zh-hant: "把字調大，選更慢的語音，再選語言"
+      en: "set the text size, reading speed and voice, and choose your language"
+      vi: "chỉnh cỡ chữ, tốc độ đọc và giọng đọc, rồi chọn ngôn ngữ"
+      zh: "设置字号、朗读速度和声音，再选语言"
+      zh-hant: "設定字級、朗讀速度和聲音，再選語言"
     alt:
       en: "Screen “Settings” with “Text size Normal · 100%”, “Reading voice Thùy Dung · Southern”, “Appearance Automatic” and “Language English”."
       vi: "Màn hình “Cài đặt” hiện “Cỡ chữ Vừa · 100%”, “Giọng đọc Thùy Dung · miền Nam”, “Giao diện Tự động” và “Ngôn ngữ Tiếng Việt”."
@@ -134,8 +134,8 @@ screens:
     alt:
       en: "The “An Bình rooms” today screen in dark appearance: “Still to collect” “7,300,000 đ” and a “Collect rent” button."
       vi: "Màn hình “Dãy An Bình” ở giao diện tối: “Còn phải thu” “7.300.000 đ” với nút “Nghe” và “Đi thu tiền”."
-      zh: "深色外观的“安平排屋”今天屏幕：“还需收款”“7,300,000 đ”和“去收款”按钮。"
-      zh-hant: "深色外觀的「安平排屋」今天螢幕：「還需收款」「7,300,000 đ」和「前往收款」按鈕。"
+      zh: "深色外观的“安平排屋”今日页面：“还需收款”“7,300,000 đ”和“去收款”按钮。"
+      zh-hant: "深色外觀的「安平排屋」今日頁面：「還需收款」「7,300,000 đ」和「前往收款」按鈕。"
   - id: property
     surface: desktop
     src: /products/sotro/showcase/mgr-01-property.webp
@@ -154,8 +154,8 @@ screens:
     alt:
       en: "Wide screen: side rail “Today”, “Rooms”, “Meters”, “Collect”, “Settings”; room tiles and selected “Room A01 · Owes” with “Collect payment”, “Record meters”."
       vi: "Màn hình rộng với thanh bên “Hôm nay”, “Phòng”, “Ghi số”, “Thu tiền”, “Cài đặt”, ô phòng bên trái, “Phòng A01 · Còn nợ” và nút “Thu tiền”, “Ghi điện nước”."
-      zh: "宽屏：侧边栏“今天”“房间”“抄表”“收款”“设置”；左侧房间块，选中“房间 A01 · 欠款”，带“收款”和“抄水电表”按钮。"
-      zh-hant: "寬螢幕：側邊欄「今天」「房間」「抄錶」「收款」「設定」；左側房間塊，選中「房間 A01 · 欠款」，附「收款」和「抄水電錶」按鈕。"
+      zh: "宽屏：侧边栏“今天”“房间”“抄表”“收款”“设置”；左侧房间卡片，选中“房间 A01 · 欠款”，带“收款”和“抄水电表”按钮。"
+      zh-hant: "寬螢幕：側邊欄「今天」「房間」「抄錶」「收款」「設定」；左側房間卡片，選中「房間 A01 · 欠款」，附「收款」和「抄水電錶」按鈕。"
   - id: owner-collect
     surface: desktop
     src: /products/sotro/showcase/mgr-02-payments.webp
@@ -188,7 +188,7 @@ screens:
       zh-hant: "大螢幕裡的設定"
     caption:
       en: "the same reading and voice options on a wide screen"
-      vi: "cùng các lựa chọn đọc và giọng nghe trên màn hình rộng"
+      vi: "cùng các lựa chọn cỡ chữ và giọng đọc, trên màn hình rộng"
       zh: "宽屏上同样的阅读与朗读选项"
       zh-hant: "寬螢幕上同樣的閱讀與朗讀選項"
     alt:
@@ -214,8 +214,8 @@ screens:
     alt:
       en: "Wide today screen: left “Still to collect” “7,300,000 đ”; right “To do today”: “Remind room A01 to pay · 5 days late”, “Check electricity and water readings”."
       vi: "Màn hình rộng hôm nay: trái “Còn phải thu” “7.300.000 đ”, phải “Việc cần làm hôm nay” với “Nhắc thu tiền phòng A01 · Trễ 5 ngày” và “Kiểm tra số điện nước”."
-      zh: "宽屏今天屏幕：左侧“还需收款”“7,300,000 đ”；右侧“今天要办的事”含“提醒 A01 房间交租”“核对水电读数”。"
-      zh-hant: "寬螢幕今天螢幕：左側「還需收款」「7,300,000 đ」；右側「今天要辦的事」含「提醒 A01 房間繳租」「核對水電讀數」。"
+      zh: "宽屏今日页：左侧“还需收款”“7,300,000 đ”；右侧“今天要办的事”含“提醒 A01 房间交租 · 逾期 5 天”“核对水电读数”。"
+      zh-hant: "寬螢幕今日頁：左側「還需收款」「7,300,000 đ」；右側「今天要辦的事」含「提醒 A01 房間繳租 · 逾期 5 天」「核對水電讀數」。"
 
 # Feature story (v12 S1): a landlord's month told with the screens above, in
 # the order the month runs. Each chapter names one phone screen; `fact` binds
