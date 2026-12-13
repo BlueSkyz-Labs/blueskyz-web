@@ -31,8 +31,8 @@ test("inserts language suffix before size suffix for zh-hant", () => {
 
 test("leaves non-localized base unchanged", () => {
   assert.equal(
-    localizedCapture("/products/sotro/showcase/mgr-02-payments.webp", "en"),
-    "/products/sotro/showcase/mgr-02-payments.webp",
+    localizedCapture("/products/sotro/showcase/launch-icon-512.webp", "en"),
+    "/products/sotro/showcase/launch-icon-512.webp",
   );
 });
 
@@ -84,7 +84,7 @@ test("localized files exist on disk for every base and lang", () => {
 
 test("-480 variants exist for every base except launch-phone-home", () => {
   for (const base of LOCALIZED_BASES) {
-    if (base === "launch-phone-home") continue;
+    if (base === "launch-phone-home" || base.startsWith("mgr-")) continue;
     for (const lang of ["en", "zh", "zh-hant"]) {
       const file = path.join(
         SHOWCASE_DIR,
@@ -102,5 +102,17 @@ test("-288 variant exists for op-01-home", () => {
       `op-01-home${LANG_SUFFIX[lang]}-288.webp`,
     );
     assert.ok(existsSync(file), `missing: ${file}`);
+  }
+});
+
+test("-768 variants exist for every desktop base", () => {
+  for (const base of LOCALIZED_BASES.filter((b) => b.startsWith("mgr-"))) {
+    for (const lang of ["en", "zh", "zh-hant"]) {
+      const file = path.join(
+        SHOWCASE_DIR,
+        `${base}${LANG_SUFFIX[lang]}-768.webp`,
+      );
+      assert.ok(existsSync(file), `missing: ${file}`);
+    }
   }
 });

@@ -137,7 +137,7 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
           {sentenceCase(story.coda.caption[lang], lang)}
         </p>
         <a
-          href={story.coda.src}
+          href={localizedCapture(story.coda.src, lang)}
           class="story__inspect"
           aria-label={`${t.inspect}: ${t.desktop}: ${story.coda.title[lang]} (${t.inspectOpens})`}
           target="_blank"
@@ -163,8 +163,8 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
           <i />
         </span>
         <img
-          src={story.coda.src}
-          srcset={`${desktopSmallSrc(story.coda.src)} 768w, ${story.coda.src} ${story.coda.width}w`}
+          src={localizedCapture(story.coda.src, lang)}
+          srcset={`${localizedCapture(desktopSmallSrc(story.coda.src), lang)} 768w, ${localizedCapture(story.coda.src, lang)} ${story.coda.width}w`}
           sizes={DESKTOP_SIZES}
           alt={story.coda.alt[lang]}
           width={story.coda.width}

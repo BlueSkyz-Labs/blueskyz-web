@@ -238,7 +238,7 @@ const roleHeading = (role: Step["role"]) => {
                       srcset={
                         shot.surface === "phone"
                           ? `${localizedCapture(phoneSmallSrc(shot.src), lang)} 480w, ${localizedCapture(shot.src, lang)} ${shot.width}w`
-                          : `${desktopSmallSrc(shot.src)} 768w, ${shot.src} ${shot.width}w`
+                          : `${localizedCapture(desktopSmallSrc(shot.src), lang)} 768w, ${localizedCapture(shot.src, lang)} ${shot.width}w`
                       }
                       sizes={
                         shot.surface === "phone" ? PHONE_SIZES : DESKTOP_SIZES

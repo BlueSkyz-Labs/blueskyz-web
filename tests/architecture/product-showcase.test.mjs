@@ -237,7 +237,7 @@ test("every desktop capture has a 768w derivative offered via srcset", () => {
   );
   assert.match(
     group,
-    /srcset=\{`\$\{desktopSmallSrc\(item\.src\)\} 768w, \$\{item\.src\} \$\{item\.width\}w`\}/,
+    /srcset=\{`\$\{localizedCapture\(desktopSmallSrc\(item\.src\), lang\)\} 768w, \$\{localizedCapture\(item\.src, lang\)\} \$\{item\.width\}w`\}/,
   );
   assert.match(
     group,

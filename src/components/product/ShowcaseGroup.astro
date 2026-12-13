@@ -120,8 +120,8 @@ const desktopSmallSrc = (src: string) => src.replace(/\.webp$/, "-768.webp");
                 <i />
               </span>
               <img
-                src={item.src}
-                srcset={`${desktopSmallSrc(item.src)} 768w, ${item.src} ${item.width}w`}
+                src={localizedCapture(item.src, lang)}
+                srcset={`${localizedCapture(desktopSmallSrc(item.src), lang)} 768w, ${localizedCapture(item.src, lang)} ${item.width}w`}
                 sizes={index === 0 ? DESKTOP_SIZES_FULL : DESKTOP_SIZES_HALF}
                 alt={item.alt[lang]}
                 width={item.width}
@@ -139,7 +139,7 @@ const desktopSmallSrc = (src: string) => src.replace(/\.webp$/, "-768.webp");
                 {item.caption[lang]}
               </span>
               <a
-                href={item.src}
+                href={localizedCapture(item.src, lang)}
                 class="showcase__inspect"
                 aria-label={`${labels.inspect}: ${item.title[lang]} (${labels.inspectOpens})`}
                 target="_blank"

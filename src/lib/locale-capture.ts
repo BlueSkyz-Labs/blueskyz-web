@@ -10,6 +10,10 @@ export const LOCALIZED_BASES = [
   "op-03-utilities",
   "op-04-rooms",
   "op-05-candlelight",
+  "mgr-01-property",
+  "mgr-02-payments",
+  "mgr-03-devices",
+  "mgr-04-onboarding",
 ] as const;
 
 const SHOWCASE_PREFIX = "/products/sotro/showcase/";

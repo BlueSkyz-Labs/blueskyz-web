@@ -338,7 +338,10 @@ const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
             smallSrc={
               data.slug === "sotro"
                 ? {
-                    src: "/products/sotro/showcase/mgr-02-payments-768.webp",
+                    src: localizedCapture(
+                      "/products/sotro/showcase/mgr-02-payments-768.webp",
+                      lang,
+                    ),
                     width: 768,
                   }
                 : undefined
