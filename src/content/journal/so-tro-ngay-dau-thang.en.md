@@ -22,7 +22,7 @@ infographic:
 draft: false
 ---
 
-The first days of the month are when a landlord reads the meters and collects the rent. YENLUME, a BlueSkyz Labs product for landlords in Vietnam, aims to let a landlord, older landlords included, open it and know what needs doing today, record each payment once, and have family help when needed. Below, we follow one such day through screens from a test build with sample data.
+The first days of the month are when a landlord reads the meters and collects the rent. YENLUME, a BlueSkyz Labs product for landlords in Vietnam, aims to let a landlord, older landlords included, open it and know what needs doing today, record each payment once, and have family help when needed. Here is one such day, shown through screens from a test build with sample data.
 
 ## A first-of-the-month day (an illustrative scenario)
 

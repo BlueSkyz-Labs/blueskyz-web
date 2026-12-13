@@ -26,7 +26,7 @@ YENLUME (đọc là _yen-loom_) là sổ ghi tiền trọ của BlueSkyz Labs, l
 
 ## Cuối tháng ở một dãy trọ
 
-Hình dung một chủ trọ ngoài sáu mươi tuổi. Cuối tháng, bà ngồi với cuốn tập học trò, chiếc máy tính bỏ túi và mấy tấm ảnh đồng hồ điện chụp vội. Bà cộng tiền phòng, điện, nước, rác cho từng phòng rồi nhắn từng người thuê. Lệch một số điện là có một cuộc gọi khó chịu. Con cái ở xa muốn giúp nhưng không biết sổ của mẹ đang ghi tới đâu. (Đây là một cảnh minh họa, không phải một khách hàng cụ thể.)
+Hình dung một chủ nhà ngoài sáu mươi tuổi. Cuối tháng, bà ngồi với cuốn tập học trò, chiếc máy tính bỏ túi và mấy tấm ảnh đồng hồ điện chụp vội. Bà cộng tiền phòng, điện, nước, rác cho từng phòng rồi nhắn từng người thuê. Lệch một số điện là có một cuộc gọi khó chịu. Con cái ở xa muốn giúp nhưng không biết sổ của mẹ đang ghi tới đâu. (Đây là một cảnh minh họa, không phải một khách hàng cụ thể.)
 
 YENLUME được làm cho những người như vậy, với một nguyên tắc: người lớn tuổi không tự dùng được thì chưa xong.
 
