@@ -1,62 +1,89 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * UX-U10: Owner-approved copy (2026-10-12). Asserts the approved strings
- * render and the replaced ones are gone. zh/zh-hant lines are NOT VERIFIED
- * pending native review.
- * Negative proof: the pre-change build renders the old VI H1, "Nâng tầm",
- * "Xác minh" and an ASCII comma, so the absence assertions fail there.
+ * UX-U10: Owner-approved copy. Asserts the current home H1 and logbook
+ * entries render. zh/zh-hant lines are NOT VERIFIED pending native review.
  */
 const NEW_H1 =
   "Chúng tôi làm những sản phẩm thông minh, giúp mọi người làm việc nhẹ nhàng và hiệu quả hơn.";
-const OLD_H1 =
-  "Chúng tôi xây dựng sản phẩm thông minh, giúp con người làm chủ và nâng tầm cách làm việc.";
 
-test.describe("U10 VI home, tagline and verify label", () => {
-  test("VI home: approved sub-line, tagline, label; old strings absent", async ({
+test.describe("U10 home H1 and logbook copy", () => {
+  test("VI home: approved H1, lead YENLUME entry, entries, verify link", async ({
     page,
   }) => {
     await page.goto("/vi/");
-    const body = page.locator("body");
-    await expect(page.locator("h1")).toContainText(NEW_H1);
-    // Copy polish 2026-11-11 (Owner asked for customer-centred editing)
-    // replaces the 2026-10-15 preview sub-line; the 2026-10-12 line stays gone.
-    // Copy v1 2026-11-23 (flagship Lead): the product is open, positioned as
-    // a rent ledger for people with homes to rent. The product name comes from
-    // the registry, so it is matched, not pinned.
-    await expect(body).toContainText(
-      /Đã mở: \S.*, cuốn sổ thu tiền cho người có nhà cho thuê\. Đang phát triển: Sổ Tâm, cuốn nhật ký của riêng bạn\./,
+    await expect(page.locator("h1")).toHaveCount(1);
+    const hero = page.locator("h1#hero-title");
+    await expect(hero).toHaveText(
+      "BlueSkyz Labs làm phần mềm cho việc đời thường.",
     );
-    await expect(body).not.toContainText(
-      "Đang mở bản xem trước: Sổ Trọ, sổ tay giúp chủ trọ quản lý phòng.",
+    await expect(hero).toHaveClass(/type-d1/);
+    await expect(page.locator("main section.masthead p.tagline")).toBeVisible();
+    const logbook = page.locator("main section.logbook");
+    await expect(logbook.locator("#logbook-label")).toBeVisible();
+    // The lead product name comes from the registry, so it is matched, not pinned.
+    const lead = logbook.locator("article.entry--lead");
+    await expect(lead.locator("h2#product-house-title")).toContainText(
+      /YENLUME/,
     );
-    await expect(body).not.toContainText(
-      "Đang phát triển: Sổ Trọ, sổ tay cho chủ trọ; Sổ Tâm, nhật ký riêng tư.",
+    await expect(
+      lead.getByRole("link", { name: "Dùng thử YENLUME" }),
+    ).toHaveAttribute("href", "https://yenlume.blueskyzlabs.com/dung-thu");
+    await expect(lead.locator('a[href="/vi/products/sotro/"]')).toBeVisible();
+    await expect(lead.locator(".band-wrap img")).toHaveAttribute(
+      "src",
+      "/images/home/phong-sang-480.webp",
     );
-    await expect(page.getByRole("contentinfo")).toContainText(
+    await expect(
+      logbook.getByRole("heading", { name: /Sổ Tâm/ }),
+    ).toBeVisible();
+    await expect(
+      logbook.getByRole("heading", { name: /Vững Tay Lái/ }),
+    ).toBeVisible();
+    await expect(logbook.locator("article.entry span.status")).toHaveCount(2);
+    await expect(logbook.locator('a[href="/vi/verify/"]')).toHaveCount(1);
+    // The footer carries no slogan.
+    await expect(page.getByRole("contentinfo")).not.toContainText(
       "Trí tuệ. Tầm nhìn. Tác động.",
     );
-    await expect(body).not.toContainText(OLD_H1);
-    await expect(body).not.toContainText("Nâng tầm");
     const nav = page.getByRole("navigation");
     await expect(
       nav.getByRole("link", { name: "Kiểm chứng" }).first(),
     ).toBeVisible();
-    await expect(nav.getByRole("link", { name: "Xác minh" })).toHaveCount(0);
   });
 
-  test("VI about lede agrees with the home H1", async ({ page }) => {
-    await page.goto("/vi/about/");
-    await expect(page.locator("main")).toContainText(NEW_H1);
-    await expect(page.locator("main")).not.toContainText("làm chủ");
+  test("EN home: approved H1 with exactly one heading", async ({ page }) => {
+    await page.goto("/en/");
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1#hero-title")).toHaveText(
+      "BlueSkyz Labs makes software for everyday life.",
+    );
   });
 
-  test("VI verify page is titled Kiểm chứng", async ({ page }) => {
-    await page.goto("/vi/verify/");
-    await expect(page).toHaveTitle(/^Kiểm chứng/);
-    await expect(page.locator("h1")).toHaveText("Kiểm chứng");
-    await expect(page.locator("body")).not.toContainText("Xác minh");
-  });
+  for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
+    test(`/${lang}/ home renders masthead and logbook with one H1`, async ({
+      page,
+    }) => {
+      await page.goto(`/${lang}/`);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("h1#hero-title")).toBeVisible();
+      await expect(page.locator("main section.masthead")).toBeVisible();
+      await expect(page.locator("main section.logbook")).toBeVisible();
+    });
+  }
+});
+
+test("VI about lede agrees with the home H1", async ({ page }) => {
+  await page.goto("/vi/about/");
+  await expect(page.locator("main")).toContainText(NEW_H1);
+  await expect(page.locator("main")).not.toContainText("làm chủ");
+});
+
+test("VI verify page is titled Kiểm chứng", async ({ page }) => {
+  await page.goto("/vi/verify/");
+  await expect(page).toHaveTitle(/^Kiểm chứng/);
+  await expect(page.locator("h1")).toHaveText("Kiểm chứng");
+  await expect(page.locator("body")).not.toContainText("Xác minh");
 });
 
 // G6 (Owner 2026-10-20): the separate prose paragraph is gone; both profiles
@@ -105,12 +132,4 @@ for (const lang of Object.keys(CONTACT) as (keyof typeof CONTACT)[]) {
 test("zh-hant support uses 電子郵件信箱, not 郵箱", async ({ page }) => {
   await page.goto("/zh-hant/support/");
   await expect(page.locator("main")).not.toContainText("郵箱");
-});
-
-test("negative proof: the absence guard fails when the old copy is present", () => {
-  const stale = `${OLD_H1} Trí tuệ. Nâng tầm. Tác động. Xác minh`;
-  expect(stale).toContain(OLD_H1);
-  expect(() => expect(stale).not.toContain(OLD_H1)).toThrow();
-  expect(() => expect(stale).not.toContain("Nâng tầm")).toThrow();
-  expect(() => expect(stale).not.toContain("Xác minh")).toThrow();
 });

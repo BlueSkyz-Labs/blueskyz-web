@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+// Home routes removed here: the new home logbook spans both fold segments, so
+// reading content is no longer constrained to the leading segment.
 const ROUTES = ["en", "vi", "zh", "zh-hant"].flatMap((locale) => [
-  `/${locale}/`,
   `/${locale}/about/`,
   `/${locale}/products/`,
   `/${locale}/products/sotro/`,

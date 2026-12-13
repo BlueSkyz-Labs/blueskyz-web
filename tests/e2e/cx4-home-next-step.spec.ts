@@ -1,67 +1,42 @@
 import { expect, test } from "@playwright/test";
 
-// CX4 (audit M1, Owner decision 2026-10-12): Home gets a quiet closing
-// "Next steps" row. Audit A-06 / A-03 (Owner decision 2026-10-18): the row is
-// Verify + About + Contact, and the desktop header carries Contact too.
+// The old "Next steps" row is gone from the home; the logbook's closing
+// verify entry now closes the page (header nav is covered by the header spec).
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 
-const PRIMARY = {
-  en: "Primary",
-  vi: "Chính",
-  zh: "主导航",
-  "zh-hant": "主導覽",
-} as const;
-
 for (const lang of LOCALES) {
-  test(`/${lang}/ closes with a Next steps row linking Verify, About and Contact`, async ({
+  test(`/${lang}/ logbook closes with a verify entry linking to Verify`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/`);
-    const row = page.locator("[data-home-next-steps]");
-    await expect(row).toHaveCount(1);
-    await expect(row.locator("a")).toHaveCount(3);
-    await expect(row.locator("a").first()).toHaveAttribute(
-      "href",
-      `/${lang}/verify/`,
-    );
-    await expect(row.locator(`a[href="/${lang}/about/"]`)).toHaveCount(1);
-    await expect(row.locator(`a[href="/${lang}/contact/"]`)).toHaveCount(1);
-    for (const a of await row.locator("a").all()) {
-      expect((await a.innerText()).trim().length).toBeGreaterThan(0);
-    }
-    // Order: after the last product card, before the footer.
+    const logbook = page.locator("main section.logbook");
+    await expect(logbook).toHaveCount(1);
+    const closing = logbook.locator("article.entry").last();
+    const verifyLink = closing.locator(`a[href="/${lang}/verify/"]`);
+    await expect(verifyLink).toHaveCount(1);
+    expect((await verifyLink.innerText()).trim().length).toBeGreaterThan(0);
+    await expect(closing.locator("h2").first()).toBeVisible();
+    // Order: after the product entries, before the footer.
     const order = await page.evaluate(() => {
-      const row = document.querySelector("[data-home-next-steps]")!;
-      const footer = document.querySelector("footer")!;
-      const cards = [
+      const entries = [
+        ...document.querySelectorAll("main section.logbook article.entry"),
+      ];
+      const last = entries[entries.length - 1]!;
+      const verify = last.querySelector("a[href$='/verify/']")!;
+      const products = [
         ...document.querySelectorAll("main a[href*='/products/']"),
       ];
-      const lastCard = cards[cards.length - 1]!;
+      const lastProduct = products[products.length - 1]!;
+      const footer = document.querySelector("footer")!;
       const f = Node.DOCUMENT_POSITION_FOLLOWING;
       return {
-        afterCards: !!(lastCard.compareDocumentPosition(row) & f),
-        beforeFooter: !!(row.compareDocumentPosition(footer) & f),
+        afterProducts: !!(lastProduct.compareDocumentPosition(verify) & f),
+        beforeFooter: !!(verify.compareDocumentPosition(footer) & f),
       };
     });
-    expect(order).toEqual({ afterCards: true, beforeFooter: true });
-    // Home still has no journey bar (v6 S1) and no script is needed.
+    expect(order).toEqual({ afterProducts: true, beforeFooter: true });
+    // Home still has no journey bar and needs no script.
     await expect(page.locator("[data-journey-bar]")).toHaveCount(0);
-  });
-
-  test(`/${lang}/ desktop header (Primary nav) links About and Contact (Owner decision)`, async ({
-    page,
-  }) => {
-    await page.goto(`/${lang}/`);
-    await expect(
-      page.locator(`header nav[aria-label="${PRIMARY[lang]}"] a`),
-    ).not.toHaveCount(0);
-    for (const segment of ["about", "contact"]) {
-      await expect(
-        page.locator(
-          `header nav[aria-label="${PRIMARY[lang]}"] a[href="/${lang}/${segment}/"]`,
-        ),
-      ).toHaveCount(1);
-    }
   });
 
   test(`/${lang}/ has no horizontal overflow at 390`, async ({ page }) => {
@@ -76,29 +51,33 @@ for (const lang of LOCALES) {
   });
 }
 
-test("the row works without JavaScript", async ({ browser }) => {
+test("the verify entry link works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/en/");
   await expect(
-    page.locator('[data-home-next-steps] a[href="/en/contact/"]'),
+    page
+      .locator("main section.logbook article.entry")
+      .last()
+      .locator('a[href="/en/verify/"]'),
   ).toBeVisible();
   await context.close();
 });
 
-// Negative proof: the guards must fail on the broken invariant.
-test("negative: a Primary nav without Contact and a missing row are detected", async ({
+// Negative proof: the guard must fail on the broken invariant.
+test("negative: a closing entry without its Verify link is detected", async ({
   page,
 }) => {
   await page.goto("/en/");
-  const primary = page.locator('header nav[aria-label="Primary"]');
-  await expect(primary.locator('a[href="/en/contact/"]')).toHaveCount(1);
+  const closing = page.locator("main section.logbook article.entry").last();
+  const verifyLink = closing.locator('a[href="/en/verify/"]');
+  await expect(verifyLink).toHaveCount(1);
   await page.evaluate(() => {
     document
-      .querySelector('header nav[aria-label="Primary"] a[href="/en/contact/"]')!
+      .querySelector(
+        "main section.logbook article.entry:last-of-type a[href$='/verify/']",
+      )!
       .remove();
-    document.querySelector("[data-home-next-steps]")!.remove();
   });
-  await expect(primary.locator('a[href="/en/contact/"]')).toHaveCount(0);
-  await expect(page.locator("[data-home-next-steps]")).toHaveCount(0);
+  await expect(verifyLink).toHaveCount(0);
 });

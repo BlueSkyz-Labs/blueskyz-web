@@ -106,17 +106,7 @@ for (const colorScheme of ["light", "dark"] as const) {
         .toMatch(/0px 0px 0px 3px/);
     });
 
-    test("the hero CTA on the ink band keeps a visible focus halo", async ({
-      page,
-    }) => {
-      await page.goto("/en/");
-      const s = await focusStyle(page, "main a.btn");
-      expect(s.outlineColor).toBe(s.ring);
-      // Light page: a porcelain halo separates the ring from ink.
-      if (colorScheme === "light") {
-        expect(s.boxShadow).toContain("rgb(247, 248, 250) 0px 0px 0px 3px");
-      }
-    });
+    // The ink-band hero CTA no longer exists on the home, so its halo test is gone.
 
     for (const state of ["rest", "hover", "pressed"] as const) {
       test(`CTA ${state} state passes axe colour contrast`, async ({

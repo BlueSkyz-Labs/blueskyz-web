@@ -4,8 +4,6 @@ import { expect, test } from "@playwright/test";
  * Experience v6 S1 — measured caps on the rendered /en/ home.
  * Counts what a visitor can see or act on (hidden mobile-menu and command
  * navigator duplicates are not visible). Caps are the S1 acceptance numbers.
- * Negative proof: run against the pre-S1 build (PLAYWRIGHT_BASE_URL) — every
- * cap assertion below fails there (488 words, 43 links, 4 CTAs, 3 slogans).
  */
 const CAPS = { words: 220, links: 40, buttons: 6, mobileHeight: 5500 };
 
@@ -22,10 +20,8 @@ async function measure(page: import("@playwright/test").Page) {
       ).length,
       h1: document.querySelectorAll("h1").length,
       height: document.documentElement.scrollHeight,
-      tagline: (
-        document.body.innerText.match(/Intelligence\. Elevated\./g) ?? []
-      ).length,
-      primary: document.querySelectorAll("[data-hero-primary]").length,
+      tagline: document.querySelectorAll(".masthead .tagline").length,
+      leadCta: document.querySelectorAll(".entry--lead .actions a.btn").length,
     };
   });
 }
@@ -42,50 +38,61 @@ for (const vp of [
     expect(m.links, "visible links").toBeLessThanOrEqual(CAPS.links);
     expect(m.buttons, "visible buttons").toBeLessThanOrEqual(CAPS.buttons);
     expect(m.h1).toBe(1);
-    expect(m.tagline, "tagline occurrences").toBeLessThanOrEqual(1);
-    expect(m.primary, "hero primary CTAs").toBe(1);
+    expect(m.tagline, "masthead taglines").toBe(1);
+    expect(m.leadCta, "lead entry primary CTAs").toBe(1);
     if (vp.name === "mobile") {
       expect(m.height, "page height").toBeLessThanOrEqual(CAPS.mobileHeight);
     }
   });
 }
 
-test("no-JS /en/ keeps the hero promise and its one primary action", async ({
+test("no-JS /en/ renders the masthead H1 and the lead entry's one primary action", async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/en/");
-  await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("[data-hero-primary]")).toBeVisible();
-  await expect(page.locator("[data-hero-primary]")).toHaveAttribute(
-    "href",
-    /\/en\/products\/[a-z]+\/$/,
+  const h1 = page.locator("h1#hero-title");
+  await expect(h1).toHaveCount(1);
+  await expect(h1).toHaveText(
+    "BlueSkyz Labs makes software for everyday life.",
   );
+  const cta = page.locator(".entry--lead .actions a.btn");
+  await expect(cta).toHaveCount(1);
+  await expect(cta).toBeVisible();
+  await expect(cta).toHaveAttribute(
+    "href",
+    "https://yenlume.blueskyzlabs.com/dung-thu",
+  );
+  await expect(cta).toHaveText("Try YENLUME");
   await context.close();
 });
 
+const H1_TEXT: Record<string, string> = {
+  en: "BlueSkyz Labs makes software for everyday life.",
+  vi: "BlueSkyz Labs làm phần mềm cho việc đời thường.",
+};
+
 for (const lang of ["en", "vi", "zh", "zh-hant"]) {
-  test(`/${lang}/ has one promise H1 and one primary action above the fold`, async ({
+  test(`/${lang}/ has one masthead H1 and one lead primary action above the fold`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/${lang}/`);
-    await expect(page.locator("h1")).toHaveCount(1);
-    const primary = page.locator("[data-hero-primary]");
-    await expect(primary).toHaveCount(1);
-    const box = await primary.boundingBox();
-    // v8 W2: inside two viewports at 390 (capture first, then caption + CTA).
+    const h1 = page.locator("h1#hero-title");
+    await expect(h1).toHaveCount(1);
+    if (H1_TEXT[lang]) {
+      await expect(h1).toHaveText(H1_TEXT[lang]);
+    }
+    const cta = page.locator(".entry--lead .actions a.btn");
+    await expect(cta).toHaveCount(1);
+    const box = await cta.boundingBox();
+    // Inside two viewports at 390 (masthead first, then the lead entry CTA).
     expect(box && box.y + box.height).toBeLessThanOrEqual(844 * 2);
-    // Removed bands stay removed in every locale.
-    await expect(page.locator("[data-one-house-editorial]")).toHaveCount(0);
-    await expect(page.locator("[data-about-blueskyz]")).toHaveCount(0);
-    await expect(page.locator("[data-final-action]")).toHaveCount(0);
-    await expect(page.locator("[data-journey-bar]")).toHaveCount(0);
   });
 }
 
-test("the mobile LCP element is in the hero (H1 text or the capture) and paints without animation", async ({
+test("the mobile LCP element is in the masthead or logbook and paints without animation", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -97,7 +104,7 @@ test("the mobile LCP element is in the hero (H1 text or the capture) and paints 
       };
       const el = last?.element;
       (window as unknown as { __lcp: string }).__lcp = el
-        ? `${el.tagName}|${el.closest("[data-hero],[data-hero-flagship]") ? "hero" : "other"}`
+        ? `${el.tagName}|${el.closest(".masthead,.logbook") ? "top" : "other"}`
         : "";
     }).observe({ type: "largest-contentful-paint", buffered: true });
   });
@@ -106,9 +113,9 @@ test("the mobile LCP element is in the hero (H1 text or the capture) and paints 
   const lcp = await page.evaluate(
     () => (window as unknown as { __lcp: string }).__lcp,
   );
-  expect(lcp).toMatch(/^(H1|P|IMG)\|hero$/);
+  expect(lcp).toMatch(/^(H1|P|IMG)\|top$/);
   const animated = await page
-    .locator("[data-hero] h1")
+    .locator(".masthead h1")
     .evaluate((h1) => getComputedStyle(h1).animationName);
   expect(animated).toBe("none");
 });

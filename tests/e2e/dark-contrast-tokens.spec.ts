@@ -1,11 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * F-27 / F-28 / F-33 guard (2026-09-29). Audit round 2 measured these in dark
- * mode: the flagship CTA was white on `#3b82f6` (3.67:1), the trust-ledger status text
- * was `#3b82f6` on a literal-white mix (3.39:1), and the same `color-mix(…, white)`
- * class kept other pressed/hover plates light while their text token flipped.
- * Each surface must now resolve from a theme-aware token and clear 4.5:1.
+ * Dark-mode contrast guard (2026-09-29). Each measured surface must resolve
+ * from a theme-aware token and clear 4.5:1. The home lead CTA is measured on
+ * the new logbook masthead; the trust-ledger checks cover /verify/.
  */
 test.use({ colorScheme: "dark" });
 
@@ -52,16 +50,16 @@ async function ratioOf(page: Page, selector: string, index = 0) {
   );
 }
 
-test("hero primary CTA carries white text on its fill in dark", async ({
+test("lead entry CTA carries readable text on its fill in dark", async ({
   page,
 }) => {
   await page.goto("/en/", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  const measured = await ratioOf(page, "[data-hero-primary]");
-  expect(measured, "hero primary CTA must exist").not.toBeNull();
+  const measured = await ratioOf(page, ".entry--lead .actions .btn");
+  expect(measured, "lead entry CTA must exist").not.toBeNull();
   expect(
     measured!.ratio,
-    `hero primary CTA ${measured!.color} on ${measured!.background}`,
+    `lead entry CTA ${measured!.color} on ${measured!.background}`,
   ).toBeGreaterThanOrEqual(4.5);
 });
 

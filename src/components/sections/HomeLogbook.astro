@@ -175,9 +175,13 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
   }
   .masthead h1 {
     font-size: var(--size-8);
-    line-height: 1.15;
+    /* The hero contract (c3-editorial-typography): EN 1.1, VI 1.16. */
+    line-height: 1.1;
     max-width: 22ch;
     overflow-wrap: break-word;
+  }
+  :global(:lang(vi)) .masthead h1 {
+    line-height: 1.16;
   }
   .masthead .tagline {
     margin-top: 12px;
@@ -402,12 +406,32 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
       width: 340px;
       max-width: 340px;
     }
-    .entry--lead .entry-body h2 {
-      font-size: var(--size-8);
-    }
   }
 
   @media (max-width: 719px) {
+    /* On a phone the lead entry shows its action straight after the title, so
+       the next step stays inside the first screen (w0-gap-fixes G3). The only
+       focusable items are the actions, so tab order is unchanged. */
+    .entry--lead .entry-body {
+      display: flex;
+      flex-direction: column;
+    }
+    .entry--lead .entry-body > .actions {
+      order: 1;
+      margin-top: 16px;
+    }
+    .entry--lead .entry-body > .lead {
+      order: 2;
+    }
+    .entry--lead .entry-body > .meta-line {
+      order: 3;
+    }
+    .entry--lead .entry-body > .band-wrap {
+      order: 4;
+    }
+    .entry--lead .entry-body > .caption {
+      order: 5;
+    }
     .masthead h1 {
       font-size: var(--size-7);
     }
@@ -436,13 +460,28 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
     }
   }
 
-  @media (max-width: 400px) {
+  /* The display face never drops below 28px at 390px; only 320px narrows it. */
+  @media (max-width: 359px) {
     .masthead h1 {
       font-size: var(--size-6);
     }
+  }
+  @media (max-width: 400px) {
     .entry-body h2,
     .entry--lead .entry-body h2 {
       font-size: var(--size-5);
+    }
+  }
+
+  /* Backgrounds are off by default in print: the ink band would leave the
+     porcelain heading invisible on white paper. */
+  @media print {
+    .masthead {
+      background: Canvas;
+    }
+    .masthead h1,
+    .masthead .tagline {
+      color: black;
     }
   }
 
