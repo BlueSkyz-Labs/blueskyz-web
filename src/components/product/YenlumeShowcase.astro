@@ -1,7 +1,6 @@
 ---
 import { SHOWCASE_COPY } from "@/data/yenlume-showcase-copy";
 import { LIGHT_ON_IN_STORE } from "@/data/light-on-flag";
-import { localizedCapture } from "@/lib/locale-capture";
 import { AUTHORS } from "@/data/authors";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 
@@ -12,7 +11,6 @@ interface Props {
 const { lang } = Astro.props;
 const copy = SHOWCASE_COPY[lang];
 
-const Feature = LIGHT_ON_IN_STORE ? "h3" : "h2";
 const author = AUTHORS["tony-nguyen"];
 const role = lang === "vi" || lang === "en" ? author.role[lang] : undefined;
 const WEB_SUFFIX = { vi: "", en: "-en", zh: "-zh", "zh-hant": "-zh-hant" }[
@@ -27,7 +25,7 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     <div>
       <p class="eyebrow">{copy.eyebrow}</p>
       <h1 id="hero-title" class="type-d2 hero-title" data-product-profile-title>
-        {LIGHT_ON_IN_STORE ? copy.h1 : copy.title}
+        {LIGHT_ON_IN_STORE ? copy.h1 : copy.h1NoLight}
       </h1>
       <p class="hero-lead">{copy.heroLead}</p>
       <ButtonLink
@@ -43,12 +41,9 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     </div>
     <div class="phone">
       <img
-        src={localizedCapture(
-          "/products/sotro/showcase/op-01-home-480.webp",
-          lang,
-        )}
+        src={`/images/showcase/yenlume-app-today${WEB_SUFFIX}.webp`}
         width="480"
-        height="886"
+        height="1039"
         alt={copy.altToday}
         loading="eager"
         decoding="async"
@@ -65,22 +60,16 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
   </p>
 </div>
 
-<section
-  id="features"
-  class="section"
-  aria-labelledby={LIGHT_ON_IN_STORE ? "features-title" : "feature-1-title"}
->
-  {LIGHT_ON_IN_STORE && (
-    <h2 id="features-title" class="type-d2">
-      {copy.threeTitle}
-    </h2>
-  )}
+<section id="features" class="section" aria-labelledby="features-title">
+  <h2 id="features-title" class="type-d2">
+    {LIGHT_ON_IN_STORE ? copy.threeTitle : copy.threeTitleNoLight}
+  </h2>
   <div class="features">
     <div class="feature">
       <div>
-        <Feature id="feature-1-title" class="feature-title">
+        <h2 id="feature-1-title" class="type-d2 feature-title">
           {copy.f1Title}
-        </Feature>
+        </h2>
         <p>{copy.f1Body}</p>
       </div>
       <div class="feature-media media-stack">
@@ -102,12 +91,9 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
         </figure>
         <div class="phone">
           <img
-            src={localizedCapture(
-              "/products/sotro/showcase/op-03-utilities-480.webp",
-              lang,
-            )}
+            src={`/images/showcase/yenlume-app-meters${WEB_SUFFIX}.webp`}
             width="480"
-            height="886"
+            height="1039"
             alt={copy.altMeters}
             loading="lazy"
             decoding="async"
@@ -118,18 +104,15 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 
     <div class="feature">
       <div>
-        <Feature class="feature-title">{copy.f2Title}</Feature>
+        <h2 class="type-d2 feature-title">{copy.f2Title}</h2>
         <p>{copy.f2Body}</p>
       </div>
       <div class="feature-media">
         <div class="phone">
           <img
-            src={localizedCapture(
-              "/products/sotro/showcase/op-02-payments-480.webp",
-              lang,
-            )}
+            src={`/images/showcase/yenlume-app-collect${WEB_SUFFIX}.webp`}
             width="480"
-            height="886"
+            height="1039"
             alt={copy.altCollect}
             loading="lazy"
             decoding="async"
@@ -262,16 +245,30 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 
   h3,
   .feature-title {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    line-height: 1.25;
     font-size: var(--size-6);
+  }
+
+  @media (max-width: 479px) {
+    .hero-title {
+      font-size: var(--size-6);
+    }
   }
 
   @media (min-width: 768px) {
     .hero-title {
       font-size: var(--size-8);
     }
+  }
+
+  .hero-title,
+  .hero :global(a) {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .hero :global(a[data-product-cta]) {
+    max-width: 100%;
+    text-align: center;
   }
 
   p {
@@ -532,6 +529,11 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     padding: 56px 32px;
     margin: 64px 0 0;
     border-radius: var(--radius-media);
+  }
+
+  :global(html[data-theme="dark"]) .band {
+    background: var(--surface-3);
+    border: 1px solid var(--border-subtle);
   }
 
   .band h2 {
