@@ -44,6 +44,8 @@ export const TASKS = [
   "debug",
   "integration",
   "technical_docs",
+  "direction_exploration",
+  "research",
 ];
 export const DATA_CLASSES = ["synthetic", "public", "internal_non_sensitive"];
 
