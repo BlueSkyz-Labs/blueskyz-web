@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import type { CollectionEntry } from "astro:content";
 import type { Language } from "@/lib/i18n";
 import type { ShowcaseSchema } from "@/lib/showcase-schema";
@@ -233,10 +234,10 @@ const roleHeading = (role: Step["role"]) => {
                   </div>
                   <figure class="guide__shot m-0">
                     <img
-                      src={shot.src}
+                      src={localizedCapture(shot.src, lang)}
                       srcset={
                         shot.surface === "phone"
-                          ? `${phoneSmallSrc(shot.src)} 480w, ${shot.src} ${shot.width}w`
+                          ? `${localizedCapture(phoneSmallSrc(shot.src), lang)} 480w, ${localizedCapture(shot.src, lang)} ${shot.width}w`
                           : `${desktopSmallSrc(shot.src)} 768w, ${shot.src} ${shot.width}w`
                       }
                       sizes={

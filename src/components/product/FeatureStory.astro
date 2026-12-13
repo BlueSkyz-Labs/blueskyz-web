@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import type { Language } from "@/lib/i18n";
 import type { ShowcaseSchema } from "@/lib/showcase-schema";
 import type { ResolvedStory } from "@/lib/feature-story";
@@ -74,7 +75,7 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
           </h3>
           <p class="story__line">{sentenceCase(screen.caption[lang], lang)}</p>
           <a
-            href={screen.src}
+            href={localizedCapture(screen.src, lang)}
             class="story__inspect"
             aria-label={`${t.inspect}: ${screen.title[lang]} (${t.inspectOpens})`}
             target="_blank"
@@ -103,8 +104,8 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
           data-story-screen={screen.id}
         >
           <img
-            src={screen.src}
-            srcset={`${phoneSmallSrc(screen.src)} 480w, ${screen.src} ${screen.width}w`}
+            src={localizedCapture(screen.src, lang)}
+            srcset={`${localizedCapture(phoneSmallSrc(screen.src), lang)} 480w, ${localizedCapture(screen.src, lang)} ${screen.width}w`}
             sizes={PHONE_SIZES}
             alt={screen.alt[lang]}
             width={screen.width}

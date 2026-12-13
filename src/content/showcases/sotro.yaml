@@ -1,8 +1,10 @@
 # YENLUME showcase: real screens of the running app.
 # Captured 2026-12-12 (GMT+7) from an Expo web export of BlueSkyz-Labs/sotro-mobile
 # at the revision below, running its built-in sample data (no real tenant,
-# payment or identity data). Phone screens: 390x844 CSS px at 2x, cropped above
-# the tab bar; desktop screens: 1440x900 CSS px. Wording describes only what each
+# payment or identity data). Phone screens: 390 CSS px wide at 2x, one capture per
+# page language (en, vi, zh, zh-hant: the app's own en, vi, zh-Hans, zh-Hant
+# interface, see src/lib/locale-capture.ts; the `-en`, `-zh`, `-zh-hant` files sit
+# next to the Vietnamese master); desktop screens: 1440x900 CSS px, Vietnamese only. Wording describes only what each
 # screen shows at that revision. zh-hant: model-drafted, pending native review.
 product: sotro
 capture:
@@ -25,15 +27,15 @@ screens:
       zh: "今天"
       zh-hant: "今天"
     caption:
-      en: "see what is still owed this month, hear the amount, and go collect it"
+      en: "see what is still owed this month and go collect it"
       vi: "xem còn nợ bao nhiêu trong tháng, nghe đọc số tiền, rồi đi thu"
-      zh: "查看本月还欠多少、听播报金额，然后去收款"
-      zh-hant: "查看本月還欠多少、聽播報金額，然後去收款"
+      zh: "查看本月还欠多少，然后去收款"
+      zh-hant: "查看本月還欠多少，然後去收款"
     alt:
-      en: "Phone screen “Dãy An Bình” with “Còn phải thu” “7.300.000 đ”, a “Nghe” button, “Đã thu 4.000.000 đ”, “2 phòng chưa thu” and “Đi thu tiền”."
+      en: "Phone screen “An Bình rooms” showing “Still to collect” “7,300,000 đ”, “Collected 4,000,000 đ”, “2 rooms not collected” and a “Collect rent” button."
       vi: "Màn hình điện thoại “Dãy An Bình” hiện “Còn phải thu” “7.300.000 đ”, nút “Nghe”, “Đã thu 4.000.000 đ”, “2 phòng chưa thu” và nút “Đi thu tiền”."
-      zh: "手机屏幕“Dãy An Bình”显示“Còn phải thu”“7.300.000 đ”，带“Nghe”按钮、“Đã thu 4.000.000 đ”、“2 phòng chưa thu”和“Đi thu tiền”。"
-      zh-hant: "手機螢幕「Dãy An Bình」顯示「Còn phải thu」「7.300.000 đ」，帶「Nghe」按鈕、「Đã thu 4.000.000 đ」、「2 phòng chưa thu」和「Đi thu tiền」。"
+      zh: "手机屏幕“安平排屋”显示“还需收款”“7,300,000 đ”，“已收 4,000,000 đ”“2 个房间未收”和“去收款”按钮。"
+      zh-hant: "手機螢幕「安平排屋」顯示「還需收款」「7,300,000 đ」，「已收 4,000,000 đ」「2 個房間未收」和「前往收款」按鈕。"
   - id: utilities
     surface: phone
     src: /products/sotro/showcase/op-03-utilities.webp
@@ -50,10 +52,10 @@ screens:
       zh: "逐间记录水电读数，然后发送账单或收款"
       zh-hant: "逐間記錄水電讀數，然後發送賬單或收款"
     alt:
-      en: "Screen “Ghi số” with tabs “Ghi số · Còn 3”, “Gửi hóa đơn”, “Nhận tiền”, and list “Chưa ghi (3)”: Phòng A01, A02, A04."
+      en: "Screen “Meters” with tabs “Read meters · 3 left”, “Send bills”, “Get paid” and the list “Not recorded (3)”: Room A01, A02, A04."
       vi: "Màn hình “Ghi số” có các thẻ “Ghi số · Còn 3”, “Gửi hóa đơn”, “Nhận tiền” và danh sách “Chưa ghi (3)”: Phòng A01, A02, A04."
-      zh: "屏幕“Ghi số”含“Ghi số · Còn 3”“Gửi hóa đơn”“Nhận tiền”标签和“Chưa ghi (3)”列表：Phòng A01、A02、A04。"
-      zh-hant: "螢幕「Ghi số」含「Ghi số · Còn 3」「Gửi hóa đơn」「Nhận tiền」標籤和「Chưa ghi (3)」列表：Phòng A01、A02、A04。"
+      zh: "屏幕“抄表”含标签“抄表 · 还剩 3”“发账单”“收款”，以及列表“未记录（3）”：房间 A01、A02、A04。"
+      zh-hant: "螢幕「抄錶」含分頁「抄錶 · 還剩 3」「發帳單」「收款」，以及清單「未記錄（3）」：房間 A01、A02、A04。"
   - id: collect
     surface: phone
     src: /products/sotro/showcase/op-02-payments.webp
@@ -70,10 +72,10 @@ screens:
       zh: "查看每间房还欠多少，收到钱后标记已收"
       zh-hant: "查看每間房還欠多少，收到錢後標記已收"
     alt:
-      en: "Screen “Thu tiền” with “Cần thu 7.300.000 đ · 2 phòng” and a dark card “Phòng A01 · Còn nợ · 3.500.000 đ” with button “Đã nhận tiền”."
+      en: "Screen “Collect” with “To collect · 2 rooms · 7,300,000 đ” and a dark card “Room A01 · Owes · 3,500,000 đ” with the button “Money received”."
       vi: "Màn hình “Thu tiền” hiện “Cần thu 7.300.000 đ · 2 phòng” và thẻ “Phòng A01 · Còn nợ · 3.500.000 đ” có nút “Đã nhận tiền”."
-      zh: "屏幕“Thu tiền”显示“Cần thu 7.300.000 đ · 2 phòng”，还有深色卡片“Phòng A01 · Còn nợ · 3.500.000 đ”和按钮“Đã nhận tiền”。"
-      zh-hant: "螢幕「Thu tiền」顯示「Cần thu 7.300.000 đ · 2 phòng」，還有深色卡片「Phòng A01 · Còn nợ · 3.500.000 đ」和按鈕「Đã nhận tiền」。"
+      zh: "屏幕“收款”显示“待收款 · 2 间 · 7,300,000 đ”和深色卡片“房间 A01 · 欠款 · 3,500,000 đ”，带“已收到款项”按钮。"
+      zh-hant: "螢幕「收款」顯示「待收款 · 2 間 · 7,300,000 đ」和深色卡片「房間 A01 · 欠款 · 3,500,000 đ」，附「已收到款項」按鈕。"
   - id: rooms
     surface: phone
     src: /products/sotro/showcase/op-04-rooms.webp
@@ -90,10 +92,10 @@ screens:
       zh: "查看哪些房间已入住、空置或欠款"
       zh-hant: "查看哪些房間已入住、空置或欠款"
     alt:
-      en: "Screen “Phòng” with filters “Tất cả 4”, “Đang ở 3”, “Trống 1”, “Còn nợ 2” and tiles A01 “Còn nợ”, A02 “Đang ở”, A03 “Trống”, A04 “Còn nợ”."
+      en: "Screen “Rooms” with filters “All 4”, “Occupied 3”, “Vacant 1”, “Owes 2” and tiles A01 “Owes”, A02 “Occupied”, A03 “Vacant”, A04 “Owes”."
       vi: "Màn hình “Phòng” với bộ lọc “Tất cả 4”, “Đang ở 3”, “Trống 1”, “Còn nợ 2” và các ô A01 “Còn nợ”, A02 “Đang ở”, A03 “Trống”, A04 “Còn nợ”."
-      zh: "屏幕“Phòng”带筛选“Tất cả 4”“Đang ở 3”“Trống 1”“Còn nợ 2”和房间卡 A01“Còn nợ”、A02“Đang ở”、A03“Trống”、A04“Còn nợ”。"
-      zh-hant: "螢幕「Phòng」帶篩選「Tất cả 4」「Đang ở 3」「Trống 1」「Còn nợ 2」和房間卡 A01「Còn nợ」、A02「Đang ở」、A03「Trống」、A04「Còn nợ」。"
+      zh: "屏幕“房间”含筛选“全部 4”“有人住 3”“空房 1”“欠款 2”，以及房间块 A01“欠款”、A02“有人住”、A03“空房”、A04“欠款”。"
+      zh-hant: "螢幕「房間」含篩選「全部 4」「有人住 3」「空房 1」「欠款 2」，以及房間塊 A01「欠款」、A02「有人住」、A03「空房」、A04「欠款」。"
   - id: pair
     surface: phone
     src: /products/sotro/showcase/op-00-pair.webp
@@ -110,10 +112,10 @@ screens:
       zh: "把字调大，选更慢的语音，再选语言"
       zh-hant: "把字調大，選更慢的語音，再選語言"
     alt:
-      en: "Screen “Cài đặt” with group “Dễ đọc, dễ nghe” showing “Cỡ chữ Vừa · 100%” and “Giọng đọc Thùy Dung · miền Nam”, plus “Ứng dụng đang hiển thị dữ liệu mẫu”."
-      vi: "Màn hình “Cài đặt” có nhóm “Dễ đọc, dễ nghe” với “Cỡ chữ Vừa · 100%” và “Giọng đọc Thùy Dung · miền Nam”, cùng dòng “Ứng dụng đang hiển thị dữ liệu mẫu”."
-      zh: "屏幕“Cài đặt”含“Dễ đọc, dễ nghe”组，显示“Cỡ chữ Vừa · 100%”“Giọng đọc Thùy Dung · miền Nam”，还有“Ứng dụng đang hiển thị dữ liệu mẫu”。"
-      zh-hant: "螢幕「Cài đặt」含「Dễ đọc, dễ nghe」組，顯示「Cỡ chữ Vừa · 100%」「Giọng đọc Thùy Dung · miền Nam」，還有「Ứng dụng đang hiển thị dữ liệu mẫu」。"
+      en: "Screen “Settings” with “Text size Normal · 100%”, “Reading voice Thùy Dung · Southern”, “Appearance Automatic” and “Language English”."
+      vi: "Màn hình “Cài đặt” hiện “Cỡ chữ Vừa · 100%”, “Giọng đọc Thùy Dung · miền Nam”, “Giao diện Tự động” và “Ngôn ngữ Tiếng Việt”."
+      zh: "屏幕“设置”显示“字号 标准 · 100%”“朗读声音 Thùy Dung · 南方口音”“外观 自动”和“语言 简体中文”。"
+      zh-hant: "螢幕「設定」顯示「字級 標準 · 100%」「朗讀聲音 Thùy Dung · 南方口音」「外觀 自動」和「語言 繁體中文」。"
   - id: candlelight
     surface: phone
     src: /products/sotro/showcase/op-05-candlelight.webp
@@ -130,10 +132,10 @@ screens:
       zh: "同样的今日屏幕换成深色，睡前也能看"
       zh-hant: "同樣的今日螢幕換成深色，睡前也能看"
     alt:
-      en: "The “Dãy An Bình” today screen in dark appearance: “Còn phải thu” “7.300.000 đ” with “Nghe” button and “Đi thu tiền”."
+      en: "The “An Bình rooms” today screen in dark appearance: “Still to collect” “7,300,000 đ” and a “Collect rent” button."
       vi: "Màn hình “Dãy An Bình” ở giao diện tối: “Còn phải thu” “7.300.000 đ” với nút “Nghe” và “Đi thu tiền”."
-      zh: "深色外观的“Dãy An Bình”今日屏幕：“Còn phải thu”“7.300.000 đ”，带“Nghe”按钮和“Đi thu tiền”。"
-      zh-hant: "深色外觀的「Dãy An Bình」今日螢幕：「Còn phải thu」「7.300.000 đ」，帶「Nghe」按鈕和「Đi thu tiền」。"
+      zh: "深色外观的“安平排屋”今天屏幕：“还需收款”“7,300,000 đ”和“去收款”按钮。"
+      zh-hant: "深色外觀的「安平排屋」今天螢幕：「還需收款」「7,300,000 đ」和「前往收款」按鈕。"
   - id: property
     surface: desktop
     src: /products/sotro/showcase/mgr-01-property.webp

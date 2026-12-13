@@ -192,7 +192,10 @@ test("every phone capture has a 480w derivative offered via srcset", () => {
     "src/components/product/ShowcaseGroup.astro",
     "utf8",
   );
-  assert.match(group, /srcset=\{`\$\{phoneSmallSrc\(item\.src\)\} 480w/);
+  assert.match(
+    group,
+    /srcset=\{`\$\{localizedCapture\(phoneSmallSrc\(item\.src\), lang\)\} 480w/,
+  );
   assert.match(group, /sizes=\{PHONE_SIZES\}/);
 });
 

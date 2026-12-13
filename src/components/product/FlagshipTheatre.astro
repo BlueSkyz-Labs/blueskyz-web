@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import type { CollectionEntry } from "astro:content";
 import { SHARED_LABELS, labelFor, type Language } from "@/data/site";
 import { getProductProfilePath } from "@/lib/product-routes";
@@ -354,7 +355,10 @@ const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
               smallSrc={
                 data.slug === "sotro"
                   ? {
-                      src: "/products/sotro/showcase/op-02-payments-480.webp",
+                      src: localizedCapture(
+                        "/products/sotro/showcase/op-02-payments-480.webp",
+                        lang,
+                      ),
                       width: 480,
                     }
                   : undefined
