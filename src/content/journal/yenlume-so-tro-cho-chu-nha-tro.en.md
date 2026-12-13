@@ -2,7 +2,7 @@
 id: yenlume-so-tro-cho-chu-nha-tro
 lang: en
 branch: news
-title: "YENLUME: Sổ Trọ, a rent book for landlords"
+title: "YENLUME, a rent book for landlords"
 description: "YENLUME is a large-text rent book for landlords in Vietnam: itemised receipts, a VietQR code, sending through Zalo, and a free Hiên plan up to 15 rooms."
 datePublished: "2026-11-22"
 dateModified: "2026-11-23"
@@ -52,6 +52,6 @@ The Sân founding price is for the first 100 paying customers, who keep it. The 
 
 ## Where it stands
 
-The web version is open to everyone, and a new landlord can sign up and start using it. The Android and iOS apps are in development and are not in the app stores yet. The screenshots come from a test build with sample data, captured when the product was still named Sổ Trọ.
+The web version is open to everyone, and a new landlord can sign up and start using it. The Android and iOS apps are in development and are not in the app stores yet. The screenshots come from a test build with sample data.
 
 See more screenshots on the [YENLUME page](/en/products/sotro/).
