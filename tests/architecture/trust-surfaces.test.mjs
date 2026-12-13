@@ -79,12 +79,9 @@ test("flagship act is evidence-gated, wired on the home, and the retired shelf s
     false,
   );
   const home = readFileSync("src/pages/en/index.astro", "utf8");
-  // Owner 2026-12-13: the en home is the logbook; the flagship act stays
-  // evidence-gated on the theatre component that zh and zh-hant still use.
+  // Owner 2026-12-13: the home is the logbook; the flagship act stays
+  // evidence-gated on the theatre component, which the profile pages reuse.
   assert.match(home, /HomeLogbook/);
-  const zhHome = readFileSync("src/pages/zh/index.astro", "utf8");
-  assert.match(zhHome, /getFlagshipProduct/);
-  assert.match(zhHome, /FlagshipTheatre/);
   const legacyHome = readFileSync("src/pages/index.astro", "utf8");
   assert.doesNotMatch(legacyHome, /FlagshipProof|FeaturedProducts/);
 });

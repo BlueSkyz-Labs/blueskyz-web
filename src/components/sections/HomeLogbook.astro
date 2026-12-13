@@ -1,11 +1,15 @@
 ---
-import { HOME_LOGBOOK_COPY, LIGHT_ON_IN_STORE } from "@/data/home-logbook-copy";
+import {
+  HOME_LOGBOOK_COPY,
+  LIGHT_ON_IN_STORE,
+  type LogbookLang,
+} from "@/data/home-logbook-copy";
 import Dateline from "@/components/shared/Dateline.astro";
 import { getProductProfilePath } from "@/lib/product-routes";
 import { getLogbookDates } from "@/lib/home-logbook";
 
 interface Props {
-  lang: "vi" | "en";
+  lang: LogbookLang;
 }
 
 const { lang } = Astro.props;
