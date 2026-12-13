@@ -27,10 +27,16 @@ test("hero flagship statements resolve to registry fields; the H1 is the site pr
   assert.doesNotMatch(hero, /BrandLockup/);
 });
 
-test("every locale home renders one hero and no removed band", () => {
+test("every locale home renders one logbook and no removed band", () => {
   for (const lang of LOCALES) {
     const source = read(`src/pages/${lang}/index.astro`);
-    assert.equal((source.match(/<Hero\b/g) ?? []).length, 1, lang);
+    // Owner 2026-12-13: the logbook masthead replaces the Hero on en and vi.
+    if (lang === "en" || lang === "vi") {
+      assert.equal((source.match(/<HomeLogbook\b/g) ?? []).length, 1, lang);
+      assert.doesNotMatch(source, /<Hero\b/, lang);
+    } else {
+      assert.equal((source.match(/<Hero\b/g) ?? []).length, 1, lang);
+    }
     for (const removed of [
       "OneHouse",
       "AboutBlueSkyz",

@@ -1,23 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { PAGE_META } from "@/data/page-meta";
-import Container from "@/components/layout/Container.astro";
-import Hero from "@/components/sections/Hero.astro";
-import FlagshipTheatre from "@/components/product/FlagshipTheatre.astro";
-import ProductHouse from "@/components/product/ProductHouse.astro";
-import HomeNextSteps from "@/components/experience/HomeNextSteps.astro";
-import { getFlagshipProduct, getPublicProducts } from "@/lib/products";
+import HomeLogbook from "@/components/sections/HomeLogbook.astro";
 
-// Experience v6 S1 home: Hero (registry promise) → Flagship → second product
-// → one proof band. Removed from home (components kept): One House,
-// About, Next step, House index, Trust cards.
-const products = await getPublicProducts();
-/** Public refs the proof selector binds against (slug + name only). */
-const productRefs = products.map((product) => ({
-  slug: product.data.slug,
-  name: product.data.name,
-}));
-const flagship = await getFlagshipProduct();
+// Direction A "product logbook" (Owner 2026-12-13): the masthead and one
+// dated entry per product. Facts come from the registry and the journal; the
+// previous home components stay in the repo and still serve zh and zh-hant.
 ---
 
 <BaseLayout
@@ -26,15 +14,5 @@ const flagship = await getFlagshipProduct();
   path="/vi/"
   scene="ink"
 >
-  <Hero lang="vi" />
-  <Container>
-    <FlagshipTheatre
-      product={flagship}
-      products={productRefs}
-      lang="vi"
-      compact
-    />
-    <ProductHouse products={products} lang="vi" mode="continuation" compact />
-  </Container>
-  <HomeNextSteps lang="vi" />
+  <HomeLogbook lang="vi" />
 </BaseLayout>
