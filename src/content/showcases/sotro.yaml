@@ -47,7 +47,7 @@ screens:
       zh: "读数"
       zh-hant: "度數"
     caption:
-      en: "log electricity and water for each room, then send bills or take payment"
+      en: "log electricity and water for each room, then send bills or collect payment"
       vi: "ghi điện nước từng phòng, rồi gửi hóa đơn hoặc nhận tiền"
       zh: "逐间记录水电读数，然后发送账单或收款"
       zh-hant: "逐間記錄水電讀數，然後發送帳單或收款"
@@ -88,7 +88,7 @@ screens:
       zh-hant: "房間"
     caption:
       en: "see which rooms are occupied, empty, or still owe money"
-      vi: "xem phòng nào đang ở, phòng trống, phòng còn nợ"
+      vi: "xem phòng nào đang ở, phòng nào còn trống, phòng nào còn nợ"
       zh: "查看哪些房间已入住、空置或欠款"
       zh-hant: "查看哪些房間已入住、空置或欠款"
     alt:
@@ -134,8 +134,8 @@ screens:
     alt:
       en: "The “An Bình rooms” today screen in dark appearance: “Still to collect” “7,300,000 đ” and a “Collect rent” button."
       vi: "Màn hình “Dãy An Bình” ở giao diện tối: “Còn phải thu” “7.300.000 đ” với nút “Nghe” và “Đi thu tiền”."
-      zh: "深色外观的“安平排屋”今日页面：“还需收款”“7,300,000 đ”和“去收款”按钮。"
-      zh-hant: "深色外觀的「安平排屋」今日頁面：「還需收款」「7,300,000 đ」和「前往收款」按鈕。"
+      zh: "深色外观下的“安平排屋”今日页面：“还需收款”“7,300,000 đ”和“去收款”按钮。"
+      zh-hant: "深色外觀下的「安平排屋」今日頁面：「還需收款」「7,300,000 đ」和「前往收款」按鈕。"
   - id: property
     surface: desktop
     src: /products/sotro/showcase/mgr-01-property.webp
@@ -173,9 +173,9 @@ screens:
       zh-hant: "左邊是還欠款的房間，右邊是已收款的房間"
     alt:
       en: "Wide “Collect” screen: left “To collect 7,300,000 đ” with Room A01, A04; right “Collected (1)” with Room A02 “Paid”, “Cash · 21/12/2026”, 4,000,000 đ."
-      vi: "Màn hình rộng “Thu tiền”: trái là “Cần thu 7.300.000 đ” với Phòng A01, A04; phải là “Đã thu (1)” với Phòng A02 “Tiền mặt · 21/12/2026” 4.000.000 đ."
-      zh: "宽屏“收款”：左侧“待收款 7,300,000 đ”及房间 A01、A04 卡片，右侧“已收 (1)”下房间 A02“已收”“现金 · 21/12/2026”4,000,000 đ。"
-      zh-hant: "寬螢幕「收款」：左側「待收款 7,300,000 đ」及房間 A01、A04 卡片，右側「已收 (1)」下房間 A02「已收」「現金 · 21/12/2026」4,000,000 đ。"
+      vi: "Màn hình rộng hiển thị “Thu tiền”: bên trái “Cần thu 7.300.000 đ” (A01, A04); bên phải “Đã thu (1)”, Phòng A02 “Đã thu”, “Tiền mặt · 21/12/2026”, 4.000.000 đ."
+      zh: "宽屏“收款”：左侧“待收款 7,300,000 đ”下列出房间 A01、A04，右侧“已收 (1)”下列出房间 A02：“已收”“现金 · 21/12/2026”4,000,000 đ。"
+      zh-hant: "寬螢幕「收款」：左側「待收款 7,300,000 đ」下列出房間 A01、A04，右側「已收 (1)」下列出房間 A02：「已收」「現金 · 21/12/2026」4,000,000 đ。"
   - id: family
     surface: desktop
     src: /products/sotro/showcase/mgr-03-devices.webp
@@ -188,7 +188,7 @@ screens:
       zh-hant: "大螢幕裡的設定"
     caption:
       en: "the same reading and voice options on a wide screen"
-      vi: "cùng các lựa chọn cỡ chữ và giọng đọc, trên màn hình rộng"
+      vi: "cùng các lựa chọn cỡ chữ và giọng đọc trên màn hình rộng"
       zh: "宽屏上同样的阅读与朗读选项"
       zh-hant: "寬螢幕上同樣的閱讀與朗讀選項"
     alt:
@@ -208,12 +208,12 @@ screens:
       zh-hant: "今日待辦並排顯示"
     caption:
       en: "the month's amount on the left, today's tasks like overdue rent on the right"
-      vi: "số tiền của tháng bên trái, việc hôm nay như phòng trễ tiền bên phải"
+      vi: "bên trái là số tiền của tháng, bên phải là việc hôm nay như phòng trễ tiền"
       zh: "左边是本月金额，右边是今日事项如逾期房租"
       zh-hant: "左邊是本月金額，右邊是今日事項如逾期房租"
     alt:
       en: "Wide today screen: left “Still to collect” “7,300,000 đ”; right “To do today”: “Remind room A01 to pay · 5 days late”, “Check electricity and water readings”."
-      vi: "Màn hình rộng hôm nay: trái “Còn phải thu” “7.300.000 đ”, phải “Việc cần làm hôm nay” với “Nhắc thu tiền phòng A01 · Trễ 5 ngày” và “Kiểm tra số điện nước”."
+      vi: "Màn hình rộng hôm nay: bên trái “Còn phải thu” “7.300.000 đ”, bên phải “Việc cần làm hôm nay”: “Nhắc thu tiền phòng A01 · Trễ 5 ngày”, “Kiểm tra số điện nước”."
       zh: "宽屏今日页：左侧“还需收款”“7,300,000 đ”；右侧“今天要办的事”含“提醒 A01 房间交租 · 逾期 5 天”“核对水电读数”。"
       zh-hant: "寬螢幕今日頁：左側「還需收款」「7,300,000 đ」；右側「今天要辦的事」含「提醒 A01 房間繳租 · 逾期 5 天」「核對水電讀數」。"
 
