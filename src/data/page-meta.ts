@@ -338,7 +338,7 @@ export const GUIDE_META: Record<string, Record<Language, PageMeta>> = {
     "zh-hant": {
       title: "一個月裡怎麼用 YENLUME",
       description:
-        "用 YENLUME 過一個月：看還有多少沒收、抄水電表、收租並標記已收、查看房間，再把文字和語音調得更好用。",
+        "用 YENLUME 過一個月：看還有多少沒收、抄水電錶、收租並標記已收、查看房間，再把文字和語音調得更好用。",
     },
   },
 };
