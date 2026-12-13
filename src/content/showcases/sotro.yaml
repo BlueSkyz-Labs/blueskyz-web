@@ -102,7 +102,7 @@ screens:
     width: 780
     height: 1688
     title:
-      en: "Settings made easy to read and hear"
+      en: "Settings for easy reading and listening"
       vi: "Cài đặt dễ đọc, dễ nghe"
       zh: "设置读起来、听起来都清楚"
       zh-hant: "設定讀起來、聽起來都清楚"
@@ -122,12 +122,12 @@ screens:
     width: 780
     height: 1440
     title:
-      en: "Warm night colours"
+      en: "Warm night colors"
       vi: "Màu ấm ban đêm"
       zh: "夜间暖色"
       zh-hant: "夜間暖色"
     caption:
-      en: "the same today screen in dark colors, for reading before sleep"
+      en: "the same Today screen in dark colors, for reading before bed"
       vi: "cùng màn hình hôm nay nhưng nền tối, để xem trước khi ngủ"
       zh: "同样的今日屏幕换成深色，睡前也能看"
       zh-hant: "同樣的今日螢幕換成深色，睡前也能看"
@@ -245,7 +245,7 @@ guide:
     en: "Each month comes down to four jobs: see what is still owed, record the meters, collect the rent, check your rooms. The last step makes text and voice easier. Everything here is sample data."
     vi: "Mỗi tháng gói trong bốn việc: xem còn phải thu bao nhiêu, ghi số điện nước, thu tiền, xem lại các phòng. Bước cuối giúp chữ và giọng đọc dễ dùng hơn. Mọi số ở đây là dữ liệu mẫu."
     zh: "每月就四件事：看还有多少没收、抄水电表、收租、查看房间。最后一步让文字和语音更好用。这里的数字都是示例数据。"
-    zh-hant: "每月就四件事：看還有多少沒收、抄水電表、收租、查看房間。最後一步讓文字和語音更好用。這裡的數字都是範例資料。"
+    zh-hant: "每月就四件事：看還有多少沒收、抄水電錶、收租、查看房間。最後一步讓文字和語音更好用。這裡的數字都是範例資料。"
   steps:
     - id: open-today
       screen: today
@@ -306,7 +306,7 @@ guide:
         en: "Adjust text size and voice"
         vi: "Chỉnh cỡ chữ và giọng đọc"
         zh: "调整字号和语音"
-        zh-hant: "調整字號和語音"
+        zh-hant: "調整字級和語音"
       body:
         en: "Open “Cài đặt”, group “Dễ đọc, dễ nghe”. Set “Cỡ chữ” larger and pick “Giọng đọc” and “Tốc độ đọc” that suit you."
         vi: "Vào “Cài đặt”, nhóm “Dễ đọc, dễ nghe”. Chỉnh “Cỡ chữ” to hơn và chọn “Giọng đọc” cùng “Tốc độ đọc” cho hợp tai."
