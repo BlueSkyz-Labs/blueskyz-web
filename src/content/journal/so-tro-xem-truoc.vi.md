@@ -2,7 +2,7 @@
 id: so-tro-xem-truoc
 lang: vi
 branch: news
-title: "YENLUME, cái nhìn đầu tiên: sổ thu tiền trọ cho chủ nhà ở Việt Nam"
+title: "YENLUME, cái nhìn đầu tiên: sổ thu tiền trọ cho chủ nhà"
 description: "Cái nhìn đầu tiên về YENLUME, sổ thu tiền trọ cho chủ nhà ở Việt Nam: biết ngay tháng này ai chưa đóng tiền trọ, thu tiền có bước xem lại, chữ to và nút lớn."
 datePublished: "2026-10-23"
 dateModified: "2026-12-13"
