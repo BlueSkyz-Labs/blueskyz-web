@@ -52,6 +52,6 @@ Câu chuyện dưới đây là tình huống minh họa, dùng dữ liệu mẫ
 
 - Bản web YENLUME đã mở cho mọi người, chủ nhà mới đăng ký là dùng được.
 - Ứng dụng Android và iOS đang được phát triển, chưa có trên cửa hàng ứng dụng.
-- Ảnh màn hình được chụp ngày 25/10/2026 từ bản chạy thử, dùng dữ liệu mẫu; không có thông tin người thuê, khoản thu hay giấy tờ tùy thân thật.
+- Ảnh màn hình lấy từ bản chạy thử, dùng dữ liệu mẫu; không có thông tin người thuê, khoản thu hay giấy tờ tùy thân thật.
 
 Xem thêm ảnh màn hình tại [trang YENLUME](/vi/products/sotro/). Bài trước về YENLUME: [YENLUME, cái nhìn đầu tiên](/vi/journal/so-tro-xem-truoc/).

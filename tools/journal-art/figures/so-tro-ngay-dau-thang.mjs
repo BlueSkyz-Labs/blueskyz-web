@@ -106,9 +106,8 @@ function hero(lang) {
   const body = `${bg}
   <div class="pill">${PILL[lang]}</div>
   <div class="desk"><div class="desk__bar"><i></i><i></i><i></i></div><img src="${SHOTS}launch-desktop-payments.webp" alt=""></div>
-  <div class="phone" style="left:850px;top:210px;z-index:1;transform:rotate(-3deg)"><img src="${SHOTS}launch-phone-home.webp" alt=""></div>
-  <div class="phone" style="left:1070px;top:120px;z-index:2;transform:rotate(2deg)"><img src="${SHOTS}launch-phone-payments.webp" alt=""></div>
-  <div class="phone" style="left:1290px;top:200px;z-index:3;transform:rotate(5deg)"><img src="${SHOTS}launch-phone-payments.webp" alt=""></div>
+  <div class="phone" style="left:1000px;top:190px;z-index:1;transform:rotate(-3deg)"><img src="${SHOTS}launch-phone-home.webp" alt=""></div>
+  <div class="phone" style="left:1230px;top:100px;z-index:2;transform:rotate(4deg)"><img src="${SHOTS}launch-phone-payments.webp" alt=""></div>
   ${stampHtml({ year: YEAR, position: "left: 6%; bottom: 11%;" })}`;
   return page({ width: W, height: H, css, body });
 }

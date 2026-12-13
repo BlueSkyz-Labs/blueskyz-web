@@ -2,7 +2,7 @@
 id: so-tro-xem-truoc
 lang: vi
 branch: news
-title: "YENLUME, cái nhìn đầu tiên: sổ thu tiền trọ cho chủ nhà"
+title: "YENLUME, cái nhìn đầu tiên: sổ thu tiền trọ cho chủ nhà ở Việt Nam"
 description: "Cái nhìn đầu tiên về YENLUME, sổ thu tiền trọ cho chủ nhà ở Việt Nam: biết ngay tháng này ai chưa đóng tiền trọ, thu tiền có bước xem lại, chữ to và nút lớn."
 datePublished: "2026-10-23"
 dateModified: "2026-12-13"
@@ -15,7 +15,7 @@ ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/671
 hero:
   src: /images/journal/so-tro-xem-truoc/hero.vi.webp
   alt: "Ảnh màn hình YENLUME: trang Thu tiền trên máy tính và hai màn hình điện thoại, Hôm nay và Thu tiền."
-  caption: "Ảnh màn hình chụp ngày 30/9/2026 từ bản chạy thử, dùng dữ liệu mẫu."
+  caption: "Ảnh màn hình từ bản chạy thử, dùng dữ liệu mẫu."
 infographic:
   src: /images/journal/so-tro-xem-truoc/infographic.vi.webp
   alt: "Infographic tóm tắt: bốn việc YENLUME giúp chủ nhà (nhìn một lần là biết, ghi mỗi khoản đúng một lần, mọi thứ ở một nơi, chữ to nút lớn) và hiện trạng: web đã mở cho mọi người, Android và iOS đang phát triển."
@@ -35,6 +35,6 @@ YENLUME, sổ thu tiền trọ của BlueSkyz Labs, dành cho chủ nhà ở Vi�
 
 - Bản web YENLUME đã mở cho mọi người, chủ nhà mới đăng ký là dùng được.
 - Ứng dụng Android và iOS đang được phát triển, chưa có trên cửa hàng ứng dụng.
-- Ảnh màn hình trên trang sản phẩm được chụp ngày 30/9/2026 từ bản chạy thử, dùng dữ liệu mẫu.
+- Ảnh màn hình trên trang sản phẩm lấy từ bản chạy thử, dùng dữ liệu mẫu.
 
 Xem giới thiệu, ảnh màn hình và video ngắn tại [trang YENLUME](/vi/products/sotro/). Khi có bản phát hành mới, chúng tôi sẽ đăng ở mục Cập nhật sản phẩm.

@@ -52,6 +52,6 @@ The day below is illustrative and uses sample data; the people in it are not rea
 
 - The web version of YENLUME is open to everyone, and a new landlord can sign up and start using it.
 - Android and iOS apps are in development and are not in the app stores.
-- The screenshots were captured on 25 October 2026 from a test build with sample data; they contain no real tenant, payment or identity information.
+- The screenshots come from a test build with sample data; they contain no real tenant, payment or identity information.
 
 See more screenshots on the [YENLUME page](/en/products/sotro/). Our earlier post on YENLUME: [YENLUME, a first look](/en/journal/so-tro-xem-truoc/).

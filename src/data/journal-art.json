@@ -196,56 +196,56 @@
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.en-1200.webp": {
-    "sha256": "53d278035b89a66cb0b1436f93da8f452d81824b8dbb6106c9fce01b2eb46189",
+    "sha256": "e6a952ef5ccaccf2be7aeda19c569c8cbd24b2d60d555ffcf71caefb8270eb83",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.en-800.webp": {
-    "sha256": "780105bed895c3bfa15f1620343e739087a660a43bba2a153ef33936156a6740",
+    "sha256": "d5362502a58bed3eece9a7c82a7bdb12f66bb015e16adad648d13261f4abbfea",
     "width": 800,
     "height": 450,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.en.og.jpg": {
-    "sha256": "259f40ff15eead00a4464a71fef2d1f95cdc003ddccb1eba19ff6a2a983e141c",
+    "sha256": "180ce3551bfa840acd72edf26d19aefd24f8e525f3bbe9ebf5990fd225a26cf9",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.en.webp": {
-    "sha256": "f013eeeaaa701bc0d2ad89be056ed59ca752497c4074c42af3ff0e76036b4cd8",
+    "sha256": "63cd1dce92a8d203fb9f9d79dc6d78bc683f80b4339227d1afbfde8b35a67cb2",
     "width": 2400,
     "height": 1350,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.vi-1200.webp": {
-    "sha256": "6e770e5df533b5348a236a0f3f956e6ece41ff09d898e8c02b9af37503d456cb",
+    "sha256": "ddab03cb766c78826f6e51953e09b5720c4815945c4c62b9cbfe5ca5fda3671d",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.vi-800.webp": {
-    "sha256": "a2187715f5eee8c09822ef2c0448203fda76953282e10ca50fa432549916c9d2",
+    "sha256": "bd10fc44e37458583b6b03462aac8f3988bc35b1990aab93a660a7ca72799bc3",
     "width": 800,
     "height": 450,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.vi.og.jpg": {
-    "sha256": "25bae83caa5cc9606d1e68e839f232f44459d8a86a58dbd1d52bcaa014d5c783",
+    "sha256": "80398383491b444bdbb7a3098fe27b7ba0934a73ff23285d21aecb00ff0e9b0e",
     "width": 1200,
     "height": 675,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/so-tro-ngay-dau-thang/hero.vi.webp": {
-    "sha256": "8f2bd34e4e00e3b1a6df9102f8237ecc35c4e4f4f31261d3d73e43c9e01733e1",
+    "sha256": "e305b91773ad0f9639fe10e55fe8880a7e748edda8f7f8d272f73d1d1a203e87",
     "width": 2400,
     "height": 1350,
     "template": "tools/journal-art/figures/so-tro-ngay-dau-thang.mjs",
