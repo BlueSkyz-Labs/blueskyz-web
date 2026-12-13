@@ -14,6 +14,8 @@ import NoCaptureStage from "@/components/empty-state/NoCaptureStage.astro";
 import ProductVisual from "@/components/product/ProductVisual.astro";
 import ProductJournalLink from "@/components/product/ProductJournalLink.astro";
 import ProductSides from "@/components/product/ProductSides.astro";
+import { formatDate } from "@/lib/i18n";
+import YenlumeFacts from "@/components/product/YenlumeFacts.astro";
 import YenlumeShowcase from "@/components/product/YenlumeShowcase.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
 import ProductScene from "@/components/product/ProductScene.astro";
@@ -94,16 +96,13 @@ const cta = resolveLifecycleCta(
   },
   "en",
 );
-// The YENLUME page lists only posts that already use the YENLUME name.
+// The YENLUME page lists only posts whose title already uses the YENLUME name.
 const showcasePosts = <T extends { data: { title: string } }>(
   slug: string,
   posts: T[],
 ) =>
-  slug === "sotro"
-    ? posts.filter(
-        (p) => /YENLUME/.test(p.data.title) && !/Sổ Trọ/.test(p.data.title),
-      )
-    : posts;
+  slug === "sotro" ? posts.filter((p) => /YENLUME/.test(p.data.title)) : posts;
+const iconThumb = getProductIconThumbPath(data.slug);
 const openApp = appOpenAction(data.slug, data.appAccess, lang);
 const showTryCta = cta.verb === "try" && !data.appAccess?.signInUrl;
 
@@ -199,7 +198,28 @@ const awaitingScreens = !showcase && isIdentityArt;
       </nav>
 
       {data.slug === "sotro" ? (
-        <YenlumeShowcase lang="en" />
+        <YenlumeShowcase
+          lang="en"
+          iconSrc={iconThumb}
+          capturedOn={formatDate(
+            "en",
+            (showcase?.capture.capturedAt ?? new Date())
+              .toISOString()
+              .slice(0, 10),
+          )}
+        >
+          <Fragment slot="badge">
+            <ProductStatus label={data.publicLabel} lang="en" />
+          </Fragment>
+          <Fragment slot="access">
+            <YenlumeFacts
+              data={data}
+              showcase={showcase}
+              lang="en"
+              appLanguage={appLanguage}
+            />
+          </Fragment>
+        </YenlumeShowcase>
       ) : (
         <>
           <ProductHero art={heroShot} lang="en">
@@ -212,7 +232,7 @@ const awaitingScreens = !showcase && isIdentityArt;
                   aria-hidden="true"
                 >
                   <img
-                    src={getProductIconThumbPath(data.slug)}
+                    src={iconThumb}
                     alt=""
                     class="h-full w-full rounded-[22%] object-contain"
                     loading="eager"

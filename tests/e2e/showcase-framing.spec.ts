@@ -41,15 +41,11 @@ for (const lang of ["en", "vi"] as const) {
     });
   }
 
-  test(`${lang} sotro: the landlord story keeps its heading`, async ({
+  test(`${lang} sotro: the page leads with YENLUME and has its own feature heading`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/products/sotro/`);
-    const heading = page.locator("#profile-showcase");
-    await expect(heading).toHaveText(
-      lang === "en"
-        ? "A landlord’s month in YENLUME"
-        : /^Một tháng của chủ nhà cùng \S.*$/,
-    );
+    await expect(page.locator("[data-product-profile-title]")).toHaveCount(1);
+    await expect(page.locator("#features-title")).toHaveCount(1);
   });
 }

@@ -15,7 +15,9 @@ const WITH_POST = [
 
 for (const { lang, heading } of WITH_POST) {
   test(`/${lang}/products/sotro/ links its journal posts`, async ({ page }) => {
-    const expected = postsCitingProduct(lang, "sotro");
+    const expected = postsCitingProduct(lang, "sotro").filter((post) =>
+      /YENLUME/.test(post.title),
+    );
     expect(expected.length).toBeGreaterThan(0);
     await page.goto(`/${lang}/products/sotro/`);
     const section = page.locator("[data-product-journal]");
@@ -92,7 +94,11 @@ test("every product page links exactly the posts that cite it", async ({
   // zh / zh-hant cases above.
   expect(profiles.length).toBeGreaterThan(0);
   for (const href of profiles) {
-    const expected = postsCitingProduct("en", href.split("/")[3]);
+    const slug = href.split("/")[3];
+    // The YENLUME page lists only posts whose title already says YENLUME.
+    const expected = postsCitingProduct("en", slug).filter(
+      (post) => slug !== "sotro" || /YENLUME/.test(post.title),
+    );
     await page.goto(href);
     await expect(page.locator("[data-product-journal]")).toHaveCount(
       expected.length > 0 ? 1 : 0,

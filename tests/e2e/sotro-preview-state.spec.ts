@@ -65,9 +65,22 @@ for (const lang of LANGS) {
     );
     // Public launch (Owner 2026-11-22): publicSignup opens exactly one link to
     // the app origin, the primary action. No separate sign-in link (#575).
-    await expect(
-      page.locator('main a[href*="yenlume.blueskyzlabs.com"]'),
-    ).toHaveCount(1);
+    // The product page for YENLUME replaced the Feature Story (owner/GTM
+    // 2026-12-13): the only links to the app origin are the free-trial page
+    // and the pricing page, and the hero holds the one primary action.
+    const appLinks = await page
+      .locator('main a[href*="https://yenlume.blueskyzlabs.com"]')
+      .evaluateAll((els) =>
+        els.map((el) => (el as HTMLAnchorElement).getAttribute("href")),
+      );
+    expect(appLinks.length).toBeGreaterThan(0);
+    for (const href of appLinks) {
+      expect([
+        "https://yenlume.blueskyzlabs.com/dung-thu",
+        "https://yenlume.blueskyzlabs.com/bang-gia",
+      ]).toContain(href);
+    }
+
     await expect(page.locator("[data-app-signin]")).toHaveCount(0);
 
     await page.goto(`/${lang}/products/sotam/`);

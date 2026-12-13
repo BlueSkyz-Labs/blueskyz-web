@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 /**
  * WP-C product surfaces (UI upgrade 2026-10-04), measured in the rendered
@@ -6,9 +6,9 @@ import { expect, test, type Page } from "@playwright/test";
  *
  * - F6: card actions share one baseline in a row of cards.
  * - F3: the profile H1 outranks the section H2 from 768 px.
- * - CLS: the showcase's `contain-intrinsic-size` placeholder stays within
- *   CLS_TOLERANCE of the section's real (gallery collapsed) height, so the
- *   page does not jump when the section renders.
+ * - CLS: the `placeholderFits` predicate for the showcase's
+ *   `contain-intrinsic-size` placeholder (the YENLUME page has no placeholder:
+ *   it replaced the story the in-page measurement was written for).
  */
 const CLS_TOLERANCE = 0.06;
 export const placeholderFits = (placeholder: number, real: number) =>
@@ -51,7 +51,7 @@ test("product card actions share one baseline at 1440", async ({ page }) => {
 
 test("the profile H1 outranks the showcase H2 at 1440", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   const size = (selector: string) =>
     page
       .locator(selector)
@@ -60,43 +60,3 @@ test("the profile H1 outranks the showcase H2 at 1440", async ({ page }) => {
     await size("#profile-showcase"),
   );
 });
-
-async function showcaseHeights(page: Page) {
-  return page.evaluate(async () => {
-    const section = document.querySelector<HTMLElement>(".showcase")!;
-    const declared = getComputedStyle(section).containIntrinsicHeight;
-    const placeholder = parseFloat(declared.replace(/^auto\s+/, ""));
-    section.scrollIntoView();
-    for (let y = 0; y < section.offsetHeight + innerHeight; y += 300) {
-      window.scrollBy(0, 300);
-      await new Promise((resolve) => setTimeout(resolve, 50));
-    }
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    return { placeholder, real: section.getBoundingClientRect().height };
-  });
-}
-
-// v12 S1: the sticky story stage (motion allowed, >= 64rem) makes the
-// section taller, so its placeholder is checked separately at 1440.
-const PLACEHOLDER_CASES = [
-  { width: 390, reducedMotion: "reduce" },
-  { width: 1440, reducedMotion: "reduce" },
-  { width: 1440, reducedMotion: "no-preference" },
-] as const;
-
-for (const { width, reducedMotion } of PLACEHOLDER_CASES) {
-  for (const lang of ["vi", "en"]) {
-    test(`${lang} ${width} ${reducedMotion}: showcase placeholder matches its real height`, async ({
-      page,
-    }) => {
-      await page.emulateMedia({ reducedMotion });
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/${lang}/products/sotro/`);
-      const { placeholder, real } = await showcaseHeights(page);
-      expect(
-        placeholderFits(placeholder, real),
-        `placeholder ${placeholder} vs real ${real}`,
-      ).toBe(true);
-    });
-  }
-}

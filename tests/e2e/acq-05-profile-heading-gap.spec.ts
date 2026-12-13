@@ -2,12 +2,13 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * ACQ-05: the "What it does" H2 on a product profile sits 16 px above its
- * tile list, the same gap the showcase H2 keeps above its lead. A scoped
+ * tile list. A scoped
  * `margin: 0` on the list once overrode the `mt-*` utility and left the
  * heading flush against the tiles (0 px).
  */
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
-const PROFILES = ["sotro", "sotam"] as const;
+// Sổ Trọ is the YENLUME showcase page, which has no "What it does" list.
+const PROFILES = ["sotam"] as const;
 const WIDTHS = [390, 1440] as const;
 export const HEADING_GAP_PX = 16;
 export const gapFits = (gap: number) => Math.abs(gap - HEADING_GAP_PX) <= 1;
@@ -48,27 +49,11 @@ test.describe("ACQ-05 profile heading gap", () => {
   test("negative proof: a margin reset on the list is caught in the page", async ({
     page,
   }) => {
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/sotam/");
     expect(gapFits(await jobsGap(page))).toBe(true);
     // Reintroduce the defect: an unlayered reset that beats the utility.
     await page.addStyleTag({ content: ".profile-does { margin: 0; }" });
     expect(await jobsGap(page)).toBeCloseTo(0, 0);
     expect(gapFits(await jobsGap(page))).toBe(false);
-  });
-
-  test("the showcase H2 keeps the same 16px gap (reference)", async ({
-    page,
-  }) => {
-    await page.goto("/en/products/sotro/");
-    const gap = await page.evaluate(() => {
-      const heading = document.querySelector("h2#profile-showcase");
-      const next = heading?.nextElementSibling;
-      if (!heading || !next) return Number.NaN;
-      return (
-        next.getBoundingClientRect().top -
-        heading.getBoundingClientRect().bottom
-      );
-    });
-    expect(gapFits(gap)).toBe(true);
   });
 });

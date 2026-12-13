@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from "node:fs";
  */
 export interface JournalSourcePost {
   id: string;
+  title: string;
   lang: string;
   branch: string;
   datePublished: string;
@@ -30,6 +31,7 @@ export function journalSourcePosts(): JournalSourcePost[] {
     const block = front.match(/^sources:\n((?:\s+- .*\n)+)/m);
     posts.push({
       id: field(front, "id"),
+      title: field(front, "title"),
       lang: field(front, "lang"),
       branch: field(front, "branch"),
       datePublished: field(front, "datePublished"),

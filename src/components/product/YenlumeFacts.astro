@@ -1,0 +1,54 @@
+---
+import type { Language } from "@/data/site";
+import type { ProductEntry } from "@/lib/products";
+import type { ShowcaseSchema } from "@/lib/showcase-schema";
+import { AVAILABILITY, PAGE_LABELS, webPreviewOpen } from "./product-page-copy";
+import AppAccess from "./AppAccess.astro";
+import ProductContactAction from "./ProductContactAction.astro";
+import ProductLadder from "./ProductLadder.astro";
+import ProductSides from "./ProductSides.astro";
+
+/**
+ * The record-backed facts under the YENLUME hero: the two-sided sentence, the
+ * one availability line, the contact action, the app languages and the
+ * current stage. Same components and strings as every other product profile;
+ * only the arrangement is the YENLUME page's.
+ */
+interface Props {
+  data: ProductEntry["data"];
+  showcase: ShowcaseSchema | null;
+  lang: Language;
+  appLanguage: string | null;
+}
+
+const { data, showcase, lang, appLanguage } = Astro.props;
+---
+
+<ProductSides showcase={showcase} lang={lang} />
+<AppAccess
+  appAccess={data.appAccess}
+  lang={lang}
+  web={data.platforms.includes("web")}
+  webPreview={webPreviewOpen(data)}
+  webOpen={data.availability === "public"}
+/>
+<ProductContactAction
+  appAccess={data.appAccess}
+  lang={lang}
+  webPreview={webPreviewOpen(data)}
+/>
+{appLanguage ? (
+  <p class="facts-applang" data-app-language>
+    {PAGE_LABELS.appLanguage[lang]}
+    {AVAILABILITY.colon[lang]}
+    {appLanguage}
+  </p>
+) : null}
+<ProductLadder lifecycle={data.lifecycle} lang={lang} />
+
+<style>
+  .facts-applang {
+    margin: 8px 0 0;
+    font-size: var(--size-1);
+  }
+</style>

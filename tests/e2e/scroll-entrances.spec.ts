@@ -44,26 +44,6 @@ test.describe("motion welcome", () => {
       "closing-horizon",
     );
   });
-
-  test("the product story chapters rise in and end fully visible", async ({
-    page,
-  }) => {
-    await page.goto("/en/products/sotro/", { waitUntil: "load" });
-    test.skip(
-      !(await supportsViewTimeline(page)),
-      "this browser has no scroll-driven animations",
-    );
-    expect(await animationOf(page, ".story__text")).toBe("view-rise-text");
-
-    // Once a chapter is well inside the viewport it is at its final state.
-    const chapter = page.locator(".story__text").first();
-    await chapter.evaluate((node) =>
-      node.scrollIntoView({ block: "center", behavior: "instant" }),
-    );
-    await expect
-      .poll(() => chapter.evaluate((node) => getComputedStyle(node).opacity))
-      .toBe("1");
-  });
 });
 
 test.describe("entrances and tap targets", () => {
@@ -122,8 +102,7 @@ test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("no entrance is attached", async ({ page }) => {
-    await page.goto("/en/products/sotro/", { waitUntil: "load" });
-    expect(await animationOf(page, ".story__text")).toBe("none");
+    await page.goto("/en/", { waitUntil: "load" });
     expect(await animationOf(page, ".site-footer", "::before")).toBe("none");
   });
 });

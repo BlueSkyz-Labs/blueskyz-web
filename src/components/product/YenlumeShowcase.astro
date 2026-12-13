@@ -6,9 +6,13 @@ import ButtonLink from "@/components/ui/ButtonLink.astro";
 
 interface Props {
   lang: "vi" | "en" | "zh" | "zh-hant";
+  /** The app icon shown beside the eyebrow (a thumbnail path). */
+  iconSrc: string;
+  /** Capture date, formatted for the page language, for the sample-data note. */
+  capturedOn: string;
 }
 
-const { lang } = Astro.props;
+const { lang, capturedOn, iconSrc } = Astro.props;
 const copy = SHOWCASE_COPY[lang];
 
 const author = AUTHORS["tony-nguyen"];
@@ -28,7 +32,11 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 <section id="hero" class="hero" aria-labelledby="hero-title">
   <div class="hero-grid">
     <div>
-      <p class="eyebrow">{copy.eyebrow}</p>
+      <header class="hero-mark">
+        <img src={iconSrc} alt="" width="48" height="48" decoding="async" />
+        <p class="eyebrow">{copy.eyebrow}</p>
+        <slot name="badge" />
+      </header>
       <h1 id="hero-title" class="type-d2 hero-title" data-product-profile-title>
         {LIGHT_ON_IN_STORE ? copy.h1 : copy.h1NoLight}
       </h1>
@@ -43,6 +51,9 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
         <Fragment set:html={nb(copy.tryCta)} />
       </ButtonLink>
       <p class="hero-note">{copy.heroNote}</p>
+      <div class="hero-access">
+        <slot name="access" />
+      </div>
     </div>
     <div class="phone">
       <img
@@ -152,7 +163,9 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     )}
   </div>
 
-  <p class="section-caption">{copy.sectionCaption}</p>
+  <p class="section-caption" data-showcase-disclosure>
+    {copy.disclosure(capturedOn)}
+  </p>
   <ButtonLink href={TRY} variant="primary" icon="arrow-right">
     <Fragment set:html={nb(copy.tryCta)} />
   </ButtonLink>
@@ -160,7 +173,7 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 
 <section id="calm" class="section" aria-labelledby="calm-title">
   <h2 id="calm-title" class="type-d2">
-    <Fragment set:html={nb(copy.calmTitle)} />
+    {copy.calmTitle}
   </h2>
   <ul class="check-list">
     {copy.calm.map((item) => (
@@ -189,7 +202,7 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
   <div class="maker-grid">
     <div>
       <h2 id="maker-title" class="type-d2">
-        <Fragment set:html={nb(copy.makerTitle)} />
+        {copy.makerTitle}
       </h2>
       <p class="maker-name">{author.name}</p>
       <p class="maker-role">{byline}</p>
@@ -217,7 +230,7 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 
 <section id="cta-band" class="band" aria-labelledby="band-title">
   <h2 id="band-title" class="type-d2">
-    <Fragment set:html={nb(copy.bandTitle)} />
+    {copy.bandTitle}
   </h2>
   <div class="band-actions">
     <ButtonLink href={TRY} variant="primary" icon="arrow-right">
@@ -260,7 +273,10 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     .price-strip {
       font-size: var(--size-4);
     }
+  }
 
+  /* The profile H1 stays at the portfolio size (32 px) down to 360 px. */
+  @media (max-width: 359px) {
     .hero-title {
       font-size: var(--size-6);
     }
@@ -276,8 +292,14 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     white-space: nowrap;
   }
 
+  /* A heading wraps at word edges and breaks inside a word only when the
+     word alone is wider than the line (text zoom, 320 px). */
   .hero-title,
-  h2,
+  h2 {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
   .section > a,
   .band-actions a,
   .hero :global(a) {
@@ -338,6 +360,33 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     margin: 0 0 28px;
   }
 
+  .hero-mark {
+    aspect-ratio: auto;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .hero-mark img {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: var(--radius-media);
+  }
+  .hero-mark .eyebrow {
+    margin: 0;
+  }
+  .hero-access {
+    margin-top: var(--space-4, 16px);
+    font-size: var(--size-1);
+    color: var(--text-secondary);
+  }
+  .hero-access :global(p) {
+    margin-top: 0;
+  }
+  .hero-access :global(a[data-product-contact]) {
+    margin-top: 12px;
+  }
   .hero-note {
     font-size: var(--size-3);
     color: var(--text-muted);

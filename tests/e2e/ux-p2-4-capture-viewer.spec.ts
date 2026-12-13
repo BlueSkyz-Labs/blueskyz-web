@@ -15,7 +15,7 @@ for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
   test(`${lang}: viewer opens, shows captured alt, Esc closes, focus returns`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/sotam/`);
     const links = page.locator("a[data-capture-inspect]");
     const trigger = links.first();
     await trigger.scrollIntoViewIfNeeded();
@@ -57,9 +57,9 @@ test("no-JS fallback: links keep an image href and open in a new tab", async ({
 }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   const links = page.locator("a[data-capture-inspect]");
-  expect(await links.count()).toBeGreaterThanOrEqual(10);
+  expect(await links.count()).toBeGreaterThanOrEqual(5);
   await expect(links.first()).toHaveAttribute("href", /\.webp$/);
   await expect(links.first()).toHaveAttribute("target", "_blank");
   await expect(page.locator("dialog[data-capture-viewer]")).toHaveCount(0);
@@ -67,7 +67,7 @@ test("no-JS fallback: links keep an image href and open in a new tab", async ({
 });
 
 test("modifier-click is left to the browser (no viewer)", async ({ page }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   await page.waitForFunction(() =>
     document.documentElement.hasAttribute("data-capture-viewer-ready"),
   );
@@ -101,7 +101,7 @@ test("modifier-click is left to the browser (no viewer)", async ({ page }) => {
 test("negative proof: a plain click is taken by the viewer", async ({
   page,
 }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   await page.waitForFunction(() =>
     document.documentElement.hasAttribute("data-capture-viewer-ready"),
   );
@@ -129,7 +129,7 @@ test("negative proof: a plain click is taken by the viewer", async ({
 test("browser with broken showModal leaves the native image link available", async ({
   page,
 }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   await page.waitForFunction(() =>
     document.documentElement.hasAttribute("data-capture-viewer-ready"),
   );
@@ -173,7 +173,7 @@ test("browser with broken showModal leaves the native image link available", asy
 test("browser without showModal also keeps the native image link", async ({
   page,
 }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   await page.waitForFunction(() =>
     document.documentElement.hasAttribute("data-capture-viewer-ready"),
   );
@@ -210,7 +210,7 @@ test("browser without showModal also keeps the native image link", async ({
 test("negative proof: a link without the capture marker never opens the viewer", async ({
   page,
 }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   await page.waitForFunction(() =>
     document.documentElement.hasAttribute("data-capture-viewer-ready"),
   );

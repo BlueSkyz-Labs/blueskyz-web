@@ -25,10 +25,10 @@ for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
   }) => {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/sotam/`);
     const links = page.locator("a[data-capture-inspect]");
     const n = await links.count();
-    expect(n).toBeGreaterThanOrEqual(10);
+    expect(n).toBeGreaterThanOrEqual(5);
     for (let i = 0; i < n; i++) {
       const a = links.nth(i);
       const text = ((await a.textContent()) ?? "").trim();
@@ -51,13 +51,13 @@ for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
   test(`${lang}: with JS the viewer-wired links drop the new-tab suffix and declare a dialog`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/sotam/`);
     await page.waitForFunction(() =>
       document.documentElement.hasAttribute("data-capture-viewer-ready"),
     );
     const links = page.locator("a[data-capture-inspect]");
     const n = await links.count();
-    expect(n).toBeGreaterThanOrEqual(10);
+    expect(n).toBeGreaterThanOrEqual(5);
     for (let i = 0; i < n; i++) {
       const a = links.nth(i);
       const name = (await a.getAttribute("aria-label")) ?? "";
@@ -78,7 +78,7 @@ test("negative proof: the matcher rejects the old label and a missing noopener",
 test("negative proof: a link the script did not wire keeps the new-tab label", async ({
   page,
 }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/sotam/");
   await page.waitForFunction(() =>
     document.documentElement.hasAttribute("data-capture-viewer-ready"),
   );

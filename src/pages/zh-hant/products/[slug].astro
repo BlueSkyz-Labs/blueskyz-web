@@ -14,6 +14,8 @@ import ButtonLink from "@/components/ui/ButtonLink.astro";
 import NoCaptureStage from "@/components/empty-state/NoCaptureStage.astro";
 import ProductVisual from "@/components/product/ProductVisual.astro";
 import ProductSides from "@/components/product/ProductSides.astro";
+import { formatDate } from "@/lib/i18n";
+import YenlumeFacts from "@/components/product/YenlumeFacts.astro";
 import YenlumeShowcase from "@/components/product/YenlumeShowcase.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
 import ProductScene from "@/components/product/ProductScene.astro";
@@ -87,6 +89,7 @@ const cta = resolveLifecycleCta(
   },
   "zh-hant",
 );
+const iconThumb = getProductIconThumbPath(data.slug);
 const openApp = appOpenAction(data.slug, data.appAccess, lang);
 const showTryCta = cta.verb === "try" && !data.appAccess?.signInUrl;
 
@@ -182,7 +185,28 @@ const awaitingScreens = !showcase && isIdentityArt;
       </nav>
 
       {data.slug === "sotro" ? (
-        <YenlumeShowcase lang="zh-hant" />
+        <YenlumeShowcase
+          lang="zh-hant"
+          iconSrc={iconThumb}
+          capturedOn={formatDate(
+            "zh-hant",
+            (showcase?.capture.capturedAt ?? new Date())
+              .toISOString()
+              .slice(0, 10),
+          )}
+        >
+          <Fragment slot="badge">
+            <ProductStatus label={data.publicLabel} lang="zh-hant" />
+          </Fragment>
+          <Fragment slot="access">
+            <YenlumeFacts
+              data={data}
+              showcase={showcase}
+              lang="zh-hant"
+              appLanguage={appLanguage}
+            />
+          </Fragment>
+        </YenlumeShowcase>
       ) : (
         <>
           <ProductHero art={heroShot} lang="zh-hant">
@@ -195,7 +219,7 @@ const awaitingScreens = !showcase && isIdentityArt;
                   aria-hidden="true"
                 >
                   <img
-                    src={getProductIconThumbPath(data.slug)}
+                    src={iconThumb}
                     alt=""
                     class="h-full w-full rounded-[22%] object-contain"
                     loading="eager"

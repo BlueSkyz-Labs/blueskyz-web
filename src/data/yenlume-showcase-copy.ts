@@ -20,7 +20,8 @@ export interface ShowcaseCopy {
   f2Body: string;
   f3Title: string;
   f3Body: string;
-  sectionCaption: string;
+  /** Sample-data note under the screens (same wording as the product showcase). */
+  disclosure: (capturedOn: string) => string;
   calmTitle: string;
   calm: [string, string, string];
   makerTitle: string;
@@ -65,7 +66,8 @@ export const SHOWCASE_COPY: Record<ShowcaseLang, ShowcaseCopy> = {
       "Mỗi hóa đơn chưa thu đủ có mã QR. Tiền vào thẳng tài khoản của bạn, không đi qua app.",
     f3Title: "Nhìn là biết phòng nào thu đủ",
     f3Body: "Phòng thu đủ tiền tháng thì ô phòng sáng lên.",
-    sectionCaption: "Màn hình thật trên app và web, dữ liệu mẫu.",
+    disclosure: (d) =>
+      `Ảnh chụp ngày ${d} từ app YENLUME bản thử. Chỉ dùng dữ liệu mẫu: không có người thuê, thanh toán hay dữ liệu cá nhân thật.`,
     calmTitle: "Yên tâm khi dùng",
     calm: [
       "Chữ to, nút lớn. Ghép máy một lần, sau đó mở app không cần mật khẩu.",
@@ -115,7 +117,8 @@ export const SHOWCASE_COPY: Record<ShowcaseLang, ShowcaseCopy> = {
       "Every bill that isn't fully paid yet has a QR code. The money goes straight to your account, not through the app.",
     f3Title: "See at a glance which rooms are paid",
     f3Body: "When a room is paid in full for the month, its tile lights up.",
-    sectionCaption: "Real screens from the app and the web, with sample data.",
+    disclosure: (d) =>
+      `Captured ${d} from the YENLUME app on a test build. Sample data only: no real tenants, payments or personal data.`,
     calmTitle: "Peace of mind",
     calm: [
       "Large text, big buttons. Pair the phone once, then open the app without a password.",
@@ -165,7 +168,8 @@ export const SHOWCASE_COPY: Record<ShowcaseLang, ShowcaseCopy> = {
     f2Body: "每张尚未收齐的账单都带二维码。钱直接转到你的账户，不经过 App。",
     f3Title: "一眼看出哪间房已收齐",
     f3Body: "哪间房当月费用收齐了，哪间房就会亮起。",
-    sectionCaption: "App 和网页上的真实界面，示例数据。",
+    disclosure: (d) =>
+      `于 ${d} 在 YENLUME 应用测试版本上截取。仅使用示例数据：没有真实租客、付款或个人数据。`,
     calmTitle: "用得安心",
     calm: [
       "大字体、大按钮。手机配对一次，之后打开 App 不用输密码。",
@@ -213,7 +217,8 @@ export const SHOWCASE_COPY: Record<ShowcaseLang, ShowcaseCopy> = {
     f2Body: "每張尚未收齊的帳單都附 QR 碼。錢直接轉進你的帳戶，不經過 App。",
     f3Title: "一眼看出哪間房已收齊",
     f3Body: "哪間房當月費用收齊了，哪間房就會亮起。",
-    sectionCaption: "App 和網頁上的實際畫面，示範資料。",
+    disclosure: (d) =>
+      `於 ${d} 在 YENLUME 應用測試版本上擷取。僅使用範例資料：沒有真實房客、付款或個人資料。`,
     calmTitle: "用得安心",
     calm: [
       "大字體、大按鈕。手機配對一次，之後打開 App 不用輸密碼。",
