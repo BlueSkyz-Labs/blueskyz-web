@@ -62,9 +62,9 @@ test("the hero declares exactly one primary action and one quiet secondary", () 
   assert.doesNotMatch(hero, /variant="on-ink"/);
 });
 
-test("the shell states the brand tagline once and no second slogan", () => {
+test("the shell carries no slogan (retired 2026-12-13) and no second slogan", () => {
   const footer = read("src/components/layout/Footer.astro");
-  assert.match(footer, /taglineLead/);
+  assert.doesNotMatch(footer, /taglineLead|taglineAccent|footer-tagline/);
   assert.doesNotMatch(
     footer,
     /SITE\.proposition|SITE\.motto|\{motto\}|\{proposition\}/,

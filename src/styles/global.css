@@ -1960,18 +1960,6 @@ h3 {
   border-top: 1px solid var(--footer-edge);
 }
 
-/* F11: the tagline sits on the nine-step scale (24px, 32px from 640px). */
-.footer-tagline {
-  font-size: var(--size-6);
-  line-height: var(--lh-6);
-}
-@media (min-width: 640px) {
-  .footer-tagline {
-    font-size: var(--size-7);
-    line-height: var(--lh-7);
-  }
-}
-
 /* ------------------------------------------------------------------------
    v8 W6 — design system pass: one grid, one scale, one family.
    ------------------------------------------------------------------------ */
