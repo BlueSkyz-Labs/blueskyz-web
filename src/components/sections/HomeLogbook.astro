@@ -17,13 +17,18 @@ const copy = HOME_LOGBOOK_COPY[lang];
 
 const dates = await getLogbookDates(lang);
 
+// vi reads dates as dd/mm/yyyy (Owner direction A); other locales use Dateline.
+const viDate = (iso: string | undefined) =>
+  (iso ?? "").split("-").reverse().join("/");
 const leadText = copy.lead + (LIGHT_ON_IN_STORE ? copy.leadLight : "");
 const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
 ---
 
 <section class="masthead" aria-labelledby="hero-title">
   <div class="site-container masthead-inner">
-    <h1 id="hero-title">{copy.h1}</h1>
+    <h1 id="hero-title" class="type-d1">
+      {copy.h1}
+    </h1>
     <p class="tagline">{copy.tagline}</p>
   </div>
 </section>
@@ -37,13 +42,22 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
     <article class="entry entry--lead">
       <p class="entry-date tabular">
         <span class="date-link">
-          {dates.sotro && (
-            <Dateline iso={dates.sotro} lang={lang} class="dateline--inherit" />
-          )}
+          {dates.sotro &&
+            (lang === "vi" ? (
+              <span class="date-vi">{viDate(dates.sotro)}</span>
+            ) : (
+              <Dateline
+                iso={dates.sotro}
+                lang={lang}
+                class="dateline--inherit"
+              />
+            ))}
         </span>
       </p>
       <div class="entry-body">
-        <h2 id="product-house-title">{copy.leadTitle}</h2>
+        <h2 id="product-house-title" class="type-d2">
+          {copy.leadTitle}
+        </h2>
         <p class="lead">{leadText}</p>
         <p class="meta-line">{copy.meta}</p>
         <div class="actions">
@@ -75,13 +89,20 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
     <article class="entry">
       <p class="entry-date tabular">
         <span class="date-link">
-          {dates.sotam && (
-            <Dateline iso={dates.sotam} lang={lang} class="dateline--inherit" />
-          )}
+          {dates.sotam &&
+            (lang === "vi" ? (
+              <span class="date-vi">{viDate(dates.sotam)}</span>
+            ) : (
+              <Dateline
+                iso={dates.sotam}
+                lang={lang}
+                class="dateline--inherit"
+              />
+            ))}
         </span>
       </p>
       <div class="entry-body">
-        <h2>
+        <h2 class="type-d2">
           Sổ Tâm<span class="status">{copy.status}</span>
         </h2>
         <p class="line">{copy.sotam}</p>
@@ -96,17 +117,20 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
     <article class="entry">
       <p class="entry-date tabular">
         <span class="date-link">
-          {dates.vungtaylai && (
-            <Dateline
-              iso={dates.vungtaylai}
-              lang={lang}
-              class="dateline--inherit"
-            />
-          )}
+          {dates.vungtaylai &&
+            (lang === "vi" ? (
+              <span class="date-vi">{viDate(dates.vungtaylai)}</span>
+            ) : (
+              <Dateline
+                iso={dates.vungtaylai}
+                lang={lang}
+                class="dateline--inherit"
+              />
+            ))}
         </span>
       </p>
       <div class="entry-body">
-        <h2>
+        <h2 class="type-d2">
           Vững Tay Lái<span class="status">{copy.status}</span>
         </h2>
         <p class="line">{copy.vungtaylai}</p>
@@ -123,13 +147,9 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
         <span class="date-link">{copy.verifyDate}</span>
       </p>
       <div class="entry-body">
-        <h2>{copy.verifyTitle}</h2>
-        <p class="stat">
-          <span class="stat-n">0</span>
-          <span>{copy.verifyStat}</span>
-        </p>
+        <h2 class="type-d2">{copy.verifyTitle}</h2>
         <ul class="dash-list">
-          {copy.verifyLines.slice(1).map((line: string) => (
+          {copy.verifyLines.map((line: string) => (
             <li>{line}</li>
           ))}
         </ul>
@@ -271,7 +291,7 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
     margin-top: 24px;
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 8px 24px;
     flex-wrap: wrap;
   }
   .btn {
@@ -308,20 +328,6 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
   }
   .entry-body .more {
     margin-top: 16px;
-  }
-  .stat {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin: 16px 0 0;
-    color: var(--text-secondary);
-    font-size: var(--size-3);
-  }
-  .stat-n {
-    font-size: var(--size-9);
-    line-height: 1;
-    color: var(--text-primary);
-    font-variant-numeric: tabular-nums;
   }
   .dash-list {
     list-style: none;
@@ -426,6 +432,16 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
     .band {
       padding: 16px;
       background-image: url("/images/home/day-tro-dem-640.webp");
+    }
+  }
+
+  @media (max-width: 400px) {
+    .masthead h1 {
+      font-size: var(--size-6);
+    }
+    .entry-body h2,
+    .entry--lead .entry-body h2 {
+      font-size: var(--size-5);
     }
   }
 
