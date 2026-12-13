@@ -94,6 +94,16 @@ const cta = resolveLifecycleCta(
   },
   "en",
 );
+// The YENLUME page lists only posts that already use the YENLUME name.
+const showcasePosts = <T extends { data: { title: string } }>(
+  slug: string,
+  posts: T[],
+) =>
+  slug === "sotro"
+    ? posts.filter(
+        (p) => /YENLUME/.test(p.data.title) && !/Sổ Trọ/.test(p.data.title),
+      )
+    : posts;
 const openApp = appOpenAction(data.slug, data.appAccess, lang);
 const showTryCta = cta.verb === "try" && !data.appAccess?.signInUrl;
 
@@ -343,7 +353,10 @@ const awaitingScreens = !showcase && isIdentityArt;
         </>
       )}
 
-      <ProductJournalLink lang="en" posts={journalPosts} />
+      <ProductJournalLink
+        lang="en"
+        posts={showcasePosts(data.slug, journalPosts)}
+      />
 
       {proofLinks.length > 0 ? (
         <div

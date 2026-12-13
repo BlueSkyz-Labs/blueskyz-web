@@ -57,7 +57,12 @@ const renderedActions =
               icon="arrow-right"
               href={action.href}
             >
-              {action.label}
+              <span
+                set:html={action.label.replace(
+                  /BlueSkyz/g,
+                  '<span class="whitespace-nowrap">BlueSkyz</span>',
+                )}
+              />
             </ButtonLink>
           </li>
         ))}
