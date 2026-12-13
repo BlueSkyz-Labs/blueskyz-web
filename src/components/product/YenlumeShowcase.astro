@@ -1,0 +1,600 @@
+---
+import { SHOWCASE_COPY } from "@/data/yenlume-showcase-copy";
+import { LIGHT_ON_IN_STORE } from "@/data/light-on-flag";
+import { localizedCapture } from "@/lib/locale-capture";
+import { AUTHORS } from "@/data/authors";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+
+interface Props {
+  lang: "vi" | "en" | "zh" | "zh-hant";
+}
+
+const { lang } = Astro.props;
+const copy = SHOWCASE_COPY[lang];
+
+const Feature = LIGHT_ON_IN_STORE ? "h3" : "h2";
+const author = AUTHORS["tony-nguyen"];
+const role = lang === "vi" || lang === "en" ? author.role[lang] : undefined;
+const TRY = "https://yenlume.blueskyzlabs.com/dung-thu";
+const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
+---
+
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1 id="hero-title" class="type-d2 hero-title" data-product-profile-title>
+        {LIGHT_ON_IN_STORE ? copy.h1 : copy.title}
+      </h1>
+      <p class="hero-lead">{copy.heroLead}</p>
+      <ButtonLink
+        href={TRY}
+        variant="primary"
+        icon="arrow-right"
+        data-primary-action
+        data-product-cta="try"
+      >
+        {copy.tryCta}
+      </ButtonLink>
+      <p class="hero-note">{copy.heroNote}</p>
+    </div>
+    <div class="phone">
+      <img
+        src={localizedCapture(
+          "/products/sotro/showcase/op-01-home-480.webp",
+          lang,
+        )}
+        width="480"
+        height="886"
+        alt={copy.altToday}
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<div class="price-strip">
+  <p>{copy.priceFree}</p>
+  <p>
+    {copy.pricePaid} <a href={PRICING}>{copy.priceLink}</a>
+  </p>
+</div>
+
+<section
+  id="features"
+  class="section"
+  aria-labelledby={LIGHT_ON_IN_STORE ? "features-title" : "feature-1-title"}
+>
+  {LIGHT_ON_IN_STORE && (
+    <h2 id="features-title" class="type-d2">
+      {copy.threeTitle}
+    </h2>
+  )}
+  <div class="features">
+    <div class="feature">
+      <div>
+        <Feature id="feature-1-title" class="feature-title">
+          {copy.f1Title}
+        </Feature>
+        <p>{copy.f1Body}</p>
+      </div>
+      <div class="feature-media media-stack">
+        <figure class="browser-frame" aria-label={copy.frameLabel}>
+          <div class="browser-bar" aria-hidden="true">
+            <span class="b-dot"></span>
+            <span class="b-dot"></span>
+            <span class="b-dot"></span>
+            <span class="b-url">{copy.browserUrl}</span>
+          </div>
+          <img
+            src="/images/showcase/yenlume-web-trial.webp"
+            width="960"
+            height="600"
+            alt={copy.altWeb}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        <div class="phone">
+          <img
+            src={localizedCapture(
+              "/products/sotro/showcase/op-03-utilities-480.webp",
+              lang,
+            )}
+            width="480"
+            height="886"
+            alt={copy.altMeters}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <Feature class="feature-title">{copy.f2Title}</Feature>
+        <p>{copy.f2Body}</p>
+      </div>
+      <div class="feature-media">
+        <div class="phone">
+          <img
+            src={localizedCapture(
+              "/products/sotro/showcase/op-02-payments-480.webp",
+              lang,
+            )}
+            width="480"
+            height="886"
+            alt={copy.altCollect}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+
+    {LIGHT_ON_IN_STORE && (
+      <div class="feature">
+        <div>
+          <h3>{copy.f3Title}</h3>
+          <p>{copy.f3Body}</p>
+        </div>
+        <div class="feature-media">
+          <img
+            class="card-img"
+            src="/images/showcase/yenlume-room-lit.webp"
+            width="480"
+            height="460"
+            alt={copy.altLit}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    )}
+  </div>
+
+  <p class="section-caption">{copy.sectionCaption}</p>
+  <ButtonLink href={TRY} variant="primary" icon="arrow-right">
+    {copy.tryCta}
+  </ButtonLink>
+</section>
+
+<section id="calm" class="section" aria-labelledby="calm-title">
+  <h2 id="calm-title" class="type-d2">
+    {copy.calmTitle}
+  </h2>
+  <ul class="check-list">
+    {copy.calm.map((item) => (
+      <li>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 10.5l4 4 8-9"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<section id="maker" class="section" aria-labelledby="maker-title">
+  <div class="maker-grid">
+    <div>
+      <h2 id="maker-title" class="type-d2">
+        {copy.makerTitle}
+      </h2>
+      <p class="maker-name">{author.name}</p>
+      <p class="maker-role">
+        {role ? `${role}, BlueSkyz Labs` : "BlueSkyz Labs"}
+      </p>
+      <p>{copy.makerP1}</p>
+      <p>{copy.makerP2}</p>
+      <p>{copy.makerP3}</p>
+      <p class="timeline">
+        <span class="dot"></span>
+        {copy.makerTimeline}
+      </p>
+    </div>
+    <div>
+      <img
+        class="tall-img"
+        src="/images/showcase/yenlume-desk-end-of-month.webp"
+        width="800"
+        height="1000"
+        alt={copy.altPainting}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>
+
+<section id="cta-band" class="band" aria-labelledby="band-title">
+  <h2 id="band-title" class="type-d2">
+    {copy.bandTitle}
+  </h2>
+  <div class="band-actions">
+    <ButtonLink href={TRY} variant="primary" icon="arrow-right">
+      {copy.bandOpen}
+    </ButtonLink>
+    <ButtonLink href={PRICING} variant="on-ink" icon="external">
+      {copy.bandPrice}
+    </ButtonLink>
+  </div>
+  <p class="band-small">{copy.bandSmall}</p>
+</section>
+
+<style>
+  .hero,
+  .price-strip,
+  .section,
+  .band {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0 0 16px;
+    overflow-wrap: break-word;
+  }
+
+  h3,
+  .feature-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    line-height: 1.25;
+    font-size: var(--size-6);
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: var(--size-8);
+    }
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+
+  a {
+    color: var(--action-primary);
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--action-primary);
+    outline-offset: 3px;
+  }
+
+  .hero a,
+  .section > a,
+  .band-actions a {
+    min-height: 48px;
+    white-space: normal;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 64px;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-grid > * {
+    min-width: 0;
+  }
+
+  .eyebrow {
+    font-size: var(--size-2);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--text-secondary);
+    margin: 0 0 12px;
+  }
+
+  .hero-lead {
+    font-size: var(--size-5);
+    margin: 0 0 28px;
+  }
+
+  .hero-note {
+    font-size: var(--size-3);
+    color: var(--text-muted);
+    margin: 12px 0 0;
+  }
+
+  /* Price strip */
+  .price-strip {
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    font-size: var(--size-5);
+    padding: 20px 0;
+  }
+
+  .price-strip p {
+    margin: 0;
+  }
+
+  .price-strip p + p {
+    margin-top: 4px;
+  }
+
+  /* Phone frame */
+  .phone {
+    max-width: 300px;
+    border: 8px solid var(--text-primary);
+    border-radius: var(--radius-media);
+    overflow: hidden;
+    margin: 0 auto;
+  }
+
+  :global(html[data-theme="dark"]) .phone {
+    border-color: var(--border-subtle);
+  }
+
+  .phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Browser frame */
+  .browser-frame {
+    width: 100%;
+    margin: 0;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-media) var(--radius-media) 0 0;
+    overflow: hidden;
+    background: var(--surface-primary);
+  }
+
+  .browser-bar {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .b-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+
+  .b-url {
+    font-size: var(--size-1);
+    color: var(--text-secondary);
+    margin-left: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .browser-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .media-stack .phone {
+    width: 70%;
+    max-width: none;
+    margin: 24px auto 0;
+  }
+
+  /* Sections */
+  .section {
+    padding: 64px 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  /* Feature rows */
+  .feature {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+    padding: 32px 0;
+  }
+
+  .feature > * {
+    min-width: 0;
+  }
+
+  .feature + .feature {
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .card-img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    margin: 0 auto;
+  }
+
+  .section-caption {
+    font-size: var(--size-3);
+    color: var(--text-secondary);
+    margin: 24px 0;
+  }
+
+  /* Check list */
+  .check-list {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .check-list li:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .check-list svg {
+    flex: none;
+    margin-top: 4px;
+  }
+
+  .check-list svg path {
+    stroke: var(--action-primary);
+  }
+
+  /* Maker */
+  .maker-grid {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .maker-grid > * {
+    min-width: 0;
+  }
+
+  .maker-name {
+    font-weight: 700;
+    font-size: var(--size-5);
+    margin: 0;
+  }
+
+  .maker-role {
+    color: var(--text-secondary);
+    margin: 0 0 24px;
+  }
+
+  .tall-img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .timeline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--size-3);
+    color: var(--text-secondary);
+    margin: 24px 0 0;
+  }
+
+  .timeline .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--action-fill);
+  }
+
+  /* CTA band */
+  .band {
+    background: var(--surface-footer);
+    color: #f7f8fa;
+    padding: 56px 32px;
+    margin: 64px 0 0;
+    border-radius: var(--radius-media);
+  }
+
+  .band h2 {
+    color: #f7f8fa;
+  }
+
+  .band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 28px 0 16px;
+  }
+
+  .band-small {
+    font-size: var(--size-3);
+    color: #f7f8fa;
+    opacity: 0.78;
+    margin: 0;
+  }
+
+  /* Layout at >=900px */
+  @media (min-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+    }
+
+    .feature {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .features .feature:nth-child(odd) .feature-media {
+      order: -1;
+    }
+
+    .media-stack {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .media-stack .phone {
+      order: -1;
+      flex: 0 0 42%;
+      width: 42%;
+      max-width: 300px;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .media-stack .browser-frame {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin-left: -16%;
+    }
+
+    .maker-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .hero {
+      padding: 48px 0 56px;
+    }
+  }
+</style>

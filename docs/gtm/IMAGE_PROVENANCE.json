@@ -916,6 +916,21 @@
       "c2pa_kept": false,
       "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file; rendered with the BlueSkyz Labs journal stamp by tools/journal-art/render.mjs",
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
+    },
+    {
+      "path": "public/images/showcase/yenlume-desk-end-of-month.webp",
+      "origin": "ai-generated",
+      "model": "gemini-nano-banana-3",
+      "provider": "google_vertex_ai",
+      "source_file": "/mnt/project-files/flagship/thu-prompt-3-huong-2026-12-13/blueskyz-web/tranh/out/D2-ban-cuoi-thang.log",
+      "source_sha256": "f89ffb0ae70348fa2b81786c1f10fc5743a8c429f88ea3bb178eea955ce898ba",
+      "created_utc": "2026-12-13T02:58:50+00:00",
+      "prompt": "Tĩnh vật nhìn chéo từ trên xuống, gần: một góc chiếc bàn gỗ cũ trong phòng tối, buổi tối cuối tháng. Ở góc trên phải thấy rõ chụp đèn và thân một chiếc đèn bàn kim loại đơn giản màu tối, đèn chiếu một vùng sáng vàng ấm tròn xuống mặt bàn. Trong vùng sáng: một cuốn tập học trò bìa mềm đã quăn mép đang mở, các trang có kẻ ô nhưng KHÔNG có chữ hay số nào đọc được (chỉ những vệt mực mờ không thành chữ); một chiếc máy tính bỏ túi cũ, thân trơn hoàn toàn không logo không nhãn, các phím trơn không ký hiệu, màn hình tắt; ba bốn tấm ảnh in nhỏ chụp đồng hồ điện đặt lệch nhau, mặt đồng hồ mờ không thấy số; một cây bút bi. Ngoài vùng sáng là bóng tối xanh mực loang, bàn chìm dần vào tối.\nBố cục khổ 4:5: vùng sáng và đồ vật nằm ở nửa dưới lệch phải; góc trên trái là bóng tối loang phẳng, gần như không chi tiết.\nPhong cách: tranh màu nước và mực trên giấy thô của họa sĩ minh họa sách: nét mực mảnh có nhịp tay, mảng lớn nước loang, màu thấm vân giấy, nhiều khoảng thở. Bảng màu lạnh và hạn chế: mực đêm #0B1020, xanh xám, chàm; chỉ MỘT màu ấm là ánh đèn vàng mật #E8B860. TRÀN VIỀN: phủ kín khung sát bốn mép, không viền giấy trắng, không khung, không vignette.\nTUYỆT ĐỐI KHÔNG: chữ, số, ký tự đọc được, logo, người, bàn tay, khuôn mặt, bóng người, điện thoại, màn hình, giao diện app, đồng hồ có số, hiệu ứng phát sáng airbrush, chữ ký, dấu triện.",
+      "disclosure": "no on-page caption (Owner decision 2026-12-12); the source PNG keeps SynthID + C2PA",
+      "c2pa_kept": false,
+      "c2pa_note": "web derivative re-encoded to WebP; the original PNG with SynthID + C2PA is kept at source_file",
+      "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only",
+      "approved_by": "Opus lead GTM, advisor round 4 of the showcase prototype, 2026-12-13"
     }
   ]
 }
