@@ -2,9 +2,11 @@
 id: so-tro-xem-truoc
 lang: vi
 branch: news
-title: "Sổ Trọ mở xem trước: sổ thu tiền trọ cho chủ trọ"
-description: "Sổ Trọ đang mở xem trước trên web cho chủ trọ ở Việt Nam: biết ngay tháng này ai chưa đóng tiền trọ, thu tiền có bước xem lại, chữ to và nút lớn."
+title: "YENLUME, cái nhìn đầu tiên: sổ thu tiền trọ cho chủ trọ"
+description: "Cái nhìn đầu tiên về YENLUME, sổ thu tiền trọ cho chủ trọ ở Việt Nam: biết ngay tháng này ai chưa đóng tiền trọ, thu tiền có bước xem lại, chữ to và nút lớn."
 datePublished: "2026-10-23"
+dateModified: "2026-12-13"
+updateNote: "Cập nhật 13/12/2026: tên và hiện trạng đã được chỉnh lại; bản web đã mở cho mọi người."
 author: tony-nguyen
 aiAssisted: true
 sources:
@@ -12,17 +14,17 @@ sources:
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/671
 hero:
   src: /images/journal/so-tro-xem-truoc/hero.vi.webp
-  alt: "Ảnh màn hình Sổ Trọ: trang Thu tiền trên máy tính và hai màn hình điện thoại, Hôm nay và Thu tiền."
+  alt: "Ảnh màn hình YENLUME: trang Thu tiền trên máy tính và hai màn hình điện thoại, Hôm nay và Thu tiền."
   caption: "Ảnh màn hình chụp ngày 30/9/2026 từ bản chạy thử, dùng dữ liệu mẫu."
 infographic:
   src: /images/journal/so-tro-xem-truoc/infographic.vi.webp
-  alt: "Infographic tóm tắt: bốn việc Sổ Trọ giúp chủ trọ (nhìn một lần là biết, ghi mỗi khoản đúng một lần, mọi thứ ở một nơi, chữ to nút lớn) và hiện trạng: web đang xem trước, Android và iOS đang phát triển."
+  alt: "Infographic tóm tắt: bốn việc YENLUME giúp chủ trọ (nhìn một lần là biết, ghi mỗi khoản đúng một lần, mọi thứ ở một nơi, chữ to nút lớn) và hiện trạng: web đã mở cho mọi người, Android và iOS đang phát triển."
 draft: false
 ---
 
-Sổ Trọ, sổ thu tiền trọ của BlueSkyz Labs, đang mở xem trước trên web cho chủ trọ ở Việt Nam. Mở Sổ Trọ ra là biết tháng này phòng nào chưa đóng tiền trọ và hôm nay cần làm gì. Dưới đây là những gì sản phẩm làm được và những gì bạn dùng được ngay hôm nay.
+YENLUME, sổ thu tiền trọ của BlueSkyz Labs, dành cho chủ trọ ở Việt Nam. Mở YENLUME ra là biết tháng này phòng nào chưa đóng tiền trọ và hôm nay cần làm gì. Dưới đây là những gì sản phẩm làm được và những gì bạn dùng được ngay hôm nay.
 
-## Sổ Trọ giúp gì
+## YENLUME giúp gì
 
 - **Nhìn một lần là biết** tháng này phòng nào chưa đóng tiền trọ và hôm nay cần làm gì.
 - **Thu tiền và ghi mỗi khoản đúng một lần**, có bước xem lại rồi mới xác nhận, kèm mã QR chuyển khoản ngân hàng và biên nhận để sao chép gửi qua Zalo.
@@ -31,8 +33,8 @@ Sổ Trọ, sổ thu tiền trọ của BlueSkyz Labs, đang mở xem trước t
 
 ## Hiện trạng
 
-- Sổ Trọ đang ở giai đoạn xem trước trên web và nhận sổ mới với số lượng có hạn.
+- Bản web YENLUME đã mở cho mọi người, chủ nhà mới đăng ký là dùng được.
 - Ứng dụng Android và iOS đang được phát triển, chưa có trên cửa hàng ứng dụng.
 - Ảnh màn hình trên trang sản phẩm được chụp ngày 30/9/2026 từ bản chạy thử, dùng dữ liệu mẫu.
 
-Xem giới thiệu, ảnh màn hình và video ngắn tại [trang Sổ Trọ](/vi/products/sotro/). Khi có bản phát hành mới, chúng tôi sẽ đăng ở mục Cập nhật sản phẩm.
+Xem giới thiệu, ảnh màn hình và video ngắn tại [trang YENLUME](/vi/products/sotro/). Khi có bản phát hành mới, chúng tôi sẽ đăng ở mục Cập nhật sản phẩm.
