@@ -15,6 +15,9 @@ const copy = SHOWCASE_COPY[lang];
 const Feature = LIGHT_ON_IN_STORE ? "h3" : "h2";
 const author = AUTHORS["tony-nguyen"];
 const role = lang === "vi" || lang === "en" ? author.role[lang] : undefined;
+const WEB_SUFFIX = { vi: "", en: "-en", zh: "-zh", "zh-hant": "-zh-hant" }[
+  lang
+];
 const TRY = "https://yenlume.blueskyzlabs.com/dung-thu";
 const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 ---
@@ -89,7 +92,7 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
             <span class="b-url">{copy.browserUrl}</span>
           </div>
           <img
-            src="/images/showcase/yenlume-web-trial.webp"
+            src={`/images/showcase/yenlume-web-trial${WEB_SUFFIX}.webp`}
             width="960"
             height="600"
             alt={copy.altWeb}
