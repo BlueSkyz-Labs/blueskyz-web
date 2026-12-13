@@ -21,9 +21,13 @@ export interface AuthorBio {
   long: string;
 }
 
+export type ByLineLanguage = AuthorLanguage | "zh" | "zh-hant";
+
 export interface Author {
   name: string;
   role: Record<AuthorLanguage, string>;
+  /** Short role line with the house name, per page language (product showcase). */
+  byline?: Record<ByLineLanguage, string>;
   /** Site-relative paths under `public/`: 256 px (rendered at 64 CSS px) and 512 px. */
   avatar: string;
   avatarSmall: string;
@@ -42,6 +46,12 @@ export const AUTHORS = {
     role: {
       vi: "Nhà sáng lập kiêm CEO",
       en: "Founder & CEO",
+    },
+    byline: {
+      vi: "Nhà sáng lập BlueSkyz Labs",
+      en: "Founder, BlueSkyz Labs",
+      zh: "BlueSkyz Labs 创始人",
+      "zh-hant": "BlueSkyz Labs 創辦人",
     },
     avatar: "/images/authors/tony-nguyen-256.webp",
     // 128 px cut of the same illustration for the 24-48 px byline and card.

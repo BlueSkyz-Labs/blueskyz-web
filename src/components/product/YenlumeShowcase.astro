@@ -12,7 +12,12 @@ const { lang } = Astro.props;
 const copy = SHOWCASE_COPY[lang];
 
 const author = AUTHORS["tony-nguyen"];
-const role = lang === "vi" || lang === "en" ? author.role[lang] : undefined;
+const byline = author.byline?.[lang] ?? "BlueSkyz Labs";
+// Keep the product name and prices in one piece when the line has to wrap.
+const esc = (t: string) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const nb = (t: string) =>
+  esc(t).replace(/YENLUME/g, (m) => `<span class="nw">${m}</span>`);
 const WEB_SUFFIX = { vi: "", en: "-en", zh: "-zh", "zh-hant": "-zh-hant" }[
   lang
 ];
@@ -35,7 +40,7 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
         data-primary-action
         data-product-cta="try"
       >
-        {copy.tryCta}
+        <Fragment set:html={nb(copy.tryCta)} />
       </ButtonLink>
       <p class="hero-note">{copy.heroNote}</p>
     </div>
@@ -54,9 +59,14 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 </section>
 
 <div class="price-strip">
-  <p>{copy.priceFree}</p>
   <p>
-    {copy.pricePaid} <a href={PRICING}>{copy.priceLink}</a>
+    <Fragment set:html={nb(copy.priceFree)} />
+  </p>
+  <p>
+    <Fragment set:html={nb(copy.pricePaid)} />{" "}
+    <a href={PRICING}>
+      <Fragment set:html={nb(copy.priceLink)} />
+    </a>
   </p>
 </div>
 
@@ -144,13 +154,13 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 
   <p class="section-caption">{copy.sectionCaption}</p>
   <ButtonLink href={TRY} variant="primary" icon="arrow-right">
-    {copy.tryCta}
+    <Fragment set:html={nb(copy.tryCta)} />
   </ButtonLink>
 </section>
 
 <section id="calm" class="section" aria-labelledby="calm-title">
   <h2 id="calm-title" class="type-d2">
-    {copy.calmTitle}
+    <Fragment set:html={nb(copy.calmTitle)} />
   </h2>
   <ul class="check-list">
     {copy.calm.map((item) => (
@@ -179,12 +189,10 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
   <div class="maker-grid">
     <div>
       <h2 id="maker-title" class="type-d2">
-        {copy.makerTitle}
+        <Fragment set:html={nb(copy.makerTitle)} />
       </h2>
       <p class="maker-name">{author.name}</p>
-      <p class="maker-role">
-        {role ? `${role}, BlueSkyz Labs` : "BlueSkyz Labs"}
-      </p>
+      <p class="maker-role">{byline}</p>
       <p>{copy.makerP1}</p>
       <p>{copy.makerP2}</p>
       <p>{copy.makerP3}</p>
@@ -209,14 +217,14 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
 
 <section id="cta-band" class="band" aria-labelledby="band-title">
   <h2 id="band-title" class="type-d2">
-    {copy.bandTitle}
+    <Fragment set:html={nb(copy.bandTitle)} />
   </h2>
   <div class="band-actions">
     <ButtonLink href={TRY} variant="primary" icon="arrow-right">
-      {copy.bandOpen}
+      <Fragment set:html={nb(copy.bandOpen)} />
     </ButtonLink>
     <ButtonLink href={PRICING} variant="on-ink" icon="external">
-      {copy.bandPrice}
+      <Fragment set:html={nb(copy.bandPrice)} />
     </ButtonLink>
   </div>
   <p class="band-small">{copy.bandSmall}</p>
@@ -249,6 +257,10 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
   }
 
   @media (max-width: 479px) {
+    .price-strip {
+      font-size: var(--size-4);
+    }
+
     .hero-title {
       font-size: var(--size-6);
     }
@@ -260,7 +272,14 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
     }
   }
 
+  :global(.nw) {
+    white-space: nowrap;
+  }
+
   .hero-title,
+  h2,
+  .section > a,
+  .band-actions a,
   .hero :global(a) {
     overflow-wrap: normal;
     word-break: normal;
@@ -600,6 +619,23 @@ const PRICING = "https://yenlume.blueskyzlabs.com/bang-gia";
   @media (max-width: 899px) {
     .hero {
       padding: 48px 0 56px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .section h2:not(.feature-title),
+    .band h2 {
+      font-size: var(--size-6);
+    }
+
+    .band {
+      padding: 32px 16px;
+    }
+
+    .band-actions a {
+      flex: 1 1 100%;
+      justify-content: center;
+      text-align: center;
     }
   }
 </style>
