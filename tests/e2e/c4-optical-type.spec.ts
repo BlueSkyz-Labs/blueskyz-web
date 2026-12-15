@@ -20,7 +20,7 @@ test.describe("C4-A optical typography", () => {
           const el = document.querySelector(sel);
           return el ? Number.parseFloat(getComputedStyle(el).fontSize) : 0;
         };
-        return { h1: px("h1"), h2: px("[data-flagship-theatre] h2") };
+        return { h1: px("h1"), h2: px(".logbook h2") };
       });
       expect(sizes.h1).toBeGreaterThan(0);
       expect(sizes.h2).toBeGreaterThan(0);
@@ -46,7 +46,7 @@ test.describe("C4-A optical typography", () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(route);
       const width = await page.evaluate(() => {
-        const p = document.querySelector("[data-hero] p.hero-tagline");
+        const p = document.querySelector(".masthead .tagline");
         return p ? p.getBoundingClientRect().width : 0;
       });
       expect(width).toBeGreaterThan(0);
@@ -57,10 +57,9 @@ test.describe("C4-A optical typography", () => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(route);
       const clipped = await page.evaluate(() => {
-        // Experience v6 S1: measured on the hero H1 and the flagship H2.
         const headings = [
           document.querySelector("h1"),
-          document.querySelector("[data-flagship-theatre] h2"),
+          ...document.querySelectorAll(".logbook h2"),
         ];
         return headings.some((heading) => {
           if (!heading) return true;

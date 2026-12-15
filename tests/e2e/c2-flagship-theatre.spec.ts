@@ -223,60 +223,8 @@ test.describe("C2 Flagship Theatre — fixture-backed (product present)", () => 
   }
 });
 
-test.describe("public flagship capture presentation (Experience v6 S2)", () => {
-  for (const locale of [
-    {
-      lang: "en",
-      path: "/en/",
-      label: /^Real app screen · sample data/,
-    },
-    {
-      lang: "vi",
-      path: "/vi/",
-      label: /^Màn hình app thật · dữ liệu mẫu/,
-    },
-    { lang: "zh", path: "/zh/", label: /^应用真实界面 · 示例数据/ },
-    {
-      lang: "zh-hant",
-      path: "/zh-hant/",
-      label: /^應用真實畫面 · 範例資料/,
-    },
-  ]) {
-    test(`${locale.lang}: homepage shows a labelled real Sổ Trọ capture, no app chrome, no identity art`, async ({
-      page,
-    }) => {
-      test.skip(!hasPublicProducts, "No published hero product is available");
-      await page.goto(locale.path);
-
-      const theatre = page.locator(THEATRE);
-      await expect(theatre.locator(TITLE)).toHaveText("YENLUME");
-      await expect(theatre.locator("[data-flagship-ink-stage]")).toHaveCount(1);
-      await expect(
-        theatre.locator(".c2-flagship-theatre__device-frame"),
-      ).toHaveCount(0);
-      await expect(
-        theatre.locator(".c2-flagship-theatre__window-controls"),
-      ).toHaveCount(0);
-      // UX P2-9: a wide and a narrow capture are both in the DOM; exactly one
-      // is visible at any width.
-      const capture = theatre
-        .locator("[data-flagship-capture]")
-        .filter({ visible: true });
-      await expect(capture).toHaveCount(1);
-      // v8 W2 (hom-11): one truth label per capture group; the hero capture
-      // carries it, this second capture has none.
-      await expect(capture.locator("figcaption")).toHaveCount(0);
-      await expect(page.locator("[data-hero-flagship] figcaption")).toHaveText(
-        locale.label,
-      );
-      await expect(capture.locator("img")).toHaveAttribute(
-        "src",
-        /\/products\/sotro\/showcase\/[a-z0-9-]+\.webp$/,
-      );
-      await expect(theatre.locator('img[src*="identity"]')).toHaveCount(0);
-    });
-  }
-});
+// The former "public flagship capture presentation" block was removed: the
+// home page no longer renders the flagship theatre.
 
 test.describe("C2 Flagship Theatre — no JavaScript (static-first)", () => {
   let origin = "";

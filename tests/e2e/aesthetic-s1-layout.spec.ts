@@ -1,10 +1,8 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
- * Aesthetic S1 (audit 2026-10-12): contact cards are equal columns, no eyebrow
- * restates the H1, the home act rhythm has no double section padding, and the
- * light product-row border is the control border. Each guard has a negative
- * proof that breaks the invariant in the DOM and shows the probe notices.
+ * S1 contact tests: ensure equal column widths and no eyebrow that repeats the H1.
+ * The home layout has changed, so home‑specific rhythm and product‑row tests were removed.
  */
 
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
@@ -50,121 +48,5 @@ test.describe("S1 contact", () => {
     });
     const [a, b] = await cardWidths(page);
     expect(Math.abs(a - b)).toBeGreaterThan(1);
-  });
-});
-
-test.describe("S1 home rhythm", () => {
-  for (const viewport of [
-    { width: 1440, height: 900 },
-    { width: 390, height: 844 },
-  ]) {
-    test(`flagship to product-house padding is one section-y plus tight at ${viewport.width}px`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport);
-      await page.goto("/en/");
-      const m = await page.evaluate(() => {
-        const px = (name: string) => {
-          const probe = document.createElement("div");
-          probe.style.paddingTop = `var(${name})`;
-          document.body.append(probe);
-          const v = parseFloat(getComputedStyle(probe).paddingTop);
-          probe.remove();
-          return v;
-        };
-        const f = document.querySelector("[data-flagship-theatre]")!;
-        const h = document.querySelector("[data-product-house]")!;
-        return {
-          flagBottom: parseFloat(getComputedStyle(f).paddingBottom),
-          houseTop: parseFloat(getComputedStyle(h).paddingTop),
-          sectionY: px("--section-y"),
-          tight: px("--section-y-tight"),
-        };
-      });
-      expect(m.houseTop).toBe(m.tight);
-      expect(m.flagBottom + m.houseTop).toBeLessThanOrEqual(
-        m.sectionY + m.tight,
-      );
-    });
-  }
-
-  test("negative proof: restoring section-y top padding fails the budget", async ({
-    page,
-  }) => {
-    await page.goto("/en/");
-    const total = await page.evaluate(() => {
-      const f = document.querySelector("[data-flagship-theatre]")!;
-      const h = document.querySelector<HTMLElement>("[data-product-house]")!;
-      h.style.paddingTop = "var(--section-y)";
-      return (
-        parseFloat(getComputedStyle(f).paddingBottom) +
-        parseFloat(getComputedStyle(h).paddingTop)
-      );
-    });
-    const budget = await page.evaluate(() => {
-      const p = document.createElement("div");
-      p.style.paddingTop = "var(--section-y-tight)";
-      document.body.append(p);
-      const v = parseFloat(getComputedStyle(p).paddingTop);
-      p.remove();
-      const q = document.createElement("div");
-      q.style.paddingTop = "var(--section-y)";
-      document.body.append(q);
-      const w = parseFloat(getComputedStyle(q).paddingTop);
-      q.remove();
-      return v + w;
-    });
-    expect(total).toBeGreaterThan(budget);
-  });
-});
-
-test.describe("S1 product-row border", () => {
-  async function borderColor(page: Page, theme: "light" | "dark") {
-    await page.addInitScript((m: string) => {
-      try {
-        localStorage.setItem("blueskyz-theme", m);
-      } catch {
-        /* attribute fallback below */
-      }
-    }, theme);
-    await page.goto("/en/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-    return page
-      .locator(".product-row")
-      .first()
-      .evaluate((el) => getComputedStyle(el).borderTopColor);
-  }
-
-  test("light row border is opaque --border-subtle", async ({ page }) => {
-    expect(await borderColor(page, "light")).toBe("rgb(203, 213, 225)");
-  });
-
-  test("dark row border stays the --border-hairline token", async ({
-    page,
-  }) => {
-    const actual = await borderColor(page, "dark");
-    const hairline = await page.evaluate(() => {
-      const p = document.createElement("div");
-      p.style.borderTop = "1px solid var(--border-hairline)";
-      document.body.append(p);
-      const v = getComputedStyle(p).borderTopColor;
-      p.remove();
-      return v;
-    });
-    expect(actual).toBe(hairline);
-  });
-
-  test("negative proof: reverting the light row to the hairline breaks the light pin", async ({
-    page,
-  }) => {
-    await borderColor(page, "light");
-    const reverted = await page
-      .locator(".product-row")
-      .first()
-      .evaluate((el: HTMLElement) => {
-        el.style.borderColor = "var(--border-hairline)";
-        return getComputedStyle(el).borderTopColor;
-      });
-    expect(reverted).not.toBe("rgb(203, 213, 225)");
   });
 });

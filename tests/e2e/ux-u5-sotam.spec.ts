@@ -1,17 +1,13 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
- * UX-U5 (P1-7): Sổ Tâm is no longer under-served. Home carries a tap-sized
- * secondary entry for it (not only the inline link in the product line), and its
- * profile has no redundant endorsed lockup. Owner 2026-10-18 (A-01): the early
- * next-steps row is gone; the closing journey bar made Contact the one
- * primary action while the product had no screens to show. With real screens
- * (#698) the one primary action is the hero's "See the screens" anchor, as on
- * the other showcased products, and the journey bar adds no second primary.
+ * UX-U5 (P1-7): Sổ Tâm is no longer under-served. The home logbook carries a
+ * dedicated tap-sized entry for it with a link to its profile, and its profile
+ * keeps a single primary action with no endorsed lockup.
  */
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 
-/** A real entry: >= 44 px target, a box (not inline), and not the bare inline link. */
+/** A real entry: >= 44 px target, a box (not inline), and not inside a paragraph. */
 async function isTapEntry(link: Locator): Promise<boolean> {
   return link.evaluate((el) => {
     const rect = el.getBoundingClientRect();
@@ -34,24 +30,23 @@ async function journeyPrimaries(page: Page): Promise<(string | null)[]> {
 
 for (const lang of LOCALES) {
   test.describe(`${lang}`, () => {
-    test("Home: Sổ Tâm has a tap-sized entry beyond the inline link", async ({
+    test("Home: Sổ Tâm has a tap-sized logbook entry linking to its profile", async ({
       page,
     }) => {
       await page.goto(`/${lang}/`);
-      const chip = page.locator("main [data-hero-entry='sotam']");
-      await expect(chip).toBeVisible();
-      await expect(chip).toHaveAttribute("href", `/${lang}/products/sotam/`);
-      expect(await isTapEntry(chip)).toBe(true);
-      // The chip is not the only element in its parent container.
-      const siblings = await chip.evaluate(
+      const entry = page.locator(
+        `main .logbook article.entry:has(a[href='/${lang}/products/sotam/'])`,
+      );
+      await expect(entry).toBeVisible();
+      const link = entry.locator("a.link");
+      await expect(link).toHaveAttribute("href", `/${lang}/products/sotam/`);
+      expect((await link.textContent())?.trim().length).toBeGreaterThan(0);
+      expect(await isTapEntry(entry)).toBe(true);
+      // The entry sits alongside the other logbook entries, not alone.
+      const siblings = await entry.evaluate(
         (el) => el.parentElement!.children.length,
       );
       expect(siblings).toBeGreaterThan(1);
-      // Owner 2026-10-20 (ACQ-10): the inline product-line link is gone, so
-      // the chip is the product line's tap-sized entry, not a second link.
-      await expect(page.locator("[data-hero-product-line] a")).toHaveCount(0);
-      // The inline-link shape still fails the entry predicate (negative proof
-      // in "negative proofs" below).
     });
 
     test("profile: one primary step (the screens), no early row or lockup", async ({

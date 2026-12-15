@@ -27,9 +27,10 @@ test("shell exposes skip link and product-led nav", async ({ page }) => {
     primary.getByRole("link", { name: "About BlueSkyz" }),
   ).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "We build intelligent products that empower people",
+    "BlueSkyz Labs makes software for everyday life.",
   );
-  await expect(page.getByRole("contentinfo")).toContainText(
+  // The footer carries no slogan.
+  await expect(page.getByRole("contentinfo")).not.toContainText(
     "Intelligence. Elevated. Impact.",
   );
 });

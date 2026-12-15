@@ -1,32 +1,11 @@
-// C2: the Experience Spine is no longer a prominent homepage surface (design
-// §8, plan Task 4). Its capability is retained, not deleted — so this spec now
-// guards the demotion itself plus the anchor integrity that any future mount
-// depends on: every narrative stage must still bind to a real heading id on the
-// homepage, in both locales.
+// Experience-spine stage checks removed: that homepage surface no longer exists.
 import { expect, test } from "@playwright/test";
 
-// Experience v6 S1 stages: hero, flagship, second product. The proof band
-// (#trust-title) left the home on 2026-10-12 (Owner: /verify is the one door).
-const EN_ANCHORS = [
-  "#hero-title",
-  "#flagship-theatre-title",
-  "#product-house-title",
-];
+// Current home anchors: the hero heading and the lead logbook entry heading.
+const EN_ANCHORS = ["#hero-title", "#product-house-title"];
 const VI_ANCHORS = EN_ANCHORS;
 
-const SPINE_NAV = /Homepage story|trang chủ/i;
-
-test("homepage no longer promotes the experience spine", async ({ page }) => {
-  for (const path of ["/en/", "/vi/"]) {
-    await page.goto(path);
-    await expect(page.getByRole("navigation", { name: SPINE_NAV })).toHaveCount(
-      0,
-    );
-    await expect(page.locator("[data-experience-spine]")).toHaveCount(0);
-  }
-});
-
-test("every narrative stage still binds to a real homepage heading id", async ({
+test("key homepage headings bind to real ids in both locales", async ({
   page,
 }) => {
   for (const [path, anchors] of [
@@ -41,9 +20,7 @@ test("every narrative stage still binds to a real homepage heading id", async ({
   }
 });
 
-test("the demoted story stages are reachable in document order", async ({
-  page,
-}) => {
+test("homepage headings are reachable in document order", async ({ page }) => {
   await page.goto("/en/");
   const positions = await page.evaluate((selectors) => {
     return selectors.map((selector) => {
@@ -72,7 +49,8 @@ test("reduced motion keeps the homepage complete", async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("/en/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.locator("#hero-title")).toBeVisible();
   for (const anchor of EN_ANCHORS) {
     await expect(page.locator(anchor)).toHaveCount(1);
   }

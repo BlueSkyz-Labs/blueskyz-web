@@ -1,19 +1,16 @@
 import { test, expect } from "@playwright/test";
-import { hasPublicProducts } from "./product-helpers.ts";
 
 test.describe("Smoke — Astro foundation", () => {
   test("home page loads the BlueSkyz Labs proposition", async ({ page }) => {
     const response = await page.goto("/en/", { waitUntil: "domcontentloaded" });
     expect(response, "navigation response").not.toBeNull();
     expect(response!.status(), "HTTP status").toBeLessThan(400);
-    // Experience v6 S2: the H1 is the brand promise (site proposition); the
-    // brand tagline is stated once, in the footer.
+    // The masthead H1 is the brand proposition; the footer carries no slogan.
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      hasPublicProducts
-        ? "We build intelligent products that empower people"
-        : "Intelligence. Elevated.",
+      "BlueSkyz Labs makes software for everyday life.",
     );
-    await expect(page.getByRole("contentinfo")).toContainText(
+    await expect(page.getByRole("contentinfo")).toBeVisible();
+    await expect(page.getByRole("contentinfo")).not.toContainText(
       "Intelligence. Elevated.",
     );
     await expect(page.locator("main#main-content")).toBeVisible();
@@ -33,13 +30,9 @@ test.describe("Smoke — Astro foundation", () => {
   test("Vietnamese homepage renders correctly", async ({ page }) => {
     await page.goto("/vi/");
     await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-    // EX-13: the approved wording is unchanged; its two-word phrases carry a
-    // no-break space, so the match treats any whitespace as a space.
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      hasPublicProducts
-        ? /Chúng\s+tôi\s+làm\s+những\s+sản\s+phẩm\s+thông\s+minh,\s+giúp\s+mọi\s+người\s+làm\s+việc\s+nhẹ\s+nhàng/
-        : /Trí tuệ|Tầm nhìn|Tác động/,
+      "BlueSkyz Labs làm phần mềm cho việc đời thường.",
     );
-    await expect(page.getByRole("contentinfo")).toContainText(/Trí tuệ/);
+    await expect(page.getByRole("contentinfo")).not.toContainText(/Trí tuệ/);
   });
 });

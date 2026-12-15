@@ -2,40 +2,52 @@ import { expect, test } from "@playwright/test";
 import { hasPublicProducts } from "./product-helpers.ts";
 
 /**
- * Experience v6 S2 — brand + flagship hero (Owner 2026-10-01).
- * H1 = the existing localized site proposition; immediately below, the Sổ Trọ
- * flagship with a real, labelled capture, name, status chip, registry
- * description and ONE primary action into the profile page.
- * Negative proof: the S1 build puts the registry job line in the H1 and has no
- * capture, so the H1 and capture assertions fail there.
+ * Home masthead + logbook lead (rewritten for the HomeLogbook home; the old
+ * flagship capture/theatre blocks were removed with the previous hero).
+ * H1 = the localized one-line proposition; the lead logbook entry carries the
+ * YENLUME name, ONE primary action to the YENLUME site and a profile link.
  */
 const H1 = {
-  en: "We build intelligent products that empower people and elevate the way work gets done.",
-  vi: "Chúng tôi làm những sản phẩm thông minh, giúp mọi người làm việc nhẹ nhàng và hiệu quả hơn.",
-  zh: "我们打造智能化产品，赋能个人并提升工作方式。",
-  "zh-hant": "我們打造智慧化產品，賦能個人並提升工作方式。",
+  en: "BlueSkyz Labs makes software for everyday life.",
+  vi: "BlueSkyz Labs làm phần mềm cho việc đời thường.",
+  zh: "BlueSkyz Labs 为日常生活做软件。",
+  "zh-hant": "BlueSkyz Labs 為日常生活做軟體。",
+} as const;
+
+const CTA_LABEL = {
+  en: "Try YENLUME",
+  vi: "Dùng thử YENLUME",
+  zh: "试用 YENLUME",
+  "zh-hant": "試用 YENLUME",
 } as const;
 
 for (const lang of Object.keys(H1) as (keyof typeof H1)[]) {
-  test(`/${lang}/ hero: promise H1, labelled capture, one profile CTA in the first screens`, async ({
+  test(`/${lang}/ home: one promise H1 and a lead entry with one primary CTA in the first screens`, async ({
     page,
   }) => {
     test.skip(!hasPublicProducts, "No published hero product is available");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/${lang}/`);
 
-    await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toHaveText(H1[lang]);
+    const h1 = page.locator("h1#hero-title");
+    await expect(h1).toHaveCount(1);
+    await expect(h1).toHaveText(H1[lang]);
+    await expect(page.locator(".masthead .tagline")).toBeVisible();
 
-    const hero = page.locator("[data-hero-flagship]");
-    await expect(hero).toHaveCount(1);
-    await expect(hero.locator("[data-product-status]")).toBeVisible();
+    const logbook = page.locator(".logbook");
+    await expect(logbook.locator(".section-label#logbook-label")).toBeVisible();
 
-    const primary = page.locator("[data-hero-primary]");
+    const lead = logbook.locator(".entry--lead");
+    await expect(lead).toHaveCount(1);
+    await expect(lead.locator(".entry-date")).toBeVisible();
+    await expect(lead.locator("h2#product-house-title")).toBeVisible();
+
+    const primary = lead.locator(".actions a.btn");
     await expect(primary).toHaveCount(1);
+    await expect(primary).toHaveText(CTA_LABEL[lang]);
     await expect(primary).toHaveAttribute(
       "href",
-      new RegExp(`^/${lang}/products/sotro/$`),
+      "https://yenlume.blueskyzlabs.com/dung-thu",
     );
     const cta = await primary.boundingBox();
     expect(
@@ -43,81 +55,78 @@ for (const lang of Object.keys(H1) as (keyof typeof H1)[]) {
       "CTA inside two viewports",
     ).toBeLessThanOrEqual(844 * 2);
 
-    const figure = hero.locator("[data-flagship-capture]");
-    const img = figure.locator("img");
-    await expect(figure.locator("figcaption")).toBeVisible();
-    // v8 W2: eager but low priority so the H1 text paints first.
-    await expect(img).toHaveAttribute("fetchpriority", "low");
-    await expect(img).not.toHaveAttribute("loading", "lazy");
-    await expect(img).toHaveAttribute("width", /^\d+$/);
-    await expect(img).toHaveAttribute("height", /^\d+$/);
-    await expect(img).toHaveAttribute("alt", /.{10,}/);
-    await expect(img).toHaveAttribute(
-      "src",
-      /^\/products\/sotro\/showcase\/op-01-home(-(en|zh|zh-hant))?\.webp$/,
+    const profile = lead.locator(".actions a.link");
+    await expect(profile).toHaveCount(1);
+    await expect(profile).toHaveAttribute(
+      "href",
+      new RegExp(`^/${lang}/products/sotro/$`),
     );
-    await expect(page.locator('img[src*="identity"]')).toHaveCount(0);
+
+    const band = lead.locator(".band-wrap img");
+    await expect(band).toHaveCount(1);
+    await expect(band).toHaveAttribute(
+      "src",
+      "/images/home/phong-sang-480.webp",
+    );
+    await expect(band).toHaveAttribute("alt", /.+/);
+
+    await expect(
+      logbook.locator(`.entry a.link[href="/${lang}/verify/"]`),
+    ).toHaveCount(1);
   });
 }
 
-test("capture weight stays within the 120 KB LCP budget and reserves its box", async ({
-  page,
-  request,
-}) => {
-  test.skip(!hasPublicProducts, "No published hero product is available");
-  await page.goto("/en/");
-  const src = await page
-    .locator("[data-hero-flagship] img[data-capture-src]")
-    .getAttribute("src");
-  const body = await (await request.get(src!)).body();
-  expect(body.byteLength).toBeLessThanOrEqual(120_000);
-  const box = await page
-    .locator("[data-hero-flagship] [data-flagship-capture] img")
-    .boundingBox();
-  expect(box && box.height / box.width).toBeCloseTo(1440 / 780, 1);
-});
-
-test("desktop first viewport holds the promise, the capture and the one CTA", async ({
+test("desktop first viewport holds the promise H1 and the lead CTA nearby", async ({
   page,
 }) => {
   test.skip(!hasPublicProducts, "No published hero product is available");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/");
-  for (const selector of [
-    "h1",
-    "[data-hero-flagship] img[data-capture-src]",
-    "[data-hero-primary]",
-  ]) {
-    const box = await page.locator(selector).boundingBox();
-    expect(box && box.y + box.height, selector).toBeLessThanOrEqual(900);
-  }
+  const h1Box = await page.locator("h1#hero-title").boundingBox();
+  expect(
+    h1Box && h1Box.y + h1Box.height,
+    "h1#hero-title inside first viewport",
+  ).toBeLessThanOrEqual(900);
+  const ctaBox = await page
+    .locator(".logbook .entry--lead .actions a.btn")
+    .boundingBox();
+  expect(
+    ctaBox && ctaBox.y + ctaBox.height,
+    ".entry--lead .actions a.btn inside two viewports",
+  ).toBeLessThanOrEqual(900 * 2);
 });
 
-test("no-JS keeps the capture, its label and the single CTA", async ({
+test("no-JS keeps the masthead, the logbook and the lead actions", async ({
   browser,
 }) => {
   test.skip(!hasPublicProducts, "No published hero product is available");
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/en/");
-  await expect(page.locator("[data-hero-flagship] figcaption")).toBeVisible();
-  await expect(page.locator("[data-hero-primary]")).toHaveCount(1);
+  await expect(page.locator("h1#hero-title")).toHaveText(H1.en);
+  await expect(page.locator(".logbook .entry--lead")).toBeVisible();
+  await expect(
+    page.locator(".logbook .entry--lead .actions a.btn"),
+  ).toHaveCount(1);
+  await expect(
+    page.locator(".logbook .entry--lead .actions a.link"),
+  ).toHaveAttribute("href", "/en/products/sotro/");
   await context.close();
 });
 
-test("reduced motion: the hero capture is static and fully opaque", async ({
+test("reduced motion: the masthead and lead entry render static and fully opaque", async ({
   browser,
 }) => {
   test.skip(!hasPublicProducts, "No published hero product is available");
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("/en/");
-  const style = await page
-    .locator("[data-hero-flagship] img[data-capture-src]")
-    .evaluate((el) => {
+  for (const selector of ["h1#hero-title", ".logbook .entry--lead"]) {
+    const style = await page.locator(selector).evaluate((el) => {
       const cs = getComputedStyle(el);
       return { opacity: cs.opacity, animation: cs.animationName };
     });
-  expect(style).toEqual({ opacity: "1", animation: "none" });
+    expect(style, selector).toEqual({ opacity: "1", animation: "none" });
+  }
   await context.close();
 });

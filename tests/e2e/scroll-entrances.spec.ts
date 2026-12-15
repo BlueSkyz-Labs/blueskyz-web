@@ -26,24 +26,7 @@ test.describe("motion welcome", () => {
     viewport: { width: 1440, height: 900 },
   });
 
-  test("the home hero, flagship stage and footer carry their entrances", async ({
-    page,
-  }) => {
-    await page.goto("/en/", { waitUntil: "load" });
-    test.skip(
-      !(await supportsViewTimeline(page)),
-      "this browser has no scroll-driven animations",
-    );
-    expect(await animationOf(page, ".hero-plane--ink > .hero-atmosphere")).toBe(
-      "hero-parallax",
-    );
-    expect(await animationOf(page, ".c2-flagship-theatre__ink-stage")).toBe(
-      "theatre-settle",
-    );
-    expect(await animationOf(page, ".site-footer", "::before")).toBe(
-      "closing-horizon",
-    );
-  });
+  // Removed: the home hero/flagship entrance test, those sections are gone.
 });
 
 test.describe("entrances and tap targets", () => {

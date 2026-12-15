@@ -12,7 +12,8 @@ import { test, expect, type Page } from "@playwright/test";
 
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 const THEMES = ["light", "dark"] as const;
-const ROUTES = ["", "products/", "products/sotro/", "about/"] as const;
+// The home logbook states product status as plain text, not a badge.
+const ROUTES = ["products/", "products/sotro/", "about/"] as const;
 
 interface Probe {
   total: number;
@@ -201,21 +202,6 @@ test.describe("S3 one status badge", () => {
     }
   });
 
-  test("home carries the ink variant in the hero and the default variant in the product house", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await open(page, "en", "", "light");
-    await expect(
-      page.locator(
-        "[data-hero-flagship] [data-product-status].status-badge--ink",
-      ),
-    ).toHaveCount(1);
-    await expect(
-      page.locator("[data-product-house] [data-product-status].status-badge"),
-    ).not.toHaveCount(0);
-  });
-
   test("negative proof: reverting one badge to a bespoke style is detected", async ({
     page,
   }) => {
@@ -273,20 +259,6 @@ test.describe("S3 contrast guard", () => {
       (
         document.querySelector("[data-product-status]") as HTMLElement
       ).style.color = "rgba(51, 65, 85, 0.25)";
-    });
-    expect((await probeBadges(page)).lowContrast.length).toBe(1);
-  });
-
-  test("negative proof: a pale ink-variant text on the real hero backdrop is flagged", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await open(page, "en", "", "light");
-    expect((await probeBadges(page)).lowContrast).toEqual([]);
-    await page.evaluate(() => {
-      (
-        document.querySelector(".status-badge--ink") as HTMLElement
-      ).style.color = "#475569";
     });
     expect((await probeBadges(page)).lowContrast.length).toBe(1);
   });
