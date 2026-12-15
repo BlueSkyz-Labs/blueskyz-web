@@ -1,12 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// G10: the home H1 steps from 32px to 44px at 720px (the logbook layout
+// G10: the home H1 steps from 32px to 44px at 768px (the inner-page H1
 // breakpoint) instead of 1024px, so it never reads smaller than a 32px H2.
 
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 const CASES = [
-  { width: 719, h1: 32 },
-  { width: 720, h1: 44 },
+  { width: 767, h1: 32 },
+  { width: 768, h1: 44 },
   { width: 1023, h1: 44 },
 ] as const;
 

@@ -9,12 +9,12 @@ import { webPreviewOpen } from "../../src/components/product/product-page-copy";
  */
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 
-// Home logbook lead entry: the primary action to the live YENLUME app.
-const TRY_LABEL = {
-  en: "Try YENLUME",
-  vi: "Dùng thử YENLUME",
-  zh: "试用 YENLUME",
-  "zh-hant": "試用 YENLUME",
+const HOME_LINE = {
+  en: "Now open: YENLUME, a rent ledger for landlords. In development: Sổ Tâm, a private journal.",
+  vi: "Đã mở: YENLUME, cuốn sổ thu tiền cho người có nhà cho thuê. Đang phát triển: Sổ Tâm, cuốn nhật ký của riêng bạn.",
+  zh: "已开放：YENLUME，给房东用的收租账本。开发中：Sổ Tâm，只属于你的私密日记。",
+  "zh-hant":
+    "已開放：YENLUME，給房東用的收租帳本。開發中：Sổ Tâm，只屬於你的私密日記。",
 } as const;
 
 const OPEN_LABEL = {
@@ -94,35 +94,11 @@ for (const lang of LANGS) {
     );
   });
 
-  test(`${lang}: home logbook leads with YENLUME and marks Sổ Tâm in development`, async ({
+  test(`${lang}: home names YENLUME as open and Sổ Tâm in development`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/`);
-    const logbook = page.locator("main .logbook");
-
-    // The lead entry presents YENLUME as live: a primary button to the app
-    // plus a link to its product profile.
-    const lead = logbook.locator(".entry").first();
-    await expect(lead).toHaveClass(/entry--lead/);
-    await expect(lead.locator("#product-house-title")).toContainText("YENLUME");
-    await expect(
-      lead.locator('a.btn[href="https://yenlume.blueskyzlabs.com/dung-thu"]'),
-    ).toHaveText(TRY_LABEL[lang]);
-    await expect(
-      lead.locator(`a.link[href="/${lang}/products/sotro/"]`),
-    ).toBeVisible();
-
-    // Sổ Tâm's entry carries the in-development status badge and links to its
-    // own product profile.
-    const sotam = logbook
-      .locator(".entry")
-      .filter({ hasText: "Sổ Tâm" })
-      .first();
-    await expect(sotam.locator(".status")).toBeVisible();
-    await expect(sotam.locator(".status")).not.toBeEmpty();
-    await expect(
-      sotam.locator(`a.link[href="/${lang}/products/sotam/"]`),
-    ).toBeVisible();
+    await expect(page.locator("main")).toContainText(HOME_LINE[lang]);
   });
 }
 

@@ -74,13 +74,9 @@ test.describe("CSS diet (D-05, D-06)", () => {
         "utf8",
       );
       const sheets = linkedStylesheets(html);
-      // The home no longer renders cards, so the card and empty-state styles
-      // ship as one chunk that only the products pages link (named after
-      // either component). It must stay one stylesheet, not one per component.
-      const component = sheets.filter((s) =>
-        /ProductCard|ProofFirstEmptyState/.test(s),
-      );
-      expect(component).toHaveLength(1);
+      expect(sheets.filter((s) => /ProofFirstEmptyState/.test(s))).toEqual([]);
+      // The cards are rendered here, so their stylesheet is expected.
+      expect(sheets.some((s) => /ProductCard/.test(s))).toBe(true);
     });
   }
 

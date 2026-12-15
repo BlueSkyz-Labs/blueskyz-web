@@ -54,10 +54,11 @@ export const HOME_ONE_LINER: Record<
   Partial<Record<Language, string>> | undefined
 > = {
   sotro: {
-    en: "A rent book on your phone: open it to see who still owes this month and what needs doing today.",
-    vi: "Sổ thu tiền phòng trọ trên điện thoại: mở ra là biết tháng này còn ai chưa đóng tiền và hôm nay cần lo việc gì.",
-    zh: "手机上的收租账本：打开就知道本月还有谁没交租、今天要处理什么。",
-    "zh-hant": "手機上的收租帳本：打開就知道本月還有誰沒繳租、今天要處理什麼。",
+    en: "A rent book for landlords in Vietnam: open it to see who still owes this month and what needs doing today.",
+    vi: "Sổ thu tiền cho chủ nhà ở Việt Nam: mở ra là biết tháng này còn ai chưa đóng tiền và hôm nay cần lo việc gì.",
+    zh: "越南房东的收租账本：打开就知道本月还有谁没交租、今天要处理什么。",
+    "zh-hant":
+      "越南房東的收租帳本：打開就知道本月還有誰沒繳租、今天要處理什麼。",
   },
   sotam: {
     en: "A private journal, kept on your own device first.",

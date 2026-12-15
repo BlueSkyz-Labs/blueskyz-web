@@ -13,6 +13,9 @@ import test from "node:test";
 const LOCALES = ["en", "vi"];
 const homePath = (lang) => `src/pages/${lang}/index.astro`;
 
+/** Act components in the order the C2 design requires. */
+const ACT_ORDER = ["Hero", "FlagshipTheatre", "ProductHouse"];
+
 /** Experience v6 S1: removed from the home (W10 deleted all but MaisonIndex). */
 const REMOVED_FROM_HOME = [
   "OneHouse",
@@ -45,17 +48,15 @@ function importedComponents(source) {
   );
 }
 
-// Owner 2026-12-13 (direction A): the en and vi homes are the product logbook.
-// The Hero, FlagshipTheatre and ProductHouse components stay in the repo and
-// still serve zh and zh-hant.
-test("both locales render the product logbook and none of the removed acts", () => {
+test("both locales render the S1 acts in the approved order", () => {
   for (const lang of LOCALES) {
     const source = readFileSync(homePath(lang), "utf8");
     const rendered = renderedComponents(source);
+    const actSequence = rendered.filter((name) => ACT_ORDER.includes(name));
     assert.deepEqual(
-      rendered,
-      ["BaseLayout", "HomeLogbook"],
-      `${lang} homepage must render only the HomeLogbook inside BaseLayout`,
+      actSequence,
+      ACT_ORDER,
+      `${lang} homepage act order drifted from the S1 contract`,
     );
     for (const removed of REMOVED_FROM_HOME) {
       assert.ok(
@@ -127,11 +128,18 @@ test("the flagship act consumes the product record instead of authoring facts", 
   assert.doesNotMatch(house, /\bLorem\b|placeholder product/i);
 });
 
-test("localized homepages read the flagship through the logbook component", () => {
+test("localized homepages show the flagship once and continue with other products", () => {
   for (const lang of LOCALES) {
     const source = readFileSync(homePath(lang), "utf8");
-    assert.match(source, new RegExp(`<HomeLogbook lang="${lang}"`), lang);
-    assert.doesNotMatch(source, /FlagshipTheatre|ProductHouse/, lang);
+    assert.match(source, /<FlagshipTheatre\s+product=\{flagship\}/, lang);
+    assert.match(source, /<FlagshipTheatre[^>]*\bcompact\b/s, lang);
+    assert.match(
+      source,
+      new RegExp(
+        `<ProductHouse products=\\{products\\} lang="${lang}" mode="continuation"`,
+      ),
+      lang,
+    );
   }
 });
 
