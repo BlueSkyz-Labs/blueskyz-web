@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import HorizonField from "@/components/experience/HorizonField.astro";
 import HorizonSeam from "@/components/experience/HorizonSeam.astro";
 import HorizonSea from "@/components/experience/HorizonSea.astro";
@@ -307,11 +308,17 @@ const supportingLine = flagship ? null : proposition;
                 flagship.data.slug === "sotro"
                   ? [
                       {
-                        src: "/products/sotro/showcase/op-01-home-288.webp",
+                        src: localizedCapture(
+                          "/products/sotro/showcase/op-01-home-288.webp",
+                          lang,
+                        ),
                         width: 288,
                       },
                       {
-                        src: "/products/sotro/showcase/op-01-home-480.webp",
+                        src: localizedCapture(
+                          "/products/sotro/showcase/op-01-home-480.webp",
+                          lang,
+                        ),
                         width: 480,
                       },
                     ]
