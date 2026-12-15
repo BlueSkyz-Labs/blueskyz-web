@@ -330,7 +330,7 @@ export const SHOWCASE_ACTS: ShowcaseAct[] = [
           vi: "Ghi điện nước, phòng này nối phòng kia",
           en: "Meter readings, one door after the next",
           zh: "抄水电表，一间接着一间",
-          "zh-hant": "抄水電錶，一間接著一間",
+          "zh-hant": "抄水電表，一間接著一間",
         },
         body: {
           vi: "Chọn phòng, nhập chỉ số tháng này, bấm “Ghi phòng tiếp theo”. Phòng nào chưa ghi, nhãn màu vàng nhắc ngay trên thẻ.",

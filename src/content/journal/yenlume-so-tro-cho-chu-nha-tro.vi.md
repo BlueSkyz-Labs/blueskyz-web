@@ -2,7 +2,7 @@
 id: yenlume-so-tro-cho-chu-nha-tro
 lang: vi
 branch: news
-title: "YENLUME: Sổ Trọ cho chủ nhà trọ"
+title: "YENLUME, sổ thu tiền cho chủ nhà trọ"
 description: "YENLUME là sổ ghi tiền trọ chữ to cho chủ nhà trọ ở Việt Nam: phiếu thu ghi từng khoản, mã VietQR, gửi qua Zalo, gói Hiên miễn phí đến 15 phòng."
 datePublished: "2026-11-22"
 dateModified: "2026-11-23"
@@ -26,7 +26,7 @@ YENLUME (đọc là _yen-loom_) là sổ ghi tiền trọ của BlueSkyz Labs, l
 
 ## Cuối tháng ở một dãy trọ
 
-Hình dung một chủ trọ ngoài sáu mươi tuổi. Cuối tháng, bà ngồi với cuốn tập học trò, chiếc máy tính bỏ túi và mấy tấm ảnh đồng hồ điện chụp vội. Bà cộng tiền phòng, điện, nước, rác cho từng phòng rồi nhắn từng người thuê. Lệch một số điện là có một cuộc gọi khó chịu. Con cái ở xa muốn giúp nhưng không biết sổ của mẹ đang ghi tới đâu. (Đây là một cảnh minh họa, không phải một khách hàng cụ thể.)
+Hình dung một chủ nhà ngoài sáu mươi tuổi. Cuối tháng, bà ngồi với cuốn tập học trò, chiếc máy tính bỏ túi và mấy tấm ảnh đồng hồ điện chụp vội. Bà cộng tiền phòng, điện, nước, rác cho từng phòng rồi nhắn từng người thuê. Lệch một số điện là có một cuộc gọi khó chịu. Con cái ở xa muốn giúp nhưng không biết sổ của mẹ đang ghi tới đâu. (Đây là một cảnh minh họa, không phải một khách hàng cụ thể.)
 
 YENLUME được làm cho những người như vậy, với một nguyên tắc: người lớn tuổi không tự dùng được thì chưa xong.
 
@@ -52,6 +52,6 @@ Giá sáng lập của gói Sân dành cho 100 khách trả tiền đầu tiên 
 
 ## Hiện trạng
 
-Bản web đã mở cho mọi người, chủ nhà mới đăng ký là dùng được. Ứng dụng Android và iOS đang phát triển, chưa có trên cửa hàng ứng dụng. Ảnh màn hình chụp từ bản chạy thử với dữ liệu mẫu, lúc sản phẩm còn mang tên Sổ Trọ.
+Bản web đã mở cho mọi người, chủ nhà mới đăng ký là dùng được. Ứng dụng Android và iOS đang phát triển, chưa có trên cửa hàng ứng dụng. Ảnh màn hình chụp từ bản chạy thử với dữ liệu mẫu.
 
 Xem thêm ảnh màn hình tại [trang YENLUME](/vi/products/sotro/).

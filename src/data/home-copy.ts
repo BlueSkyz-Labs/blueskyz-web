@@ -11,7 +11,7 @@ type Localized = Record<Language, string>;
 
 /**
  * hom-2: product line under the H1, as segments around the two product names.
- * Preview 2026-10-15: Sổ Trọ (first name) is in preview, Sổ Tâm in development.
+ * Preview 2026-10-15: YENLUME is in preview, Sổ Tâm in development.
  */
 export const HOME_PRODUCT_LINE: Record<
   Language,
@@ -41,7 +41,7 @@ export const HOME_PRODUCT_LINE: Record<
 
 /**
  * Home one-liners under the flagship name (hero) and in the product house.
- * v12 S2 (customer-led): the Sổ Trọ line now answers the landlord's own
+ * v12 S2 (customer-led): the YENLUME line now answers the landlord's own
  * question (which rooms have not paid, what needs doing today), reframing the
  * registry's first job (`jobs[0]` in `src/content/products/sotro.yaml`) and
  * the "rooms not yet paid" state the real home capture shows. It adds no
@@ -82,7 +82,7 @@ export const HOME_FLAGSHIP_LEAD: Record<string, Localized | undefined> = {
 };
 
 /**
- * The two home proof points for Sổ Trọ, from the registry capabilities.
+ * The two home proof points for YENLUME, from the registry capabilities.
  * Copy polish 2026-11-11: the old first point ("electricity bills ... with
  * each tier shown") is gone, because the Sotro public profile lists tiered
  * electricity billing as deliberately NOT claimed (invoices use the flat

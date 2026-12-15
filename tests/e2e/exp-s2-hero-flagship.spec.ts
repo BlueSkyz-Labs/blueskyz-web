@@ -54,7 +54,7 @@ for (const lang of Object.keys(H1) as (keyof typeof H1)[]) {
     await expect(img).toHaveAttribute("alt", /.{10,}/);
     await expect(img).toHaveAttribute(
       "src",
-      "/products/sotro/showcase/op-01-home.webp",
+      /^\/products\/sotro\/showcase\/op-01-home(-(en|zh|zh-hant))?\.webp$/,
     );
     await expect(page.locator('img[src*="identity"]')).toHaveCount(0);
   });
