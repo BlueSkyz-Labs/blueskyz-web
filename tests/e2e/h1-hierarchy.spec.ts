@@ -33,8 +33,8 @@ const INNER = [
   "/en/about/",
   "/vi/about/",
   "/zh/about/",
-  "/en/products/sotro/",
-  "/vi/products/sotro/",
+  "/en/products/yenlume/",
+  "/vi/products/yenlume/",
 ] as const;
 
 const WIDTHS = [

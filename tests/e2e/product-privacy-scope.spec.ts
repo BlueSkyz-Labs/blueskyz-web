@@ -21,7 +21,7 @@ const COPY = {
 } as const;
 
 for (const locale of ["en", "vi", "zh", "zh-hant"] as const) {
-  for (const product of ["sotro", "sotam"] as const) {
+  for (const product of ["yenlume", "sotam"] as const) {
     test(`${locale}/${product}: privacy link states its website scope`, async ({
       page,
     }) => {

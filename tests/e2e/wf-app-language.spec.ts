@@ -20,7 +20,7 @@ for (const [lang, [label, value]] of Object.entries(EXPECTED)) {
   test(`${lang}: Sổ Trọ shows the app-language row and JSON-LD inLanguage`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const row = page.locator("[data-app-language]");
     await expect(row).toHaveCount(1);
     await expect(row).toContainText(label);

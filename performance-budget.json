@@ -5,7 +5,7 @@
   "environment": "Lighthouse mobile emulation (lighthouserc.mobile.json), production build, median of >= 3 runs per route",
   "minRuns": 3,
   "warnRatio": 0.85,
-  "routes": ["/en/", "/vi/", "/en/products/", "/vi/products/sotro/"],
+  "routes": ["/en/", "/vi/", "/en/products/", "/vi/products/yenlume/"],
   "timing": {
     "largest-contentful-paint": 2500,
     "cumulative-layout-shift": 0.05,
@@ -29,7 +29,7 @@
     "reason": "Lighthouse 13 lists 5 render-blocking items on every gate route (theme-init.js plus 4 stylesheets: BaseLayout, HomeNextSteps, HorizonSeam, ProofFirstEmptyState), so a zero-count invariant could never hold. Scripts: none except the allowed theme-init script (scripts = 0 beyond it). Stylesheets: ceiling = measured worst case, 4 (lhci collect, LH 13.4.1, 12 reports)."
   },
   "routeOverrides": {
-    "/vi/products/sotro/": {
+    "/vi/products/yenlume/": {
       "resourceBytes": {
         "image": 131072,
         "total": 262144

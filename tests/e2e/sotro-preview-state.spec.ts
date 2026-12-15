@@ -49,7 +49,7 @@ for (const lang of LANGS) {
   test(`${lang}: Sổ Trọ shows the open web preview, Sổ Tâm stays closed`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     await expect(page.locator("[data-web-state]")).toHaveAttribute(
       "data-web-state",
       "open",
@@ -121,12 +121,12 @@ for (const lang of LANGS) {
   test(`${lang}: YENLUME screens and guide say the captures predate the rename`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const note = page.locator("[data-showcase-disclosure]").first();
     await expect(note).toContainText(SHOWCASE_NOTE[lang]);
     await expect(note).not.toContainText(OLD_SHOWCASE[lang]);
 
-    await page.goto(`/${lang}/products/sotro/guide/`);
+    await page.goto(`/${lang}/products/yenlume/guide/`);
     const status = page.locator(".guide__status");
     await expect(status).toHaveText(GUIDE_STATUS[lang]);
     await expect(status).not.toContainText(OLD_GUIDE_STATUS);

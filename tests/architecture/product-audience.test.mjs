@@ -11,7 +11,7 @@ const audienceOf = (yaml) =>
 const labelSource = readFileSync("src/lib/product-audience.ts", "utf8");
 
 test("Sổ Trọ registry audience is individual only", () => {
-  assert.deepEqual(audienceOf(registry("sotro")), ["individual"]);
+  assert.deepEqual(audienceOf(registry("yenlume")), ["individual"]);
 });
 
 // v8 OG-3 (Owner 2026-10-02): Sổ Tâm's audience is unconfirmed, so it is not
@@ -75,7 +75,7 @@ test("negative proof: a visible audience row is detected", () => {
 });
 
 test("negative proof: the legacy professional/business audience is detected", () => {
-  const legacy = registry("sotro").replace(
+  const legacy = registry("yenlume").replace(
     "audience:\n  - individual\n",
     "audience:\n  - professional\n  - business\n",
   );

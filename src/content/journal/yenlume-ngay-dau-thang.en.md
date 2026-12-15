@@ -1,5 +1,5 @@
 ---
-id: so-tro-ngay-dau-thang
+id: yenlume-ngay-dau-thang
 lang: en
 branch: news
 title: "A day at the start of the month with YENLUME: meter readings, rent, family help"
@@ -10,14 +10,14 @@ updateNote: "Updated 13 December 2026: names and status brought up to date; the 
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/en/products/sotro/
+  - https://blueskyzlabs.com/en/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/699
 hero:
-  src: /images/journal/so-tro-ngay-dau-thang/hero.en.webp
+  src: /images/journal/yenlume-ngay-dau-thang/hero.en.webp
   alt: "YENLUME screenshots: the Collect rent page on desktop and two phone screens, Today and Collect rent."
   caption: "Screenshots from a test build with sample data."
 infographic:
-  src: /images/journal/so-tro-ngay-dau-thang/infographic.en.webp
+  src: /images/journal/yenlume-ngay-dau-thang/infographic.en.webp
   alt: "Summary infographic: a first-of-the-month day with YENLUME in four steps (see today's tasks, enter meter readings, collect rent, family helps) and where it stands: web open to everyone, Android and iOS in development."
 draft: false
 ---
@@ -54,4 +54,4 @@ The day below is illustrative and uses sample data; the people in it are not rea
 - Android and iOS apps are in development and are not in the app stores.
 - The screenshots come from a test build with sample data; they contain no real tenant, payment or identity information.
 
-See more screenshots on the [YENLUME page](/en/products/sotro/). Our earlier post on YENLUME: [YENLUME, a first look](/en/journal/so-tro-xem-truoc/).
+See more screenshots on the [YENLUME page](/en/products/yenlume/). Our earlier post on YENLUME: [YENLUME, a first look](/en/journal/yenlume-xem-truoc/).

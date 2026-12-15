@@ -1,15 +1,15 @@
 /**
- * Art for "so-tro-xem-truoc". The lead image composes real YENLUME screenshots
+ * Art for "yenlume-xem-truoc". The lead image composes real YENLUME screenshots
  * already published on the product page (captured 2026-09-30 from a test build
  * with sample data, as the post says); the infographic restates the post body.
  */
 import { COBALT, HATCH_DEFS, INK, TINT, page } from "../art-base.mjs";
 import { stampHtml } from "../stamp.mjs";
 
-const POST = "so-tro-xem-truoc";
+const POST = "yenlume-xem-truoc";
 const YEAR = 2026;
 const SHOTS = new URL(
-  "../../../public/products/sotro/showcase/",
+  "../../../public/products/yenlume/showcase/",
   import.meta.url,
 ).href;
 const MARK = `<img class="ig__mark" src="${SHOTS}launch-icon-512.webp" alt="">`;

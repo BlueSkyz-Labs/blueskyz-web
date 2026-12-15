@@ -56,7 +56,7 @@ test("YENLUME shows its real capture, Sổ Tâm its scene art", async ({
   );
   await expect(sotro.locator("[data-product-thumb] img")).toHaveAttribute(
     "src",
-    /\/products\/sotro\/showcase\/.+\.webp$/,
+    /\/products\/yenlume\/showcase\/.+\.webp$/,
   );
   const sotam = page
     .locator("[data-product-card]")

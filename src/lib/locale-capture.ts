@@ -16,7 +16,7 @@ export const LOCALIZED_BASES = [
   "mgr-04-onboarding",
 ] as const;
 
-const SHOWCASE_PREFIX = "/products/sotro/showcase/";
+const SHOWCASE_PREFIX = "/products/yenlume/showcase/";
 const SIZE_SUFFIXES = ["-288", "-480", "-768"] as const;
 
 const LANG_SUFFIX: Record<Exclude<Language, "vi">, string> = {

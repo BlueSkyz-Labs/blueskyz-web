@@ -1,5 +1,5 @@
 ---
-id: so-tro-ngay-dau-thang
+id: yenlume-ngay-dau-thang
 lang: vi
 branch: news
 title: "Một ngày đầu tháng với YENLUME: ghi điện nước, thu tiền, người nhà phụ giúp"
@@ -10,14 +10,14 @@ updateNote: "Cập nhật 13/12/2026: tên và hiện trạng đã được ch�
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/vi/products/sotro/
+  - https://blueskyzlabs.com/vi/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/699
 hero:
-  src: /images/journal/so-tro-ngay-dau-thang/hero.vi.webp
+  src: /images/journal/yenlume-ngay-dau-thang/hero.vi.webp
   alt: "Ảnh màn hình YENLUME: trang Thu tiền trên máy tính và hai màn hình điện thoại, Hôm nay và Thu tiền."
   caption: "Ảnh màn hình từ bản chạy thử, dùng dữ liệu mẫu."
 infographic:
-  src: /images/journal/so-tro-ngay-dau-thang/infographic.vi.webp
+  src: /images/journal/yenlume-ngay-dau-thang/infographic.vi.webp
   alt: "Infographic tóm tắt: một ngày đầu tháng với YENLUME qua bốn bước (xem việc hôm nay, ghi điện nước, thu tiền, người nhà cùng giúp) và hiện trạng: web đã mở cho mọi người, Android và iOS đang phát triển."
 draft: false
 ---
@@ -54,4 +54,4 @@ Câu chuyện dưới đây là tình huống minh họa, dùng dữ liệu mẫ
 - Ứng dụng Android và iOS đang được phát triển, chưa có trên cửa hàng ứng dụng.
 - Ảnh màn hình lấy từ bản chạy thử, dùng dữ liệu mẫu; không có thông tin người thuê, khoản thu hay giấy tờ tùy thân thật.
 
-Xem thêm ảnh màn hình tại [trang YENLUME](/vi/products/sotro/). Bài trước về YENLUME: [YENLUME, cái nhìn đầu tiên](/vi/journal/so-tro-xem-truoc/).
+Xem thêm ảnh màn hình tại [trang YENLUME](/vi/products/yenlume/). Bài trước về YENLUME: [YENLUME, cái nhìn đầu tiên](/vi/journal/yenlume-xem-truoc/).

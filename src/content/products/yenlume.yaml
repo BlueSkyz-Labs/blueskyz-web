@@ -1,4 +1,4 @@
-slug: sotro
+slug: yenlume
 name: YENLUME
 shortDescription: "A rent book for landlords in Vietnam: open it to see who still owes this month and what needs doing today."
 lifecycle: active
@@ -30,7 +30,7 @@ appLanguages:
 primaryAction:
   type: explore
   label: Explore YENLUME
-  href: https://blueskyzlabs.com/en/products/sotro/
+  href: https://blueskyzlabs.com/en/products/yenlume/
 # Sign-in link mirrors the upstream public profile (appAccess.signInUrl; ADR 0006 product
 # subdomain). It is not rendered (Owner 2026-10-12, #575: no public app sign-in). Preview
 # 2026-10-15: upstream production accepts new workspaces in limited numbers (lifecycle beta,
@@ -51,12 +51,12 @@ proof:
   # SGPS-DEC-2026-039 Part B: a live listing shows a real capture of the app.
   media:
     kind: ui-screenshot
-    src: /products/sotro/showcase/launch-phone-home.webp
+    src: /products/yenlume/showcase/launch-phone-home.webp
     alt: YENLUME on a phone, the Today screen with the amount still to collect and the Collect rent button, sample data
     width: 780
     height: 1688
   repositoryUrl: https://github.com/BlueSkyz-Labs/Sotro
-  publicUrl: https://blueskyzlabs.com/en/products/sotro/
+  publicUrl: https://blueskyzlabs.com/en/products/yenlume/
   privacyUrl: https://blueskyzlabs.com/en/privacy/
   securityUrl: https://blueskyzlabs.com/en/security/
   supportUrl: https://blueskyzlabs.com/en/support/

@@ -69,7 +69,7 @@ test("negative proof: an anchor on the in-development branch is detected", () =>
 const RETIRED = /clear head|stand out|gentler|AI Journal for Clarity/i;
 
 test("retired caption idioms and the unconfirmed Sổ Tâm tagline are absent", () => {
-  const showcase = readFileSync("src/content/showcases/sotro.yaml", "utf8");
+  const showcase = readFileSync("src/content/showcases/yenlume.yaml", "utf8");
   assert.doesNotMatch(showcase, RETIRED);
   for (const lang of LANGS) assert.doesNotMatch(page(lang), RETIRED, lang);
   assert.doesNotMatch(COPY, RETIRED);

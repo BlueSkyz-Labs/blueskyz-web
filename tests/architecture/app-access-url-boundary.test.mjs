@@ -13,7 +13,7 @@ import {
 
 test("approved product sign-in shapes stay usable", () => {
   const approved = [
-    ["sotro", "https://yenlume.blueskyzlabs.com/login"],
+    ["yenlume", "https://yenlume.blueskyzlabs.com/login"],
     ["sotam", "https://sotam.blueskyzlabs.com/auth/login"],
   ];
   for (const [slug, url] of approved) {
@@ -36,9 +36,13 @@ test("sign-in rejects deceptive destinations and parameters", () => {
     "not a URL",
   ];
   for (const candidate of invalid) {
-    assert.equal(isCanonicalAppSignInUrl("sotro", candidate), false, candidate);
+    assert.equal(
+      isCanonicalAppSignInUrl("yenlume", candidate),
+      false,
+      candidate,
+    );
   }
-  // ADR 0006 exception: YENLUME (slug sotro) lives on its named host, so the
+  // ADR 0006 exception: YENLUME (slug yenlume) lives on its named host, so the
   // slug host is no longer a sign-in authority for it, and its host is not
   // one for any other product.
   for (const retired of [
@@ -47,7 +51,7 @@ test("sign-in rejects deceptive destinations and parameters", () => {
     "https://xyenlume.blueskyzlabs.com/login",
     "https://yenlume.blueskyzlabs.co/login",
   ]) {
-    assert.equal(isCanonicalAppSignInUrl("sotro", retired), false, retired);
+    assert.equal(isCanonicalAppSignInUrl("yenlume", retired), false, retired);
   }
   assert.equal(
     isCanonicalAppSignInUrl("sotam", "https://yenlume.blueskyzlabs.com/login"),
@@ -113,7 +117,7 @@ test("the product schema invokes both destination authority checks", () => {
 
 function syntheticProduct(appAccess, publicState = true) {
   return {
-    slug: "sotro",
+    slug: "yenlume",
     name: "Fixture Sổ Trọ",
     shortDescription: "Synthetic record for destination authority checks.",
     lifecycle: "development",
@@ -126,9 +130,9 @@ function syntheticProduct(appAccess, publicState = true) {
     primaryAction: {
       type: "preview",
       label: "Preview",
-      href: "https://blueskyzlabs.com/en/products/sotro/",
+      href: "https://blueskyzlabs.com/en/products/yenlume/",
     },
-    proof: { publicUrl: "https://blueskyzlabs.com/en/products/sotro/" },
+    proof: { publicUrl: "https://blueskyzlabs.com/en/products/yenlume/" },
     appAccess,
     endorsement: "A BlueSkyz Labs product",
     featuredTier: "hero",

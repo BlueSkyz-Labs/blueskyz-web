@@ -3,7 +3,7 @@
  *
  * Sổ Trọ owns the canonical public profile (`docs/product/public-profile.json`, schema
  * `sotro-public-profile/1`). This site vendors a byte snapshot pinned to an exact Sotro revision
- * (`src/data/upstream/`) and its `sotro.yaml` record must mirror it. Any public claim changed
+ * (`src/data/upstream/`) and its `yenlume.yaml` record must mirror it. Any public claim changed
  * here without changing the upstream first fails this test: change the upstream, then re-vendor.
  *
  * Also mirrored: native `appAccess.android|ios` state/store link (Owner 2026-09-30: native apps
@@ -19,7 +19,7 @@ import { test } from "node:test";
 const UPSTREAM_DIR = "src/data/upstream";
 const SNAPSHOT = join(UPSTREAM_DIR, "sotro.public-profile.json");
 const README = join(UPSTREAM_DIR, "README.md");
-const RECORD = "src/content/products/sotro.yaml";
+const RECORD = "src/content/products/yenlume.yaml";
 const PRODUCTS_DIR = "src/content/products";
 
 const unquote = (value) =>
@@ -104,7 +104,7 @@ export function recordedRevision(readme) {
   return /Upstream revision\s*\|\s*`([0-9a-f]{40})`/.exec(readme)?.[1] ?? null;
 }
 
-/** Every drift between a sotro.yaml text and the vendored profile; empty when in sync. */
+/** Every drift between a yenlume.yaml text and the vendored profile; empty when in sync. */
 export function driftViolations(recordText, profile, readme) {
   const out = [];
   const rec = readRecord(recordText);
@@ -194,7 +194,7 @@ test("the snapshot is not loadable as a product record", () => {
   );
 });
 
-test("sotro.yaml mirrors the upstream public profile", () => {
+test("yenlume.yaml mirrors the upstream public profile", () => {
   assert.deepEqual(driftViolations(record, profile, readme), []);
 });
 

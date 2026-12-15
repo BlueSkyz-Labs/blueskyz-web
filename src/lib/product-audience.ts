@@ -10,7 +10,7 @@ export const PRODUCT_AUDIENCE_LABEL: Record<
   string,
   Record<Language, string>
 > = {
-  sotro: {
+  yenlume: {
     en: "Landlords",
     vi: "Chủ trọ",
     zh: "房东",

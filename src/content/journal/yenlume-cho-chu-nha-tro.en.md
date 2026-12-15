@@ -1,5 +1,5 @@
 ---
-id: yenlume-so-tro-cho-chu-nha-tro
+id: yenlume-cho-chu-nha-tro
 lang: en
 branch: news
 title: "YENLUME, a rent book for landlords"
@@ -10,14 +10,14 @@ updateNote: "Updated 23 November 2026: the web version is now open to everyone a
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/en/products/sotro/
+  - https://blueskyzlabs.com/en/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/762
 hero:
-  src: /images/journal/yenlume-so-tro-cho-chu-nha-tro/hero.en.webp
+  src: /images/journal/yenlume-cho-chu-nha-tro/hero.en.webp
   alt: "YENLUME screenshots: the Collect rent page on desktop and two phone screens, Today and Collect rent."
   caption: "Screenshots from a test build with sample data."
 infographic:
-  src: /images/journal/yenlume-so-tro-cho-chu-nha-tro/infographic.en.webp
+  src: /images/journal/yenlume-cho-chu-nha-tro/infographic.en.webp
   alt: "Summary infographic for YENLUME: three things a landlord gets (itemised receipts, one close for the whole row, large text and big buttons) and four plans, Hiên, Sân, Ngõ and Khu, by number of rooms."
 draft: false
 ---
@@ -54,4 +54,4 @@ The Sân founding price is for the first 100 paying customers, who keep it. The 
 
 The web version is open to everyone, and a new landlord can sign up and start using it. The Android and iOS apps are in development and are not in the app stores yet. The screenshots come from a test build with sample data.
 
-See more screenshots on the [YENLUME page](/en/products/sotro/).
+See more screenshots on the [YENLUME page](/en/products/yenlume/).
