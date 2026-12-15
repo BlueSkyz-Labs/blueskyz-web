@@ -1,9 +1,8 @@
 /**
- * Art for "so-tro-ngay-dau-thang". The lead image composes real Sổ Trọ screenshots
+ * Art for "so-tro-ngay-dau-thang". The lead image composes real YENLUME screenshots
  * (captured 2026-10-25 from a test build with sample data); the infographic
  * restates the post body.
  */
-import { readFileSync } from "node:fs";
 import { COBALT, HATCH_DEFS, INK, TINT, page } from "../art-base.mjs";
 import { stampHtml } from "../stamp.mjs";
 
@@ -13,24 +12,18 @@ const SHOTS = new URL(
   "../../../public/products/sotro/showcase/",
   import.meta.url,
 ).href;
-const MARK = readFileSync(
-  new URL(
-    "../../../public/brand/blueskyz/v4/products/sotro.svg",
-    import.meta.url,
-  ),
-  "utf8",
-).replace(/<svg /, '<svg class="ig__mark" ');
+const MARK = `<img class="ig__mark" src="${SHOTS}launch-icon-512.webp" alt="">`;
 
 const PILL = {
-  vi: "Bản demo · đang hoàn thiện",
-  en: "Demo · still being finished",
+  vi: "Dữ liệu mẫu",
+  en: "Sample data",
 };
 
 const T = {
   vi: {
-    heroTitle: "Sổ Trọ trên điện thoại và máy tính",
+    heroTitle: "YENLUME trên điện thoại và máy tính",
     kicker: "Tóm tắt bài viết",
-    title: "Một ngày đầu tháng với Sổ Trọ",
+    title: "Một ngày đầu tháng với YENLUME",
     deck: "Ghi điện nước, thu tiền, cả nhà cùng làm.",
     points: [
       [
@@ -49,19 +42,15 @@ const T = {
     ],
     statusHead: "Hiện trạng",
     status: [
-      [
-        "Web",
-        "Đang xem trước, nhận sổ mới với số lượng có hạn. Bản demo, đang hoàn thiện.",
-      ],
+      ["Web", "Đã mở cho mọi người, chủ nhà mới đăng ký là dùng được."],
       ["Android, iOS", "Đang phát triển, chưa có trên cửa hàng ứng dụng."],
     ],
-    footer:
-      "Ảnh màn hình chụp ngày 25/10/2026 từ bản chạy thử, dùng dữ liệu mẫu.",
+    footer: "Ảnh màn hình từ bản chạy thử, dùng dữ liệu mẫu.",
   },
   en: {
-    heroTitle: "Sổ Trọ on phone and desktop",
+    heroTitle: "YENLUME on phone and desktop",
     kicker: "Article summary",
-    title: "A first-of-the-month day with Sổ Trọ",
+    title: "A first-of-the-month day with YENLUME",
     deck: "Meter readings, rent and family help.",
     points: [
       [
@@ -80,14 +69,10 @@ const T = {
     ],
     statusHead: "Where it stands",
     status: [
-      [
-        "Web",
-        "In preview, accepting new rent books in limited numbers. A demo, still being finished.",
-      ],
+      ["Web", "Open to everyone; a new landlord can sign up and start."],
       ["Android, iOS", "In development, not in the app stores."],
     ],
-    footer:
-      "Screenshots captured on 25 October 2026 from a test build with sample data.",
+    footer: "Screenshots from a test build with sample data.",
   },
 };
 
@@ -120,10 +105,9 @@ function hero(lang) {
     <path d="M40 820H1560" stroke="${INK}" stroke-width="3"/><rect x="40" y="824" width="1520" height="40" fill="url(#h-diag)" opacity="0.3"/></svg>`;
   const body = `${bg}
   <div class="pill">${PILL[lang]}</div>
-  <div class="desk"><div class="desk__bar"><i></i><i></i><i></i></div><img src="${SHOTS}mgr-02-payments.webp" alt=""></div>
-  <div class="phone" style="left:850px;top:210px;z-index:1;transform:rotate(-3deg)"><img src="${SHOTS}op-01-home.webp" alt=""></div>
-  <div class="phone" style="left:1070px;top:120px;z-index:2;transform:rotate(2deg)"><img src="${SHOTS}op-03-utilities.webp" alt=""></div>
-  <div class="phone" style="left:1290px;top:200px;z-index:3;transform:rotate(5deg)"><img src="${SHOTS}op-02-payments.webp" alt=""></div>
+  <div class="desk"><div class="desk__bar"><i></i><i></i><i></i></div><img src="${SHOTS}launch-desktop-payments.webp" alt=""></div>
+  <div class="phone" style="left:1000px;top:190px;z-index:1;transform:rotate(-3deg)"><img src="${SHOTS}launch-phone-home.webp" alt=""></div>
+  <div class="phone" style="left:1230px;top:100px;z-index:2;transform:rotate(4deg)"><img src="${SHOTS}launch-phone-payments.webp" alt=""></div>
   ${stampHtml({ year: YEAR, position: "left: 6%; bottom: 11%;" })}`;
   return page({ width: W, height: H, css, body });
 }
