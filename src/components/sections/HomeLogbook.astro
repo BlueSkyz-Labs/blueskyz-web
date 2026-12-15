@@ -183,6 +183,11 @@ const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
   :global(:lang(vi)) .masthead h1 {
     line-height: 1.16;
   }
+  /* CJK glyphs are about two ch wide, so 22ch left a one-character last line
+     in Firefox; let the CJK headline use the full column. */
+  :global(:lang(zh)) .masthead h1 {
+    max-width: none;
+  }
   .masthead .tagline {
     margin-top: 12px;
     font-size: var(--size-4);

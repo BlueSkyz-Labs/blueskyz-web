@@ -113,7 +113,8 @@ test("the mobile LCP element is in the masthead or logbook and paints without an
   const lcp = await page.evaluate(
     () => (window as unknown as { __lcp: string }).__lcp,
   );
-  expect(lcp).toMatch(/^(H1|P|IMG)\|top$/);
+  // A DIV is the masthead or logbook art tile painting its own image.
+  expect(lcp).toMatch(/^(H1|P|IMG|DIV)\|top$/);
   const animated = await page
     .locator(".masthead h1")
     .evaluate((h1) => getComputedStyle(h1).animationName);
