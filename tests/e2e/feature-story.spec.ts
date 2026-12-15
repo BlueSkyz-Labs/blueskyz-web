@@ -14,13 +14,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const CHAPTERS = ["today", "utilities", "collect", "rooms", "candlelight"];
 const HEADINGS: Record<string, string[]> = {
-  en: [
-    "Today",
-    "Meter readings",
-    "Collect rent",
-    "Rooms",
-    "Warm night colours",
-  ],
+  en: ["Today", "Meter readings", "Collect rent", "Rooms", "Warm night colors"],
   vi: ["Hôm nay", "Điện nước", "Thu tiền", "Phòng", "Màu ấm ban đêm"],
 };
 
@@ -105,7 +99,7 @@ for (const lang of ["en", "vi"]) {
     }
     await expect(page.locator("[data-story-coda] h3")).toHaveCount(1);
     // Facts come from the record: Today, Meter readings and Collect rent
-    // carry one; Rooms and Warm night colours none.
+    // carry one; Rooms and Warm night colors none.
     await expect(page.locator("[data-story-fact]")).toHaveCount(3);
   });
 }
