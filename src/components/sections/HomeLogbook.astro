@@ -21,13 +21,24 @@ const dates = await getLogbookDates(lang);
 const viDate = (iso: string | undefined) =>
   (iso ?? "").split("-").reverse().join("/");
 const leadText = copy.lead + (LIGHT_ON_IN_STORE ? copy.leadLight : "");
+// Chinese headlines open with the Latin brand name: mark it as English so the
+// browser picks the Latin face for it and the CJK face for the rest.
+const brandHead = /^BlueSkyz Labs(?= [^\x00-\x7F])/.exec(copy.h1)?.[0];
+const h1Rest = brandHead ? copy.h1.slice(brandHead.length) : "";
 const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
 ---
 
 <section class="masthead" aria-labelledby="hero-title">
   <div class="site-container masthead-inner">
     <h1 id="hero-title" class="type-d1">
-      {copy.h1}
+      {brandHead ? (
+        <>
+          <span lang="en">{brandHead}</span>
+          {h1Rest}
+        </>
+      ) : (
+        copy.h1
+      )}
     </h1>
     <p class="tagline">{copy.tagline}</p>
   </div>
