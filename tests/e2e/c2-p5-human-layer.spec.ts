@@ -1,41 +1,93 @@
 import { expect, test } from "@playwright/test";
 
-const LOCALES = [
-  { path: "/en/", lang: "en" },
-  { path: "/vi/", lang: "vi" },
-] as const;
+const LOCALES: { path: string; lang: string; cta: string; h1?: string }[] = [
+  {
+    path: "/en/",
+    lang: "en",
+    cta: "Try YENLUME",
+    h1: "BlueSkyz Labs makes software for everyday life.",
+  },
+  {
+    path: "/vi/",
+    lang: "vi",
+    cta: "Dùng thử YENLUME",
+    h1: "BlueSkyz Labs làm phần mềm cho việc đời thường.",
+  },
+  { path: "/zh/", lang: "zh", cta: "试用 YENLUME" },
+  { path: "/zh-hant/", lang: "zh-hant", cta: "試用 YENLUME" },
+];
 
 for (const locale of LOCALES) {
   test.describe(locale.path, () => {
-    test("home carries no About block, founder line or closing CTA band", async ({
-      page,
-    }) => {
-      // Experience v6 S1 (audit E-05/E-24): the About block repeated the tagline
-      // and the closing band repeated the hero action. The founder line is an
-      // Owner-confirmation item (E-26) and is not printed on the home.
-      await page.goto(locale.path);
-      await expect(page.locator("[data-about-blueskyz]")).toHaveCount(0);
-      await expect(page.locator("[data-final-action]")).toHaveCount(0);
-      await expect(page.locator("main")).not.toContainText(/tony nguyen/i);
-    });
-
-    test("the hero action has a valid internal destination", async ({
+    test("home has exactly one H1, the masthead hero title", async ({
       page,
     }) => {
       await page.goto(locale.path);
-      const primary = page.locator("[data-hero-primary]");
-      await expect(primary).toHaveCount(1);
-      expect(await primary.getAttribute("href")).toMatch(/^\//);
-      // v8 W2: the orphan "Explore products" link is removed.
-      await expect(page.locator("[data-hero-secondary]")).toHaveCount(0);
+      const h1 = page.locator("main h1#hero-title");
+      await expect(h1).toHaveCount(1);
+      await expect(page.locator("main h1")).toHaveCount(1);
+      if (locale.h1) {
+        await expect(h1).toHaveText(locale.h1);
+      }
     });
 
-    test("the home ends without a closing horizon band", async ({ page }) => {
-      // v8 W2 (V7-C-08): the trailing empty gradient band before the footer is
-      // removed. Owner 2026-10-12: the trust strip left the home too.
+    test("home renders the masthead and the labelled logbook", async ({
+      page,
+    }) => {
       await page.goto(locale.path);
-      await expect(page.locator("[data-closing-horizon]")).toHaveCount(0);
-      await expect(page.locator("[data-trust-band]")).toHaveCount(0);
+      await expect(
+        page.locator('main section.masthead[aria-labelledby="hero-title"]'),
+      ).toHaveCount(1);
+      await expect(
+        page.locator('main section.logbook[aria-labelledby="logbook-label"]'),
+      ).toHaveCount(1);
+      await expect(page.locator("main #logbook-label")).toHaveCount(1);
+    });
+
+    test("the lead logbook entry links to YENLUME with valid destinations", async ({
+      page,
+    }) => {
+      await page.goto(locale.path);
+      const lead = page.locator("section.logbook article.entry--lead");
+      await expect(lead).toHaveCount(1);
+      await expect(lead.locator("h2#product-house-title")).toHaveCount(1);
+
+      const cta = lead.getByRole("link", { name: locale.cta });
+      await expect(cta).toHaveCount(1);
+      expect(await cta.getAttribute("href")).toBe(
+        "https://yenlume.blueskyzlabs.com/dung-thu",
+      );
+
+      const profile = lead.locator(`a[href="/${locale.lang}/products/sotro/"]`);
+      await expect(profile).toHaveCount(1);
+      await expect(profile).toHaveAccessibleName(/\S/);
+    });
+
+    test("every logbook entry links to a valid internal destination", async ({
+      page,
+    }) => {
+      await page.goto(locale.path);
+      const entries = page.locator("section.logbook article.entry");
+      const count = await entries.count();
+      expect(count).toBeGreaterThanOrEqual(3);
+      for (let i = 0; i < count; i++) {
+        const links = entries.nth(i).locator("a.link");
+        const linkCount = await links.count();
+        expect(linkCount).toBeGreaterThanOrEqual(1);
+        for (let j = 0; j < linkCount; j++) {
+          expect(await links.nth(j).getAttribute("href")).toMatch(/^\//);
+          await expect(links.nth(j)).toHaveAccessibleName(/\S/);
+        }
+      }
+    });
+
+    test("the verify entry links to the verify page", async ({ page }) => {
+      await page.goto(locale.path);
+      const verify = page.locator(
+        `section.logbook a[href="/${locale.lang}/verify/"]`,
+      );
+      await expect(verify).toHaveCount(1);
+      await expect(verify).toHaveAccessibleName(/\S/);
     });
   });
 }

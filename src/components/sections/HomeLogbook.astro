@@ -1,0 +1,512 @@
+---
+import {
+  HOME_LOGBOOK_COPY,
+  LIGHT_ON_IN_STORE,
+  type LogbookLang,
+} from "@/data/home-logbook-copy";
+import Dateline from "@/components/shared/Dateline.astro";
+import { getProductProfilePath } from "@/lib/product-routes";
+import { getLogbookDates } from "@/lib/home-logbook";
+
+interface Props {
+  lang: LogbookLang;
+}
+
+const { lang } = Astro.props;
+const copy = HOME_LOGBOOK_COPY[lang];
+
+const dates = await getLogbookDates(lang);
+
+// vi reads dates as dd/mm/yyyy (Owner direction A); other locales use Dateline.
+const viDate = (iso: string | undefined) =>
+  (iso ?? "").split("-").reverse().join("/");
+const leadText = copy.lead + (LIGHT_ON_IN_STORE ? copy.leadLight : "");
+// Chinese headlines open with the Latin brand name: mark it as English so the
+// browser picks the Latin face for it and the CJK face for the rest.
+const brandHead = /^BlueSkyz Labs(?= [^\x00-\x7F])/.exec(copy.h1)?.[0];
+const h1Rest = brandHead ? copy.h1.slice(brandHead.length) : "";
+const imgAlt = LIGHT_ON_IN_STORE ? copy.altLight : copy.alt;
+---
+
+<section class="masthead" aria-labelledby="hero-title">
+  <div class="site-container masthead-inner">
+    <h1 id="hero-title" class="type-d1">
+      {brandHead ? (
+        <>
+          <span lang="en">{brandHead}</span>
+          {h1Rest}
+        </>
+      ) : (
+        copy.h1
+      )}
+    </h1>
+    <p class="tagline">{copy.tagline}</p>
+  </div>
+</section>
+
+<section class="logbook" aria-labelledby="logbook-label">
+  <div class="site-container">
+    <p class="section-label" id="logbook-label">
+      {copy.label}
+    </p>
+
+    <article class="entry entry--lead">
+      <p class="entry-date tabular">
+        <span class="date-link">
+          {dates.sotro &&
+            (lang === "vi" ? (
+              <span class="date-vi">{viDate(dates.sotro)}</span>
+            ) : (
+              <Dateline
+                iso={dates.sotro}
+                lang={lang}
+                class="dateline--inherit"
+              />
+            ))}
+        </span>
+      </p>
+      <div class="entry-body">
+        <h2 id="product-house-title" class="type-d2">
+          {copy.leadTitle}
+        </h2>
+        <p class="lead">{leadText}</p>
+        <p class="meta-line">{copy.meta}</p>
+        <div class="actions">
+          <a class="btn" href="https://yenlume.blueskyzlabs.com/dung-thu">
+            {copy.cta}
+          </a>
+          <a class="link" href={getProductProfilePath(lang, "sotro")}>
+            {copy.profile}
+          </a>
+        </div>
+        <div class="band-wrap">
+          <div class="band">
+            <div class="phones">
+              <img
+                src="/images/home/phong-sang-480.webp"
+                alt={imgAlt}
+                width="480"
+                height="460"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </div>
+        <p class="caption">{copy.caption}</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="entry-date tabular">
+        <span class="date-link">
+          {dates.sotam &&
+            (lang === "vi" ? (
+              <span class="date-vi">{viDate(dates.sotam)}</span>
+            ) : (
+              <Dateline
+                iso={dates.sotam}
+                lang={lang}
+                class="dateline--inherit"
+              />
+            ))}
+        </span>
+      </p>
+      <div class="entry-body">
+        <h2 class="type-d2">
+          Sổ Tâm<span class="status">{copy.status}</span>
+        </h2>
+        <p class="line">{copy.sotam}</p>
+        <p class="more">
+          <a class="link" href={getProductProfilePath(lang, "sotam")}>
+            {copy.seeProfile}
+          </a>
+        </p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="entry-date tabular">
+        <span class="date-link">
+          {dates.vungtaylai &&
+            (lang === "vi" ? (
+              <span class="date-vi">{viDate(dates.vungtaylai)}</span>
+            ) : (
+              <Dateline
+                iso={dates.vungtaylai}
+                lang={lang}
+                class="dateline--inherit"
+              />
+            ))}
+        </span>
+      </p>
+      <div class="entry-body">
+        <h2 class="type-d2">
+          Vững Tay Lái<span class="status">{copy.status}</span>
+        </h2>
+        <p class="line">{copy.vungtaylai}</p>
+        <p class="more">
+          <a class="link" href={getProductProfilePath(lang, "vungtaylai")}>
+            {copy.seeProfile}
+          </a>
+        </p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="entry-date tabular">
+        <span class="date-link">{copy.verifyDate}</span>
+      </p>
+      <div class="entry-body">
+        <h2 class="type-d2">{copy.verifyTitle}</h2>
+        <ul class="dash-list">
+          {copy.verifyLines.map((line: string) => (
+            <li>{line}</li>
+          ))}
+        </ul>
+        <p class="more">
+          <a class="link" href={`/${lang}/verify/`}>
+            {copy.verifyLink}
+          </a>
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  /* Masthead */
+  .masthead {
+    background: #0b1020;
+    color: #f7f8fa;
+  }
+  .masthead-inner {
+    padding-top: 56px;
+    padding-bottom: 48px;
+  }
+  .masthead h1 {
+    font-size: var(--size-8);
+    /* The hero contract (c3-editorial-typography): EN 1.1, VI 1.16. */
+    line-height: 1.1;
+    max-width: 22ch;
+    overflow-wrap: break-word;
+  }
+  :global(:lang(vi)) .masthead h1 {
+    line-height: 1.16;
+  }
+  /* CJK glyphs are about two ch wide, so 22ch left a one-character last line
+     in Firefox; let the CJK headline use the full column. */
+  :global(:lang(zh)) .masthead h1 {
+    max-width: none;
+  }
+  .masthead .tagline {
+    margin-top: 12px;
+    font-size: var(--size-4);
+    color: #cbd5e1;
+    max-width: 52ch;
+    overflow-wrap: break-word;
+  }
+
+  /* Logbook */
+  .logbook {
+    padding-top: 40px;
+    padding-bottom: 96px;
+    background: transparent;
+  }
+  .section-label {
+    font-size: var(--size-3);
+    color: var(--text-secondary);
+    margin: 0 0 24px;
+    overflow-wrap: break-word;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 32px;
+    border-top: 1px solid var(--border-subtle);
+    padding: 40px 0;
+    position: relative;
+  }
+  .entry::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--action-fill);
+  }
+  .entry--lead {
+    padding: 56px 0 64px;
+  }
+  .entry-date {
+    font-size: var(--size-3);
+    color: var(--text-secondary);
+    padding-top: 6px;
+    padding-left: 20px;
+    position: relative;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .date-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-secondary);
+  }
+  .date-link::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid var(--action-primary);
+  }
+  .entry--lead .date-link::before {
+    background: var(--action-fill);
+    border-color: var(--action-primary);
+  }
+  .entry-body h2 {
+    font-size: var(--size-6);
+    overflow-wrap: break-word;
+  }
+  .entry--lead .entry-body h2 {
+    font-size: var(--size-7);
+    line-height: 1.1;
+  }
+  .entry-body .lead {
+    margin-top: 16px;
+    font-size: var(--size-4);
+    max-width: 60ch;
+    overflow-wrap: break-word;
+  }
+  .entry-body .meta-line {
+    margin-top: 12px;
+    font-size: var(--size-3);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+  }
+  .entry-body p.line {
+    margin-top: 12px;
+    font-size: var(--size-3);
+    max-width: 60ch;
+    overflow-wrap: break-word;
+  }
+  .status {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--size-3);
+    color: var(--text-secondary);
+    margin-left: 10px;
+  }
+  .entry-body .actions {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: var(--radius-sm);
+    background: var(--action-fill);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: var(--size-3);
+    transition:
+      background-color 0.15s ease,
+      transform 0.05s ease;
+  }
+  .btn:hover {
+    background: var(--action-primary-hover);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--action-primary);
+    font-size: var(--size-3);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: break-word;
+  }
+  .entry-body .more {
+    margin-top: 16px;
+  }
+  .dash-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    max-width: 60ch;
+  }
+  .dash-list li {
+    padding-left: 1.4em;
+    position: relative;
+    font-size: var(--size-3);
+    overflow-wrap: break-word;
+  }
+  .dash-list li::before {
+    content: "–\00a0\00a0";
+    position: absolute;
+    left: 0;
+  }
+
+  /* Visual band */
+  .band-wrap {
+    position: relative;
+    margin-top: 40px;
+  }
+  .band {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-color: var(--surface-primary);
+    background-image: url("/images/home/day-tro-dem-960.webp");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+  }
+  .phones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .phones img {
+    width: 86%;
+    max-width: 300px;
+    height: auto;
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-primary);
+  }
+  .caption {
+    margin-top: 16px;
+    font-size: var(--size-3);
+    color: var(--text-secondary);
+    max-width: 60ch;
+    overflow-wrap: break-word;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (min-width: 720px) {
+    .phones {
+      justify-content: flex-start;
+      padding: 0 32px;
+    }
+    .phones img {
+      width: 340px;
+      max-width: 340px;
+    }
+  }
+
+  @media (max-width: 719px) {
+    /* On a phone the lead entry shows its action straight after the title, so
+       the next step stays inside the first screen (w0-gap-fixes G3). The only
+       focusable items are the actions, so tab order is unchanged. */
+    .entry--lead .entry-body {
+      display: flex;
+      flex-direction: column;
+    }
+    .entry--lead .entry-body > .actions {
+      order: 1;
+      margin-top: 16px;
+    }
+    .entry--lead .entry-body > .lead {
+      order: 2;
+    }
+    .entry--lead .entry-body > .meta-line {
+      order: 3;
+    }
+    .entry--lead .entry-body > .band-wrap {
+      order: 4;
+    }
+    .entry--lead .entry-body > .caption {
+      order: 5;
+    }
+    .masthead h1 {
+      font-size: var(--size-7);
+    }
+    .masthead-inner {
+      padding-top: 32px;
+      padding-bottom: 28px;
+    }
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 32px 0 32px 24px;
+    }
+    .entry--lead {
+      padding: 20px 0 48px 24px;
+    }
+    .entry-date {
+      padding-top: 0;
+      padding-left: 0;
+    }
+    .date-link::before {
+      left: -28px;
+    }
+    .band {
+      padding: 16px;
+      background-image: url("/images/home/day-tro-dem-640.webp");
+    }
+  }
+
+  /* The display face never drops below 28px at 390px; only 320px narrows it. */
+  @media (max-width: 359px) {
+    .masthead h1 {
+      font-size: var(--size-6);
+    }
+  }
+  @media (max-width: 400px) {
+    .entry-body h2,
+    .entry--lead .entry-body h2 {
+      font-size: var(--size-5);
+    }
+  }
+
+  /* Backgrounds are off by default in print: the ink band would leave the
+     porcelain heading invisible on white paper. */
+  @media print {
+    .masthead {
+      background: Canvas;
+    }
+    .masthead h1,
+    .masthead .tagline {
+      color: black;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

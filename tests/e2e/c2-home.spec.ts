@@ -1,125 +1,256 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { openVerifyLayer } from "./verify-helpers.ts";
-import { hasPublicProducts } from "./product-helpers.ts";
 
 /**
- * C2 — six-act homepage narrative.
- * The homepage must be product-led and static-first: hero and every narrative
- * act are present in both locales at desktop and 390px, and with an empty
- * public registry the product acts fall back honestly — no fabricated flagship
- * or product card may appear.
+ * C2 — homepage masthead and logbook.
+ * The homepage is a single static composition inside <main>: a masthead
+ * (one H1 plus tagline) and a logbook of four entries (lead product, two
+ * in-development products, verify). It needs no JavaScript and must hold up
+ * in every locale, viewport, and color scheme.
  */
 const LOCALES = [
-  { path: "/en/", lang: "en" },
-  { path: "/vi/", lang: "vi" },
+  {
+    path: "/en/",
+    lang: "en",
+    h1: "BlueSkyz Labs makes software for everyday life.",
+    cta: "Try YENLUME",
+  },
+  {
+    path: "/vi/",
+    lang: "vi",
+    h1: "BlueSkyz Labs làm phần mềm cho việc đời thường.",
+    cta: "Dùng thử YENLUME",
+  },
+  { path: "/zh/", lang: "zh", h1: null, cta: "试用 YENLUME" },
+  { path: "/zh-hant/", lang: "zh-hant", h1: null, cta: "試用 YENLUME" },
 ] as const;
 
-const ONE_HOUSE_CONCEPTS = {
-  en: ["Clarity", "Human agency", "Purposeful intelligence", "Trust by design"],
-  vi: [
-    "Rõ ràng",
-    "Con người giữ quyền chủ động",
-    "Trí tuệ có mục đích",
-    "Tin cậy ngay từ thiết kế",
-  ],
-} as const;
-
 const VIEWPORTS = [
-  { name: "desktop", width: 1280, height: 900 },
+  { name: "narrow", width: 320, height: 568 },
   { name: "mobile", width: 390, height: 844 },
+  { name: "desktop", width: 1280, height: 900 },
 ];
+
+async function expectHomeStructure(
+  page: Page,
+  locale: (typeof LOCALES)[number],
+) {
+  // Masthead: exactly one H1 on the page, inside a labelled section.
+  await expect(page.locator("h1")).toHaveCount(1);
+  const h1 = page.locator("h1#hero-title");
+  await expect(h1).toBeVisible();
+  if (locale.h1) {
+    await expect(h1).toHaveText(locale.h1);
+  } else {
+    await expect(h1).toContainText("BlueSkyz Labs");
+  }
+  const masthead = page.locator("main section.masthead");
+  await expect(masthead).toBeVisible();
+  await expect(masthead).toHaveAttribute("aria-labelledby", "hero-title");
+  await expect(masthead.locator(".tagline")).toBeVisible();
+
+  // Logbook: labelled section with four entries, the first one the lead.
+  const logbook = page.locator("main section.logbook");
+  await expect(logbook).toBeVisible();
+  await expect(logbook).toHaveAttribute("aria-labelledby", "logbook-label");
+  await expect(page.locator("#logbook-label.section-label")).toBeVisible();
+  await expect(logbook.locator("article.entry")).toHaveCount(4);
+  await expect(logbook.locator("article.entry--lead")).toHaveCount(1);
+  await expect(logbook.locator("h2.type-d2")).toHaveCount(4);
+
+  // Lead entry: YENLUME heading, date, lead/meta copy, CTA + profile link,
+  // band image with caption.
+  const lead = logbook.locator("article.entry--lead");
+  const leadHeading = lead.locator("h2#product-house-title");
+  await expect(leadHeading).toBeVisible();
+  await expect(leadHeading).toContainText("YENLUME");
+  await expect(lead.locator(".entry-date")).toBeVisible();
+  await expect(lead.locator(".lead")).toBeVisible();
+  await expect(lead.locator(".meta-line")).toBeVisible();
+  const actions = lead.locator(".actions");
+  await expect(actions).toBeVisible();
+  const cta = actions.locator(
+    'a.btn[href="https://yenlume.blueskyzlabs.com/dung-thu"]',
+  );
+  await expect(cta).toBeVisible();
+  await expect(cta).toHaveText(locale.cta);
+  await expect(
+    lead.locator(`a[href="/${locale.lang}/products/sotro/"]`),
+  ).toBeVisible();
+  await expect(
+    lead.locator('img[src="/images/home/phong-sang-480.webp"]'),
+  ).toBeVisible();
+  await expect(lead.locator(".caption")).toBeVisible();
+
+  // Entries 2–3 carry an in-development status; entry 4 links to verify.
+  await expect(logbook.locator(".entry .status")).toHaveCount(2);
+  await expect(
+    logbook.locator(`a[href="/${locale.lang}/verify/"]`),
+  ).toBeVisible();
+}
+
+async function expectSoundLinks(page: Page, locale: (typeof LOCALES)[number]) {
+  const links = page.locator("main a[href]");
+
+  // Every link in main has an accessible name.
+  const nameless = await links.evaluateAll(
+    (anchors) =>
+      anchors.filter((a) => {
+        const img = a.querySelector("img");
+        const name =
+          (a.textContent || "").trim() ||
+          (a.getAttribute("aria-label") || "").trim() ||
+          (img ? (img.getAttribute("alt") || "").trim() : "");
+        return name.length === 0;
+      }).length,
+  );
+  expect(nameless).toBe(0);
+
+  // Every destination is either the known external product site or an
+  // internal localized path, and every internal destination resolves.
+  const hrefs = await links.evaluateAll((anchors) =>
+    anchors.map((a) => a.getAttribute("href") || ""),
+  );
+  const internal = new Set<string>();
+  for (const href of hrefs) {
+    if (href === "https://yenlume.blueskyzlabs.com/dung-thu") continue;
+    expect(href.startsWith(`/${locale.lang}/`), `unexpected href ${href}`).toBe(
+      true,
+    );
+    internal.add(href);
+  }
+  for (const href of internal) {
+    const response = await page.request.get(href);
+    expect(response.ok(), `${href} responded ${response.status()}`).toBe(true);
+  }
+}
+
+async function horizontalOverflow(page: Page) {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+}
+
+async function h1ContrastRatio(page: Page) {
+  return page.evaluate(() => {
+    const el = document.querySelector("h1");
+    if (!el) return 0;
+    const parse = (s: string) => (s.match(/[\d.]+/g) || []).map(Number);
+    const luminance = (rgb: number[]) => {
+      const f = (v: number) => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]);
+    };
+    let bg = [255, 255, 255];
+    let node: HTMLElement | null = el as HTMLElement;
+    while (node) {
+      const rgb = parse(getComputedStyle(node).backgroundColor);
+      if (rgb.length === 4 ? rgb[3] > 0 : rgb.length === 3) {
+        bg = rgb;
+        break;
+      }
+      node = node.parentElement;
+    }
+    const l1 = luminance(parse(getComputedStyle(el).color));
+    const l2 = luminance(bg);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  });
+}
 
 for (const viewport of VIEWPORTS) {
   test.describe(`${viewport.name} (${viewport.width}px)`, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } });
 
     for (const locale of LOCALES) {
-      test(`${locale.path} renders the six-act narrative`, async ({ page }) => {
-        await page.goto(locale.path);
-
-        // Act I — Arrival: H1 and the primary action are immediately usable.
-        await expect(page.locator("h1").first()).toBeVisible();
-        await expect(page.locator("main a").first()).toBeVisible();
-
-        // Act II — product acts exist as sections.
-        await expect(page.locator("[data-product-house]")).toHaveCount(1);
-
-        // Acts III–VI — meaning, trust, human, action.
-        await expect(
-          page.getByRole("heading", { level: 2 }).first(),
-        ).toBeVisible();
-        const headings = await page.locator("main h2").allTextContents();
-        // Owner 2026-10-12: the claims band left the home (flagship + house).
-        expect(headings.length).toBeGreaterThanOrEqual(2);
-
-        // Anchors remain the authority: at least one real link per act region.
-        const links = await page.locator("main a[href^='/']").count();
-        expect(links).toBeGreaterThan(2);
-      });
-
-      test(`${locale.path} no longer carries the One House word band or the About/next-step blocks`, async ({
+      test(`${locale.path} renders the masthead and logbook`, async ({
         page,
       }) => {
-        // Experience v6 S1 (audit E-10): four giant principle words with no proof
-        // were removed from the home, along with the About block, the closing
-        // call-to-action band and the Next steps pill row.
         await page.goto(locale.path);
-        await expect(page.locator("[data-one-house-editorial]")).toHaveCount(0);
-        await expect(page.locator("[data-one-house-concept]")).toHaveCount(0);
-        await expect(page.locator("[data-principle-matrix]")).toHaveCount(0);
-        await expect(page.locator("[data-about-blueskyz]")).toHaveCount(0);
-        await expect(page.locator("[data-final-action]")).toHaveCount(0);
-        await expect(page.locator("[data-journey-bar]")).toHaveCount(0);
-        for (const label of ONE_HOUSE_CONCEPTS[locale.lang]) {
-          await expect(page.getByRole("heading", { name: label })).toHaveCount(
-            0,
-          );
-        }
+        await expectHomeStructure(page, locale);
+        await expectSoundLinks(page, locale);
       });
 
-      test(`${locale.path} does not fabricate a product when the registry is empty`, async ({
+      test(`${locale.path} carries none of the retired home modules`, async ({
         page,
       }) => {
-        test.skip(
-          hasPublicProducts,
-          "Public products are published; honest fallback only applies when registry is empty",
-        );
+        // The old six-act modules (hero capture, flagship theatre, product
+        // house, horizon sea) left with the previous home.
         await page.goto(locale.path);
-        // Empty public registry: the flagship act renders nothing at all…
+        await expect(page.locator("main > section")).toHaveCount(2);
         await expect(page.locator("[data-flagship-theatre]")).toHaveCount(0);
-        // …and no product card is invented.
+        await expect(page.locator("[data-product-house]")).toHaveCount(0);
         await expect(page.locator("[data-product-card]")).toHaveCount(0);
-        // The honest fallback statement is present instead.
-        await expect(page.locator("[data-product-house]")).toContainText(
-          /proof|bằng chứng/i,
-        );
-        // With an empty registry, no product cards exist and no hierarchy tier is emitted.
-        await expect(page.locator("[data-product-card]")).toHaveCount(0);
-        await expect(page.locator('[data-product-tier="hero"]')).toHaveCount(0);
+        await expect(page.locator("[data-home-next-steps]")).toHaveCount(0);
+        await expect(page.locator("[data-home-close]")).toHaveCount(0);
+        await expect(page.locator("#flagship-theatre-title")).toHaveCount(0);
+        await expect(page.locator("main [class*='horizon']")).toHaveCount(0);
       });
 
-      test(`${locale.path} renders verified product house when public products are published`, async ({
+      test(`${locale.path} does not scroll sideways, even with enlarged text`, async ({
         page,
       }) => {
-        test.skip(
-          !hasPublicProducts,
-          "Public products required for active product house test",
-        );
         await page.goto(locale.path);
-        await expect(page.locator("[data-flagship-theatre]")).toBeVisible();
-        await expect(page.locator("[data-product-card]").first()).toBeVisible();
-      });
-
-      test(`${locale.path} does not scroll sideways`, async ({ page }) => {
-        await page.goto(locale.path);
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth - window.innerWidth,
-        );
-        expect(overflow).toBeLessThanOrEqual(1);
+        expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
+        await page.addStyleTag({ content: "body { font-size: 200%; }" });
+        expect(await horizontalOverflow(page)).toBeLessThanOrEqual(1);
       });
     }
   });
 }
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  for (const locale of LOCALES) {
+    test(`${locale.path} renders the full home without motion`, async ({
+      page,
+    }) => {
+      await page.goto(locale.path);
+      await expect(page.locator("h1#hero-title")).toBeVisible();
+      await expect(page.locator("main .logbook article.entry")).toHaveCount(4);
+    });
+  }
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const locale of LOCALES) {
+    test(`${locale.path} renders the full home with JS disabled`, async ({
+      page,
+    }) => {
+      await page.goto(locale.path);
+      await expectHomeStructure(page, locale);
+    });
+  }
+});
+
+for (const scheme of ["light", "dark"] as const) {
+  test.describe(`${scheme} color scheme`, () => {
+    test.use({ colorScheme: scheme });
+
+    for (const locale of LOCALES) {
+      test(`${locale.path} keeps the H1 at >= 4.5:1 contrast`, async ({
+        page,
+      }) => {
+        await page.goto(locale.path);
+        expect(await h1ContrastRatio(page)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  });
+}
+
+test("exposes landmarks and exactly one H1", async ({ page }) => {
+  await page.goto("/en/");
+  await expect(page.getByRole("banner")).toHaveCount(1);
+  const main = page.getByRole("main");
+  await expect(main).toHaveCount(1);
+  await expect(main).toHaveAttribute("id", "main-content");
+  await expect(page.getByRole("contentinfo")).toHaveCount(1);
+  await expect(page.locator("h1")).toHaveCount(1);
+});
 
 test("the demoted discovery surfaces are re-homed, not deleted", async ({
   page,

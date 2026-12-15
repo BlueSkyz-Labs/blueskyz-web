@@ -50,29 +50,33 @@ for (const lang of ["en", "vi"] as const) {
   });
 }
 
+// The old home hero capture is gone; the logbook lead entry date is the home Dateline now.
 for (const lang of LOCALES) {
-  test(`${lang}: home capture caption shows the localized capture date, ISO stays in data-capture-date`, async ({
+  test(`${lang}: home logbook lead entry date is localized, never raw ISO`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/`);
-    const captures = page.locator("[data-capture-date]");
-    const count = await captures.count();
-    expect(count, "home hero has a capture").toBeGreaterThan(0);
-    let checked = 0;
-    for (let i = 0; i < count; i += 1) {
-      const capture = captures.nth(i);
-      const iso = (await capture.getAttribute("data-capture-date")) ?? "";
+    const lead = page.locator(".logbook article.entry--lead");
+    await expect(lead).toHaveCount(1);
+    const date = lead.locator(".entry-date");
+    await expect(date).toHaveCount(1);
+    await expect(date).not.toHaveText(ISO);
+    if (lang === "vi") {
+      const span = date.locator("span.date-vi");
+      await expect(span).toHaveCount(1);
+      await expect(span).toHaveText(/^\d{2}\/\d{2}\/\d{4}$/);
+    } else {
+      const time = date.locator("time[datetime]");
+      await expect(time).toHaveCount(1);
+      const iso = (await time.getAttribute("datetime")) ?? "";
       expect(iso).toMatch(ISO);
-      const time = capture.locator(
-        "figcaption .flagship-capture__provenance time[datetime]",
-      );
-      if ((await time.count()) === 0) continue; // label dropped by a sibling
-      await expect(time).toHaveAttribute("datetime", iso);
+      await expect(time).toHaveClass(/\bdateline\b/);
       await expect(time).toHaveText(formatDate(lang, iso));
-      await expect(capture.locator("figcaption")).not.toContainText(iso);
-      checked += 1;
+      await expect(time).not.toHaveText(iso);
+      expect(
+        await time.evaluate((el) => getComputedStyle(el).fontVariantNumeric),
+      ).toContain("tabular-nums");
     }
-    expect(checked, "a caption date was checked").toBeGreaterThan(0);
   });
 }
 
