@@ -267,12 +267,9 @@ for (const lang of LANGS) {
       // the sticky stage, below); phones are already one phone per chapter,
       // so they must simply not grow.
       const gain = name === "d1440" ? 0.05 : 0;
-      // The 2026-12-13 footer redesign adds under 1 px to every page in
-      // Firefox (sub-pixel text metrics); allow that rounding slack only.
-      expect(
-        shorter(height, before + 1, gain),
-        `${height} vs main ${before}`,
-      ).toBe(true);
+      expect(shorter(height, before, gain), `${height} vs main ${before}`).toBe(
+        true,
+      );
       await context.close();
     });
   }

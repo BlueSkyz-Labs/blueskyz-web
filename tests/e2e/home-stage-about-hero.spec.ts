@@ -1,13 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Home masthead + logbook and About hero (Owner 2026-11-10).
+ * Home stage and About hero (Owner 2026-11-10).
  *
- * The home opens on a single masthead H1 and a logbook whose entries carry
- * real link destinations, holds its width from phone to desktop, and renders
- * without JavaScript. About opens on one ink band that carries the page
- * title, mission, founder identity and operating year. These tests pin the
- * structure; the copy itself is pinned by its own specs.
+ * The home closes on the house line with the same three next steps, the
+ * products in development are cards from md, and About opens on one ink band
+ * that carries the page title, mission, founder identity and operating year.
+ * These tests pin the structure; the copy itself is pinned by its own specs.
  */
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 
@@ -18,152 +17,72 @@ const overflow = (page: Page) =>
       document.documentElement.clientWidth,
   );
 
-const contrastRatio = (fg: string, bg: string) => {
-  const lum = (rgb: string) => {
-    const [r, g, b] = rgb
-      .match(/[\d.]+/g)!
-      .slice(0, 3)
-      .map((v) => {
-        const c = Number(v) / 255;
-        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-      });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a);
-  return (hi + 0.05) / (lo + 0.05);
-};
+const tracks = (page: Page, selector: string) =>
+  page.locator(selector).evaluate(
+    (el) =>
+      getComputedStyle(el)
+        .gridTemplateColumns.split(" ")
+        .filter((part) => part.trim().length > 0).length,
+  );
 
 for (const lang of LANGS) {
-  test(`/${lang}/ opens on one masthead H1 and a labelled logbook`, async ({
+  test(`/${lang}/ closes on the house line with the three next steps`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/`);
-    await expect(page.locator("main#main-content")).toHaveCount(1);
-    await expect(page.locator("h1")).toHaveCount(1);
-    const masthead = page.locator("main section.masthead");
-    await expect(masthead).toHaveCount(1);
-    await expect(masthead).toHaveAttribute("aria-labelledby", "hero-title");
-    const h1 = masthead.locator("h1#hero-title.type-d1");
-    await expect(h1).toHaveCount(1);
-    await expect(h1).not.toHaveText("");
-    await expect(masthead.locator("p.tagline")).toHaveCount(1);
-    const logbook = page.locator("main section.logbook");
-    await expect(logbook).toHaveCount(1);
-    await expect(logbook).toHaveAttribute("aria-labelledby", "logbook-label");
-    await expect(logbook.locator("#logbook-label.section-label")).toHaveCount(
-      1,
-    );
-    await expect(logbook.locator("article.entry--lead")).toHaveCount(1);
+    const close = page.locator("section[data-home-close]");
+    await expect(close).toHaveCount(1);
+    await expect(close.locator("h2")).toHaveCount(1);
+    await expect(close.locator("h2")).not.toHaveText("");
+    // The artwork is the brand sail drawn inline on a painted sea: both
+    // decorative, and the painting loads lazily so the home's first-load
+    // byte budget is unchanged.
+    await expect(close.locator('[aria-hidden="true"] > svg')).toHaveCount(1);
+    const sea = close.locator('[aria-hidden="true"] > picture > img');
+    await expect(sea).toHaveCount(1);
+    await expect(sea).toHaveAttribute("loading", "lazy");
+    await expect(sea).toHaveAttribute("alt", "");
+    const links = close.locator("nav[data-home-next-steps] a");
+    await expect(links).toHaveCount(3);
     expect(
-      await logbook.locator("article.entry").count(),
-    ).toBeGreaterThanOrEqual(3);
-    await expect(logbook.locator("article.entry .status")).toHaveCount(2);
+      await links.evaluateAll((all) => all.map((a) => a.getAttribute("href"))),
+    ).toEqual([`/${lang}/verify/`, `/${lang}/about/`, `/${lang}/contact/`]);
+    const order = await page.evaluate(() => {
+      const band = document.querySelector("[data-home-close]")!;
+      const house = document.querySelector("[data-product-house]")!;
+      const footer = document.querySelector("footer")!;
+      return {
+        afterHouse: Boolean(
+          house.compareDocumentPosition(band) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+        beforeFooter: Boolean(
+          band.compareDocumentPosition(footer) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+      };
+    });
+    expect(order).toEqual({ afterHouse: true, beforeFooter: true });
   });
 
-  test(`/${lang}/ lead logbook entry carries the YENLUME CTA, profile link and band image`, async ({
+  test(`/${lang}/ products in development are two cards wide, one on a phone`, async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/${lang}/`);
-    const lead = page.locator("section.logbook article.entry--lead");
-    await expect(lead.locator(".entry-date")).toHaveCount(1);
-    await expect(lead.locator("h2#product-house-title.type-d2")).toHaveCount(1);
-    const cta = lead.locator(".actions a.btn");
-    await expect(cta).toHaveCount(1);
-    await expect(cta).toHaveAttribute(
-      "href",
-      "https://yenlume.blueskyzlabs.com/dung-thu",
-    );
-    await expect(cta).not.toHaveText("");
-    const profile = lead.locator(".actions a.link");
-    await expect(profile).toHaveAttribute("href", `/${lang}/products/sotro/`);
-    await expect(profile).not.toHaveText("");
-    const band = lead.locator(".band-wrap img");
-    await expect(band).toHaveCount(1);
-    await expect(band).toHaveAttribute(
-      "src",
-      "/images/home/phong-sang-480.webp",
-    );
-    await expect(lead.locator("p.caption")).toHaveCount(1);
-  });
-
-  test(`/${lang}/ logbook links have valid destinations and accessible names`, async ({
-    page,
-  }) => {
-    await page.goto(`/${lang}/`);
-    const links = page.locator("main section.logbook a");
-    expect(await links.count()).toBeGreaterThanOrEqual(4);
-    const hrefs = await links.evaluateAll((all) =>
-      all.map((a) => (a.getAttribute("href") ?? "").trim()),
-    );
-    expect(hrefs).toContain("https://yenlume.blueskyzlabs.com/dung-thu");
-    expect(hrefs).toContain(`/${lang}/products/sotro/`);
-    expect(hrefs).toContain(`/${lang}/verify/`);
-    const unnamed = await links.evaluateAll(
-      (all) =>
-        all.filter(
-          (a) =>
-            (a.textContent ?? "").trim().length === 0 &&
-            (a.getAttribute("aria-label") ?? "").trim().length === 0,
-        ).length,
-    );
-    expect(unnamed).toBe(0);
-    const internal = hrefs.filter((h) => h.startsWith("/"));
-    for (const href of internal) {
-      const ok = await page.evaluate(
-        async (h) => (await fetch(h)).status < 400,
-        href,
+    expect(await tracks(page, ".product-rows")).toBe(2);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await tracks(page, ".product-rows")).toBe(1);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+    const short = await page
+      .locator("[data-home-close] a")
+      .evaluateAll((all) =>
+        all
+          .map((a) => Math.round(a.getBoundingClientRect().height))
+          .filter((h) => h < 44),
       );
-      expect(ok, href).toBe(true);
-    }
-  });
-
-  test(`/${lang}/ holds its width from 320px to 1280px`, async ({ page }) => {
-    for (const width of [320, 390, 1280]) {
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/${lang}/`);
-      expect(
-        await overflow(page),
-        `overflow at ${width}px`,
-      ).toBeLessThanOrEqual(0);
-    }
-  });
-
-  test(`/${lang}/ display headings use Noto Serif Display 300 and step up above 400px`, async ({
-    page,
-  }) => {
-    await page.goto(`/${lang}/`);
-    for (const selector of ["h1.type-d1", "section.logbook h2.type-d2"]) {
-      const font = await page
-        .locator(selector)
-        .first()
-        .evaluate((el) => {
-          const cs = getComputedStyle(el);
-          return { family: cs.fontFamily, weight: Number(cs.fontWeight) };
-        });
-      // CJK never loads the web display face (display-type.css).
-      if (lang === "en" || lang === "vi") {
-        expect(font.family, selector).toContain("Noto Serif Display");
-        expect(font.weight, selector).toBe(300);
-      } else {
-        expect(font.family, selector).not.toContain("Noto Serif Display");
-      }
-    }
-    // 320px narrows the H1 to 24px; from 390px the display minimum is 28px.
-    await page.setViewportSize({ width: 320, height: 900 });
-    const narrow = await page
-      .locator("h1.type-d1")
-      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    expect(narrow).toBe(24);
-    await page.setViewportSize({ width: 390, height: 900 });
-    const small = await page
-      .locator("h1.type-d1")
-      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    expect(small).toBe(32);
-    await page.setViewportSize({ width: 1280, height: 900 });
-    const large = await page
-      .locator("h1.type-d1")
-      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-    expect(large).toBeGreaterThan(24);
+    expect(short).toEqual([]);
   });
 
   test(`/${lang}/about/ opens on one band with title, mission, founder and year`, async ({
@@ -187,53 +106,44 @@ for (const lang of LANGS) {
   });
 }
 
-test("masthead and logbook text clear AA contrast in light and dark themes", async ({
+test("the band text clears AA contrast on ink in the light theme", async ({
   page,
 }) => {
-  for (const colorScheme of ["light", "dark"] as const) {
-    await page.emulateMedia({ colorScheme });
-    await page.goto("/en/");
-    for (const selector of [
-      "section.masthead h1",
-      "section.logbook .section-label",
-      "section.logbook h2",
-    ]) {
-      const { fg, bg } = await page
-        .locator(selector)
-        .first()
-        .evaluate((el) => {
-          let node: Element | null = el;
-          let bg = "";
-          while (node) {
-            const c = getComputedStyle(node).backgroundColor;
-            if (c && !c.endsWith(", 0)")) {
-              bg = c;
-              break;
-            }
-            node = node.parentElement;
-          }
-          return { fg: getComputedStyle(el).color, bg };
+  await page.emulateMedia({ colorScheme: "light" });
+  for (const [route, selector] of [
+    ["/en/", "[data-home-close] h2"],
+    ["/en/about/", "[data-about-hero] h1"],
+  ] as const) {
+    await page.goto(route);
+    const { fg, bg } = await page.locator(selector).evaluate((el) => {
+      const band = el.closest("section")!;
+      return {
+        fg: getComputedStyle(el).color,
+        bg: getComputedStyle(band).backgroundColor,
+      };
+    });
+    const lum = (rgb: string) => {
+      const [r, g, b] = rgb
+        .match(/[\d.]+/g)!
+        .slice(0, 3)
+        .map((v) => {
+          const c = Number(v) / 255;
+          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
         });
-      expect(
-        contrastRatio(fg, bg || "rgb(255, 255, 255)"),
-        `${colorScheme} ${selector}`,
-      ).toBeGreaterThanOrEqual(4.5);
-    }
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a);
+    expect((hi + 0.05) / (lo + 0.05), route).toBeGreaterThanOrEqual(4.5);
   }
 });
 
-test.describe("without JavaScript and with reduced motion", () => {
-  test.use({ javaScriptEnabled: false, reducedMotion: "reduce" });
-
-  test("the home masthead and logbook still render", async ({ page }) => {
-    await page.goto("/en/");
-    await expect(page.locator("main#main-content")).toHaveCount(1);
-    await expect(page.locator("h1#hero-title")).toHaveCount(1);
-    await expect(
-      page.locator("section.logbook article.entry--lead"),
-    ).toHaveCount(1);
-    await expect(
-      page.locator("section.logbook a[href='/en/verify/']"),
-    ).toHaveCount(1);
-  });
+test("negative proof: a close without its next steps is detected", async ({
+  page,
+}) => {
+  await page.goto("/en/");
+  await expect(page.locator("[data-home-close] a")).toHaveCount(3);
+  await page.evaluate(() =>
+    document.querySelector("nav[data-home-next-steps]")?.remove(),
+  );
+  await expect(page.locator("[data-home-close] a")).toHaveCount(0);
 });

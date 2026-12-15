@@ -7,7 +7,7 @@ import {
 /**
  * Owner decisions 2026-10-20:
  *  - ACQ-10: on the home page each product has ONE primary link per section;
- *    the masthead names are plain text.
+ *    the hero product names are plain text.
  *  - TRU-15: Journal is absent from the header, the mobile menu and the
  *    command navigator until the journal collection holds a published entry
  *    in that language (pure-helper test below); with the first posts it
@@ -39,22 +39,19 @@ async function duplicateProductLinks(page: Page): Promise<string[]> {
 }
 
 for (const lang of LOCALES) {
-  test(`ACQ-10 /${lang}/: one link per product per home section; masthead names are text`, async ({
+  test(`ACQ-10 /${lang}/: one link per product per home section; hero names are text`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/`);
     expect(await duplicateProductLinks(page)).toEqual([]);
-    // The masthead carries its headline as plain text: no links in it.
-    const masthead = page.locator("main section.masthead");
-    await expect(masthead.locator("#hero-title")).toBeVisible();
-    await expect(masthead.locator("a")).toHaveCount(0);
-    // Each product stays reachable: exactly one profile link per entry.
+    const line = page.locator("[data-hero-product-line]");
+    await expect(line).toBeVisible();
+    await expect(line.locator("a")).toHaveCount(0);
+    await expect(line.locator("[data-hero-product-name]")).toHaveCount(2);
+    // The product stays reachable: the hero entry and the house row CTA.
     await expect(
-      page.locator("main section.logbook a[href*='/products/']").first(),
+      page.locator("main a[href$='/products/sotam/']").first(),
     ).toBeVisible();
-    await expect(
-      page.locator(`main section.logbook a[href$='/${lang}/products/sotro/']`),
-    ).toHaveCount(1);
   });
 }
 
@@ -63,12 +60,12 @@ test("ACQ-10 negative proof: a second link to the same product in a section is d
 }) => {
   await page.goto("/en/");
   await page.evaluate(() => {
-    const section = document.querySelector("main section.logbook")!;
-    const link = section.querySelector("a[href*='/products/']")!;
+    const section = document.querySelector("[data-product-house]")!;
+    const row = section.querySelector("[data-product-cta]")!;
     const dup = document.createElement("a");
-    dup.href = link.getAttribute("href")!;
+    dup.href = row.getAttribute("href")!;
     dup.textContent = "dup";
-    link.after(dup);
+    row.after(dup);
   });
   expect((await duplicateProductLinks(page)).length).toBeGreaterThan(0);
 });

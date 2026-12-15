@@ -36,24 +36,18 @@ test("404 page renders in Vietnamese", async ({ page }) => {
   );
 });
 
-test("homepage renders masthead proposition and logbook", async ({ page }) => {
+test("homepage renders hero proposition", async ({ page }) => {
   await page.goto("/en/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator("main#main-content")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "BlueSkyz Labs makes software for everyday life.",
+    hasPublicProducts
+      ? /We build intelligent products/
+      : /Intelligence|Elevated|Impact/,
   );
-  await expect(
-    page.getByRole("heading", { level: 2, name: /YENLUME/ }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: "Try YENLUME" })).toHaveAttribute(
-    "href",
-    "https://yenlume.blueskyzlabs.com/dung-thu",
+  await expect(page.getByRole("contentinfo")).toContainText(
+    /Intelligence\. Elevated\./,
   );
-  await expect(
-    page.locator('main a[href="/en/products/sotro/"]'),
-  ).toBeVisible();
-  await expect(page.locator('main a[href="/en/verify/"]')).toBeVisible();
+  await expect(page.locator("main#main-content")).toBeVisible();
 });
 
 test("products page empty registry omits hollow featured shelf", async ({

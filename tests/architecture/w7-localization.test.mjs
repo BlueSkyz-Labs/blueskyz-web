@@ -122,10 +122,10 @@ test("W7 negative proof: the keyword guard catches a one-keyword locale", () => 
   assert.deepEqual(shortLists(aliasLocaleLists(broken)), [1]);
 });
 
-/* Owner 2026-12-13: the footer slogan is retired; the shell keeps no tagline. */
-test("W7: the footer carries no slogan paragraph", () => {
-  assert.doesNotMatch(
-    read("src/components/layout/Footer.astro"),
-    /footer-tagline|taglineLead/,
-  );
+/* OG-2 option A: tagline stays English with lang="en" outside vi. */
+const taglineLangOk = (src) =>
+  /<p\s+lang=\{isVi \? undefined : "en"\}\s+class="footer-tagline/.test(src);
+test("W7: footer tagline carries lang=en outside Vietnamese", () => {
+  assert.ok(taglineLangOk(read("src/components/layout/Footer.astro")));
+  assert.ok(!taglineLangOk('<p class="footer-tagline'));
 });
