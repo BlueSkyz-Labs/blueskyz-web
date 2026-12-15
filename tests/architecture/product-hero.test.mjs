@@ -51,7 +51,7 @@ test("negative proof: the poster is never a desktop capture or an unknown id", (
 });
 
 const rendersHero = (src) =>
-  /<ProductHero art=\{heroShot\}>/.test(src) &&
+  /<ProductHero art=\{heroShot\} lang="[a-z-]+">/.test(src) &&
   /slot="intro"/.test(src) &&
   /slot="actions"/.test(src) &&
   /slot="status"/.test(src) &&

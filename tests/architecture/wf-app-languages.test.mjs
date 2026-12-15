@@ -86,9 +86,12 @@ test("JSON-LD inLanguage is the code array only when the record has it", () => {
   assert.equal(without.inLanguage, "en");
 });
 
-test("Sổ Trọ declares appLanguages: [vi] and every locale page renders the row", () => {
+test("Sổ Trọ declares appLanguages: the four app languages and every locale page renders the row", () => {
   const record = readFileSync("src/content/products/sotro.yaml", "utf8");
-  assert.match(record, /^appLanguages:\n {2}- vi$/m);
+  assert.match(
+    record,
+    /^appLanguages:\n {2}- vi\n {2}- en\n {2}- zh-Hans\n {2}- zh-Hant$/m,
+  );
   for (const lang of ["en", "vi", "zh", "zh-hant"]) {
     const page = readFileSync(
       `src/pages/${lang}/products/[slug].astro`,

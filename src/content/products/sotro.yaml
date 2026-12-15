@@ -19,10 +19,14 @@ platforms:
 # schema.org SoftwareApplication category (Owner delegated best practice, 2026-10-04):
 # rent, utilities and receipts for a landlord's rental business.
 applicationCategory: BusinessApplication
-# Owner 2026-10-24 (O-04): the app interface is Vietnamese (yenlume.blueskyzlabs.com serves
-# <html lang="vi">). A local fact, not mirrored from the upstream profile.
+# Owner 2026-10-24 (O-04), corrected 2026-12-13: the app interface ships in four languages
+# (sotro-mobile src/i18n: vi, en, zh-Hans, zh-Hant; yenlume.blueskyzlabs.com serves the same
+# four). A local fact, not mirrored from the upstream profile.
 appLanguages:
   - vi
+  - en
+  - zh-Hans
+  - zh-Hant
 primaryAction:
   type: explore
   label: Explore YENLUME
