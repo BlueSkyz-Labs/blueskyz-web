@@ -19,8 +19,10 @@ const lang = getLanguageFromPath(currentPath);
 const isVi = lang === "vi";
 const FOOTER_GROUPS = getFooterGroups(lang, await getCollection("journal"));
 
-// Owner 2026-12-13 (GTM): the footer carries the name and the links only; the
-// brand slogan is retired from the shell (the home H1 says what BlueSkyz does).
+// OG-2 owner-ratified: English tagline in en/zh/zh-hant; vi is localized.
+const taglineLead = isVi ? "Trí tuệ. Tầm nhìn." : SITE.taglineLead;
+const taglineAccent = isVi ? "Tác động." : SITE.taglineAccent;
+
 // C4-A S6 — colophon: identity + language only. Every public trust/security
 // route already exists exactly once in the footer navigation; repeating them
 // here would create duplicate targets for the same public destination.
@@ -43,13 +45,25 @@ const languageName = isVi
       <BrandLockup size="footer" />
       <LanguageSwitcher variant="dark" placement="footer" />
     </div>
-    <div class="footer-body grid gap-8 sm:gap-10 lg:gap-16">
+    <div class="footer-body grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+      <p
+        lang={isVi ? undefined : "en"}
+        class="footer-tagline max-w-sm font-semibold text-[var(--brand-porcelain)]"
+      >
+        {/* F-02: the separating space must live inside a dynamic expression.
+            A whitespace-only literal between the segments is dropped at compile
+            time, which rendered "Tầm nhìn.Tác động." on production. */}
+        {`${taglineLead} `}
+        <span class="text-[color-mix(in_srgb,var(--brand-cobalt)_70%,white)]">
+          {taglineAccent}
+        </span>
+      </p>
       {/* UX P2-8: one column per link group (a fixed three left the right
           third empty with two groups); on wide screens the groups sit
           against the right edge, under the language switcher. */}
       <nav
         aria-label={labelFor(SHARED_LABELS.footerNav, lang)}
-        class="footer-nav grid grid-cols-1 min-[400px]:grid-cols-2 [overflow-wrap:break-word] gap-x-6 gap-y-8 sm:grid-cols-[repeat(var(--footer-groups),max-content)] sm:justify-between sm:gap-x-16"
+        class="footer-nav grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-[repeat(var(--footer-groups),max-content)] sm:gap-x-16"
         style={`--footer-groups: ${FOOTER_GROUPS.length}`}
       >
         {FOOTER_GROUPS.map((group, index) => (

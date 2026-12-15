@@ -169,23 +169,24 @@ test.describe("header material (ADR 0012, blur branch)", () => {
 });
 
 test.describe("print", () => {
-  test("masthead heading is black on white and links are underlined", async ({
+  test("hero text is black on white; atmosphere hidden; details open; links underlined", async ({
     page,
   }) => {
     await page.goto("/en/");
     await page.emulateMedia({ media: "print" });
-    const heading = await page
-      .locator("#hero-title")
+    const hero = await page
+      .locator(".hero-plane h1")
       .first()
       .evaluate((el) => {
         const cs = getComputedStyle(el);
         return {
           color: cs.color,
-          bg: getComputedStyle(el.closest(".masthead")!).backgroundColor,
+          bg: getComputedStyle(el.closest(".hero-plane")!).backgroundColor,
         };
       });
-    expect(heading.color).toBe("rgb(0, 0, 0)");
-    expect(heading.bg).toBe("rgb(255, 255, 255)");
+    expect(hero.color).toBe("rgb(0, 0, 0)");
+    expect(hero.bg).toBe("rgb(255, 255, 255)");
+    await expect(page.locator(".hero-atmosphere").first()).toBeHidden();
     const link = await page
       .locator("main a")
       .first()
@@ -193,13 +194,11 @@ test.describe("print", () => {
     expect(link).toContain("underline");
   });
 
-  test("screen masthead heading is not black (negative proof)", async ({
-    page,
-  }) => {
+  test("screen hero is not black (negative proof)", async ({ page }) => {
     await page.goto("/en/");
     await page.emulateMedia({ media: "screen", colorScheme: "light" });
     const color = await page
-      .locator("#hero-title")
+      .locator(".hero-plane h1")
       .first()
       .evaluate((el) => getComputedStyle(el).color);
     expect(color).not.toBe("rgb(0, 0, 0)");

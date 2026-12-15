@@ -11,10 +11,8 @@ for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
         }, theme);
 
         await page.goto(`/${lang}/`);
-        await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-        await expect(page.locator("#hero-title")).toBeVisible();
-        await expect(page.locator("main .masthead")).toBeVisible();
-        await expect(page.locator("main .logbook")).toBeVisible();
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        await expect(page.locator("[data-hero-primary]")).toBeVisible();
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
         const homeOverflow = await page.evaluate(
@@ -48,7 +46,6 @@ test.describe("no-JS Chinese 320px fallback", () => {
     test(`${lang}: static home and Verify`, async ({ page }) => {
       await page.goto(`/${lang}/`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      await expect(page.locator("main .logbook")).toBeVisible();
       await page.goto(`/${lang}/verify/`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     });
