@@ -16,7 +16,7 @@ const SIDES: Record<Lang, string> = {
   en: "Each month comes down to four jobs: see what is still owed, record the meters, collect the rent, check your rooms.",
   vi: "Mỗi tháng gói trong bốn việc: xem còn phải thu bao nhiêu, ghi số điện nước, thu tiền, xem lại các phòng.",
   zh: "每月就四件事：看还有多少没收、抄水电表、收租、查看房间。",
-  "zh-hant": "每月就四件事：看還有多少沒收、抄水電錶、收租、查看房間。",
+  "zh-hant": "每月就四件事：看還有多少沒收、抄水電表、收租、查看房間。",
 };
 
 // Full-page heights at origin/main 441bb03, reduced motion (before numbers).

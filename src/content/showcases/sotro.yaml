@@ -155,7 +155,7 @@ screens:
       en: "Wide screen: side rail “Today”, “Rooms”, “Meters”, “Collect”, “Settings”; room tiles and selected “Room A01 · Owes” with “Collect payment”, “Record meters”."
       vi: "Màn hình rộng với thanh bên “Hôm nay”, “Phòng”, “Ghi số”, “Thu tiền”, “Cài đặt”, ô phòng bên trái, “Phòng A01 · Còn nợ” và nút “Thu tiền”, “Ghi điện nước”."
       zh: "宽屏：侧边栏“今天”“房间”“抄表”“收款”“设置”；左侧房间卡片，选中“房间 A01 · 欠款”，带“收款”和“抄水电表”按钮。"
-      zh-hant: "寬螢幕：側邊欄「今天」「房間」「抄錶」「收款」「設定」；左側房間卡片，選中「房間 A01 · 欠款」，附「收款」和「抄水電錶」按鈕。"
+      zh-hant: "寬螢幕：側邊欄「今天」「房間」「抄錶」「收款」「設定」；左側房間卡片，選中「房間 A01 · 欠款」，附「收款」和「抄水電表」按鈕。"
   - id: owner-collect
     surface: desktop
     src: /products/sotro/showcase/mgr-02-payments.webp
@@ -245,7 +245,7 @@ guide:
     en: "Each month comes down to four jobs: see what is still owed, record the meters, collect the rent, check your rooms. The last step makes text and voice easier. Everything here is sample data."
     vi: "Mỗi tháng gói trong bốn việc: xem còn phải thu bao nhiêu, ghi số điện nước, thu tiền, xem lại các phòng. Bước cuối giúp chữ và giọng đọc dễ dùng hơn. Mọi số ở đây là dữ liệu mẫu."
     zh: "每月就四件事：看还有多少没收、抄水电表、收租、查看房间。最后一步让文字和语音更好用。这里的数字都是示例数据。"
-    zh-hant: "每月就四件事：看還有多少沒收、抄水電錶、收租、查看房間。最後一步讓文字和語音更好用。這裡的數字都是範例資料。"
+    zh-hant: "每月就四件事：看還有多少沒收、抄水電表、收租、查看房間。最後一步讓文字和語音更好用。這裡的數字都是範例資料。"
   steps:
     - id: open-today
       screen: today
