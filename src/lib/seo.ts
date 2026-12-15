@@ -1,3 +1,4 @@
+import { localizedCapture } from "./locale-capture.ts";
 import {
   SUPPORTED_LANGUAGES,
   LANGUAGES,
@@ -155,7 +156,10 @@ export function productJsonLd(
       ? {
           screenshot: product.screenshots.map((shot) => ({
             "@type": "ImageObject",
-            url: absoluteUrl(siteUrl, shot.src),
+            url: absoluteUrl(
+              siteUrl,
+              localizedCapture(shot.src, lang as Language),
+            ),
             width: shot.width,
             height: shot.height,
             caption: shot.alt[lang] ?? shot.alt.en,
