@@ -2,9 +2,11 @@
 id: so-tro-ngay-dau-thang
 lang: en
 branch: news
-title: "A day at the start of the month with Sổ Trọ: meter readings, rent, family help"
-description: "A demo still being finished: an illustrative first-of-the-month day for a landlord using Sổ Trọ, from meter readings and rent to help from family."
+title: "A day at the start of the month with YENLUME: meter readings, rent, family help"
+description: "An illustrative first-of-the-month day for a landlord using YENLUME, from meter readings and rent to help from family."
 datePublished: "2026-10-25"
+dateModified: "2026-12-13"
+updateNote: "Updated 13 December 2026: names and status brought up to date; the web version is open to everyone."
 author: tony-nguyen
 aiAssisted: true
 sources:
@@ -12,21 +14,21 @@ sources:
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/699
 hero:
   src: /images/journal/so-tro-ngay-dau-thang/hero.en.webp
-  alt: "Sổ Trọ screenshots: the Collect rent page with its list of rooms to collect from on desktop, and three phone screens, Today, meter readings and Collect rent."
-  caption: "Screenshots captured on 25 October 2026 from a test build with sample data. A demo, still being finished."
+  alt: "YENLUME screenshots: the Collect rent page on desktop and two phone screens, Today and Collect rent."
+  caption: "Screenshots from a test build with sample data."
 infographic:
   src: /images/journal/so-tro-ngay-dau-thang/infographic.en.webp
-  alt: "Summary infographic: a first-of-the-month day with Sổ Trọ in four steps (see today's tasks, enter meter readings, collect rent, family helps) and where it stands: web in preview, Android and iOS in development."
+  alt: "Summary infographic: a first-of-the-month day with YENLUME in four steps (see today's tasks, enter meter readings, collect rent, family helps) and where it stands: web open to everyone, Android and iOS in development."
 draft: false
 ---
 
-The first days of the month are when a landlord reads the meters and collects the rent. Sổ Trọ, a BlueSkyz Labs product for landlords in Vietnam, aims to let a landlord, older landlords included, open it and know what needs doing today, record each payment once, and have family help when needed. It is a demo, still being finished. Below, we follow one such day through real screens captured on 25 October 2026.
+The first days of the month are when a landlord reads the meters and collects the rent. YENLUME, a BlueSkyz Labs product for landlords in Vietnam, aims to let a landlord, older landlords included, open it and know what needs doing today, record each payment once, and have family help when needed. Here is one such day, shown through screens from a test build with sample data.
 
 ## A first-of-the-month day (an illustrative scenario)
 
 The day below is illustrative and uses sample data; the people in it are not real users.
 
-**Morning.** The owner of a small row of rental rooms opens Sổ Trọ on her phone. The **Today** screen asks one question: "Hôm nay cần làm gì?" (what needs doing today?). Below it are only the things to remember and this month's unpaid rent.
+**Morning.** The owner of a small row of rental rooms opens YENLUME on her phone. The **Today** screen asks one question: "Hôm nay cần làm gì?" (what needs doing today?). Below it are only the things to remember and this month's unpaid rent.
 
 **Meter readings.** The month starts with the meters. On the **meter readings** screen she picks a room, enters the numbers and moves to the next, down the whole row.
 
@@ -48,8 +50,8 @@ The day below is illustrative and uses sample data; the people in it are not rea
 
 ## Where it stands
 
-- Sổ Trọ is in preview on the web and accepts new rent books in limited numbers. It is a demo, still being finished.
+- The web version of YENLUME is open to everyone, and a new landlord can sign up and start using it.
 - Android and iOS apps are in development and are not in the app stores.
-- The screenshots were captured on 25 October 2026 from a test build with sample data; they contain no real tenant, payment or identity information.
+- The screenshots come from a test build with sample data; they contain no real tenant, payment or identity information.
 
-See more screenshots on the [Sổ Trọ page](/en/products/sotro/). Our earlier post on Sổ Trọ: [Sổ Trọ is in preview](/en/journal/so-tro-xem-truoc/).
+See more screenshots on the [YENLUME page](/en/products/sotro/). Our earlier post on YENLUME: [YENLUME, a first look](/en/journal/so-tro-xem-truoc/).

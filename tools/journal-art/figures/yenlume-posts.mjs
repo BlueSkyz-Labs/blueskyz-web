@@ -26,7 +26,7 @@ const POSTS = {
     vi: {
       heroTitle: "YENLUME trên điện thoại và máy tính",
       kicker: "Tóm tắt bài viết",
-      title: "YENLUME: Sổ Trọ cho chủ nhà trọ",
+      title: "YENLUME, sổ thu tiền cho chủ nhà trọ",
       deck: "Sổ ghi tiền trọ chữ to cho chủ nhà trọ ở Việt Nam.",
       points: [
         [
@@ -52,12 +52,12 @@ const POSTS = {
         ],
       ],
       footer:
-        "Bản web đang beta, mở đăng ký. Ảnh chụp từ bản chạy thử, dữ liệu mẫu.",
+        "Bản web đã mở cho mọi người. Ảnh chụp từ bản chạy thử, dữ liệu mẫu.",
     },
     en: {
       heroTitle: "YENLUME on phone and desktop",
       kicker: "Article summary",
-      title: "YENLUME: Sổ Trọ, a rent book",
+      title: "YENLUME, a rent book",
       deck: "A large-text rent book for landlords in Vietnam.",
       points: [
         [
@@ -83,7 +83,7 @@ const POSTS = {
         ],
       ],
       footer:
-        "The web version is in beta, open for sign-up. Screenshots are from a test build with sample data.",
+        "The web version is open to everyone. Screenshots are from a test build with sample data.",
     },
   },
   "mau-phieu-thu-tien-phong-tro": {
