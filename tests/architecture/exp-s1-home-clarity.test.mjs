@@ -27,12 +27,10 @@ test("hero flagship statements resolve to registry fields; the H1 is the site pr
   assert.doesNotMatch(hero, /BrandLockup/);
 });
 
-test("every locale home renders one logbook and no removed band", () => {
+test("every locale home renders one hero and no removed band", () => {
   for (const lang of LOCALES) {
     const source = read(`src/pages/${lang}/index.astro`);
-    // Owner 2026-12-13: the logbook masthead replaces the Hero in every locale.
-    assert.equal((source.match(/<HomeLogbook\b/g) ?? []).length, 1, lang);
-    assert.doesNotMatch(source, /<Hero\b/, lang);
+    assert.equal((source.match(/<Hero\b/g) ?? []).length, 1, lang);
     for (const removed of [
       "OneHouse",
       "AboutBlueSkyz",
@@ -62,9 +60,9 @@ test("the hero declares exactly one primary action and one quiet secondary", () 
   assert.doesNotMatch(hero, /variant="on-ink"/);
 });
 
-test("the shell carries no slogan (retired 2026-12-13) and no second slogan", () => {
+test("the shell states the brand tagline once and no second slogan", () => {
   const footer = read("src/components/layout/Footer.astro");
-  assert.doesNotMatch(footer, /taglineLead|taglineAccent|footer-tagline/);
+  assert.match(footer, /taglineLead/);
   assert.doesNotMatch(
     footer,
     /SITE\.proposition|SITE\.motto|\{motto\}|\{proposition\}/,

@@ -5,8 +5,8 @@ import { expect, test, type Browser } from "@playwright/test";
  * docs/evidence/2026-10-12-w0-render-truth.md).
  *
  * G3: the locale-suggestion strip may take space, but it must stay in flow,
- *     keep the masthead H1 and the lead entry's primary action inside a
- *     phone's first viewport and cause no layout shift.
+ *     keep the hero H1 and primary action inside a phone's first viewport and
+ *     cause no layout shift.
  * G4: Simplified/Traditional Chinese H1 must not split a word across lines at
  *     phone widths (text-wrap: balance ignores CJK word boundaries).
  *
@@ -43,7 +43,7 @@ for (const lang of BANNER_LOCALES) {
       try {
         // No input happens in this test, so every layout shift counts. Do not
         // filter on hadRecentInput: Chromium can flag a late-injected banner's
-        // shift as input-related, which would hide a real masthead jump.
+        // shift as input-related, which would hide a real hero jump.
         await page.addInitScript(() => {
           (window as unknown as { __cls: number }).__cls = 0;
           new PerformanceObserver((list) => {
@@ -63,14 +63,12 @@ for (const lang of BANNER_LOCALES) {
           const rect = (el: Element | null) => el?.getBoundingClientRect();
           const b = document.querySelector("[data-locale-suggestion]");
           const h1 = rect(document.querySelector("main h1"));
-          const action = rect(
-            document.querySelector("main .entry--lead .actions a.btn"),
-          );
+          const cta = rect(document.querySelector("main [data-hero-primary]"));
           return {
             position: b ? getComputedStyle(b).position : null,
             bannerHeight: rect(b)?.height ?? 0,
             h1Bottom: h1?.bottom ?? Infinity,
-            actionBottom: action?.bottom ?? Infinity,
+            ctaBottom: cta?.bottom ?? Infinity,
             vh: window.innerHeight,
             cls: (window as unknown as { __cls: number }).__cls,
           };
@@ -79,7 +77,7 @@ for (const lang of BANNER_LOCALES) {
         // Compact: at most two text lines of strip plus 44px actions.
         expect(m.bannerHeight).toBeLessThanOrEqual(100);
         expect(m.h1Bottom).toBeLessThanOrEqual(m.vh);
-        expect(m.actionBottom).toBeLessThanOrEqual(m.vh);
+        expect(m.ctaBottom).toBeLessThanOrEqual(m.vh);
         expect(m.cls).toBe(0);
       } finally {
         await context.close();
@@ -116,18 +114,18 @@ async function h1Lines(page: import("@playwright/test").Page) {
   });
 }
 
-const CJK_WORD = { zh: "日常生活", "zh-hant": "日常生活" } as const;
+const PRODUCT_WORD = { zh: "产品", "zh-hant": "產品" } as const;
 
 for (const lang of ["zh", "zh-hant"] as const) {
   for (const width of [390, 360]) {
-    test(`G4 ${lang} @${width}: H1 keeps the word ${CJK_WORD[lang]} on one line and never overflows`, async ({
+    test(`G4 ${lang} @${width}: H1 keeps the word ${PRODUCT_WORD[lang]} on one line and never overflows`, async ({
       browser,
     }) => {
       const { context, page } = await phone(browser, 844, width, "en-US");
       try {
         await page.goto(`/${lang}/`);
         const lines = await h1Lines(page);
-        const word = CJK_WORD[lang];
+        const word = PRODUCT_WORD[lang];
         expect(lines.join("")).toContain(word);
         // A split word means one line ends with its first char and the next
         // line starts with its second char.

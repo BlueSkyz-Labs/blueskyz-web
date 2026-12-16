@@ -1,11 +1,25 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Home invariants that still apply to the current home: no unsupported
- * assurance claims in the home copy, no horizontal overflow at 320px, and
- * the masthead plus logbook render fully without JavaScript.
+ * Experience v6 S1 — One House word band removed from the home.
+ *
+ * History: S+ / C2 rendered four plain-language principle words
+ * (`data-one-house-editorial`). The audit (E-10) found them to be large type
+ * with no proof, so S1 removed the band. The invariants that still apply to
+ * the home are kept below: no unsupported assurance claims, no hover-only
+ * critical information, no horizontal overflow at 320px and full content
+ * without JavaScript.
  */
-// One House band negative checks removed: the band no longer exists.
+const REMOVED_CONCEPTS = [
+  "Clarity",
+  "Human agency",
+  "Purposeful intelligence",
+  "Trust by design",
+  "Rõ ràng",
+  "Con người giữ quyền chủ động",
+  "Trí tuệ có mục đích",
+  "Tin cậy ngay từ thiết kế",
+];
 
 const FORBIDDEN = [
   /certifi/i,
@@ -16,6 +30,21 @@ const FORBIDDEN = [
   /trust score/i,
   /maturity score/i,
 ];
+
+for (const path of ["/en/", "/vi/"]) {
+  test(`${path} no longer renders the One House band or its concept words`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(page.locator("[data-one-house-editorial]")).toHaveCount(0);
+    await expect(page.locator("[data-principle-matrix]")).toHaveCount(0);
+    for (const concept of REMOVED_CONCEPTS) {
+      await expect(
+        page.getByRole("heading", { level: 3, name: concept }),
+      ).toHaveCount(0);
+    }
+  });
+}
 
 test("home copy avoids unsupported assurance claims", async ({ page }) => {
   await page.goto("/en/");
@@ -39,21 +68,15 @@ test("320px keeps no horizontal overflow on the home", async ({ page }) => {
   ).toBe(false);
 });
 
-test("home renders its masthead and logbook without JavaScript", async ({
+test("home renders its hero and flagship without JavaScript", async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/en/");
-  await expect(page.locator(".masthead")).toBeVisible();
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "BlueSkyz Labs makes software for everyday life.",
-    }),
-  ).toBeVisible();
-  await expect(page.locator(".logbook")).toBeVisible();
-  await expect(page.locator(".entry--lead")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Try YENLUME" })).toBeVisible();
+  await expect(page.locator("#hero-title")).toBeVisible();
+  await expect(page.locator("[data-flagship-theatre]")).toBeVisible();
+  // Owner 2026-10-12: the claims band left the home.
+  await expect(page.locator("[data-trust-band]")).toHaveCount(0);
   await context.close();
 });
