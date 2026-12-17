@@ -306,12 +306,24 @@ for (const lang of LOCALES) {
     await expect(page.locator("[data-app-signin]")).toHaveCount(0);
     // Public launch (Owner 2026-11-22): the one primary action opens the app
     // origin; it is the only link to it.
-    await expect(
-      page.locator('main a[href^="https://yenlume.blueskyzlabs.com"]'),
-    ).toHaveCount(1);
+    // The product page for YENLUME replaced the Feature Story (owner/GTM
+    // 2026-12-13): the only links to the app origin are the free-trial page
+    // and the pricing page, and the hero holds the one primary action.
+    const appLinks = await page
+      .locator('main a[href^="https://yenlume.blueskyzlabs.com"]')
+      .evaluateAll((els) =>
+        els.map((el) => (el as HTMLAnchorElement).getAttribute("href")),
+      );
+    expect(appLinks.length).toBeGreaterThan(0);
+    for (const href of appLinks) {
+      expect([
+        "https://yenlume.blueskyzlabs.com/dung-thu",
+        "https://yenlume.blueskyzlabs.com/bang-gia",
+      ]).toContain(href);
+    }
     await expect(page.locator("[data-primary-action]")).toHaveAttribute(
       "href",
-      "https://yenlume.blueskyzlabs.com/",
+      "https://yenlume.blueskyzlabs.com/dung-thu",
     );
   });
 

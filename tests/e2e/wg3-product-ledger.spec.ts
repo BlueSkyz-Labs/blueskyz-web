@@ -97,7 +97,7 @@ for (const lang of LANGS) {
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await open(page, `/${lang}/products/sotro/`, theme);
+      await open(page, `/${lang}/products/sotam/`, theme);
       const tiles = page.locator("[data-what-it-does] > li");
       const count = await tiles.count();
       expect(count).toBeGreaterThan(0);
@@ -152,7 +152,7 @@ for (const lang of LANGS) {
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await open(page, `/${lang}/products/sotro/`, theme);
+      await open(page, `/${lang}/products/sotam/`, theme);
       // The extra screens sit in a closed disclosure until opened.
       await page.evaluate(() =>
         document
@@ -161,7 +161,7 @@ for (const lang of LANGS) {
       );
       const secondary = await resolve(page, "var(--text-secondary)");
       const primary = await resolve(page, "var(--text-primary)");
-      for (const cls of ["story__inspect", "showcase__inspect"]) {
+      for (const cls of ["showcase__inspect"]) {
         const links = page.locator(`a.${cls}[data-capture-inspect]`);
         const count = await links.count();
         expect(count, `${cls} present`).toBeGreaterThan(0);

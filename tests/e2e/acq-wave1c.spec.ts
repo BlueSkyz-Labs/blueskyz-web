@@ -2,77 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 
 /**
- * Wave 1c audit fixes: ACQ-01 (story hard swap), ACQ-02 (task-word search),
- * ACQ-12 (header at 200% root font size).
+ * Wave 1c audit fixes: ACQ-02 (task-word search), ACQ-12 (header at 200% root
+ * font size). ACQ-01 (story hard swap) left with the Feature Story when the
+ * YENLUME page replaced it.
  * Each guard has a negative proof where the detector must flag a break.
  */
-
-// ---- ACQ-01 -----------------------------------------------------------------
-async function doubleExposure(page: Page): Promise<number> {
-  let both = 0;
-  for (let y = 900; y <= 3600; y += 25) {
-    await page.evaluate((v) => scrollTo(0, v), y);
-    await page.waitForTimeout(50);
-    const visible = await page.evaluate(
-      () =>
-        [...document.querySelectorAll("img")]
-          .filter(
-            (i) =>
-              /op-0[1-5]/.test(i.currentSrc || i.src) &&
-              // EX-01: the hero poster repeats the first capture outside the
-              // sticky stage; it is not a stage frame.
-              !i.closest("[data-product-hero]") &&
-              i.getBoundingClientRect().left > 800,
-          )
-          .map((i) => {
-            let o = 1;
-            for (
-              let e: Element | null = i;
-              e && e !== document.body;
-              e = e.parentElement
-            )
-              o *= parseFloat(getComputedStyle(e).opacity);
-            return o;
-          })
-          .filter((o) => o >= 0.2).length,
-    );
-    if (visible >= 2) both += 1;
-  }
-  return both;
-}
-
-test.describe("ACQ-01 story screens hard-swap", () => {
-  test.use({ viewport: { width: 1440, height: 900 } });
-
-  test("at most 5 of 109 positions show two frames", async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
-    const supported = await page.evaluate(() =>
-      CSS.supports("animation-timeline: view()"),
-    );
-    test.skip(!supported, "no view() timelines");
-    expect(await doubleExposure(page)).toBeLessThanOrEqual(5);
-  });
-
-  test("negative proof: an injected long cross-fade is flagged", async ({
-    page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
-    const supported = await page.evaluate(() =>
-      CSS.supports("animation-timeline: view()"),
-    );
-    test.skip(!supported, "no view() timelines");
-    await page.addStyleTag({
-      content: `@keyframes story-screen-old { 0%,22%{opacity:var(--story-in,0)} 32%,68%{opacity:1} 78%,100%{opacity:var(--story-out,0)} } .story__screen, .story__dots i { animation-name: story-screen-old !important; }`,
-    });
-    expect(await doubleExposure(page)).toBeGreaterThan(5);
-  });
-});
 
 // ---- ACQ-02 -----------------------------------------------------------------
 async function results(page: Page, lang: string, q: string) {
