@@ -13,6 +13,26 @@
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
 
+# RFC 9727: the API catalog is a linkset document; Cloudflare would otherwise
+# serve this extension-less file as a generic binary type.
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+/.well-known/openapi.json
+  Content-Type: application/vnd.oai.openapi+json; charset=utf-8
+
+# RFC 8288 / RFC 9727 section 3: advertise the catalog and machine-readable
+# resources from each homepage (agent discovery, no change to the page body).
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </en/verify/>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"
+/en/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </en/verify/>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"
+/vi/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </vi/verify/>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"
+/zh/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </zh/verify/>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"
+/zh-hant/
+  Link: </.well-known/api-catalog>; rel="api-catalog", </.well-known/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </zh-hant/verify/>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"
+
 # Journal feeds: Cloudflare serves static .xml as application/xml with no charset,
 # so readers and browsers got a generic XML file instead of an RSS feed. Pin the
 # feed media type (RFC 7303 / RSS Advisory Board).

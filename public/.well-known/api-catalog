@@ -1,0 +1,28 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://blueskyzlabs.com/.well-known/product-trust.json",
+      "service-desc": [
+        {
+          "href": "https://blueskyzlabs.com/.well-known/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        { "href": "https://blueskyzlabs.com/en/verify/", "type": "text/html" }
+      ]
+    },
+    {
+      "anchor": "https://blueskyzlabs.com/.well-known/sgps.json",
+      "service-desc": [
+        {
+          "href": "https://blueskyzlabs.com/.well-known/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        { "href": "https://blueskyzlabs.com/en/verify/", "type": "text/html" }
+      ]
+    }
+  ]
+}
