@@ -63,7 +63,7 @@ test("every linked page has one h1, registry-bound JSON-LD and unique metadata",
   }
 
   expect(pages.filter(isRealPage).length).toBeGreaterThanOrEqual(40);
-  for (const route of ["/en/products/sotro/", "/vi/products/sotro/"]) {
+  for (const route of ["/en/products/yenlume/", "/vi/products/yenlume/"]) {
     expect(seen.has(route), `${route} reached`).toBe(true);
   }
   expect(builtPageProblems(pages, records)).toEqual([]);

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { getPublicProductCount } from "./product-helpers.ts";
 
 // Owner 2026-09-28: Sổ Trọ and Sổ Tâm; Owner 2026-10-24 adds Vững Tay Lái.
-const PRODUCT_SLUGS = ["sotam", "sotro", "vungtaylai"];
+const PRODUCT_SLUGS = ["sotam", "yenlume", "vungtaylai"];
 
 test.describe("published products render without client scripting", () => {
   test.use({ javaScriptEnabled: false });

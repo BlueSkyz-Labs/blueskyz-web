@@ -132,7 +132,9 @@ test("schema refuses remote, foreign and non-synthetic captures", () => {
 });
 
 test("negative proof: a real-data or remote-asset record is caught", () => {
-  const { text } = records().find(({ text: t }) => /product:\s*sotro/.test(t));
+  const { text } = records().find(({ text: t }) =>
+    /product:\s*yenlume/.test(t),
+  );
   const realData = text.replace(
     /data:\s*synthetic-demo/,
     "data: production-export",
@@ -143,7 +145,7 @@ test("negative proof: a real-data or remote-asset record is caught", () => {
   );
 
   const remote = text.replace(
-    /src:\s*\/products\/sotro\/showcase\/op-01-home\.webp/,
+    /src:\s*\/products\/yenlume\/showcase\/op-01-home\.webp/,
     "src: https://example.com/op-01-home.webp",
   );
   assert.notEqual(remote, text);

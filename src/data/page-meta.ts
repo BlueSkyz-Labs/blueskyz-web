@@ -271,7 +271,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
 
 /** Product profile pages, keyed by registry slug then locale. */
 export const PRODUCT_META: Record<string, Record<Language, PageMeta>> = {
-  sotro: {
+  yenlume: {
     vi: {
       title: "YENLUME: phần mềm quản lý nhà trọ",
       description:
@@ -319,7 +319,7 @@ export const PRODUCT_META: Record<string, Record<Language, PageMeta>> = {
 
 /** YENLUME getting-started guide, keyed by registry slug then locale. */
 export const GUIDE_META: Record<string, Record<Language, PageMeta>> = {
-  sotro: {
+  yenlume: {
     vi: {
       title: "Dùng YENLUME trong một tháng",
       description:

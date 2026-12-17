@@ -27,7 +27,7 @@ export const brandAssets = {
       dark: "/brand/blueskyz/v4/products/sotam_endorsed_lockup_dark.svg",
       light: "/brand/blueskyz/v4/products/sotam_endorsed_lockup_light.svg",
     },
-    sotro: {
+    yenlume: {
       icon: "/brand/blueskyz/v4/products/sotro.svg",
       dark: "/brand/blueskyz/v4/products/sotro_endorsed_lockup_dark.svg",
       light: "/brand/blueskyz/v4/products/sotro_endorsed_lockup_light.svg",

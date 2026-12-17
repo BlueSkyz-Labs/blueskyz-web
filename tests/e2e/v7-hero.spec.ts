@@ -99,7 +99,7 @@ test("1440: the capture renders at a legible width", async ({ page }) => {
 });
 
 for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
-  for (const path of ["", "products/sotro/", "products/sotro/guide/"]) {
+  for (const path of ["", "products/yenlume/", "products/yenlume/guide/"]) {
     test(`/${lang}/${path}: no git revision in visible text`, async ({
       page,
     }) => {
@@ -155,7 +155,7 @@ test("product line sits directly under the H1 and names both products as plain t
   ]);
   await expect(
     page.locator("[data-hero-flagship] [data-hero-primary]"),
-  ).toHaveAttribute("href", "/en/products/sotro/");
+  ).toHaveAttribute("href", "/en/products/yenlume/");
   await expect(page.locator("[data-hero-entry='sotam']")).toHaveAttribute(
     "href",
     "/en/products/sotam/",

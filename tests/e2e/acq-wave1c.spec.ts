@@ -49,7 +49,7 @@ test.describe("ACQ-01 story screens hard-swap", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/yenlume/");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: view()"),
     );
@@ -62,7 +62,7 @@ test.describe("ACQ-01 story screens hard-swap", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/yenlume/");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: view()"),
     );

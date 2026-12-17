@@ -32,11 +32,11 @@ function parsePublicDestination(value: string): URL | null {
  * ADR 0006 gives each product the host `<slug>.blueskyzlabs.com`. A product
  * whose public name differs from its registry slug lists its one app host
  * here; the slug host then stops being accepted for it. Exact host, one per
- * product, no wildcard. YENLUME keeps the registry slug `sotro` (Owner
+ * product, no wildcard. YENLUME keeps the registry slug `yenlume` (Owner
  * 2026-11-22: the app lives on yenlume.blueskyzlabs.com).
  */
 const PRODUCT_APP_HOSTS: Readonly<Record<string, string>> = Object.freeze({
-  sotro: "yenlume.blueskyzlabs.com",
+  yenlume: "yenlume.blueskyzlabs.com",
 });
 
 /** The single first-party app host of a product. */

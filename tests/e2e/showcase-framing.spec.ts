@@ -44,7 +44,7 @@ for (const lang of ["en", "vi"] as const) {
   test(`${lang} sotro: the landlord story keeps its heading`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const heading = page.locator("#profile-showcase");
     await expect(heading).toHaveText(
       lang === "en"

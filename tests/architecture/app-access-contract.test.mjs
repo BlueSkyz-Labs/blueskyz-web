@@ -16,7 +16,7 @@ import { test } from "node:test";
 import { productAppHost } from "../../src/lib/app-access-url.ts";
 
 const DIR = "src/content/products";
-const PUBLISHED = ["sotam", "sotro", "vungtaylai"];
+const PUBLISHED = ["sotam", "vungtaylai", "yenlume"];
 // Products whose Product Truth V0 has no accounts (2026-10-24).
 const NO_SIGN_IN = ["vungtaylai"];
 assert.ok(
@@ -96,13 +96,13 @@ test("negative proof: a foreign or retired sign-in host is rejected", () => {
     "appAccess:\n  signInUrl: https://sotro.blueskyzlabs.com/login\n";
   const named =
     "appAccess:\n  signInUrl: https://yenlume.blueskyzlabs.com/login\n";
-  assert.equal(signInViolation("sotro", named), null);
-  assert.ok(signInViolation("sotro", slugHost));
+  assert.equal(signInViolation("yenlume", named), null);
+  assert.ok(signInViolation("yenlume", slugHost));
   assert.ok(signInViolation("sotam", named));
   assert.equal(productAppHost("sotam"), "sotam.blueskyzlabs.com");
-  assert.ok(signInViolation("sotro", retired));
-  assert.ok(signInViolation("sotro", swapped));
-  assert.ok(signInViolation("sotro", "appAccess:\n"));
+  assert.ok(signInViolation("yenlume", retired));
+  assert.ok(signInViolation("yenlume", swapped));
+  assert.ok(signInViolation("yenlume", "appAccess:\n"));
 });
 
 test("the profile pages mount the app access block in every locale", () => {

@@ -51,7 +51,7 @@ test("product card actions share one baseline at 1440", async ({ page }) => {
 
 test("the profile H1 outranks the showcase H2 at 1440", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/yenlume/");
   const size = (selector: string) =>
     page
       .locator(selector)
@@ -91,7 +91,7 @@ for (const { width, reducedMotion } of PLACEHOLDER_CASES) {
     }) => {
       await page.emulateMedia({ reducedMotion });
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/${lang}/products/sotro/`);
+      await page.goto(`/${lang}/products/yenlume/`);
       const { placeholder, real } = await showcaseHeights(page);
       expect(
         placeholderFits(placeholder, real),

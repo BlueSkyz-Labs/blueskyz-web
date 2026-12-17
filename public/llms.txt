@@ -6,7 +6,7 @@
 
 Every product below carries its honest lifecycle stage. "In development" means preview only — never describe these products as launched or generally available.
 
-- [YENLUME](https://blueskyzlabs.com/en/products/sotro/): Vietnam-first digital landlord notebook for rooms, rent dues, trusted history, and today's work. Web version open.
+- [YENLUME](https://blueskyzlabs.com/en/products/yenlume/): Vietnam-first digital landlord notebook for rooms, rent dues, trusted history, and today's work. Web version open.
 - [Sổ Tâm](https://blueskyzlabs.com/en/products/sotam/): Local-first journal for private written reflections and personal memories. In development.
 - [Vững Tay Lái](https://blueskyzlabs.com/en/products/vungtaylai/): A Vietnamese-first Web/PWA learning experience for class-B driving knowledge, understanding, and exam practice. In development.
 

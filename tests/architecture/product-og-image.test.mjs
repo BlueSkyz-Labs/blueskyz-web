@@ -68,7 +68,7 @@ export function productPageOgProblems({ html, slug, card }) {
 
 test("source: card path, size and localized alt come from existing copy", () => {
   assert.deepEqual(PRODUCT_OG_SIZE, { width: 1200, height: 630 });
-  assert.equal(productOgImagePath("sotro"), "/social/products/sotro.jpg");
+  assert.equal(productOgImagePath("yenlume"), "/social/products/yenlume.jpg");
   const alts = LANGS.map((l) => productOgImageAlt("Sổ Trọ", l));
   assert.equal(new Set(alts).size, 4, "alt is localized per locale");
   for (const alt of alts) assert.ok(alt.startsWith("Sổ Trọ — "));

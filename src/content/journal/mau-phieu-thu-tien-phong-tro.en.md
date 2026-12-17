@@ -8,7 +8,7 @@ datePublished: "2026-11-22"
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/en/products/sotro/
+  - https://blueskyzlabs.com/en/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/762
 hero:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/hero.en.webp
@@ -50,6 +50,6 @@ Send it through Zalo with a payment QR code so the tenant can pay straight away,
 
 ## When there are many rooms
 
-Writing every receipt by hand for a whole row makes it easy for numbers to slip. YENLUME lets you enter each room's readings and close the month in one go, with receipts that itemise each charge and carry a VietQR code. The Hiên plan is free up to 15 rooms and sends room by room; sending receipts for the whole row starts at the Sân plan (99,000 VND/month, founding price for the first 100 paying customers). See the [YENLUME page](/en/products/sotro/).
+Writing every receipt by hand for a whole row makes it easy for numbers to slip. YENLUME lets you enter each room's readings and close the month in one go, with receipts that itemise each charge and carry a VietQR code. The Hiên plan is free up to 15 rooms and sends room by room; sending receipts for the whole row starts at the Sân plan (99,000 VND/month, founding price for the first 100 paying customers). See the [YENLUME page](/en/products/yenlume/).
 
 This is a reference template, not legal or tax advice.

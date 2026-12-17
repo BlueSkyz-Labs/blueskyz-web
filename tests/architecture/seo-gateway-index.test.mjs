@@ -43,7 +43,7 @@ test("home cluster x-default is the gateway; other pages keep /en/", () => {
   for (const page of [
     "/vi/about/",
     "/zh-hant/products/",
-    "/zh/products/sotro/",
+    "/zh/products/yenlume/",
     "/en/support/",
   ]) {
     assert.equal(isHomeClusterPath(page), false, page);

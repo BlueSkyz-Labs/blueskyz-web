@@ -78,7 +78,7 @@ const CONTACT = {
 
 for (const lang of Object.keys(CONTACT) as (keyof typeof CONTACT)[]) {
   for (const [slug, text, state] of [
-    ["sotro", CONTACT[lang], "web-preview"],
+    ["yenlume", CONTACT[lang], "web-preview"],
     ["sotam", CONTACT[lang], "closed"],
   ] as const) {
     test(`/${lang}/products/${slug}/ shows its ${state} note linking to Contact`, async ({

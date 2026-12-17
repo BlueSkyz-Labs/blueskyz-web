@@ -64,7 +64,9 @@ test("every public product carries mirrored vi, zh and zh-hant copy", () => {
 
 const OUT_OF_SCOPE = {
   "sotam.yaml": [/giọng nói|ghi âm|phiên âm|语音|转录|录音/],
-  "sotro.yaml": [/tự động gửi(?!,)|自动发送(?!，)|thanh toán tự động|自动付款/],
+  "yenlume.yaml": [
+    /tự động gửi(?!,)|自动发送(?!，)|thanh toán tự động|自动付款/,
+  ],
   "vungtaylai.yaml": [/thời gian thực|cảnh báo va chạm|实时|碰撞预警/],
 };
 
@@ -91,14 +93,14 @@ test("negative proof: localized out-of-scope claims are detected", () => {
 });
 
 test("zh-hant Sổ Trọ copy states no claim absent from the English record (drift fix)", () => {
-  const { block } = parse("sotro.yaml");
+  const { block } = parse("yenlume.yaml");
   const zhHant = localeSection(block, "zh-hant");
-  assert.ok(zhHant, "sotro.yaml: missing i18n.zh-hant");
+  assert.ok(zhHant, "yenlume.yaml: missing i18n.zh-hant");
   // Negative proof: the drifted claims and the leaked heading prefix must stay out.
   for (const banned of ["可追溯", "可審計", "開發範圍："]) {
     assert.ok(
       !zhHant.includes(banned),
-      `sotro.yaml zh-hant must not contain "${banned}" (not in the English record)`,
+      `yenlume.yaml zh-hant must not contain "${banned}" (not in the English record)`,
     );
   }
   // Positive proof: the honesty claim survives. Preview 2026-10-15: the receipt

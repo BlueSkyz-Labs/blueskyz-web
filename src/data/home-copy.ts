@@ -43,7 +43,7 @@ export const HOME_PRODUCT_LINE: Record<
  * Home one-liners under the flagship name (hero) and in the product house.
  * v12 S2 (customer-led): the YENLUME line now answers the landlord's own
  * question (which rooms have not paid, what needs doing today), reframing the
- * registry's first job (`jobs[0]` in `src/content/products/sotro.yaml`) and
+ * registry's first job (`jobs[0]` in `src/content/products/yenlume.yaml`) and
  * the "rooms not yet paid" state the real home capture shows. It adds no
  * capability. Sổ Tâm keeps the registry copy except in English, where
  * "local-first" is said in plain words. zh and zh-hant are NOT VERIFIED
@@ -53,7 +53,7 @@ export const HOME_ONE_LINER: Record<
   string,
   Partial<Record<Language, string>> | undefined
 > = {
-  sotro: {
+  yenlume: {
     en: "A rent book for landlords in Vietnam: open it to see who still owes this month and what needs doing today.",
     vi: "Sổ thu tiền cho chủ nhà ở Việt Nam: mở ra là biết tháng này còn ai chưa đóng tiền và hôm nay cần lo việc gì.",
     zh: "越南房东的收租账本：打开就知道本月还有谁没交租、今天要处理什么。",
@@ -72,7 +72,7 @@ export const HOME_ONE_LINER: Record<
  * zh and zh-hant are NOT VERIFIED (native review pending).
  */
 export const HOME_FLAGSHIP_LEAD: Record<string, Localized | undefined> = {
-  sotro: {
+  yenlume: {
     en: "Rooms, tenants, meter readings and monthly charges in one place. No paper notebook, no spreadsheet.",
     vi: "Phòng, người thuê, số điện nước và tiền từng tháng, gom về một chỗ. Không cần sổ giấy, không cần bảng tính.",
     zh: "房间、租客、水电表读数和每月费用，集中在一处。不用纸本，也不用表格。",
