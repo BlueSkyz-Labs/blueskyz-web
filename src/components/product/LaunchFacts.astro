@@ -1,0 +1,207 @@
+---
+import "@/styles/launch.css";
+import type { Language } from "@/data/site";
+import { LAUNCH } from "@/components/product/launch-copy";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+
+interface Props {
+  slug: string;
+  lang: Language;
+  appHref?: string | undefined;
+  appLabel?: string | undefined;
+}
+
+const { slug, lang, appHref, appLabel } = Astro.props;
+const copy = LAUNCH[slug]?.[lang];
+---
+
+{copy && (
+  <section class="lx" data-launch-facts data-launch-section>
+    <div class="lx-wrap">
+      <p class="lx-eyebrow">{copy.facts.eyebrow}</p>
+      <h2 class="lx-heading type-d2">{copy.facts.heading}</h2>
+
+      <div class="lx-facts">
+        {copy.facts.items.map((item) => (
+          <div class="lx-fact">
+            <h3 class="lx-fact-title">{item.title}</h3>
+            <p class="lx-fact-body">{item.body}</p>
+          </div>
+        ))}
+      </div>
+
+      {appHref && appLabel ? (
+        <div class="lx-actions">
+          <p class="lx-end">{copy.end.heading}</p>
+          <div class="lx-action">
+            <ButtonLink href={appHref} variant="primary" icon="external">
+              {appLabel}
+            </ButtonLink>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  </section>
+)}
+
+<style>
+  .lx,
+  .lx *,
+  .lx *::before,
+  .lx *::after {
+    box-sizing: border-box;
+  }
+
+  .lx {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-size: var(--size-4);
+    line-height: 1.6;
+  }
+
+  .lx-wrap {
+    width: min(100%, 72rem);
+    margin-inline: auto;
+    padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .lx-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    color: var(--text-muted);
+    font-size: var(--size-4);
+    line-height: 1.5;
+  }
+
+  .lx-eyebrow::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 1.5rem;
+    height: 0.125rem;
+    background: var(--action-fill);
+  }
+
+  .lx-heading {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--size-7);
+    line-height: 1.15;
+  }
+
+  .lx-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 3.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .lx-fact {
+    min-width: 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .lx-fact-title {
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+    color: var(--text-primary);
+    font-size: var(--size-7);
+    line-height: 1.2;
+  }
+
+  .lx-fact-body {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--size-4);
+    line-height: 1.6;
+  }
+
+  .lx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--surface-2);
+  }
+
+  .lx-end {
+    min-width: 0;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--size-6);
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .lx-action {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .lx-action :global(a) {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 4rem;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--size-5);
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .lx-action :global(a:hover) {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .lx :global(a:focus-visible),
+  .lx-action :global(a:focus-visible) {
+    outline: 3px solid var(--focus-ring, currentColor);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 46rem) {
+    .lx-facts {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .lx-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .lx-action {
+      width: 100%;
+    }
+
+    .lx-action :global(a) {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lx,
+    .lx *,
+    .lx *::before,
+    .lx *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>

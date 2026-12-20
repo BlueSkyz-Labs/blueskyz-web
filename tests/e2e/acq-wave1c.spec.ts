@@ -22,6 +22,9 @@ async function doubleExposure(page: Page): Promise<number> {
               // EX-01: the hero poster repeats the first capture outside the
               // sticky stage; it is not a stage frame.
               !i.closest("[data-product-hero]") &&
+              // Launch page: the task guide shows one capture per task; it is
+              // not a stage frame either.
+              !i.closest("[data-task-guide]") &&
               i.getBoundingClientRect().left > 800,
           )
           .map((i) => {

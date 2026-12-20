@@ -1,0 +1,52 @@
+/* Launch-page palette and motion (night scene, lamp light, paper ledger).
+   Components under src/components/product/Launch*, TryLedger and TaskGuide
+   read these tokens; no literal colour lives in the components. */
+:root {
+  --launch-night: #101a2e;
+  --launch-night-deep: #0d1526;
+  --launch-night-raised: #15203a;
+  --launch-gold: #e9b85c;
+  --launch-lamp: #f4bb58;
+  --launch-lamp-core: #fff0c2;
+  --launch-lamp-edge: #c9802a;
+  --launch-mullion: #3a2208;
+  --launch-gold-soft: #f0d9a6;
+  --launch-on-night: #dfe5f0;
+  --launch-on-night-muted: #c4cddc;
+  --launch-on-night-quiet: #c7d0e0;
+  --launch-paper: #fbf8f1;
+  --launch-paper-line: #ded6c7;
+  --launch-paper-muted: #5d5a55;
+  --launch-ochre: #9a6812;
+  --launch-ochre-deep: #6c4a08;
+  --launch-owe: #a32626;
+  --launch-paid: #1c6b41;
+  --launch-paper-raised: #ffffff;
+}
+
+@keyframes tl-stamp {
+  to {
+    opacity: 0.92;
+    transform: rotate(-14deg) scale(1);
+  }
+}
+
+@keyframes tl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones: the try-it section starts right under the hero, so the in-page
+   jump is dropped there to keep the availability line in the first screen. */
+@media (max-width: 46rem) {
+  a.btn[data-launch-try] {
+    display: none;
+  }
+}

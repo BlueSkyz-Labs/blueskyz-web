@@ -1,0 +1,432 @@
+---
+import "@/styles/launch.css";
+import type { Language } from "@/data/site";
+import { LAUNCH } from "@/components/product/launch-copy";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+
+interface Props {
+  slug: string;
+  lang: Language;
+  guideHref?: string;
+}
+
+const { slug, lang, guideHref } = Astro.props;
+const copy = LAUNCH[slug]?.[lang];
+
+const imageSuffix =
+  lang === "en"
+    ? "-en"
+    : lang === "zh"
+      ? "-zh"
+      : lang === "zh-hant"
+        ? "-zh-hant"
+        : "";
+---
+
+{copy ? (
+  <section class="tg" id="guide" data-task-guide data-launch-section>
+    <div class="tg-wrap">
+      <p class="tg-eyebrow">{copy.guide.eyebrow}</p>
+      <h2 class="tg-heading type-d2">{copy.guide.heading}</h2>
+      <p class="tg-lede">{copy.guide.lede}</p>
+
+      <div
+        class="tg-tabs"
+        role="tablist"
+        aria-label={copy.guide.pick}
+        data-task-tabs
+      >
+        {copy.guide.tasks.map((task, index) => (
+          <button
+            type="button"
+            class="tg-tab"
+            id={`tg-tab-${slug}-${index}`}
+            role="tab"
+            aria-controls={`tg-panel-${slug}-${index}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            data-task-tab
+          >
+            <span class="tg-tab-label">{task.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="tg-panels">
+        {copy.guide.tasks.map((task, index) => (
+          <div
+            class="tg-panel"
+            id={`tg-panel-${slug}-${index}`}
+            role="tabpanel"
+            aria-labelledby={`tg-tab-${slug}-${index}`}
+            tabindex="0"
+            data-task-panel
+          >
+            <div class="tg-steps">
+              <ol class="tg-step-list">
+                {task.steps.map((step) => (
+                  <li class="tg-step">{step}</li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="tg-media">
+              <img
+                class="tg-shot"
+                src={`/products/${slug}/showcase/${task.shot}${imageSuffix}-480.webp`}
+                alt={`${copy.guide.shotAlt}: ${task.title}`}
+                width="480"
+                height="886"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {guideHref ? (
+        <div class="tg-actions">
+          <ButtonLink href={guideHref} variant="secondary" icon="arrow-right">
+            {copy.guide.full}
+          </ButtonLink>
+        </div>
+      ) : null}
+    </div>
+  </section>
+) : null}
+
+<style>
+  .tg,
+  .tg *,
+  .tg *::before,
+  .tg *::after {
+    box-sizing: border-box;
+  }
+
+  .tg {
+    background: var(--surface-1);
+    color: var(--text-primary);
+  }
+
+  .tg-wrap {
+    width: min(100%, 72rem);
+    margin-inline: auto;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .tg-eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--text-muted);
+    font-size: var(--size-4);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .tg-heading {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--size-7);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .tg-lede {
+    max-width: 52rem;
+    margin: 0.9rem 0 0;
+    color: var(--text-secondary);
+    font-size: var(--size-5);
+    line-height: 1.5;
+  }
+
+  .tg-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 2.25rem 0 1.75rem;
+  }
+
+  .tg-tab {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 3rem;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.25rem;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-size: var(--size-5);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .tg-tab:hover {
+    border-color: var(--action-primary);
+  }
+
+  .tg-tab[aria-selected="true"] {
+    border-color: var(--action-primary);
+    background: var(--action-fill);
+    color: var(--surface-1);
+    font-weight: 800;
+  }
+
+  .tg-tab::after {
+    content: "✓";
+    display: none;
+    font-size: 1em;
+    line-height: 1;
+  }
+
+  .tg-tab[aria-selected="true"]::after {
+    display: inline;
+  }
+
+  .tg-tab:focus-visible,
+  .tg-panel:focus-visible,
+  .tg-actions :global(a):focus-visible {
+    outline: 3px solid var(--focus-ring, currentColor);
+    outline-offset: 3px;
+  }
+
+  .tg-panels {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .tg-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+    align-items: start;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--surface-2);
+  }
+
+  .tg-panel[hidden] {
+    display: none;
+  }
+
+  .tg-steps,
+  .tg-media {
+    min-width: 0;
+  }
+
+  .tg-step-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: tg-step;
+  }
+
+  .tg-step {
+    position: relative;
+    padding: 1.1rem 0 1.1rem 3.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: var(--size-5);
+    line-height: 1.5;
+    counter-increment: tg-step;
+    overflow-wrap: anywhere;
+  }
+
+  .tg-step:last-child {
+    border-bottom: 0;
+  }
+
+  .tg-step::before {
+    content: counter(tg-step);
+    position: absolute;
+    top: 0.9rem;
+    left: 0;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--action-fill);
+    color: var(--surface-1);
+    font-size: var(--size-4);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .tg-media {
+    display: flex;
+    justify-content: center;
+  }
+
+  .tg-shot {
+    display: block;
+    width: min(100%, 15rem);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 886;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--surface-1);
+    box-shadow: 0 24px 50px -26px rgba(20, 24, 40, 0.5);
+  }
+
+  .tg-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .tg-actions :global(a) {
+    min-height: 4rem;
+    max-width: 100%;
+    font-size: var(--size-5);
+    white-space: normal;
+  }
+
+  @media (max-width: 52rem) {
+    .tg-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .tg-shot {
+      width: min(100%, 17rem);
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .tg-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .tg-tab {
+      width: 100%;
+      min-height: 3.25rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-panel);
+    }
+
+    .tg-panel {
+      padding: 1rem;
+    }
+
+    .tg-step {
+      padding-left: 3rem;
+    }
+
+    .tg-step::before {
+      top: 1rem;
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+
+  .tg:not(.tg--js) .tg-tabs {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tg-tab,
+    .tg-actions :global(a),
+    .tg-actions :global(a)::before,
+    .tg-actions :global(a)::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>("[data-task-guide]");
+
+  roots.forEach((root) => {
+    const tabs = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-task-tab]"),
+    );
+    const panels = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-task-panel]"),
+    );
+
+    if (tabs.length === 0 || panels.length === 0) return;
+
+    root.classList.add("tg--js");
+
+    const getSelectedIndex = () => {
+      const selected = tabs.findIndex(
+        (tab) => tab.getAttribute("aria-selected") === "true",
+      );
+      return selected >= 0 ? selected : 0;
+    };
+
+    const select = (selectedIndex: number, moveFocus: boolean) => {
+      const safeIndex = Math.max(0, Math.min(selectedIndex, tabs.length - 1));
+
+      tabs.forEach((tab, index) => {
+        const selected = index === safeIndex;
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+        tab.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+
+      panels.forEach((panel, index) => {
+        if (index === safeIndex) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      });
+
+      if (moveFocus) {
+        tabs[safeIndex]?.focus();
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(index, false));
+
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex: number | null = null;
+
+        switch (event.key) {
+          case "ArrowLeft":
+            nextIndex = (getSelectedIndex() - 1 + tabs.length) % tabs.length;
+            break;
+          case "ArrowRight":
+            nextIndex = (getSelectedIndex() + 1) % tabs.length;
+            break;
+          case "Home":
+            nextIndex = 0;
+            break;
+          case "End":
+            nextIndex = tabs.length - 1;
+            break;
+          default:
+            return;
+        }
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          select(nextIndex, true);
+        }
+      });
+    });
+
+    select(getSelectedIndex(), false);
+  });
+</script>
