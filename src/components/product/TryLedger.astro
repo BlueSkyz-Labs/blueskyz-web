@@ -92,6 +92,10 @@ const payableRooms = [
           >
             {copy.try.say[0]}
           </figcaption>
+          <p class="tl-left" aria-hidden="true">
+            {copy.try.left}
+            <b data-total-mirror>{formatAmount(initialTotal)}</b>
+          </p>
         </figure>
 
         <div class="tl-fin tl-fin-desktop">
@@ -205,6 +209,7 @@ const payableRooms = [
                     id: room.id,
                   })}
                 </span>
+                <small class="tl-slip-note">{copy.try.slipNote}</small>
                 <button
                   class="tl-copy"
                   type="button"
@@ -304,6 +309,8 @@ const payableRooms = [
 
       function writeTotal(): void {
         totalEl.textContent = formatAmount(total);
+        const mirror = root.querySelector<HTMLElement>("[data-total-mirror]");
+        if (mirror) mirror.textContent = totalEl.textContent;
       }
 
       function setStep(index: number): void {
@@ -994,10 +1001,33 @@ const payableRooms = [
     display: none;
   }
 
+  /* Once the stamp lands it says "paid" for the eye; the status word stays
+     for assistive tech only, so the two never overlap. */
+  .tl-room.tl-is-paid .tl-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tl-left {
+    display: none;
+  }
+
+  .tl-slip-note {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--launch-paper-muted);
+    font-size: var(--size-4);
+    line-height: 1.4;
+  }
+
   .tl-stamp {
     position: absolute;
-    top: 2.2rem;
-    right: 1rem;
+    top: 0.6rem;
+    right: 0.8rem;
     display: grid;
     place-items: center;
     width: 4.4rem;
@@ -1119,9 +1149,36 @@ const payableRooms = [
       top: 0.5rem;
       z-index: 4;
       border-radius: var(--radius-panel);
-      box-shadow:
-        0 0 0 0.55rem var(--surface-2),
-        0 1.1rem 0.9rem -0.2rem rgba(11, 16, 32, 0.35);
+      box-shadow: 0 0.9rem 0.9rem -0.3rem rgba(11, 16, 32, 0.4);
+    }
+
+    /* The plate stays in view while the rooms scroll under it, so it also
+       carries the amount left: the answer to each tap is always on screen. */
+    .tl-left {
+      position: absolute;
+      top: 0.6rem;
+      left: 1rem;
+      display: block;
+      margin: 0;
+      color: var(--launch-on-night);
+      font-size: var(--size-4);
+      line-height: 1.3;
+    }
+
+    .tl-left b {
+      display: block;
+      color: var(--launch-lamp-core);
+      font-size: var(--size-6);
+      font-weight: 700;
+    }
+
+    .tl-confirm {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tl-stamp {
+      width: 3.8rem;
+      height: 3.8rem;
     }
 
     .tl-book {

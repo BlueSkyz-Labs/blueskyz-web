@@ -292,7 +292,8 @@ const uid = "product-feedback";
 
   .fb-kind input:checked + .fb-kind-face {
     border-color: var(--action-primary);
-    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--action-primary);
+    background: color-mix(in srgb, var(--action-primary) 12%, var(--surface-2));
     color: var(--text-primary);
   }
 
@@ -392,8 +393,17 @@ const uid = "product-feedback";
       padding: 1.25rem 1rem;
     }
 
-    .fb-actions {
+    .fb-actions,
+    .fb-kind-options {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Phones: the form is in the page flow and the floating link would sit on
+     top of body text, so it is not shown there. */
+  @media (max-width: 46rem) {
+    .fb-open {
+      display: none;
     }
   }
 

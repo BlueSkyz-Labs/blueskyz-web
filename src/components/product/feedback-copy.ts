@@ -21,7 +21,7 @@ export const FEEDBACK: Record<Language, FeedbackCopy> = {
   vi: {
     open: "Góp ý",
     title: "Góp ý cho {name}",
-    lede: "Viết vài dòng, chúng tôi đọc từng thư. Xin đừng ghi mật khẩu hay số tài khoản.",
+    lede: "Viết vài dòng giúp chúng tôi làm tốt hơn. Xin đừng ghi mật khẩu hay số tài khoản.",
     kindLabel: "Bạn muốn nói về điều gì?",
     kinds: ["Báo lỗi", "Đề xuất", "Điều khác"],
     messageLabel: "Nội dung",
@@ -36,7 +36,7 @@ export const FEEDBACK: Record<Language, FeedbackCopy> = {
   en: {
     open: "Feedback",
     title: "Feedback for {name}",
-    lede: "Write a few lines. We read every message. Please leave out passwords and account numbers.",
+    lede: "Write a few lines to help us do better. Please leave out passwords and account numbers.",
     kindLabel: "What is it about?",
     kinds: ["A problem", "A suggestion", "Something else"],
     messageLabel: "Your message",
@@ -51,7 +51,7 @@ export const FEEDBACK: Record<Language, FeedbackCopy> = {
   zh: {
     open: "意见反馈",
     title: "给 {name} 提意见",
-    lede: "写几句就好，每封信我们都会看。请不要填写密码或银行账号。",
+    lede: "写几句，帮我们做得更好。请不要填写密码或银行账号。",
     kindLabel: "你想说哪方面？",
     kinds: ["遇到问题", "提个建议", "其他"],
     messageLabel: "内容",
@@ -66,7 +66,7 @@ export const FEEDBACK: Record<Language, FeedbackCopy> = {
   "zh-hant": {
     open: "意見回饋",
     title: "給 {name} 提意見",
-    lede: "寫幾句就好，每封信我們都會看。請不要填寫密碼或銀行帳號。",
+    lede: "寫幾句，幫我們做得更好。請不要填寫密碼或銀行帳號。",
     kindLabel: "你想說哪方面？",
     kinds: ["遇到問題", "提個建議", "其他"],
     messageLabel: "內容",

@@ -44,6 +44,7 @@ export interface LaunchCopy {
     slipTitle: string;
     /** `{amount}`. */
     slipBody: string;
+    slipNote: string;
     copyReceipt: string;
     copied: string;
     vacant: string;
@@ -84,7 +85,7 @@ const vi: LaunchCopy = {
     watchFilm: "Xem phim 60 giây",
     chips: [
       "Thử không cần đăng ký",
-      "Chữ to, nút lớn",
+      "Biên nhận gửi qua Zalo",
       "Ứng dụng có tiếng Việt, Anh, Trung",
     ],
     note: "Tranh minh họa, ứng dụng không có cảnh này. Màn hình ứng dụng bên dưới là ảnh thật, dữ liệu mẫu.",
@@ -92,7 +93,7 @@ const vi: LaunchCopy = {
   try: {
     eyebrow: "Thử ngay tại đây",
     heading: "Thu tiền một phòng, bấm vài cái là xong.",
-    lede: "Đây là bản thu nhỏ của màn Thu tiền, dùng dữ liệu mẫu. Bấm thử, những gì bạn bấm ở đây không được lưu.",
+    lede: "Đây là bản thu nhỏ của màn Thu tiền, dùng dữ liệu mẫu. Cứ bấm thử, trang này không lưu lại gì.",
     sample: "Dữ liệu mẫu",
     house: "Dãy An Bình",
     month: "Tháng 12/2026",
@@ -106,8 +107,9 @@ const vi: LaunchCopy = {
     confirm: "Xác nhận",
     notYet: "Chưa",
     stamp: "ĐÃ THU",
-    slipTitle: "Biên nhận · Phòng {id}",
-    slipBody: "Đã nhận {amount} tiền tháng 12/2026.",
+    slipTitle: "Biên nhận mẫu · Phòng {id}",
+    slipBody: "Đã nhận đủ {amount} tiền tháng 12/2026.",
+    slipNote: "Trong ứng dụng, biên nhận là một tấm ảnh để gửi qua Zalo.",
     copyReceipt: "Chép biên nhận",
     copied: "Đã chép",
     vacant: "Phòng A03 đang trống",
@@ -115,7 +117,7 @@ const vi: LaunchCopy = {
     say: ["Một ô cửa đã sáng.", "Thêm một ô cửa sáng.", "Cả dãy đã sáng đèn."],
     done: "Hết việc thu tiền tháng này. Sổ mẫu còn có phần ghi số điện nước và hóa đơn.",
     steps: [
-      { title: "Bấm “Đã nhận tiền”", body: "ở phòng vừa đưa tiền cho bạn." },
+      { title: "Bấm “Đã nhận tiền”", body: "ở phòng vừa trả tiền cho bạn." },
       {
         title: "Xem lại rồi xác nhận",
         body: "Số tiền hiện lại một lần nữa để bạn khỏi bấm nhầm.",
@@ -133,7 +135,7 @@ const vi: LaunchCopy = {
     title: "Lên đèn.",
     lede: "Cuối tháng ở một dãy nhà cho thuê, kể trong sáu mươi giây.",
     play: "Xem phim",
-    meta: "60 giây · có chữ trên hình",
+    meta: "60 giây · chữ tiếng Việt trên hình",
   },
   facts: {
     eyebrow: "Trước khi bạn quyết định",
@@ -141,11 +143,11 @@ const vi: LaunchCopy = {
     items: [
       {
         title: "Thử trước, chưa cần đăng ký.",
-        body: "Sổ mẫu mở ngay trên web, không cần cài. Thấy hợp thì mới tạo sổ của mình.",
+        body: "Sổ mẫu mở ngay trên web, không cần cài, không cần tài khoản.",
       },
       {
-        title: "Làm cho người lớn tuổi.",
-        body: "Chữ to, nút lớn, số tiền viết rõ. Mỗi màn chỉ có một việc chính.",
+        title: "Điện nước tự tính.",
+        body: "Ghi số công tơ mới là có tiền điện nước của phòng. Hóa đơn kèm mã QR để người thuê chuyển khoản.",
       },
       {
         title: "Người nhà ghép máy một lần.",
@@ -170,7 +172,7 @@ const vi: LaunchCopy = {
         shot: "op-02-payments",
         steps: [
           "Mở “Thu tiền” ở thanh dưới cùng.",
-          "Bấm “Đã nhận tiền” ở phòng vừa đóng, xem lại số tiền rồi xác nhận.",
+          "Bấm “Đã nhận tiền” ở phòng vừa trả, xem lại số tiền rồi xác nhận.",
           "Gửi biên nhận cho người thuê qua Zalo.",
         ],
       },
@@ -198,7 +200,7 @@ const vi: LaunchCopy = {
         steps: [
           "Trên máy của bạn, mở “Cài đặt” và chọn ghép thiết bị.",
           "Người nhà dùng máy của họ quét mã QR hiện ra.",
-          "Từ đó hai máy cùng xem một sổ, không cần mật khẩu.",
+          "Từ đó người nhà vào cùng sổ, không cần mật khẩu.",
         ],
       },
     ],
@@ -212,7 +214,7 @@ const en: LaunchCopy = {
     watchFilm: "Watch the 60-second film",
     chips: [
       "Try it without signing up",
-      "Large text, large buttons",
+      "Receipts to send on Zalo",
       "App in Vietnamese, English, Chinese",
     ],
     note: "Illustration; the app has no such scene. The app screens below are real captures with sample data.",
@@ -234,8 +236,9 @@ const en: LaunchCopy = {
     confirm: "Confirm",
     notYet: "Not yet",
     stamp: "PAID",
-    slipTitle: "Receipt · Room {id}",
-    slipBody: "Received {amount} for December 2026.",
+    slipTitle: "Sample receipt · Room {id}",
+    slipBody: "Received {amount} in full for December 2026.",
+    slipNote: "In the app, the receipt is an image you send on Zalo.",
     copyReceipt: "Copy the receipt",
     copied: "Copied",
     vacant: "Room A03 is vacant",
@@ -276,14 +279,14 @@ const en: LaunchCopy = {
     items: [
       {
         title: "Try first, no sign-up.",
-        body: "The sample ledger opens on the web, nothing to install. Create your own only if it suits you.",
+        body: "The sample ledger opens on the web. Nothing to install, no account needed.",
       },
       {
-        title: "Made for older owners.",
-        body: "Large text, large buttons, amounts written out clearly. Each screen has one main job.",
+        title: "Utilities work themselves out.",
+        body: "Enter the new meter readings and the room's power and water charges are there. Each invoice carries a QR code for the tenant's bank transfer.",
       },
       {
-        title: "A family phone pairs once.",
+        title: "Pair a family member's phone once.",
         body: "Scan one QR code and a family member's phone joins the same ledger. No password to remember.",
       },
       {
@@ -306,7 +309,7 @@ const en: LaunchCopy = {
         steps: [
           "Open “Collect” in the bottom bar.",
           "Tap “Money received” on the room that paid, check the amount, then confirm.",
-          "Send the receipt to the tenant.",
+          "Send the receipt to the tenant on Zalo.",
         ],
       },
       {
@@ -345,7 +348,11 @@ const zh: LaunchCopy = {
   hero: {
     tryHere: "在这里马上试",
     watchFilm: "观看 60 秒短片",
-    chips: ["试用无需注册", "字大，按钮大", "应用支持越南语、英语、中文"],
+    chips: [
+      "试用无需注册",
+      "收据可通过 Zalo 发送",
+      "应用支持越南语、英语、中文",
+    ],
     note: "插画仅为示意，应用里没有这个场景。下方应用画面为真实截图，使用示例数据。",
   },
   try: {
@@ -365,8 +372,9 @@ const zh: LaunchCopy = {
     confirm: "确认",
     notYet: "还没有",
     stamp: "已收",
-    slipTitle: "收据 · {id} 号房",
-    slipBody: "已收到 2026 年 12 月房租 {amount}。",
+    slipTitle: "示例收据 · {id} 号房",
+    slipBody: "已收齐 2026 年 12 月款项 {amount}。",
+    slipNote: "在应用里，收据是一张图片，可通过 Zalo 发送。",
     copyReceipt: "复制收据",
     copied: "已复制",
     vacant: "A03 号房空置",
@@ -396,11 +404,11 @@ const zh: LaunchCopy = {
     items: [
       {
         title: "先试用，无需注册。",
-        body: "示例账本直接在网页上打开，不用安装。合适再创建自己的账本。",
+        body: "示例账本直接在网页上打开，不用安装，也不用账号。",
       },
       {
-        title: "为年长房东而做。",
-        body: "字大、按钮大，金额写得清楚。每个页面只做一件主要的事。",
+        title: "水电费自动算好。",
+        body: "填入新的表读数，这间房的水电费就出来了。每张账单附转账二维码，租客扫码付款。",
       },
       {
         title: "家人配对一次即可。",
@@ -426,7 +434,7 @@ const zh: LaunchCopy = {
         steps: [
           "在底部栏打开“收款”。",
           "在已交钱的房间点“已收到钱”，核对金额后确认。",
-          "把收据发给租客。",
+          "通过 Zalo 把收据发给租客。",
         ],
       },
       {
@@ -465,7 +473,11 @@ const zhHant: LaunchCopy = {
   hero: {
     tryHere: "在這裡馬上試",
     watchFilm: "觀看 60 秒短片",
-    chips: ["試用無需註冊", "字大，按鈕大", "應用程式支援越南語、英語、中文"],
+    chips: [
+      "試用無需註冊",
+      "收據可透過 Zalo 傳送",
+      "應用程式支援越南語、英語、中文",
+    ],
     note: "插畫僅為示意，應用程式裡沒有這個場景。下方應用程式畫面為真實截圖，使用範例資料。",
   },
   try: {
@@ -485,8 +497,9 @@ const zhHant: LaunchCopy = {
     confirm: "確認",
     notYet: "還沒有",
     stamp: "已收",
-    slipTitle: "收據 · {id} 號房",
-    slipBody: "已收到 2026 年 12 月房租 {amount}。",
+    slipTitle: "範例收據 · {id} 號房",
+    slipBody: "已收齊 2026 年 12 月款項 {amount}。",
+    slipNote: "在應用程式裡，收據是一張圖片，可透過 Zalo 傳送。",
     copyReceipt: "複製收據",
     copied: "已複製",
     vacant: "A03 號房空置",
@@ -516,11 +529,11 @@ const zhHant: LaunchCopy = {
     items: [
       {
         title: "先試用，無需註冊。",
-        body: "範例帳本直接在網頁上打開，不用安裝。合適再建立自己的帳本。",
+        body: "範例帳本直接在網頁上打開，不用安裝，也不用帳號。",
       },
       {
-        title: "為年長房東而做。",
-        body: "字大、按鈕大，金額寫得清楚。每個頁面只做一件主要的事。",
+        title: "水電費自動算好。",
+        body: "填入新的錶讀數，這間房的水電費就出來了。每張帳單附轉帳 QR 碼，租客掃碼付款。",
       },
       {
         title: "家人配對一次即可。",
@@ -546,7 +559,7 @@ const zhHant: LaunchCopy = {
         steps: [
           "在底部列打開「收款」。",
           "在已交錢的房間點「已收到錢」，核對金額後確認。",
-          "把收據傳給租客。",
+          "透過 Zalo 把收據傳給租客。",
         ],
       },
       {
