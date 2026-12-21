@@ -109,10 +109,10 @@ const resultNone = isVi
 // U1 (C-01): honest recovery for the commonest intents. No price, date or link
 // is invented: the status line reuses the existing availability copy
 // (per-product state + "no store release"), and the links are the Products and
-// Contact nav entries of the current locale.
+// Support nav entries of the current locale.
 const fallbackLinks = getNav(lang).filter(
   (link) =>
-    link.href === `/${lang}/products/` || link.href === `/${lang}/contact/`,
+    link.href === `/${lang}/products/` || link.href === `/${lang}/support/`,
 );
 // Preview 2026-10-15: once a product's web app is open as a preview, the
 // line names each product with its own state from the registry, so a "sign
