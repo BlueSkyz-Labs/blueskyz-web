@@ -41,6 +41,14 @@
 /vi/journal/rss.xml
   Content-Type: application/rss+xml; charset=utf-8
 
+# Markdown twins (built from each page's own HTML, see markdown-twins.mjs): typed
+# as Markdown, kept out of search results (the HTML page is the canonical
+# document), and carrying the same Content-Signal as robots.txt.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 # Astro emits content-hashed filenames under /_astro/, so they are immutable.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
