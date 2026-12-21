@@ -314,12 +314,14 @@ const robotsContent =
       import { initFragmentAnchor } from "@/scripts/fragment-anchor";
       import { initDepthLight } from "@/scripts/depth-light";
       import { initTelemetryBeacon } from "@/scripts/telemetry-beacon";
+      import { initBackToTop } from "@/scripts/back-to-top";
 
       initAnalyticsBridge();
       initFidelityEngine();
       initFragmentAnchor();
       initDepthLight();
       initTelemetryBeacon();
+      initBackToTop();
     </script>
     <main id="main-content" class="flex-1" tabindex="-1">
       <slot />

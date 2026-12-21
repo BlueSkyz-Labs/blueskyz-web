@@ -207,20 +207,54 @@ test.describe("print", () => {
 
 test.describe("back to top", () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  test("is a visible plain anchor on phones and returns to the top", async ({
+  test("is hidden at the top and shown only when scrolling back up", async ({
     page,
   }) => {
     await page.goto("/en/security/");
     const link = page.locator("a[data-back-to-top]");
-    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeHidden();
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy(0, -100));
     await expect(link).toBeVisible();
     expect(await link.getAttribute("href")).toBe("#top");
+    await expect
+      .poll(async () => (await link.boundingBox())?.width ?? 0)
+      .toBeGreaterThanOrEqual(64);
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(64);
+  });
+  test("progress ring follows the scroll and the click returns to the top", async ({
+    page,
+  }) => {
+    await page.goto("/en/security/");
+    const link = page.locator("a[data-back-to-top]");
+    const progress = () =>
+      page
+        .locator(".back-to-top-nav")
+        .evaluate((el) =>
+          Number.parseFloat(el.style.getPropertyValue("--btt-progress")),
+        );
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy(0, -40));
+    await expect(link).toBeVisible();
+    await expect.poll(progress).toBeGreaterThan(0.9);
     await link.click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(50);
+    await expect.poll(progress).toBeLessThan(0.05);
   });
-  test("is hidden on desktop (negative proof)", async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 800 });
+  test("is also available on desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 500 });
     await page.goto("/en/security/");
-    await expect(page.locator("a[data-back-to-top]")).toBeHidden();
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy(0, -100));
+    await expect(page.locator("a[data-back-to-top]")).toBeVisible();
   });
 });

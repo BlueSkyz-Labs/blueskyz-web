@@ -2116,66 +2116,194 @@ dd {
   white-space: nowrap;
 }
 
-/* Back to top: a plain anchor at the end of long pages on phones.
-   F10: it renders right before the footer, so on phones it becomes the
-   footer's top row (same ink plane, aligned to the site grid, a 44px pill on
-   the trailing edge) instead of floating between the journey bar and the
-   footer. Its own nav landmark stays. */
+/* Back to top: floating 64px progress ring */
 .back-to-top-nav {
-  display: none;
+  --btt-progress: 0;
+  --btt-lift: 0px;
+
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--btt-lift, 0px));
+  z-index: 30;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.6);
+  pointer-events: none;
+  transition:
+    bottom var(--motion-fast) var(--motion-ease-standard),
+    opacity var(--motion-fast) var(--motion-ease-standard),
+    transform var(--motion-fast) var(--motion-ease-standard),
+    visibility 0s linear var(--motion-fast);
 }
-@media (max-width: 767px) {
-  .back-to-top-nav {
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    max-width: var(--site-max);
-    margin-inline: auto;
-    padding: var(--space-4) var(--site-gutter) 0;
-    /* The full-width plane (and its dark hairline edge) comes from a
-       border-image outset, which is ink overflow: the strip keeps the grid
-       without a wrapper element and never adds horizontal scroll. */
-    border-image: linear-gradient(
-        var(--footer-edge) 0 1px,
-        var(--surface-footer) 1px
-      )
-      fill 0 / 0 / 0 100vmax;
-    color: var(--brand-porcelain);
+
+.back-to-top-nav.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    bottom var(--motion-fast) var(--motion-ease-standard),
+    opacity var(--motion-fast) var(--motion-ease-standard),
+    transform var(--motion-fast) var(--motion-ease-standard),
+    visibility 0s;
+}
+
+.back-to-top {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--brand-porcelain);
+  background: var(--brand-ink);
+  text-decoration: none;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08) inset,
+    0 18px 32px -14px rgb(0 0 0 / 0.55),
+    0 6px 12px -8px rgb(0 0 0 / 0.35),
+    0 0 0 1px rgb(201 168 103 / 0.22);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-to-top:active {
+  transform: scale(0.94);
+}
+
+/* The button floats over porcelain and ink pages alike: a porcelain ring on
+   the ink fill plus an ink halo outside keeps 3:1 against either page. */
+.back-to-top:focus-visible {
+  outline: 3px solid var(--brand-porcelain);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--brand-ink);
+}
+
+.back-to-top__ring {
+  position: absolute;
+  inset: 0;
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.back-to-top__track,
+.back-to-top__bar {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.back-to-top__track {
+  stroke: currentColor;
+  opacity: 0.22;
+}
+
+.back-to-top__bar {
+  stroke: #c9a867;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 179.07;
+  stroke-dashoffset: calc(179.07 * (1 - var(--btt-progress, 0)));
+}
+
+.back-to-top__icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  pointer-events: none;
+  transition: transform var(--motion-fast) var(--motion-ease-standard);
+}
+
+.back-to-top:hover .back-to-top__icon {
+  transform: translateY(-3px);
+}
+
+.back-to-top__icon path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-to-top-nav.is-full .back-to-top {
+  animation: back-to-top-pop var(--motion-fast) var(--motion-ease-standard) 1;
+}
+
+@keyframes back-to-top-pop {
+  0% {
+    transform: scale(1);
   }
-  .back-to-top-nav + .site-footer {
-    border-top-color: transparent;
+  45% {
+    transform: scale(1.1);
   }
-  .back-to-top {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
-    border: 1px solid
-      color-mix(in srgb, var(--brand-porcelain) 28%, transparent);
-    border-radius: var(--radius-pill);
-    padding-inline: var(--space-4);
-    color: color-mix(in srgb, var(--brand-porcelain) 86%, white);
-    font-size: var(--size-2);
-    font-weight: 600;
-    text-decoration: none;
-    transition: border-color var(--motion-fast) var(--motion-ease-standard);
-  }
-  .back-to-top:hover {
-    border-color: var(--brand-porcelain);
-  }
-  .back-to-top__icon {
-    width: 1rem;
-    height: 1rem;
-    transform: rotate(-90deg);
+  100% {
+    transform: scale(1);
   }
 }
-@media (max-width: 767px) and (forced-colors: active) {
-  .back-to-top-nav {
-    border-image-source: none;
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top-nav,
+  .back-to-top-nav.is-on {
+    transform: none !important;
+    transition:
+      opacity 1ms linear,
+      visibility 0s;
   }
+
+  .back-to-top,
+  .back-to-top__icon,
+  .back-to-top-nav.is-full .back-to-top {
+    transform: none !important;
+    animation: none !important;
+    transition: opacity 1ms linear;
+  }
+
+  .back-to-top:hover .back-to-top__icon {
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
   .back-to-top {
-    border-color: LinkText;
+    color: CanvasText;
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .back-to-top__track {
+    stroke: GrayText;
+    opacity: 1;
+  }
+
+  .back-to-top__bar {
+    stroke: Highlight;
+  }
+
+  .back-to-top__icon path {
+    stroke: CanvasText;
+  }
+
+  .back-to-top:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media print {
+  .back-to-top-nav {
+    display: none !important;
   }
 }
 

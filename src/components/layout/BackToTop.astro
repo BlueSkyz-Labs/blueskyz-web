@@ -1,5 +1,4 @@
 ---
-import BlueSkyzIcon from "@/components/icon/BlueSkyzIcon.astro";
 import type { Language } from "@/lib/i18n";
 
 interface Props {
@@ -12,14 +11,29 @@ const LABEL: Record<string, string> = {
   "zh-hant": "返回頂部",
 };
 // Outside <main> so it never counts toward page word or action caps; its own nav landmark keeps axe "region" satisfied.
-// On phones global.css draws it as the footer's top row (F10); the icon is
-// decorative because the visible text names the link.
+// The anchor is icon-only, so its aria-label carries the localized name.
 const { lang } = Astro.props;
+const label = LABEL[lang] ?? LABEL.en;
 ---
 
-<nav class="back-to-top-nav" aria-label={LABEL[lang] ?? LABEL.en}>
-  <a class="back-to-top" href="#top" data-back-to-top>
-    <BlueSkyzIcon name="arrow-right" class="back-to-top__icon" />
-    {LABEL[lang] ?? LABEL.en}
+<nav class="back-to-top-nav" aria-label={label}>
+  <a class="back-to-top" href="#top" data-back-to-top aria-label={label}>
+    <svg
+      class="back-to-top__ring"
+      viewBox="0 0 64 64"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle class="back-to-top__track" cx="32" cy="32" r="28.5" />
+      <circle class="back-to-top__bar" cx="32" cy="32" r="28.5" />
+    </svg>
+    <svg
+      class="back-to-top__icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
   </a>
 </nav>
