@@ -2116,190 +2116,54 @@ dd {
   white-space: nowrap;
 }
 
-/* Back to top: floating 64px progress ring */
+/* Back to top: floating 64px progress ring (hidden until scrolling back up). */
 .back-to-top-nav {
-  --btt-progress: 0;
-  --btt-lift: 0px;
-
   position: fixed;
   right: max(12px, env(safe-area-inset-right));
   bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--btt-lift, 0px));
   z-index: 30;
-  width: 64px;
-  height: 64px;
-  min-width: 64px;
-  min-height: 64px;
   visibility: hidden;
   opacity: 0;
-  transform: translateY(16px) scale(0.6);
-  pointer-events: none;
-  transition:
-    bottom var(--motion-fast) var(--motion-ease-standard),
-    opacity var(--motion-fast) var(--motion-ease-standard),
-    transform var(--motion-fast) var(--motion-ease-standard),
-    visibility 0s linear var(--motion-fast);
+  transition: var(--motion-fast);
 }
-
 .back-to-top-nav.is-on {
   visibility: visible;
   opacity: 1;
-  transform: none;
-  pointer-events: auto;
-  transition:
-    bottom var(--motion-fast) var(--motion-ease-standard),
-    opacity var(--motion-fast) var(--motion-ease-standard),
-    transform var(--motion-fast) var(--motion-ease-standard),
-    visibility 0s;
 }
-
 .back-to-top {
-  position: relative;
   display: grid;
-  place-items: center;
   width: 64px;
   height: 64px;
-  min-width: 64px;
-  min-height: 64px;
-  padding: 0;
-  border: 0;
   border-radius: 50%;
   color: var(--brand-porcelain);
   background: var(--brand-ink);
-  text-decoration: none;
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.08) inset,
-    0 18px 32px -14px rgb(0 0 0 / 0.55),
-    0 6px 12px -8px rgb(0 0 0 / 0.35),
-    0 0 0 1px color-mix(in srgb, var(--brand-porcelain) 22%, transparent);
-  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 8px 24px -8px #0008;
 }
-
-.back-to-top:active {
-  transform: scale(0.94);
-}
-
-/* The button floats over porcelain and ink pages alike: a porcelain ring on
-   the ink fill plus an ink halo outside keeps 3:1 against either page. */
 .back-to-top:focus-visible {
   outline: 3px solid var(--brand-porcelain);
   outline-offset: 0;
   box-shadow: 0 0 0 6px var(--brand-ink);
 }
-
-.back-to-top__ring {
-  position: absolute;
-  inset: 0;
-  width: 64px;
-  height: 64px;
-  transform: rotate(-90deg);
-  pointer-events: none;
+.back-to-top svg {
+  grid-area: 1 / 1;
+  place-self: center;
 }
-
-.back-to-top__track,
 .back-to-top__bar {
-  fill: none;
-  stroke-width: 2.5;
-}
-
-.back-to-top__track {
-  stroke: currentColor;
-  opacity: 0.22;
-}
-
-.back-to-top__bar {
-  /* Brand accent on ink (the dark-surface cobalt), never a colour off the kit. */
   stroke: #8ea8ff; /* kit Cobalt Sky */
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 179.07;
   stroke-dashoffset: calc(179.07 * (1 - var(--btt-progress, 0)));
 }
-
-.back-to-top__icon {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 26px;
-  height: 26px;
-  margin: -13px 0 0 -13px;
-  pointer-events: none;
-  transition: transform var(--motion-fast) var(--motion-ease-standard);
-}
-
-.back-to-top:hover .back-to-top__icon {
-  transform: translateY(-3px);
-}
-
-.back-to-top__icon path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .back-to-top-nav,
-  .back-to-top-nav.is-on {
-    transform: none !important;
-    transition:
-      opacity 1ms linear,
-      visibility 0s;
-  }
-
-  .back-to-top,
-  .back-to-top__icon {
-    transform: none !important;
-    animation: none !important;
-    transition: opacity 1ms linear;
-  }
-
-  .back-to-top:hover .back-to-top__icon {
-    transform: none !important;
+  .back-to-top-nav {
+    transition: none;
   }
 }
-
-@media (forced-colors: active) {
-  .back-to-top {
-    color: CanvasText;
-    background: Canvas;
-    border: 1px solid CanvasText;
-    box-shadow: none;
-  }
-
-  .back-to-top__track {
-    stroke: GrayText;
-    opacity: 1;
-  }
-
-  .back-to-top__bar {
-    stroke: Highlight;
-  }
-
-  .back-to-top__icon path {
-    stroke: CanvasText;
-  }
-
-  .back-to-top:focus-visible {
-    outline-color: Highlight;
-  }
-}
-
-/* No script: a plain, always-visible anchor in the corner (no progress). */
+/* No script: a plain anchor in the flow (no progress). */
 @media (scripting: none) {
   .back-to-top-nav {
+    position: static;
     visibility: visible;
     opacity: 1;
-    transform: none;
-    pointer-events: auto;
-    position: static;
     margin: var(--space-4) var(--site-gutter) var(--space-4) auto;
-  }
-}
-
-@media print {
-  .back-to-top-nav {
-    display: none !important;
   }
 }
 

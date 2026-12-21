@@ -25,17 +25,35 @@ const label = LABEL[lang] ?? LABEL.en;
     title={label}
   >
     <svg
-      class="back-to-top__ring"
+      width="64"
+      height="64"
       viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      transform="rotate(-90)"
       aria-hidden="true"
       focusable="false"
     >
-      <circle class="back-to-top__track" cx="32" cy="32" r="28.5" />
-      <circle class="back-to-top__bar" cx="32" cy="32" r="28.5" />
+      <circle cx="32" cy="32" r="28.5" opacity=".22" />
+      <circle
+        class="back-to-top__bar"
+        cx="32"
+        cy="32"
+        r="28.5"
+        stroke-linecap="round"
+        stroke-dasharray="179.07"
+      />
     </svg>
     <svg
-      class="back-to-top__icon"
+      width="26"
+      height="26"
       viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
       aria-hidden="true"
       focusable="false"
     >
