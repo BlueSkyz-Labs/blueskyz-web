@@ -6,7 +6,7 @@ sections:
   hero:
     heading: Technology for everyday life.
     subheading: We build intelligent products that empower people and elevate the way work gets done.
-    supporting: A higher perspective builds a brighter tomorrow.
+    supporting: One task done, one day lighter.
   onewhouse:
     heading: One house
     intro: Build with clarity. Scale with confidence. Our products cover different parts of life, and each one starts from the same way of thinking.
@@ -31,7 +31,7 @@ sections:
         href: /en/support/
   about:
     heading: About BlueSkyz
-    content: We build intelligent products that empower people and elevate the way work gets done. A higher perspective builds a brighter tomorrow.
+    content: We build intelligent products that empower people and elevate the way work gets done. One task done, one day lighter.
     founder_name: Tony Nguyen
     founder_title: Founder
   nextstep:
