@@ -15,14 +15,8 @@
       "type": "external",
       "label": "Visitor",
       "sublabel": "browser",
-      "pos": [
-        30,
-        300
-      ],
-      "size": [
-        126,
-        60
-      ],
+      "pos": [30, 300],
+      "size": [126, 60],
       "tag": "public"
     },
     {
@@ -30,14 +24,8 @@
       "type": "security",
       "label": "Cloudflare edge",
       "sublabel": "blueskyzlabs.com, WAF",
-      "pos": [
-        220,
-        300
-      ],
-      "size": [
-        160,
-        60
-      ],
+      "pos": [220, 300],
+      "size": [160, 60],
       "tag": "edge"
     },
     {
@@ -45,14 +33,8 @@
       "type": "cloud",
       "label": "Worker static assets",
       "sublabel": "blueskyz-web, dist/",
-      "pos": [
-        470,
-        300
-      ],
-      "size": [
-        170,
-        60
-      ],
+      "pos": [470, 300],
+      "size": [170, 60],
       "tag": "web"
     },
     {
@@ -60,14 +42,8 @@
       "type": "backend",
       "label": "Astro static build",
       "sublabel": "Workers Builds",
-      "pos": [
-        470,
-        500
-      ],
-      "size": [
-        160,
-        60
-      ],
+      "pos": [470, 500],
+      "size": [160, 60],
       "tag": "web"
     },
     {
@@ -75,14 +51,8 @@
       "type": "database",
       "label": "Product registry",
       "sublabel": "public truth source",
-      "pos": [
-        800,
-        320
-      ],
-      "size": [
-        160,
-        60
-      ],
+      "pos": [800, 320],
+      "size": [160, 60],
       "tag": "web"
     },
     {
@@ -90,14 +60,8 @@
       "type": "security",
       "label": "Public truth gate",
       "sublabel": "claims checked at build",
-      "pos": [
-        800,
-        520
-      ],
-      "size": [
-        170,
-        60
-      ],
+      "pos": [800, 520],
+      "size": [170, 60],
       "tag": "web"
     },
     {
@@ -105,14 +69,8 @@
       "type": "messagebus",
       "label": "Source assurance",
       "sublabel": "GitHub Actions, read-only",
-      "pos": [
-        1080,
-        120
-      ],
-      "size": [
-        180,
-        60
-      ],
+      "pos": [1080, 120],
+      "size": [180, 60],
       "tag": "github"
     },
     {
@@ -120,14 +78,8 @@
       "type": "database",
       "label": "blueskyz-web main",
       "sublabel": "PR + ruleset",
-      "pos": [
-        800,
-        120
-      ],
-      "size": [
-        160,
-        60
-      ],
+      "pos": [800, 120],
+      "size": [160, 60],
       "tag": "github"
     }
   ],
@@ -135,32 +87,19 @@
     {
       "kind": "region",
       "label": "Cloudflare / production",
-      "wraps": [
-        "edge",
-        "worker",
-        "astro"
-      ],
+      "wraps": ["edge", "worker", "astro"],
       "pad": 20
     },
     {
       "kind": "region",
       "label": "GitHub / BlueSkyz-Labs",
-      "wraps": [
-        "assurance",
-        "repo",
-        "registry",
-        "truth"
-      ],
+      "wraps": ["assurance", "repo", "registry", "truth"],
       "pad": 20
     },
     {
       "kind": "security-group",
       "label": "source of truth",
-      "wraps": [
-        "registry",
-        "repo",
-        "truth"
-      ],
+      "wraps": ["registry", "repo", "truth"],
       "pad": 14
     }
   ],
