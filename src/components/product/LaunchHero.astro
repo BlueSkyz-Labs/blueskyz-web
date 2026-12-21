@@ -1,0 +1,203 @@
+---
+import "@/styles/launch.css";
+import type { Language } from "@/data/site";
+import { LAUNCH } from "@/components/product/launch-copy";
+import { SCENE_ART } from "@/components/product/product-scene-copy";
+
+interface Props {
+  slug: string;
+  lang: Language;
+  hook: string;
+}
+
+function splitHook(value: string): { before: string; after: string } {
+  const asciiComma = value.indexOf(",");
+  const fullWidthComma = value.indexOf("，");
+  let commaIndex = -1;
+
+  if (asciiComma >= 0 && fullWidthComma >= 0) {
+    commaIndex = Math.min(asciiComma, fullWidthComma);
+  } else if (asciiComma >= 0) {
+    commaIndex = asciiComma;
+  } else {
+    commaIndex = fullWidthComma;
+  }
+
+  if (commaIndex < 0) {
+    return { before: value, after: "" };
+  }
+
+  return {
+    before: value.slice(0, commaIndex + 1),
+    after: value.slice(commaIndex + 1).trimStart(),
+  };
+}
+
+const { slug, lang, hook } = Astro.props;
+const copy = LAUNCH[slug]?.[lang];
+const art = SCENE_ART[slug];
+const hookParts = splitHook(hook);
+// The plate is a backdrop, not content: the same art is shown and described
+// in the try-it section below. It follows the site theme like ProductScene
+// (day in light, lit night in dark) and never changes a colour token, so the
+// hero's own text keeps the page's contrast pairs.
+const plate = art
+  ? [
+      `--lh-day:url(${art.day}-1200.webp)`,
+      `--lh-night:url(${art.night.lit}-1200.webp)`,
+    ].join(";")
+  : undefined;
+---
+
+{copy && art && hook ? (
+  <div class="lh" data-launch-hero style={plate}>
+    <div class="lh-plate" aria-hidden="true" />
+    <p class="lh-hook hero-headline" data-launch-hook data-launch-section>
+      {hookParts.before}
+      {hookParts.after && <em>{hookParts.after}</em>}
+    </p>
+    <slot />
+    <ul class="lh-chips" data-launch-section>
+      {copy.hero.chips.map((chip) => (
+        <li>{chip}</li>
+      ))}
+    </ul>
+    <p class="lh-note" data-launch-section>
+      {copy.hero.note}
+    </p>
+  </div>
+) : (
+  <slot />
+)}
+
+<style>
+  .lh {
+    --lh-art: var(--lh-day);
+    --lh-accent: var(--launch-ochre-deep);
+    position: relative;
+    isolation: isolate;
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  :global([data-theme="dark"]) .lh {
+    --lh-art: var(--lh-night);
+    --lh-accent: var(--launch-gold);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .lh {
+      --lh-art: var(--lh-night);
+      --lh-accent: var(--launch-gold);
+    }
+  }
+
+  .lh-plate {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    background: var(--lh-art) 100% 40% / auto 100% no-repeat;
+    pointer-events: none;
+  }
+
+  .lh-plate::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        var(--surface-primary) 0%,
+        var(--surface-primary) 30%,
+        color-mix(in srgb, var(--surface-primary) 84%, transparent) 52%,
+        color-mix(in srgb, var(--surface-primary) 18%, transparent) 78%,
+        transparent 100%
+      ),
+      linear-gradient(
+        0deg,
+        var(--surface-primary) 0%,
+        transparent 22%,
+        transparent 84%,
+        var(--surface-primary) 100%
+      );
+  }
+
+  .lh-hook {
+    max-width: 12em;
+    margin: 0 0 1.25rem;
+    font-size: var(--c4-type-display);
+    line-height: 1.04;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    color: var(--text-primary);
+  }
+
+  .lh-hook em {
+    display: block;
+    font-style: normal;
+    color: var(--lh-accent);
+  }
+
+  .lh-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    list-style: none;
+    color: var(--text-secondary);
+  }
+
+  .lh-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--surface-raised);
+    font-size: var(--size-4);
+    line-height: 1.35;
+  }
+
+  .lh-chips li::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--lh-accent);
+  }
+
+  .lh-note {
+    margin: 1rem 0 0;
+    font-size: var(--size-4);
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  /* Phones: no picture behind the words. The backdrop would be the largest
+     paint on a slow connection, and the same art is the first thing in the
+     try-it section just below. A warm lamp glow keeps the mood. */
+  @media (max-width: 46rem) {
+    .lh {
+      padding-block: 0.5rem 2rem;
+    }
+
+    .lh-plate {
+      inset-block: 0 auto;
+      height: 22rem;
+      background: radial-gradient(
+        60% 40% at 92% 42%,
+        color-mix(in srgb, var(--launch-lamp) 24%, transparent),
+        transparent 100%
+      );
+    }
+
+    .lh-plate::after {
+      content: none;
+    }
+  }
+</style>

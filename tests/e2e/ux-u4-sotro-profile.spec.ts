@@ -1,4 +1,5 @@
 import { expect, test, type Browser } from "@playwright/test";
+import { launchSectionsHeight } from "./launch-height";
 
 /**
  * UX-U4 (red-team P1-3, P1-5, P1-6): the Sổ Trọ profile.
@@ -106,9 +107,11 @@ for (const lang of ["en", "vi"] as const) {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`/${lang}/products/yenlume/`);
-    const height = await page.evaluate(
+    const total = await page.evaluate(
       () => document.documentElement.scrollHeight,
     );
+    // Launch sections are new content outside the chapters (launch-height.ts).
+    const height = total - (await page.evaluate(launchSectionsHeight));
     expect(
       shorter(height, MAIN_MOTION_1440[lang], 0.06),
       `${height} vs main ${MAIN_MOTION_1440[lang]}`,
@@ -200,7 +203,7 @@ for (const lang of LANGS) {
       // measuring the chapter layout only. The app-access status line is
       // likewise lifecycle copy (Preview wraps it to two lines at 390px), so
       // it is excluded here and from the baseline via MAIN_ACCESS.
-      const height = await page.evaluate(() => {
+      const measured = await page.evaluate(() => {
         const excluded = [
           ...document.querySelectorAll<HTMLElement>("[data-app-access]"),
         ].reduce(
@@ -262,6 +265,8 @@ for (const lang of LANGS) {
           makerBox
         );
       });
+      // Launch sections are new content outside the chapters.
+      const height = measured - (await page.evaluate(launchSectionsHeight));
       const before = MAIN_HEIGHT[name][lang] - MAIN_ACCESS[name];
       // Wide: tighter chapters save about 7% in the static layout (8% with
       // the sticky stage, below); phones are already one phone per chapter,

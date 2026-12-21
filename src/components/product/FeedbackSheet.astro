@@ -1,0 +1,555 @@
+---
+import type { Language } from "@/data/site";
+import { FEEDBACK } from "@/components/product/feedback-copy";
+
+interface Props {
+  name: string;
+  lang: Language;
+  email: string;
+}
+
+const { name, lang, email } = Astro.props;
+const copy = FEEDBACK[lang];
+const withName = (value: string) => value.split("{name}").join(name);
+const title = withName(copy.title);
+const subject = withName(copy.subject);
+const uid = "product-feedback";
+---
+
+<div
+  class="fb"
+  data-feedback
+  data-launch-section
+  data-email={email}
+  data-subject={subject}
+>
+  <a class="fb-open" href={`#${uid}-panel`} data-feedback-open>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4 5h16v11H9l-5 4z"></path>
+    </svg>
+    <span>{copy.open}</span>
+  </a>
+
+  <section
+    class="fb-panel"
+    id={`${uid}-panel`}
+    aria-labelledby={`${uid}-title`}
+  >
+    <div class="fb-sheet">
+      <form class="fb-form" data-feedback-form novalidate>
+        <header class="fb-header">
+          <h2 class="fb-title type-d2" id={`${uid}-title`}>
+            {title}
+          </h2>
+        </header>
+
+        <p class="fb-lede">{copy.lede}</p>
+
+        <fieldset class="fb-kinds">
+          <legend class="fb-legend">{copy.kindLabel}</legend>
+          <div class="fb-kind-options">
+            {copy.kinds.map((kind, index) => (
+              <label class="fb-kind">
+                <input
+                  type="radio"
+                  name={`${uid}-kind`}
+                  value={kind}
+                  checked={index === 0}
+                  data-feedback-kind
+                />
+                <span class="fb-kind-face">
+                  <span class="fb-kind-check" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+                    </svg>
+                  </span>
+                  <span>{kind}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="fb-label" for={`${uid}-message`}>
+          {copy.messageLabel}
+        </label>
+        <textarea
+          class="fb-textarea"
+          id={`${uid}-message`}
+          name="message"
+          maxlength="1200"
+          data-feedback-message
+          required
+          aria-describedby={`${uid}-error`}
+        ></textarea>
+
+        <p
+          class="fb-error"
+          id={`${uid}-error`}
+          role="alert"
+          hidden
+          data-feedback-error
+        >
+          {copy.empty}
+        </p>
+
+        <div class="fb-actions">
+          <button class="fb-button fb-send" type="submit" data-feedback-send>
+            {copy.send}
+          </button>
+          <button
+            class="fb-button fb-copy"
+            type="button"
+            data-feedback-copy
+            data-feedback-copied={copy.copied}
+          >
+            {copy.copy}
+          </button>
+        </div>
+
+        <p class="fb-note">{copy.sendNote}</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<style>
+  .fb,
+  .fb * {
+    box-sizing: border-box;
+  }
+
+  .fb-open {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 20;
+    display: inline-flex;
+    min-height: 4rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1.1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    background: var(--surface-raised);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--size-5);
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 14px 30px -14px rgba(9, 13, 24, 0.55);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .fb-open svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    flex: none;
+    color: var(--action-primary);
+  }
+
+  /* Hidden also for the keyboard: a focused control must stay visible. */
+  .fb-open.fb-is-hidden {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1rem);
+    pointer-events: none;
+  }
+
+  .fb-panel {
+    max-width: 40rem;
+    margin: 3.5rem auto 0;
+    scroll-margin-top: 6rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-panel);
+    background: var(--surface-raised);
+    color: var(--text-primary);
+  }
+
+  .fb-sheet {
+    padding: 1.5rem;
+  }
+
+  .fb-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .fb-title {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--size-6);
+    font-weight: 700;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .fb-lede {
+    margin: 0.75rem 0 1.25rem;
+    color: var(--text-secondary);
+    font-size: var(--size-4);
+    line-height: 1.45;
+  }
+
+  .fb-kinds {
+    min-inline-size: 0;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .fb-legend,
+  .fb-label {
+    display: block;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    color: var(--text-primary);
+    font-size: var(--size-4);
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .fb-kind-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .fb-kind {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+
+  .fb-kind input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .fb-kind-face {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-size: var(--size-4);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .fb-kind-check {
+    visibility: hidden;
+    flex: none;
+    font-size: var(--size-4);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .fb-kind input:checked + .fb-kind-face {
+    border-color: var(--action-primary);
+    box-shadow: inset 0 0 0 1px var(--action-primary);
+    background: color-mix(in srgb, var(--action-primary) 22%, var(--surface-2));
+    color: var(--text-primary);
+  }
+
+  .fb-kind input:checked + .fb-kind-face .fb-kind-check {
+    visibility: visible;
+  }
+
+  .fb-textarea {
+    display: block;
+    width: 100%;
+    min-height: 8rem;
+    resize: vertical;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--surface-1);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--size-4);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .fb-error {
+    margin: 0.5rem 0 0;
+    color: var(--text-primary);
+    font-size: var(--size-4);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .fb-error[hidden] {
+    display: none;
+  }
+
+  .fb-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .fb-button {
+    display: inline-flex;
+    min-height: 4rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    font-family: inherit;
+    font-size: var(--size-5);
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .fb-send {
+    border-color: var(--action-fill);
+    background: var(--action-fill);
+    color: #fff;
+  }
+
+  .fb-copy {
+    border-color: var(--action-primary);
+    background: var(--surface-1);
+    color: var(--action-primary);
+  }
+
+  .fb-note {
+    margin: 1rem 0 0;
+    color: var(--text-secondary);
+    font-size: var(--size-4);
+    line-height: 1.45;
+  }
+
+  .fb-open:focus-visible,
+  .fb-button:focus-visible,
+  .fb-textarea:focus-visible,
+  .fb-kind input:focus-visible + .fb-kind-face {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 36rem) {
+    .fb-sheet {
+      padding: 1.25rem 1rem;
+    }
+
+    .fb-actions,
+    .fb-kind-options {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Phones: the form is in the page flow and the floating link would sit on
+     top of body text, so it is not shown there. */
+  @media (max-width: 46rem) {
+    .fb-open {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fb-open,
+    .fb-kind-face,
+    .fb-textarea,
+    .fb-button {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fb-open,
+    .fb-panel,
+    .fb-kind-face,
+    .fb-textarea,
+    .fb-button {
+      border-color: currentColor;
+      box-shadow: none;
+    }
+
+    .fb-kind input:checked + .fb-kind-face {
+      border-width: 2px;
+    }
+  }
+</style>
+
+<script>
+  const feedbackRoots =
+    document.querySelectorAll<HTMLElement>("[data-feedback]");
+
+  feedbackRoots.forEach((root) => {
+    const openButton = root.querySelector<HTMLAnchorElement>(
+      "[data-feedback-open]",
+    );
+    const panel = root.querySelector<HTMLElement>(".fb-panel");
+    const form = root.querySelector<HTMLFormElement>("[data-feedback-form]");
+    const message = root.querySelector<HTMLTextAreaElement>(
+      "[data-feedback-message]",
+    );
+    const error = root.querySelector<HTMLElement>("[data-feedback-error]");
+    const copyButton = root.querySelector<HTMLButtonElement>(
+      "[data-feedback-copy]",
+    );
+
+    if (!openButton || !panel || !form || !message || !error || !copyButton) {
+      return;
+    }
+
+    const copiedLabel = copyButton.dataset.feedbackCopied ?? "";
+    // The floating link steps aside over the hero, the try-it ledger and
+    // the form itself.
+    const blockers = [
+      ...document.querySelectorAll<HTMLElement>(
+        "[data-launch-hero], [data-try-ledger]",
+      ),
+      panel,
+    ];
+    const intersectingBlockers = new Set<Element>();
+    let copyResetTimer = 0;
+
+    const updateOpenButton = () => {
+      const shouldHide = intersectingBlockers.size > 0;
+      openButton.classList.toggle("fb-is-hidden", shouldHide);
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              intersectingBlockers.add(entry.target);
+            } else {
+              intersectingBlockers.delete(entry.target);
+            }
+          });
+          updateOpenButton();
+        },
+        { threshold: 0 },
+      );
+
+      blockers.forEach((element) => observer.observe(element));
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const messageText = message.value;
+
+      if (!messageText.trim()) {
+        error.hidden = false;
+        message.focus();
+        return;
+      }
+
+      error.hidden = true;
+
+      const selected = form.querySelector<HTMLInputElement>(
+        "[data-feedback-kind]:checked",
+      );
+      const kind = selected?.value ?? "";
+      const email = root.dataset.email ?? "";
+      const subject = root.dataset.subject ?? "";
+      const mailto =
+        `mailto:${email}?subject=${encodeURIComponent(subject + " · " + kind)}` +
+        `&body=${encodeURIComponent(messageText)}`;
+
+      window.location.href = mailto;
+    });
+
+    message.addEventListener("input", () => {
+      if (message.value.trim()) {
+        error.hidden = true;
+      }
+    });
+
+    copyButton.addEventListener("click", () => {
+      const selected = form.querySelector<HTMLInputElement>(
+        "[data-feedback-kind]:checked",
+      );
+      const kind = selected?.value ?? "";
+      const messageText = message.value;
+      const originalLabel = copyButton.textContent ?? "";
+
+      if (!navigator.clipboard) {
+        return;
+      }
+
+      try {
+        navigator.clipboard
+          .writeText(kind + "\n" + messageText)
+          .then(() => {
+            copyButton.textContent = copiedLabel;
+            window.clearTimeout(copyResetTimer);
+            copyResetTimer = window.setTimeout(() => {
+              copyButton.textContent = originalLabel;
+            }, 2000);
+          })
+          .catch(() => {});
+      } catch {
+        return;
+      }
+    });
+
+    updateOpenButton();
+  });
+</script>
