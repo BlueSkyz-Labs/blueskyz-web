@@ -12,7 +12,12 @@ const copy = FAQ[slug]?.[lang];
 ---
 
 {copy ? (
-  <section class="pf" id="faq" aria-labelledby={`pf-heading-${slug}`}>
+  <section
+    class="pf"
+    id="faq"
+    data-launch-section
+    aria-labelledby={`pf-heading-${slug}`}
+  >
     <div class="pf-wrap">
       <p class="pf-eyebrow">{copy.eyebrow}</p>
       <h2 class="pf-heading type-d2" id={`pf-heading-${slug}`}>
