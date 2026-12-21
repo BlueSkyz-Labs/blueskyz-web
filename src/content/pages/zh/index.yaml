@@ -6,7 +6,7 @@ sections:
   hero:
     heading: 为日常生活而做的科技。
     subheading: 我们打造智能化产品，赋能个人并提升工作方式。
-    supporting: 更高的视角，成就更明亮的明天。
+    supporting: 办好一件事，轻松一整天。
   onewhouse:
     heading: 同一团队
     intro: 清晰构建。从容扩展。我们不围绕单一品类，而是围绕一种思维方式。
@@ -31,6 +31,6 @@ sections:
         href: /zh/support/
   about:
     heading: 关于 BlueSkyz
-    content: 我们打造智能化产品，赋能个人并提升工作方式。更高的视角，成就更明亮的明天。
+    content: 我们打造智能化产品，赋能个人并提升工作方式。办好一件事，轻松一整天。
     founder_name: Tony Nguyen
     founder_title: 创始人

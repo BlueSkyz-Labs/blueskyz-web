@@ -13,7 +13,7 @@ export const SITE = {
   /** Supporting sentence under the tagline. */
   proposition:
     "We build intelligent products that empower people and elevate the way work gets done.",
-  supporting: "A higher perspective builds a brighter tomorrow.",
+  supporting: "One task done, one day lighter.",
   motto: "Build with clarity. Scale with confidence.",
   url: import.meta.env?.PUBLIC_SITE_URL?.trim() || localFallback,
   contactEmail: publicMailboxForRole(

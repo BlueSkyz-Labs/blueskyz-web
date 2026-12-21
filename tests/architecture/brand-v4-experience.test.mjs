@@ -45,7 +45,7 @@ test("v4 copy library description is the public brand proposition", () => {
     site,
     /We build intelligent products that empower people and elevate the way work gets done\./,
   );
-  assert.match(site, /A higher perspective builds a brighter tomorrow\./);
+  assert.match(site, /One task done, one day lighter\./);
 });
 
 test("footer tagline keeps a space between lead and accent (F-02)", () => {
