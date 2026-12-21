@@ -45,8 +45,6 @@ const plate = art
   ? [
       `--lh-day:url(${art.day}-1200.webp)`,
       `--lh-night:url(${art.night.lit}-1200.webp)`,
-      `--lh-day-m:url(${art.mobile.day}-720.webp)`,
-      `--lh-night-m:url(${art.mobile.night}-720.webp)`,
     ].join(";")
   : undefined;
 ---
@@ -180,36 +178,26 @@ const plate = art
     color: var(--text-muted);
   }
 
+  /* Phones: no picture behind the words. The backdrop would be the largest
+     paint on a slow connection, and the same art is the first thing in the
+     try-it section just below. A warm lamp glow keeps the mood. */
   @media (max-width: 46rem) {
     .lh {
-      --lh-art: var(--lh-day-m);
       padding-block: 0.5rem 2rem;
-    }
-
-    :global([data-theme="dark"]) .lh {
-      --lh-art: var(--lh-night-m);
     }
 
     .lh-plate {
       inset-block: 0 auto;
-      height: 24rem;
-      background-position: 50% 30%;
-      background-size: cover;
+      height: 22rem;
+      background: radial-gradient(
+        60% 40% at 92% 42%,
+        color-mix(in srgb, var(--launch-lamp) 24%, transparent),
+        transparent 100%
+      );
     }
 
     .lh-plate::after {
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--surface-primary) 78%, transparent) 0%,
-        color-mix(in srgb, var(--surface-primary) 86%, transparent) 55%,
-        var(--surface-primary) 100%
-      );
-    }
-  }
-
-  @media (max-width: 46rem) and (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .lh {
-      --lh-art: var(--lh-night-m);
+      content: none;
     }
   }
 </style>

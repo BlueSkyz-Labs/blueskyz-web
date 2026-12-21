@@ -33,7 +33,7 @@ const base = FILM[slug];
           controls
           preload="none"
           playsinline
-          poster={`${base}-poster.webp`}
+          data-poster={`${base}-poster.webp`}
           width="1920"
           height="1080"
           aria-label={copy.film.title}
@@ -59,6 +59,17 @@ const base = FILM[slug];
     const video = player.querySelector("video");
     const play = player.querySelector<HTMLButtonElement>("[data-film-play]");
     if (!video || !play) continue;
+    // The poster is far down the page: fetch it when the film comes near, so
+    // it never competes with the first paint.
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        video.poster = video.dataset.poster ?? "";
+        near.disconnect();
+      },
+      { rootMargin: "800px" },
+    );
+    near.observe(player);
     // One control before playback: the large button. The native bar comes
     // back with the first play (and stays if script never runs).
     play.hidden = false;
