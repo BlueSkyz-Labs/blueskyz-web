@@ -59,13 +59,18 @@ const base = FILM[slug];
     const video = player.querySelector("video");
     const play = player.querySelector<HTMLButtonElement>("[data-film-play]");
     if (!video || !play) continue;
+    // One control before playback: the large button. The native bar comes
+    // back with the first play (and stays if script never runs).
     play.hidden = false;
+    video.controls = false;
     play.addEventListener("click", () => {
+      video.controls = true;
       void video.play();
       video.focus();
     });
     video.addEventListener("play", () => {
       play.hidden = true;
+      video.controls = true;
     });
   }
 </script>
