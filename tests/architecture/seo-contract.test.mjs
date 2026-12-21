@@ -125,7 +125,12 @@ test("production robots.txt carries the D-7 Content-Signal in every Allow group"
     robots,
     /AI_TRAINING_CRAWLERS\.flatMap[\s\S]*?`User-agent: \$\{bot\}`,\s*"Disallow: \/",/,
   );
-  for (const bot of ["GPTBot", "ClaudeBot", "OAI-SearchBot", "Claude-SearchBot"]) {
+  for (const bot of [
+    "GPTBot",
+    "ClaudeBot",
+    "OAI-SearchBot",
+    "Claude-SearchBot",
+  ]) {
     assert.match(robots, new RegExp(`"${bot}"`));
   }
   // Non-production branch stays byte-identical fail-closed (no signal).
