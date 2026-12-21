@@ -21,6 +21,8 @@ export function buildMarkdownTwins(root, origin = "https://blueskyzlabs.com") {
   const written = [];
   const base = path.resolve(root);
 
+  let hidden = 0;
+
   function walk(dir) {
     let entries;
     try {
@@ -60,7 +62,10 @@ export function buildMarkdownTwins(root, origin = "https://blueskyzlabs.com") {
       if (!/<main\b/i.test(html)) continue;
 
       const page = htmlToMarkdown(html, { origin });
-      if ((page.robots || "").toLowerCase().includes("noindex")) continue;
+      if ((page.robots || "").toLowerCase().includes("noindex")) {
+        hidden += 1;
+        continue;
+      }
       if (!page.canonical) continue;
 
       const mdPath = path.join(dir, "index.md");
@@ -85,7 +90,8 @@ export function buildMarkdownTwins(root, origin = "https://blueskyzlabs.com") {
   walk(base);
   written.sort();
 
-  if (written.length === 0) {
+  // A preview or local build marks every page noindex: no twins, no error.
+  if (written.length === 0 && hidden === 0) {
     throw new Error(
       "[markdown-twins] Không có trang hợp lệ nào để sinh file .md.",
     );

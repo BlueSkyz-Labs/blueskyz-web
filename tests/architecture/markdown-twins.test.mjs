@@ -308,6 +308,8 @@ test("dist markdown twins stay in sync with emitted HTML", (t) => {
 test("every locale has its full set of twins, linked from the page", (t) => {
   const home = "dist/en/about/index.html";
   if (!existsSync(home)) return t.skip("no build");
+  if (/name="robots" content="noindex/.test(readFileSync(home, "utf8")))
+    return t.skip("non-production build");
   assert.match(
     readFileSync(home, "utf8"),
     /type="text\/markdown" href="\/en\/about\/index\.md"/,
