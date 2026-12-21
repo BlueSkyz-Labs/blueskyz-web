@@ -73,7 +73,7 @@ test("the home flagship act shows the capture, never a device frame around ident
 });
 
 test("the capture sources are files already published in the showcase record", () => {
-  const showcase = read("src/content/showcases/sotro.yaml");
+  const showcase = read("src/content/showcases/yenlume.yaml");
   assert.match(showcase, /id: today[\s\S]*?op-01-home\.webp/);
   assert.match(showcase, /id: owner-collect[\s\S]*?mgr-02-payments\.webp/);
 });

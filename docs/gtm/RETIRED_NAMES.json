@@ -1,0 +1,19 @@
+{
+  "_note": "CPY-05 (sgps-core standards/gtm/COPY_REVIEW_BRANCH_STANDARD.md): the old product name must not appear in public text, no bridge phrase (Owner 2026-12-03: YENLUME only). The old URL slug /products/sotro/ (and three journal slugs) now answer one 301 to the YENLUME slug (public/_redirects); slugs do not match the pattern (no space, no diacritics).",
+  "retired": [
+    {
+      "name": "Sổ Trọ",
+      "patterns": ["S[oổ] Tr[oọ]\\b"]
+    }
+  ],
+  "allow": [],
+  "extra_globs": [
+    "src/content/*/*.md",
+    "src/content/*/*.yaml",
+    "src/components/product/ProductShowcase.astro",
+    "src/data/*.ts",
+    "public/llms.txt",
+    "public/*.xml",
+    "tools/journal-art/figures/*.mjs"
+  ]
+}

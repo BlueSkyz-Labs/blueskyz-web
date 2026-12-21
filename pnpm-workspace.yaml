@@ -15,14 +15,31 @@ overrides:
   uuid: 11.1.1
   qs: 6.16.1
   # Issue #715: pin the advisory's fixed release across the tool graph.
-  minimatch: 11.0.1
+  # 2026-12-12: 11.0.1 falls in GHSA ranges <=11.0.6 (high) and <=11.0.7
+  # (moderate); 11.0.12 is the latest 11.x.
+  minimatch: 11.0.12
+  # 2026-12-12 advisory batch: cross-spawn command/argument injection on
+  # Windows (critical, fixed 7.1.1), ws pong memory DoS (high, fixed 8.23.0 /
+  # 7.5.14), css-what parser and serializer issues (moderate, fixed 8.1.0).
+  cross-spawn: 7.1.1
+  "ws@>=8.0.0 <8.23.0": 8.23.2
+  "ws@>=7.0.0 <7.5.14": 7.5.15
+  css-what: 8.1.0
+  # 2026-12-16: GHSA-rfgr-cjwv-66j6 node-semver ReDoS (moderate, vulnerable
+  # >=7.0.0 <7.8.6, fixed 7.8.6). Ranged so semver 5/6 consumers keep their major.
+  "semver@>=7.0.0 <7.8.6": 7.8.6
+  # 2026-12-17: GHSA-p4f5-76q4-ffq7 Vite dev server remote code execution
+  # (critical, vulnerable >=8.3.0 <8.3.7, fixed 8.3.7). Dev server only; the
+  # site ships static files. Ranged so other vite majors are untouched.
+  "vite@>=8.3.0 <8.3.7": 8.3.7
   # LHCI's old launcher requires glob@7 internals that minimatch 11 removed.
   # Match it to the launcher version already used by Lighthouse.
   "@lhci/cli>chrome-launcher": 1.2.1
   sharp: 0.35.5
   unifont>undici: 8.12.2
   miniflare>undici: 7.30.1
-  basic-ftp: 6.2.1
+  # 2026-11-15: GHSA-5pm8-86m8-9m6r and GHSA-r4jh-29pc-gfqr (moderate, fixed in 6.2.4).
+  basic-ftp: 6.2.6
   devalue: 5.9.4
   # 2026-10-06 advisory batch (pnpm audit --audit-level=moderate):
   # proxy-addr CRITICAL IP spoofing via IPv4-mapped IPv6 trust subnet;

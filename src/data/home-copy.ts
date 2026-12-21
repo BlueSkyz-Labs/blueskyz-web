@@ -11,39 +11,39 @@ type Localized = Record<Language, string>;
 
 /**
  * hom-2: product line under the H1, as segments around the two product names.
- * Preview 2026-10-15: Sổ Trọ (first name) is in preview, Sổ Tâm in development.
+ * Preview 2026-10-15: YENLUME is in preview, Sổ Tâm in development.
  */
 export const HOME_PRODUCT_LINE: Record<
   Language,
   { lead: string; a: string; b: string }
 > = {
   en: {
-    lead: "Now in preview: ",
-    a: ", a landlord's notebook for their rooms. In development: ",
+    lead: "Now open: ",
+    a: ", a rent ledger for landlords. In development: ",
     b: ", a private journal.",
   },
   vi: {
-    lead: "Đang mở bản xem trước: ",
-    a: ", sổ tay giúp chủ trọ quản lý phòng. Đang phát triển: ",
+    lead: "Đã mở: ",
+    a: ", cuốn sổ thu tiền cho người có nhà cho thuê. Đang phát triển: ",
     b: ", cuốn nhật ký của riêng bạn.",
   },
   zh: {
-    lead: "预览中：",
-    a: "，帮房东管理出租房间的记事本。开发中：",
+    lead: "已开放：",
+    a: "，给房东用的收租账本。开发中：",
     b: "，只属于你的私密日记。",
   },
   "zh-hant": {
-    lead: "預覽中：",
-    a: "，幫房東管理出租房間的記事本。開發中：",
+    lead: "已開放：",
+    a: "，給房東用的收租帳本。開發中：",
     b: "，只屬於你的私密日記。",
   },
 };
 
 /**
  * Home one-liners under the flagship name (hero) and in the product house.
- * v12 S2 (customer-led): the Sổ Trọ line now answers the landlord's own
+ * v12 S2 (customer-led): the YENLUME line now answers the landlord's own
  * question (which rooms have not paid, what needs doing today), reframing the
- * registry's first job (`jobs[0]` in `src/content/products/sotro.yaml`) and
+ * registry's first job (`jobs[0]` in `src/content/products/yenlume.yaml`) and
  * the "rooms not yet paid" state the real home capture shows. It adds no
  * capability. Sổ Tâm keeps the registry copy except in English, where
  * "local-first" is said in plain words. zh and zh-hant are NOT VERIFIED
@@ -53,11 +53,11 @@ export const HOME_ONE_LINER: Record<
   string,
   Partial<Record<Language, string>> | undefined
 > = {
-  sotro: {
-    en: "For landlords in Vietnam: see what is still unpaid this month and what needs doing today.",
-    vi: "Dành cho chủ trọ ở Việt Nam: xem tháng này còn ai chưa đóng tiền và hôm nay cần lo việc gì.",
-    zh: "给越南房东：查看本月还有谁没交租、今天要处理什么。",
-    "zh-hant": "給越南房東：查看本月還有誰沒繳租、今天要處理什麼。",
+  yenlume: {
+    en: "A rent book for landlords: open it to see who still owes this month and what needs doing today.",
+    vi: "Sổ thu tiền cho chủ nhà: mở ra là biết tháng này còn ai chưa đóng tiền và hôm nay cần lo việc gì.",
+    zh: "给房东的收租账本：打开就知道本月还有谁没交租、今天要处理什么。",
+    "zh-hant": "給房東的收租帳本：打開就知道本月還有誰沒繳租、今天要處理什麼。",
   },
   sotam: {
     en: "A private journal, kept on your own device first.",
@@ -71,7 +71,7 @@ export const HOME_ONE_LINER: Record<
  * zh and zh-hant are NOT VERIFIED (native review pending).
  */
 export const HOME_FLAGSHIP_LEAD: Record<string, Localized | undefined> = {
-  sotro: {
+  yenlume: {
     en: "Rooms, tenants, meter readings and monthly charges in one place. No paper notebook, no spreadsheet.",
     vi: "Phòng, người thuê, số điện nước và tiền từng tháng, gom về một chỗ. Không cần sổ giấy, không cần bảng tính.",
     zh: "房间、租客、水电表读数和每月费用，集中在一处。不用纸本，也不用表格。",
@@ -81,7 +81,7 @@ export const HOME_FLAGSHIP_LEAD: Record<string, Localized | undefined> = {
 };
 
 /**
- * The two home proof points for Sổ Trọ, from the registry capabilities.
+ * The two home proof points for YENLUME, from the registry capabilities.
  * Copy polish 2026-11-11: the old first point ("electricity bills ... with
  * each tier shown") is gone, because the Sotro public profile lists tiered
  * electricity billing as deliberately NOT claimed (invoices use the flat

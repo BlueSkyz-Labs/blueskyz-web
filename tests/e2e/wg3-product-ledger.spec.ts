@@ -97,7 +97,7 @@ for (const lang of LANGS) {
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await open(page, `/${lang}/products/sotro/`, theme);
+      await open(page, `/${lang}/products/yenlume/`, theme);
       const tiles = page.locator("[data-what-it-does] > li");
       const count = await tiles.count();
       expect(count).toBeGreaterThan(0);
@@ -152,7 +152,7 @@ for (const lang of LANGS) {
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await open(page, `/${lang}/products/sotro/`, theme);
+      await open(page, `/${lang}/products/yenlume/`, theme);
       // The extra screens sit in a closed disclosure until opened.
       await page.evaluate(() =>
         document
@@ -246,7 +246,7 @@ for (const lang of LANGS) {
 
     test(`${lang} ${theme}: product routes are axe clean`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      for (const path of [`/${lang}/products/sotro/`, `/${lang}/products/`]) {
+      for (const path of [`/${lang}/products/yenlume/`, `/${lang}/products/`]) {
         await open(page, path, theme);
         await axe(page);
       }
@@ -259,7 +259,7 @@ for (const lang of LANGS) {
   for (const width of [320, 390]) {
     test(`${lang}: no horizontal overflow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
-      for (const path of [`/${lang}/products/sotro/`, `/${lang}/products/`]) {
+      for (const path of [`/${lang}/products/yenlume/`, `/${lang}/products/`]) {
         await open(page, path, "light");
         await noOverflow(page);
       }

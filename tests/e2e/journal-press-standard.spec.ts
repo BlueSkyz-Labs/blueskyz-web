@@ -20,8 +20,16 @@ const POSTS = [
     id: "thue-cho-thue-tro-2026",
     lang: "en",
   },
-  { path: "/vi/journal/so-tro-xem-truoc/", id: "so-tro-xem-truoc", lang: "vi" },
-  { path: "/en/journal/so-tro-xem-truoc/", id: "so-tro-xem-truoc", lang: "en" },
+  {
+    path: "/vi/journal/yenlume-xem-truoc/",
+    id: "yenlume-xem-truoc",
+    lang: "vi",
+  },
+  {
+    path: "/en/journal/yenlume-xem-truoc/",
+    id: "yenlume-xem-truoc",
+    lang: "en",
+  },
 ] as const;
 const RIGHTS = {
   vi: "© 2026 BlueSkyz Labs. Bảo lưu mọi quyền.",

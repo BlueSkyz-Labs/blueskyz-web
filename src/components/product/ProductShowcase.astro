@@ -77,9 +77,9 @@ const COPY = {
     video: "Quick introduction",
     videoNote:
       "Short silent video. On-screen text is Vietnamese; subtitles in English, Vietnamese and Chinese.",
-    phone: "On a family phone",
-    phoneRail: "Phone screens — scroll sideways or use the arrow keys",
-    desktop: "On the owner’s computer",
+    phone: "On the phone",
+    phoneRail: "Phone screens: scroll sideways or use the arrow keys",
+    desktop: "On a big screen",
     more: "More screens",
     guide: "Read the guide",
   },
@@ -89,9 +89,9 @@ const COPY = {
     video: "Giới thiệu nhanh",
     videoNote:
       "Video ngắn, không tiếng. Chữ trên màn hình là tiếng Việt; có phụ đề tiếng Anh, Việt, Trung.",
-    phone: "Trên điện thoại người nhà",
-    phoneRail: "Màn hình điện thoại — vuốt ngang hoặc dùng phím mũi tên",
-    desktop: "Trên máy tính của chủ trọ",
+    phone: "Trên điện thoại",
+    phoneRail: "Màn hình điện thoại: vuốt ngang hoặc dùng phím mũi tên",
+    desktop: "Trên màn hình lớn",
     more: "Xem thêm màn hình",
     guide: "Đọc hướng dẫn",
   },
@@ -100,9 +100,9 @@ const COPY = {
     disclosure: `开发版本的界面。截取于 ${capturedOn}，仅使用示例数据：没有真实租客、付款或个人数据。`,
     video: "快速介绍",
     videoNote: "简短无声视频。画面文字为越南语；提供英、越、中字幕。",
-    phone: "家人手机",
+    phone: "手机上",
     phoneRail: "手机界面——左右滑动或使用方向键",
-    desktop: "房东电脑",
+    desktop: "大屏幕上",
     more: "更多界面",
     guide: "阅读入门指南",
   },
@@ -111,9 +111,9 @@ const COPY = {
     disclosure: `開發版本的畫面。擷取於 ${capturedOn}，僅使用範例資料：沒有真實房客、付款或個人資料。`,
     video: "快速介紹",
     videoNote: "簡短無聲影片。畫面文字為越南語；提供英、越、中字幕。",
-    phone: "家人手機",
+    phone: "手機上",
     phoneRail: "手機介面——左右滑動或使用方向鍵",
-    desktop: "房東電腦",
+    desktop: "大螢幕上",
     more: "更多畫面",
     guide: "閱讀入門指南",
   },
@@ -144,8 +144,27 @@ const NEUTRAL_COPY = {
   },
 } as const satisfies Record<Language, Record<string, string>>;
 
+// A public product's captures come from its app on a test build (YENLUME
+// recapture 2026-12-12); developing products keep the development-build wording.
+const RENAMED_COPY = {
+  en: {
+    disclosure: `Captured ${capturedOn} from the YENLUME app on a test build. Sample data only: no real tenants, payments or personal data.`,
+  },
+  vi: {
+    disclosure: `Ảnh chụp ngày ${capturedOn} từ app YENLUME bản thử. Chỉ dùng dữ liệu mẫu: không có người thuê, thanh toán hay dữ liệu cá nhân thật.`,
+  },
+  zh: {
+    disclosure: `于 ${capturedOn} 在 YENLUME 应用测试版本上截取。仅使用示例数据：没有真实租客、付款或个人数据。`,
+  },
+  "zh-hant": {
+    disclosure: `於 ${capturedOn} 在 YENLUME 應用測試版本上擷取。僅使用範例資料：沒有真實房客、付款或個人資料。`,
+  },
+} as const satisfies Record<Language, Record<string, string>>;
+const renamed =
+  productData?.availability === "public" && isLandlordStory(showcase.product);
+
 const t = isLandlordStory(showcase.product)
-  ? COPY[lang]
+  ? { ...COPY[lang], ...(renamed ? RENAMED_COPY[lang] : {}) }
   : { ...COPY[lang], ...NEUTRAL_COPY[lang] };
 const frame = storyFrame(lang, showcase.product);
 const heading = story ? frame.title(productName) : t.heading;
@@ -277,7 +296,7 @@ const defaultTrack = wanted
 <style is:inline>
   /* Below the fold: skip layout and paint until near the viewport. The
      placeholder heights are the measured section heights with the gallery
-     collapsed (Sổ Trọ with its Feature Story, 2026-10-04, reduced motion:
+     collapsed (YENLUME with its Feature Story, 2026-10-04, reduced motion:
      4431-4660 px at 390, 4554-4572 px at 1024, 4630-4648 px at 1440 across
      the four locales) so the scrollbar does not jump. Where the sticky story
      stage runs, each of the five chapters is 51svh tall (EX-06), so the
@@ -286,22 +305,24 @@ const defaultTrack = wanted
      at 1440, 4288-4524 px at 390, all four locales, measured 2026-10-23 with
      the desktop sheet hidden below 40rem, EX-05). Guarded by
      tests/e2e/wp-c-product-surfaces.spec.ts; re-measure after any layout
-     change. */
+     change. Re-measured 2026-12-12 after the intro video was retired: static
+     3959-4231 px at 390, 3351-3401 px at 1024, 3391-3441 px at 1440; sticky
+     1225 px / 1265 px + 5 x 51svh. */
   .showcase {
     content-visibility: auto;
     /* 390px collapsed-gallery height, EX-05 (the 1920px sheet is not drawn
        below 40rem): measured 4288-4524px across the four locales, reduced
        motion; retain the strict 6% CLS guard. */
-    contain-intrinsic-size: auto 4450px;
+    contain-intrinsic-size: auto 4110px;
   }
   @media (min-width: 64rem) {
     .showcase {
-      contain-intrinsic-size: auto 4030px;
+      contain-intrinsic-size: auto 3380px;
     }
   }
   @media (min-width: 80rem) {
     .showcase {
-      contain-intrinsic-size: auto 4100px;
+      contain-intrinsic-size: auto 3420px;
     }
   }
   .showcase__lead {
@@ -570,14 +591,14 @@ const defaultTrack = wanted
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) and (timeline-scope: --story) {
       .showcase:has([data-feature-story]) {
-        contain-intrinsic-size: auto calc(1875px + 255svh);
+        contain-intrinsic-size: auto calc(1225px + 255svh);
       }
     }
   }
   @media (min-width: 80rem) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) and (timeline-scope: --story) {
       .showcase:has([data-feature-story]) {
-        contain-intrinsic-size: auto calc(1950px + 255svh);
+        contain-intrinsic-size: auto calc(1265px + 255svh);
       }
     }
   }

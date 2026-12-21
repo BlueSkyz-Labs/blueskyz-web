@@ -35,10 +35,10 @@ for (const lang of LOCALES) {
       page,
     }) => {
       await page.goto(`/${lang}/`);
-      const link = page.locator(`main a[href="/${lang}/products/sotro/"]`);
+      const link = page.locator(`main a[href="/${lang}/products/yenlume/"]`);
       expect(await link.count()).toBeGreaterThan(0);
       await link.first().click();
-      await expect(page).toHaveURL(new RegExp(`/${lang}/products/sotro/$`));
+      await expect(page).toHaveURL(new RegExp(`/${lang}/products/yenlume/$`));
       expect(await inFirstViewport(page, "[data-product-status]")).toBe(true);
     });
 

@@ -17,6 +17,10 @@ import { getEntry } from "astro:content";
  * budget. The three next steps are the same links as before, inside the same
  * navigation landmark. Without the authored line the band falls back to the
  * plain next-steps row.
+ *
+ * 2026-12-13: the sail now stands on a painted night sea (the site's
+ * watercolour family), loaded lazily below the fold so the home's first-load
+ * byte budget is unchanged. The sail itself stays the inline brand mark.
  */
 interface Props {
   lang: Language;
@@ -45,6 +49,25 @@ const statement = heading && intro ? { heading, intro } : null;
     data-home-close
   >
     <div class="home-close__art" aria-hidden="true">
+      <picture>
+        <source
+          media="(max-width: 767px)"
+          srcset="/scene/close/night-720.webp"
+          width="720"
+          height="312"
+        />
+        <img
+          class="home-close__sea"
+          src="/scene/close/night-1200.webp"
+          srcset="/scene/close/night-1200.webp 1200w, /scene/close/night-2400.webp 2400w"
+          sizes="100vw"
+          alt=""
+          width="1200"
+          height="514"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <svg viewBox="0 0 512 512" focusable="false">
         <defs>
           <linearGradient id="close-sail-a" x1="0" y1="0" x2="1" y2="1">
@@ -121,39 +144,33 @@ const statement = heading && intro ? { heading, intro } : null;
     color: var(--brand-porcelain);
     border-top: 1px solid color-mix(in srgb, white 8%, transparent);
   }
-  /* The sail stands on a drawn horizon at the right of the band, large and
-     quiet: a glow behind it, the line under it. No image is requested. */
+  /* The sail stands on the horizon of a painted night sea at the right of
+     the band; the left of the painting is near-flat ink under the text. */
   .home-close__art {
     position: absolute;
-    inset: 0 0 0 auto;
-    width: min(52%, 44rem);
-    background: radial-gradient(
-      60% 70% at 55% 78%,
-      color-mix(in srgb, var(--brand-cobalt) 30%, transparent),
-      transparent 70%
-    );
+    inset: 0;
+  }
+  .home-close__sea {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    /* Puts the painted horizon on the line the sail stands on (~76% of the band). */
+    object-position: 50% 55%;
+  }
+  .home-close__art picture {
+    position: absolute;
+    inset: 0;
   }
   .home-close__art svg {
     position: absolute;
-    right: 6%;
-    bottom: 14%;
+    right: 4%;
+    bottom: 10%;
     height: 78%;
     width: auto;
     aspect-ratio: 1;
     opacity: 0.92;
-  }
-  .home-close__art::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 14% -20%;
-    height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      color-mix(in srgb, var(--brand-cobalt) 80%, white) 55%,
-      transparent
-    );
-    opacity: 0.7;
   }
   .home-close :global(.home-close__inner) {
     position: relative;
@@ -195,8 +212,8 @@ const statement = heading && intro ? { heading, intro } : null;
       right: 50%;
       translate: 50% 0;
     }
-    .home-close__art::after {
-      inset: auto 0 14%;
+    .home-close__sea {
+      object-position: 50% 50%;
     }
     .home-close :global(.home-close__inner) {
       min-height: 0;

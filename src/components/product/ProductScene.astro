@@ -1,0 +1,280 @@
+---
+import type { Language } from "@/data/site";
+import {
+  PRODUCT_SCENE,
+  SCENE_ART,
+} from "@/components/product/product-scene-copy";
+
+/**
+ * The cinematic "scene" plate on a product profile: one full-width art plate
+ * with the hook over the empty left side of the art (wide) or above the
+ * vertical art (phones): the day plate in light theme, the night plate in
+ * dark theme with a one-time "light up" — one light switches on (a window, a
+ * desk lamp, a traffic signal, depending on the scene) — on wide screens. A
+ * slug without a `PRODUCT_SCENE` entry renders nothing. One plate only: the
+ * profile height ratchet (ux-u4) leaves no room for a closing plate.
+ */
+interface Props {
+  slug: string;
+  lang: Language;
+}
+
+const { slug, lang } = Astro.props;
+const copy = PRODUCT_SCENE[slug]?.[lang];
+const art = SCENE_ART[slug];
+// No aria-labelledby on the section: the plate is a lead-in, not a landmark.
+const headingId = "profile-scene";
+// Wide art ships 2400w/1200w, mobile art 1080w/720w; the <source> picks per
+// viewport, the <img> srcset/sizes stay on the wide bases.
+const wideSrcset = (base: string) =>
+  `${base}-1200.webp 1200w, ${base}-2400.webp 2400w`;
+const mobileSrcset = (base: string) =>
+  `${base}-720.webp 720w, ${base}-1080.webp 1080w`;
+const SIZES_WIDE = "(min-width: 80rem) 76rem, 100vw";
+---
+
+{copy && art ? (
+  <section class="pscene mt-14" data-product-scene="open">
+    <figure class="pscene__figure">
+      <div class="pscene__text">
+        <h2 id={headingId} class="pscene__heading type-d2">
+          {copy.hook}
+        </h2>
+      </div>
+      <div class="pscene__stage">
+        <picture class="pscene__art pscene__art--light">
+          <source
+            media="(max-width: 40rem)"
+            srcset={mobileSrcset(art.mobile.day)}
+            sizes="calc(100vw - 2.5rem)"
+            width="1080"
+            height="1350"
+          />
+          <img
+            srcset={wideSrcset(art.day)}
+            sizes={SIZES_WIDE}
+            width="2400"
+            height="1350"
+            loading="lazy"
+            decoding="async"
+            alt={copy.alt}
+          />
+        </picture>
+        <picture class="pscene__art pscene__art--dark">
+          <source
+            media="(max-width: 40rem)"
+            srcset={mobileSrcset(art.mobile.night)}
+            sizes="calc(100vw - 2.5rem)"
+            width="1080"
+            height="1350"
+          />
+          <img
+            srcset={wideSrcset(art.night.dark)}
+            sizes={SIZES_WIDE}
+            width="2400"
+            height="1350"
+            loading="lazy"
+            decoding="async"
+            alt={copy.alt}
+          />
+        </picture>
+        {/* The lit plate duplicates the dark art stacked on top; the dark
+              <img> carries the alt, this one stays out of the a11y tree. */}
+        <picture class="pscene__art pscene__art--lit" aria-hidden="true">
+          <source
+            media="(max-width: 40rem)"
+            srcset={mobileSrcset(art.mobile.night)}
+            sizes="calc(100vw - 2.5rem)"
+            width="1080"
+            height="1350"
+          />
+          <img
+            srcset={wideSrcset(art.night.lit)}
+            sizes={SIZES_WIDE}
+            width="2400"
+            height="1350"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+        </picture>
+      </div>
+    </figure>
+  </section>
+) : null}
+
+<script>
+  // One-time "light up" (one light switches on): the lit night plate fades
+  // in over the dark one the first time an open scene reaches 45% visibility, then the observer is
+  // gone. Without JS the plate stays lit (no is-armed class); reduced motion
+  // and automation (webdriver) skip straight to lit.
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  for (const scene of document.querySelectorAll<HTMLElement>(
+    '[data-product-scene="open"]',
+  )) {
+    if (reduced.matches || navigator.webdriver) {
+      scene.classList.add("is-lit");
+      continue;
+    }
+    scene.classList.add("is-armed");
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          scene.classList.add("is-lit");
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    observer.observe(scene);
+  }
+</script>
+
+<style>
+  /* The art runs to the plate edge: no matte, no radius, no frame. */
+  .pscene__figure {
+    margin: 0;
+    overflow: hidden;
+  }
+  .pscene__art {
+    display: block;
+    margin: 0;
+  }
+  .pscene__art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pscene__stage {
+    position: relative;
+  }
+  /* Theme art swap, same contract as ProductHero's --specular: exactly one
+     plate is displayed; display:none also removes it from the a11y tree, so
+     the two alts are never announced together. */
+  .pscene__art--dark,
+  .pscene__art--lit {
+    display: none;
+  }
+  :global([data-theme="dark"]) .pscene__art--light {
+    display: none;
+  }
+  :global([data-theme="dark"]) .pscene__art--dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .pscene__art--light {
+      display: none;
+    }
+    :global(:root:not([data-theme="light"])) .pscene__art--dark {
+      display: block;
+    }
+  }
+  /* The lit plate exists on wide screens (>40rem) only, stacked over the
+     dark one at the same size. */
+  .pscene__art--lit {
+    position: absolute;
+    inset: 0;
+  }
+  .pscene__art--lit img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+  }
+  @media (min-width: 40.0625rem) {
+    :global([data-theme="dark"]) .pscene__art--lit {
+      display: block;
+    }
+  }
+  @media (min-width: 40.0625rem) and (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .pscene__art--lit {
+      display: block;
+    }
+  }
+  /* Light-up fade, once: armed hides the lit plate instantly (no flash of
+     the lit art before the observer fires), is-lit then fades it in. */
+  .pscene.is-armed .pscene__art--lit img {
+    opacity: 0;
+    transition: none;
+  }
+  .pscene.is-armed.is-lit .pscene__art--lit img {
+    opacity: 1;
+    transition: opacity 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pscene__art--lit img {
+      opacity: 1;
+      transition: none;
+    }
+  }
+  /* Phones: the text sits above the art on the page background. Wide
+     screens: it overlays the art, so it takes the plate's colour: ink on the
+     pale day plate, ivory on the night plates (dark theme). */
+  .pscene__text {
+    color: var(--text-primary);
+    padding: 0 0 1.25rem;
+  }
+  @media (min-width: 40.0625rem) {
+    /* The day plate paints a pale dawn sky on its left (no drawn detail
+       there), so the ink hook sits on the art itself: no veil. */
+    .pscene__text {
+      color: #0b1020;
+    }
+    :global([data-theme="dark"]) .pscene__text {
+      color: #f7f8fa;
+    }
+  }
+  @media (min-width: 40.0625rem) and (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .pscene__text {
+      color: #f7f8fa;
+    }
+  }
+  /* Wide screens: the text overlays the left 42% of the art (the art leaves
+     that area empty), vertically centred. Phones keep it above the art. */
+  @media (min-width: 40.0625rem) {
+    .pscene__figure {
+      position: relative;
+    }
+    .pscene__text {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: 1;
+      width: 42%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.5rem, 4vw, 3.5rem);
+    }
+  }
+  .pscene__heading {
+    margin: 0;
+    text-wrap: balance;
+  }
+  /* From 64rem the hook grows to a display size and sits on the horizon:
+     the art puts its horizon at the lower third, so the text block ends
+     just above it (padding in % of the plate width: 16:9 lower third is
+     about 19% of the width). Below 64rem it stays centred at d2 size, so
+     200% text still fits the 42% column. */
+  @media (min-width: 64rem) {
+    .pscene__text {
+      width: 46%;
+      justify-content: flex-end;
+      padding-block-end: 19%;
+    }
+    .pscene__heading {
+      font-size: var(--size-8);
+    }
+  }
+  .pscene__hook {
+    margin: 1rem 0 0;
+    font-size: var(--size-5);
+    line-height: 1.5;
+  }
+  @media (forced-colors: active) {
+    .pscene__text,
+    .pscene__text * {
+      color: CanvasText;
+    }
+  }
+</style>

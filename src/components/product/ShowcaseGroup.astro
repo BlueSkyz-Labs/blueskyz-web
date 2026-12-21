@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import type { Language } from "@/lib/i18n";
 import type { ShowcaseSchema } from "@/lib/showcase-schema";
 
@@ -61,8 +62,8 @@ const desktopSmallSrc = (src: string) => src.replace(/\.webp$/, "-768.webp");
           <figure class="m-0">
             <div class="showcase__device">
               <img
-                src={item.src}
-                srcset={`${phoneSmallSrc(item.src)} 480w, ${item.src} ${item.width}w`}
+                src={localizedCapture(item.src, lang)}
+                srcset={`${localizedCapture(phoneSmallSrc(item.src), lang)} 480w, ${localizedCapture(item.src, lang)} ${item.width}w`}
                 sizes={PHONE_SIZES}
                 alt={item.alt[lang]}
                 width={item.width}
@@ -75,9 +76,12 @@ const desktopSmallSrc = (src: string) => src.replace(/\.webp$/, "-768.webp");
               <strong class="font-semibold text-[var(--text-primary)]">
                 {item.title[lang]}
               </strong>
-              <span> — {item.caption[lang]}</span>
+              <span>
+                {lang === "zh" || lang === "zh-hant" ? "：" : ": "}
+                {item.caption[lang]}
+              </span>
               <a
-                href={item.src}
+                href={localizedCapture(item.src, lang)}
                 class="showcase__inspect"
                 aria-label={`${labels.inspect}: ${item.title[lang]} (${labels.inspectOpens})`}
                 target="_blank"
@@ -116,8 +120,8 @@ const desktopSmallSrc = (src: string) => src.replace(/\.webp$/, "-768.webp");
                 <i />
               </span>
               <img
-                src={item.src}
-                srcset={`${desktopSmallSrc(item.src)} 768w, ${item.src} ${item.width}w`}
+                src={localizedCapture(item.src, lang)}
+                srcset={`${localizedCapture(desktopSmallSrc(item.src), lang)} 768w, ${localizedCapture(item.src, lang)} ${item.width}w`}
                 sizes={index === 0 ? DESKTOP_SIZES_FULL : DESKTOP_SIZES_HALF}
                 alt={item.alt[lang]}
                 width={item.width}
@@ -130,9 +134,12 @@ const desktopSmallSrc = (src: string) => src.replace(/\.webp$/, "-768.webp");
               <strong class="font-semibold text-[var(--text-primary)]">
                 {item.title[lang]}
               </strong>
-              <span> — {item.caption[lang]}</span>
+              <span>
+                {lang === "zh" || lang === "zh-hant" ? "：" : ": "}
+                {item.caption[lang]}
+              </span>
               <a
-                href={item.src}
+                href={localizedCapture(item.src, lang)}
                 class="showcase__inspect"
                 aria-label={`${labels.inspect}: ${item.title[lang]} (${labels.inspectOpens})`}
                 target="_blank"

@@ -15,7 +15,7 @@ import { test } from "node:test";
  * masters stay recorded and untouched.
  */
 const read = (path) => readFileSync(path, "utf8");
-const PRODUCTS = ["apexagent", "fluentarc", "sotam", "sotro", "vungtaylai"];
+const PRODUCTS = ["apexagent", "fluentarc", "sotam", "yenlume", "vungtaylai"];
 const THUMB_MAX_BYTES = 12_000;
 const CAPTURE_MAX_BYTES = 30_000;
 
@@ -59,13 +59,15 @@ function checkThumbUsage(hero, card, routes) {
 }
 
 function checkCapture(theatre, sizeOf, bytesOf) {
-  const file = "public/products/sotro/showcase/mgr-02-payments-768.webp";
+  const file = "public/products/yenlume/showcase/mgr-02-payments-768.webp";
   assert.match(
     theatre,
     /smallSrc=\{[\s\S]*?mgr-02-payments-768\.webp[\s\S]*?width:\s*768/,
     "home capture must offer the 768 px candidate through smallSrc",
   );
-  const master = sizeOf("public/products/sotro/showcase/mgr-02-payments.webp");
+  const master = sizeOf(
+    "public/products/yenlume/showcase/mgr-02-payments.webp",
+  );
   const small = sizeOf(file);
   assert.equal(small.width, 768, "declared srcset width must be real");
   assert.equal(small.width * master.height, small.height * master.width);
@@ -140,8 +142,8 @@ function checkHeroCandidates(hero, layout, sizeOf, bytesOf) {
     /op-01-home-480\.webp[\s\S]*?width:\s*480/,
     "hero must offer a 480w candidate for 1.75x phones",
   );
-  const file = "public/products/sotro/showcase/op-01-home-480.webp";
-  const master = sizeOf("public/products/sotro/showcase/op-01-home.webp");
+  const file = "public/products/yenlume/showcase/op-01-home-480.webp";
+  const master = sizeOf("public/products/yenlume/showcase/op-01-home.webp");
   const mid = sizeOf(file);
   assert.equal(mid.width, 480, "declared srcset width must be real");
   assert.ok(

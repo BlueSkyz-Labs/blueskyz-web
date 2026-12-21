@@ -18,8 +18,8 @@ test("hero keeps the horizon field and the header carries the v5 lockup", () => 
   assert.match(hero, /HorizonField/);
   assert.match(hero, /hero-plane--ink/);
   assert.doesNotMatch(hero, /hero-art-frame|brandAssets\.hero/);
-  assert.match(site, /taglineLead: "Intelligence\. Elevated\."/);
-  assert.match(site, /taglineAccent: "Impact\."/);
+  assert.match(site, /taglineLead: "Technology for"/);
+  assert.match(site, /taglineAccent: "everyday life\."/);
   assert.match(
     lockup,
     /\/brand\/blueskyz\/v5\/logos\/lockup-compact-labs-paper\.svg/,
@@ -45,7 +45,7 @@ test("v4 copy library description is the public brand proposition", () => {
     site,
     /We build intelligent products that empower people and elevate the way work gets done\./,
   );
-  assert.match(site, /A higher perspective builds a brighter tomorrow\./);
+  assert.match(site, /One task done, one day lighter\./);
 });
 
 test("footer tagline keeps a space between lead and accent (F-02)", () => {

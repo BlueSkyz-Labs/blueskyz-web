@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import HorizonField from "@/components/experience/HorizonField.astro";
 import HorizonSeam from "@/components/experience/HorizonSeam.astro";
 import HorizonSea from "@/components/experience/HorizonSea.astro";
@@ -58,18 +59,18 @@ const cta = flagship
 const taglineLead = labelFor(
   {
     en: SITE.taglineLead,
-    vi: "Trí tuệ. Tầm nhìn.",
-    zh: "智能。提升。",
-    "zh-hant": "智慧。提升。",
+    vi: "Công nghệ cho",
+    zh: "为日常生活",
+    "zh-hant": "為日常生活",
   },
   lang,
 );
 const taglineAccent = labelFor(
   {
     en: SITE.taglineAccent,
-    vi: "Tác động.",
-    zh: "影响。",
-    "zh-hant": "影響。",
+    vi: "việc đời thường.",
+    zh: "而做的科技。",
+    "zh-hant": "而做的科技。",
   },
   lang,
 );
@@ -86,7 +87,7 @@ const proposition = labelFor(
 // linking to its profile. Preview 2026-10-15: the line states Sổ Trọ is in
 // preview and Sổ Tâm in development, so it renders only while the registry
 // agrees; otherwise it is dropped rather than left stating a stale state.
-const lineFirst = products.find((product) => product.data.slug === "sotro");
+const lineFirst = products.find((product) => product.data.slug === "yenlume");
 const lineSecond = products.find((product) => product.data.slug === "sotam");
 const productLine =
   flagship &&
@@ -296,6 +297,7 @@ const supportingLine = flagship ? null : proposition;
           <span class="hero-stage__horizon" aria-hidden="true"></span>
           <div class="hero-focal" data-hero-focal>
             <FlagshipCapture
+              renamed={flagship.data.availability === "public"}
               slug={flagship.data.slug}
               screen="today"
               lang={lang}
@@ -303,14 +305,20 @@ const supportingLine = flagship ? null : proposition;
               lowPriority
               sizes="(min-width: 1024px) 18rem, (min-width: 768px) 17.5rem, 13.75rem"
               smallSrc={
-                flagship.data.slug === "sotro"
+                flagship.data.slug === "yenlume"
                   ? [
                       {
-                        src: "/products/sotro/showcase/op-01-home-288.webp",
+                        src: localizedCapture(
+                          "/products/yenlume/showcase/op-01-home-288.webp",
+                          lang,
+                        ),
                         width: 288,
                       },
                       {
-                        src: "/products/sotro/showcase/op-01-home-480.webp",
+                        src: localizedCapture(
+                          "/products/yenlume/showcase/op-01-home-480.webp",
+                          lang,
+                        ),
                         width: 480,
                       },
                     ]

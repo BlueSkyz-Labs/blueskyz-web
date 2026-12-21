@@ -1,4 +1,5 @@
 import { expect, test, type Browser } from "@playwright/test";
+import { launchSectionsHeight } from "./launch-height";
 
 /**
  * UX-U4 (red-team P1-3, P1-5, P1-6): the Sổ Trọ profile.
@@ -11,13 +12,12 @@ import { expect, test, type Browser } from "@playwright/test";
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 type Lang = (typeof LANGS)[number];
 
-// First sentence of `guide.intro` in src/content/showcases/sotro.yaml.
+// First sentence of `guide.intro` in src/content/showcases/yenlume.yaml.
 const SIDES: Record<Lang, string> = {
-  en: "Sổ Trọ has two sides: the owner sets things up on a computer, and family members do the daily work on a paired phone.",
-  vi: "Sổ Trọ có hai phía: chủ trọ thiết lập trên máy tính, người nhà làm việc hằng ngày trên điện thoại đã ghép.",
-  zh: "Sổ Trọ 分两端：房东在电脑上设置，家人在已配对的手机上处理日常事务。",
-  "zh-hant":
-    "Sổ Trọ 分兩端：房東在電腦上設定，家人在已配對的手機上處理日常事務。",
+  en: "Each month comes down to four jobs: see what is still owed, record the meters, collect the rent, check your rooms.",
+  vi: "Mỗi tháng gói trong bốn việc: xem còn phải thu bao nhiêu, ghi số điện nước, thu tiền, xem lại các phòng.",
+  zh: "每月就四件事：看还有多少没收、抄水电表、收租、查看房间。",
+  "zh-hant": "每月就四件事：看還有多少沒收、抄水電表、收租、查看房間。",
 };
 
 // Full-page heights at origin/main 441bb03, reduced motion (before numbers).
@@ -67,7 +67,7 @@ for (const lang of LANGS) {
       page,
     }) => {
       await page.setViewportSize(viewport);
-      await page.goto(`/${lang}/products/sotro/`);
+      await page.goto(`/${lang}/products/yenlume/`);
       const line = page.locator("[data-product-sides]");
       await expect(line).toBeVisible();
       await expect(line).toHaveText(SIDES[lang]);
@@ -79,7 +79,7 @@ for (const lang of LANGS) {
   }
 
   test(`${lang}: the line reuses the guide wording`, async ({ page }) => {
-    await page.goto(`/${lang}/products/sotro/guide/`);
+    await page.goto(`/${lang}/products/yenlume/guide/`);
     await expect(page.locator("body")).toContainText(SIDES[lang]);
   });
 }
@@ -106,10 +106,12 @@ for (const lang of ["en", "vi"] as const) {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`/${lang}/products/sotro/`);
-    const height = await page.evaluate(
+    await page.goto(`/${lang}/products/yenlume/`);
+    const total = await page.evaluate(
       () => document.documentElement.scrollHeight,
     );
+    // Launch sections are new content outside the chapters (launch-height.ts).
+    const height = total - (await page.evaluate(launchSectionsHeight));
     expect(
       shorter(height, MAIN_MOTION_1440[lang], 0.06),
       `${height} vs main ${MAIN_MOTION_1440[lang]}`,
@@ -123,7 +125,7 @@ for (const lang of LANGS) {
   }) => {
     const context = await ctx(browser, 390, 844, 2);
     const page = await context.newPage();
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const imgs = page.locator("[data-feature-story] img");
     expect(await imgs.count()).toBeGreaterThanOrEqual(6);
     const infos = await imgs.evaluateAll((els) =>
@@ -172,7 +174,7 @@ for (const lang of LANGS) {
     }) => {
       const context = await ctx(browser, w, h, 1);
       const page = await context.newPage();
-      await page.goto(`/${lang}/products/sotro/`);
+      await page.goto(`/${lang}/products/yenlume/`);
       const size = (selector: string) =>
         page
           .locator(selector)
@@ -201,7 +203,7 @@ for (const lang of LANGS) {
       // measuring the chapter layout only. The app-access status line is
       // likewise lifecycle copy (Preview wraps it to two lines at 390px), so
       // it is excluded here and from the baseline via MAIN_ACCESS.
-      const height = await page.evaluate(() => {
+      const measured = await page.evaluate(() => {
         const excluded = [
           ...document.querySelectorAll<HTMLElement>("[data-app-access]"),
         ].reduce(
@@ -245,14 +247,26 @@ for (const lang of LANGS) {
           ? journal.getBoundingClientRect().height +
             parseFloat(getComputedStyle(journal).marginTop)
           : 0;
+        // 2026-11-23: the maker section (Owner decision) is new content
+        // outside the chapters, excluded like the journal link.
+        const maker = document.querySelector<HTMLElement>(
+          "[data-product-maker]",
+        );
+        const makerBox = maker
+          ? maker.getBoundingClientRect().height +
+            parseFloat(getComputedStyle(maker).marginTop)
+          : 0;
         return (
           document.documentElement.scrollHeight -
           excluded -
           doesGap -
           poster -
-          journalBox
+          journalBox -
+          makerBox
         );
       });
+      // Launch sections are new content outside the chapters.
+      const height = measured - (await page.evaluate(launchSectionsHeight));
       const before = MAIN_HEIGHT[name][lang] - MAIN_ACCESS[name];
       // Wide: tighter chapters save about 7% in the static layout (8% with
       // the sticky stage, below); phones are already one phone per chapter,

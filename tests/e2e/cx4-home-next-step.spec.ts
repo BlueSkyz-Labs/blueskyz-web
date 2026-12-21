@@ -48,14 +48,14 @@ for (const lang of LOCALES) {
     await expect(page.locator("[data-journey-bar]")).toHaveCount(0);
   });
 
-  test(`/${lang}/ desktop header (Primary nav) links About and Contact (Owner decision)`, async ({
+  test(`/${lang}/ desktop header (Primary nav) links About and Support (Owner 2026-12-21: Support replaces Contact in the header)`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/`);
     await expect(
       page.locator(`header nav[aria-label="${PRIMARY[lang]}"] a`),
     ).not.toHaveCount(0);
-    for (const segment of ["about", "contact"]) {
+    for (const segment of ["about", "support"]) {
       await expect(
         page.locator(
           `header nav[aria-label="${PRIMARY[lang]}"] a[href="/${lang}/${segment}/"]`,
@@ -87,18 +87,18 @@ test("the row works without JavaScript", async ({ browser }) => {
 });
 
 // Negative proof: the guards must fail on the broken invariant.
-test("negative: a Primary nav without Contact and a missing row are detected", async ({
+test("negative: a Primary nav without Support and a missing row are detected", async ({
   page,
 }) => {
   await page.goto("/en/");
   const primary = page.locator('header nav[aria-label="Primary"]');
-  await expect(primary.locator('a[href="/en/contact/"]')).toHaveCount(1);
+  await expect(primary.locator('a[href="/en/support/"]')).toHaveCount(1);
   await page.evaluate(() => {
     document
-      .querySelector('header nav[aria-label="Primary"] a[href="/en/contact/"]')!
+      .querySelector('header nav[aria-label="Primary"] a[href="/en/support/"]')!
       .remove();
     document.querySelector("[data-home-next-steps]")!.remove();
   });
-  await expect(primary.locator('a[href="/en/contact/"]')).toHaveCount(0);
+  await expect(primary.locator('a[href="/en/support/"]')).toHaveCount(0);
   await expect(page.locator("[data-home-next-steps]")).toHaveCount(0);
 });

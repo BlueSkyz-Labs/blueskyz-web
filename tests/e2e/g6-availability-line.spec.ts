@@ -13,26 +13,24 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 type Lang = (typeof LANGS)[number];
-const SLUGS = ["sotro", "sotam"] as const;
+const SLUGS = ["yenlume", "sotam"] as const;
 
 // Every string here already exists in product-page-copy.ts (AVAILABILITY).
 const LINE: Record<Lang, Record<(typeof SLUGS)[number], string>> = {
   en: {
-    sotro:
-      "Web: open preview, limited places · Android and iOS: in development.",
+    yenlume: "Web: open to everyone · Android and iOS: in development.",
     sotam: "Web: in development · Android and iOS: in development.",
   },
   vi: {
-    sotro:
-      "Web: bản xem trước đã mở, số chỗ có hạn · Android và iOS: đang phát triển.",
+    yenlume: "Web: đã mở cho mọi người · Android và iOS: đang phát triển.",
     sotam: "Web: đang phát triển · Android và iOS: đang phát triển.",
   },
   zh: {
-    sotro: "网页：预览版已开放，名额有限 · Android 与 iOS：开发中。",
+    yenlume: "网页：已开放使用 · Android 与 iOS：开发中。",
     sotam: "网页：开发中 · Android 与 iOS：开发中。",
   },
   "zh-hant": {
-    sotro: "網頁：預覽版已開放，名額有限 · Android 與 iOS：開發中。",
+    yenlume: "網頁：已開放使用 · Android 與 iOS：開發中。",
     sotam: "網頁：開發中 · Android 與 iOS：開發中。",
   },
 };
@@ -196,7 +194,7 @@ for (const lang of LANGS) {
   }) => {
     await page.goto(`/${lang}/products/`);
     expect((await chipText(page, "sotam")).trim()).toBe(CHIP[lang]);
-    expect((await chipText(page, "sotro")).trim()).toBe(
+    expect((await chipText(page, "yenlume")).trim()).toBe(
       CHIP[lang].split(" · ")[0],
     );
   });
@@ -206,8 +204,8 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
   test("a second prose paragraph, or a link inside the line, is caught", async ({
     page,
   }) => {
-    await page.goto("/vi/products/sotro/");
-    expect(await lineViolations(page, LINE.vi.sotro)).toEqual([]);
+    await page.goto("/vi/products/yenlume/");
+    expect(await lineViolations(page, LINE.vi.yenlume)).toEqual([]);
     await page.evaluate(() => {
       const p = document.createElement("p");
       p.setAttribute("data-interim-note", "");
@@ -218,7 +216,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
       a.href = "/vi/contact/";
       document.querySelector("[data-app-access]")!.append(a);
     });
-    const v = await lineViolations(page, LINE.vi.sotro);
+    const v = await lineViolations(page, LINE.vi.yenlume);
     expect(v).toEqual(
       expect.arrayContaining([
         "link inside the line",
@@ -231,7 +229,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
   test("a removed, moved or restyled contact button is caught", async ({
     page,
   }) => {
-    await page.goto("/vi/products/sotro/");
+    await page.goto("/vi/products/yenlume/");
     expect(await contactViolations(page, "vi", CONTACT.vi)).toEqual([]);
     await page.evaluate(() => {
       const b = document.querySelector("a[data-product-contact]")!;
@@ -267,7 +265,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
   });
 
   test("a full-size, non-muted stage row is caught", async ({ page }) => {
-    await page.goto("/vi/products/sotro/");
+    await page.goto("/vi/products/yenlume/");
     expect(await stageViolations(page)).toEqual([]);
     await page.addStyleTag({
       content:
@@ -280,7 +278,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
 
   test("a stage row below AA contrast is caught", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/vi/products/sotro/");
+    await page.goto("/vi/products/yenlume/");
     await page.addStyleTag({
       content:
         ".product-ladder__summary,.product-ladder__summary strong{color:#cbd5e1!important}",

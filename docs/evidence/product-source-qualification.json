@@ -29,11 +29,11 @@
       "checkedDefaultHead": "c7fa89c6464d1bb82d49aa285a42d9370c877158",
       "relationship": "ANCESTOR_OF_DEFAULT_HEAD"
     },
-    "sotro": {
+    "yenlume": {
       "repository": "BlueSkyz-Labs/Sotro",
       "defaultBranch": "main",
-      "sourceRevision": "e6fc6c5573e202dea084eba778ed01cd826d2c3e",
-      "checkedDefaultHead": "e6fc6c5573e202dea084eba778ed01cd826d2c3e",
+      "sourceRevision": "6c4b8ef9a6f2bce1c7b34d8bf82471f22b412066",
+      "checkedDefaultHead": "6c4b8ef9a6f2bce1c7b34d8bf82471f22b412066",
       "relationship": "EXACT_DEFAULT_HEAD"
     },
     "vungtaylai": {

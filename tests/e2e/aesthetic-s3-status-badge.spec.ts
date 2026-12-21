@@ -12,7 +12,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 const THEMES = ["light", "dark"] as const;
-const ROUTES = ["", "products/", "products/sotro/", "about/"] as const;
+const ROUTES = ["", "products/", "products/yenlume/", "about/"] as const;
 
 interface Probe {
   total: number;

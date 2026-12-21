@@ -3,12 +3,12 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Product guide, Apple switcher-guide layout (Owner 2026-10-29).
- * Chapters are derived from consecutive steps by the same role, so the
- * Sổ Trọ record (owner ×3, family ×4, owner ×1) yields three chapters whose
- * lists keep one continuous step numbering.
+ * Chapters are derived from consecutive steps by the same role. The YENLUME
+ * record (recaptured 2026-12-12 from the app: five owner steps on the phone)
+ * yields one chapter whose list keeps one continuous step numbering.
  */
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
-const PATH = (lang: string) => `/${lang}/products/sotro/guide/`;
+const PATH = (lang: string) => `/${lang}/products/yenlume/guide/`;
 
 for (const lang of LANGS) {
   test(`${lang}: guide has no WCAG A/AA violations`, async ({ page }) => {
@@ -32,7 +32,7 @@ test("chapters follow role runs and keep one step numbering", async ({
 }) => {
   await page.goto(PATH("en"));
   const chapters = page.locator("[data-guide-chapter]");
-  await expect(chapters).toHaveCount(3);
+  await expect(chapters).toHaveCount(1);
   const starts = await page
     .locator("[data-guide-chapter] ol.guide__steps")
     .evaluateAll((lists) =>
@@ -41,18 +41,10 @@ test("chapters follow role runs and keep one step numbering", async ({
         l.querySelectorAll(":scope > li").length,
       ]),
     );
-  expect(starts).toEqual([
-    [1, 3],
-    [4, 4],
-    [8, 1],
-  ]);
-  await expect(page.locator(".guide__step")).toHaveCount(8);
+  expect(starts).toEqual([[1, 5]]);
+  await expect(page.locator(".guide__step")).toHaveCount(5);
   // The local nav links each chapter by its step range.
-  await expect(page.locator("[data-chapter-link]")).toHaveText([
-    "Steps 1–3",
-    "Steps 4–7",
-    "Step 8",
-  ]);
+  await expect(page.locator("[data-chapter-link]")).toHaveText(["Steps 1–5"]);
 });
 
 for (const lang of LANGS) {
@@ -63,13 +55,7 @@ for (const lang of LANGS) {
     if (lang === "en") {
       await expect(
         page.locator("#chapter-1 [data-gallery]"),
-      ).toHaveAccessibleName(/^Steps 1–3 Owner.*computer$/);
-      await expect(
-        page.locator("#chapter-2 [data-gallery]"),
-      ).toHaveAccessibleName(/^Steps 4–7 Family.*phone$/);
-      await expect(
-        page.locator("#chapter-3 [data-gallery]"),
-      ).toHaveAccessibleName(/^Step 8 Owner.*computer$/);
+      ).toHaveAccessibleName(/^Steps 1–5 Owner.*phone$/);
     }
     const results = await new AxeBuilder({ page })
       .withRules(["landmark-unique"])
@@ -88,12 +74,12 @@ test("the step switcher centres the chosen card and marks it", async ({
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(PATH("en"));
-  const chapter = page.locator("#chapter-2");
+  const chapter = page.locator("#chapter-1");
   const sw = chapter.locator("[data-gallery-switch]");
   await expect(sw).toBeVisible();
-  await expect(sw.locator("button")).toHaveCount(4);
+  await expect(sw.locator("button")).toHaveCount(5);
   await sw.locator("button").nth(2).click();
-  await expect(sw.locator('button[aria-pressed="true"]')).toHaveText("Step 6");
+  await expect(sw.locator('button[aria-pressed="true"]')).toHaveText("Step 3");
   const offset = await chapter.evaluate((el) => {
     const gallery = el.querySelector<HTMLElement>("[data-gallery]")!;
     const card = el.querySelector<HTMLElement>(".guide__step[data-active]")!;
@@ -102,8 +88,7 @@ test("the step switcher centres the chosen card and marks it", async ({
     return Math.abs(c.left + c.width / 2 - (g.left + g.width / 2));
   });
   expect(offset).toBeLessThan(4);
-  // A single-step chapter has no switcher.
-  await expect(page.locator("#chapter-3 [data-gallery-switch]")).toHaveCount(0);
+  await expect(page.locator("#chapter-2")).toHaveCount(0);
 });
 
 test("the local nav docks under the sticky site header", async ({ page }) => {
@@ -139,7 +124,7 @@ test.describe("without JavaScript", () => {
           cards.filter((c) => getComputedStyle(c).opacity !== "1").length,
       );
     expect(dimmed).toBe(0);
-    await expect(page.locator(".guide__step h3")).toHaveCount(8);
+    await expect(page.locator(".guide__step h3")).toHaveCount(5);
   });
 });
 
@@ -150,7 +135,7 @@ test.describe("forced colors", () => {
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(PATH("en"));
-    const sw = page.locator("#chapter-2 [data-gallery-switch] button");
+    const sw = page.locator("#chapter-1 [data-gallery-switch] button");
     await sw.nth(1).click();
     await expect(sw.nth(1)).toHaveAttribute("aria-pressed", "true");
     const bg = (i: number) =>
@@ -168,14 +153,18 @@ test.describe("forced colors", () => {
     });
     expect(await bg(1)).not.toBe(canvas);
 
-    await page.evaluate(() => window.scrollTo(0, 1800));
+    await page.locator("#chapter-1").scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 200));
     const current = page.locator('[data-chapter-link][aria-current="true"]');
     await expect(current).toHaveCount(1);
-    const other = page.locator(
-      '[data-chapter-link]:not([aria-current="true"])',
+    // One chapter since the 2026-12-12 recapture: the current link must still
+    // carry a visible underline that differs from the page background.
+    const line = await current.evaluate(
+      (a) => getComputedStyle(a).borderBottomColor,
     );
-    const line = (l: typeof current) =>
-      l.evaluate((a) => getComputedStyle(a).borderBottomColor);
-    expect(await line(current)).not.toBe(await line(other.first()));
+    const bgc = await page.evaluate(
+      () => getComputedStyle(document.body).backgroundColor,
+    );
+    expect(line).not.toBe(bgc);
   });
 });

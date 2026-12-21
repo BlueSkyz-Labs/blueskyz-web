@@ -228,18 +228,18 @@ test.describe("public flagship capture presentation (Experience v6 S2)", () => {
     {
       lang: "en",
       path: "/en/",
-      label: /^Development build · sample data/,
+      label: /^Real app screen · sample data/,
     },
     {
       lang: "vi",
       path: "/vi/",
-      label: /^Bản đang phát triển · dữ liệu mẫu/,
+      label: /^Màn hình app thật · dữ liệu mẫu/,
     },
-    { lang: "zh", path: "/zh/", label: /^开发版本 · 示例数据/ },
+    { lang: "zh", path: "/zh/", label: /^应用真实界面 · 示例数据/ },
     {
       lang: "zh-hant",
       path: "/zh-hant/",
-      label: /^開發版本 · 範例資料/,
+      label: /^應用真實畫面 · 範例資料/,
     },
   ]) {
     test(`${locale.lang}: homepage shows a labelled real Sổ Trọ capture, no app chrome, no identity art`, async ({
@@ -249,7 +249,7 @@ test.describe("public flagship capture presentation (Experience v6 S2)", () => {
       await page.goto(locale.path);
 
       const theatre = page.locator(THEATRE);
-      await expect(theatre.locator(TITLE)).toHaveText("Sổ Trọ");
+      await expect(theatre.locator(TITLE)).toHaveText("YENLUME");
       await expect(theatre.locator("[data-flagship-ink-stage]")).toHaveCount(1);
       await expect(
         theatre.locator(".c2-flagship-theatre__device-frame"),
@@ -271,7 +271,7 @@ test.describe("public flagship capture presentation (Experience v6 S2)", () => {
       );
       await expect(capture.locator("img")).toHaveAttribute(
         "src",
-        /\/products\/sotro\/showcase\/[a-z0-9-]+\.webp$/,
+        /\/products\/yenlume\/showcase\/[a-z0-9-]+\.webp$/,
       );
       await expect(theatre.locator('img[src*="identity"]')).toHaveCount(0);
     });

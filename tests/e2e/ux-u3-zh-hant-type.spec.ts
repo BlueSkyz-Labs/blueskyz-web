@@ -47,8 +47,8 @@ test.describe("U3 zh type and punctuation", () => {
   for (const route of [
     "/zh/",
     "/zh-hant/",
-    "/zh/products/sotro/",
-    "/zh-hant/products/sotro/",
+    "/zh/products/yenlume/",
+    "/zh-hant/products/yenlume/",
     "/zh/products/sotam/",
     "/zh-hant/products/sotam/",
   ]) {

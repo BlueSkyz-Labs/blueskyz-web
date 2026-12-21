@@ -20,10 +20,10 @@ const SHOWCASED = new Set(
 
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 const FOUNDER_TITLE: Record<(typeof LOCALES)[number], string> = {
-  en: "Founder & CEO",
-  vi: "Nhà sáng lập kiêm CEO",
-  zh: "创始人兼首席执行官",
-  "zh-hant": "創辦人兼執行長",
+  en: "Founder",
+  vi: "Nhà sáng lập",
+  zh: "创始人",
+  "zh-hant": "創辦人",
 };
 const MISSION = {
   en: /We build intelligent products that empower people and elevate the way work gets done\./,
@@ -122,7 +122,8 @@ for (const lang of LOCALES) {
       await page.goto(`/${lang}/about/`);
       const text = await page.locator("main").innerText();
       expect(size(lang, text), "about visible size").toBeLessThanOrEqual(
-        budget(lang, 150),
+        // 2026-12-21: 150 -> 200 for the two-sentence founder story.
+        budget(lang, 200),
       );
       const normalizedText = text.toLocaleLowerCase();
       expect(normalizedText).toContain("tony nguyen");
@@ -138,10 +139,10 @@ for (const lang of LOCALES) {
         "[data-about-composition] [data-about-product]",
       );
       await expect(products).toHaveCount(3);
-      // Preview 2026-10-15: Sổ Trọ is in preview, Sổ Tâm in development.
+      // Public launch 2026-11-23: YENLUME is available, Sổ Tâm in development.
       // Owner 2026-10-24 adds Vững Tay Lái, also In development.
       for (const [status, count] of [
-        ["Preview", 1],
+        ["Available", 1],
         ["In development", 2],
       ] as const)
         await expect(

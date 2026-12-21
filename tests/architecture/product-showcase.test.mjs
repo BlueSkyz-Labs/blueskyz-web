@@ -132,7 +132,9 @@ test("schema refuses remote, foreign and non-synthetic captures", () => {
 });
 
 test("negative proof: a real-data or remote-asset record is caught", () => {
-  const { text } = records().find(({ text: t }) => /product:\s*sotro/.test(t));
+  const { text } = records().find(({ text: t }) =>
+    /product:\s*yenlume/.test(t),
+  );
   const realData = text.replace(
     /data:\s*synthetic-demo/,
     "data: production-export",
@@ -143,7 +145,7 @@ test("negative proof: a real-data or remote-asset record is caught", () => {
   );
 
   const remote = text.replace(
-    /src:\s*\/products\/sotro\/showcase\/op-01-home\.webp/,
+    /src:\s*\/products\/yenlume\/showcase\/op-01-home\.webp/,
     "src: https://example.com/op-01-home.webp",
   );
   assert.notEqual(remote, text);
@@ -192,7 +194,10 @@ test("every phone capture has a 480w derivative offered via srcset", () => {
     "src/components/product/ShowcaseGroup.astro",
     "utf8",
   );
-  assert.match(group, /srcset=\{`\$\{phoneSmallSrc\(item\.src\)\} 480w/);
+  assert.match(
+    group,
+    /srcset=\{`\$\{localizedCapture\(phoneSmallSrc\(item\.src\), lang\)\} 480w/,
+  );
   assert.match(group, /sizes=\{PHONE_SIZES\}/);
 });
 
@@ -234,7 +239,7 @@ test("every desktop capture has a 768w derivative offered via srcset", () => {
   );
   assert.match(
     group,
-    /srcset=\{`\$\{desktopSmallSrc\(item\.src\)\} 768w, \$\{item\.src\} \$\{item\.width\}w`\}/,
+    /srcset=\{`\$\{localizedCapture\(desktopSmallSrc\(item\.src\), lang\)\} 768w, \$\{localizedCapture\(item\.src, lang\)\} \$\{item\.width\}w`\}/,
   );
   assert.match(
     group,

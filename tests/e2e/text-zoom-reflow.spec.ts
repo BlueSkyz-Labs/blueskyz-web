@@ -51,7 +51,7 @@ test.describe("text zoom reflow at 320px", () => {
   test.use({ viewport: { width: 320, height: 800 } });
 
   for (const locale of LOCALES) {
-    for (const slug of ["sotro", "sotam"]) {
+    for (const slug of ["yenlume", "sotam"]) {
       test(`/${locale}/products/${slug}/ does not scroll sideways`, async ({
         page,
       }) => {
@@ -77,7 +77,10 @@ test.describe("text zoom reflow at 320px", () => {
     const broken = await overflow(
       page,
       "header:has([data-product-profile-title]){flex-wrap:nowrap!important}" +
-        "header:has([data-product-profile-title])>div:last-child{flex:0 1 auto!important}",
+        "header:has([data-product-profile-title])>div:last-child{flex:0 1 auto!important}" +
+        // The title now breaks inside a one-word name (YENLUME); restore the
+        // old behaviour so this still proves the header check can fail.
+        "[data-product-profile-title]{overflow-wrap:normal!important}",
     );
     expect(broken).toBeGreaterThan(1);
   });
