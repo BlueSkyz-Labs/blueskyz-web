@@ -4,7 +4,7 @@ import type { Language } from "@/data/site";
  * Copy and art for the cinematic "scene" plate of a product profile.
  *
  * The plate is the illustrative scene already established by the maker
- * section and the launch post (`yenlume-so-tro-cho-chu-nha-tro`): a common
+ * section and the launch post (`yenlume-cho-chu-nha-tro`): a common
  * situation, not a specific customer, not a price, not a product claim beyond
  * the profile's own capabilities.
  *
@@ -23,7 +23,7 @@ export const PRODUCT_SCENE: Record<
   string,
   Partial<Record<Language, SceneCopy>>
 > = {
-  sotro: {
+  yenlume: {
     en: {
       hook: "One room paid up, one window lit.",
       alt: "A two-storey row of rental rooms seen from the courtyard. One upstairs window glows warm gold.",
@@ -95,15 +95,15 @@ export interface SceneArt {
 }
 
 export const SCENE_ART: Record<string, SceneArt> = {
-  sotro: {
+  yenlume: {
     night: {
-      lit: "/products/sotro/scene/night-lit",
-      dark: "/products/sotro/scene/night-dark",
+      lit: "/products/yenlume/scene/night-lit",
+      dark: "/products/yenlume/scene/night-dark",
     },
-    day: "/products/sotro/scene/day",
+    day: "/products/yenlume/scene/day",
     mobile: {
-      night: "/products/sotro/scene/m-night-lit",
-      day: "/products/sotro/scene/m-day",
+      night: "/products/yenlume/scene/m-night-lit",
+      day: "/products/yenlume/scene/m-day",
     },
   },
   sotam: {

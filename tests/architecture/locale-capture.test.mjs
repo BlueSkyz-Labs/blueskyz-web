@@ -10,29 +10,32 @@ import {
 
 const SHOWCASE_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../public/products/sotro/showcase",
+  "../../public/products/yenlume/showcase",
 );
 
 const LANG_SUFFIX = { en: "-en", zh: "-zh", "zh-hant": "-zh-hant" };
 
 test("localizes plain showcase path for en", () => {
   assert.equal(
-    localizedCapture("/products/sotro/showcase/op-01-home.webp", "en"),
-    "/products/sotro/showcase/op-01-home-en.webp",
+    localizedCapture("/products/yenlume/showcase/op-01-home.webp", "en"),
+    "/products/yenlume/showcase/op-01-home-en.webp",
   );
 });
 
 test("inserts language suffix before size suffix for zh-hant", () => {
   assert.equal(
-    localizedCapture("/products/sotro/showcase/op-01-home-480.webp", "zh-hant"),
-    "/products/sotro/showcase/op-01-home-zh-hant-480.webp",
+    localizedCapture(
+      "/products/yenlume/showcase/op-01-home-480.webp",
+      "zh-hant",
+    ),
+    "/products/yenlume/showcase/op-01-home-zh-hant-480.webp",
   );
 });
 
 test("leaves non-localized base unchanged", () => {
   assert.equal(
-    localizedCapture("/products/sotro/showcase/launch-icon-512.webp", "en"),
-    "/products/sotro/showcase/launch-icon-512.webp",
+    localizedCapture("/products/yenlume/showcase/launch-icon-512.webp", "en"),
+    "/products/yenlume/showcase/launch-icon-512.webp",
   );
 });
 
@@ -45,31 +48,34 @@ test("leaves path outside showcase prefix unchanged", () => {
 
 test("vi returns src unchanged", () => {
   assert.equal(
-    localizedCapture("/products/sotro/showcase/op-01-home.webp", "vi"),
-    "/products/sotro/showcase/op-01-home.webp",
+    localizedCapture("/products/yenlume/showcase/op-01-home.webp", "vi"),
+    "/products/yenlume/showcase/op-01-home.webp",
   );
   assert.equal(
-    localizedCapture("/products/sotro/showcase/op-02-payments-768.webp", "vi"),
-    "/products/sotro/showcase/op-02-payments-768.webp",
+    localizedCapture(
+      "/products/yenlume/showcase/op-02-payments-768.webp",
+      "vi",
+    ),
+    "/products/yenlume/showcase/op-02-payments-768.webp",
   );
 });
 
 test("zh localizes with -zh suffix", () => {
   assert.equal(
     localizedCapture(
-      "/products/sotro/showcase/op-05-candlelight-288.webp",
+      "/products/yenlume/showcase/op-05-candlelight-288.webp",
       "zh",
     ),
-    "/products/sotro/showcase/op-05-candlelight-zh-288.webp",
+    "/products/yenlume/showcase/op-05-candlelight-zh-288.webp",
   );
 });
 
 test("no double suffix when called twice", () => {
   const once = localizedCapture(
-    "/products/sotro/showcase/op-01-home-480.webp",
+    "/products/yenlume/showcase/op-01-home-480.webp",
     "en",
   );
-  assert.equal(once, "/products/sotro/showcase/op-01-home-en-480.webp");
+  assert.equal(once, "/products/yenlume/showcase/op-01-home-en-480.webp");
   assert.equal(localizedCapture(once, "en"), once);
 });
 

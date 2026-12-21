@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { launchSectionsHeight } from "./launch-height";
 
 /**
  * v8 W3: product pages read as a story. Measured in the rendered pages; the
@@ -43,7 +44,7 @@ for (const lang of LOCALES) {
   test.describe(lang, () => {
     // Sổ Tâm gained real screens (#698), so it now has the same single
     // primary action as Sổ Trọ: an in-page anchor, never an app link.
-    for (const slug of ["sotro", "sotam"]) {
+    for (const slug of ["yenlume", "sotam"]) {
       test(`${slug} has exactly one primary action, anchored to the screens`, async ({
         page,
       }) => {
@@ -54,7 +55,7 @@ for (const lang of LOCALES) {
         // opens the app origin. Sổ Tâm keeps the in-page anchor.
         await expect(primary).toHaveAttribute(
           "href",
-          slug === "sotro"
+          slug === "yenlume"
             ? "https://yenlume.blueskyzlabs.com/"
             : "#profile-showcase",
         );
@@ -64,7 +65,7 @@ for (const lang of LOCALES) {
       });
     }
 
-    for (const slug of ["sotro", "sotam"]) {
+    for (const slug of ["yenlume", "sotam"]) {
       test(`${slug}: one Availability line, no store CTA, no audience`, async ({
         page,
       }) => {
@@ -118,7 +119,7 @@ for (const lang of LOCALES) {
       // v12 S1 replaces the v8 W3 "3 phones + 1 desktop lead" pin: the story
       // (5 phone chapters + 1 desktop coda) leads, nothing else does, and each
       // of the 10 recorded screens appears exactly once.
-      await page.goto(`/${lang}/products/sotro/`);
+      await page.goto(`/${lang}/products/yenlume/`);
       const more = page.locator("[data-showcase-more]");
       await expect(more).toHaveCount(1);
       const lead = await page.evaluate(() => ({
@@ -157,7 +158,7 @@ for (const lang of LOCALES) {
     test("website privacy scope is accessible; security and support remain available", async ({
       page,
     }) => {
-      await page.goto(`/${lang}/products/sotro/`);
+      await page.goto(`/${lang}/products/yenlume/`);
       const trust = page.locator("[data-profile-trust]");
       await expect(trust).toHaveCount(1);
       await expect(trust.locator("a")).toHaveCount(3);
@@ -193,9 +194,9 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   }) => {
     await page.emulateMedia({ reducedMotion });
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/yenlume/");
     await page.locator("[data-showcase-more]").waitFor();
-    const { height, story, chapters } = await page.evaluate(async () => {
+    const { total, story, chapters } = await page.evaluate(async () => {
       const el = document.querySelector<HTMLElement>("[data-feature-story]")!;
       // Render the section (content-visibility) before measuring it.
       el.scrollIntoView();
@@ -204,11 +205,13 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
         await new Promise((resolve) => setTimeout(resolve, 30));
       }
       return {
-        height: document.documentElement.scrollHeight,
+        total: document.documentElement.scrollHeight,
         story: el.getBoundingClientRect().height,
         chapters: el.querySelectorAll("[data-story-chapter]").length,
       };
     });
+    // Launch sections are new content outside the story and the chapters.
+    const height = total - (await page.evaluate(launchSectionsHeight));
     expect(
       withinHeight(height - story),
       `height ${height} - story ${story}`,
@@ -228,7 +231,7 @@ test("no profile renders the endorsed lockup; the app icon carries the brand (BB
   page,
 }) => {
   for (const lang of LOCALES) {
-    for (const slug of ["sotro", "sotam"]) {
+    for (const slug of ["yenlume", "sotam"]) {
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`/${lang}/products/${slug}/`);

@@ -271,7 +271,7 @@ test.describe("public flagship capture presentation (Experience v6 S2)", () => {
       );
       await expect(capture.locator("img")).toHaveAttribute(
         "src",
-        /\/products\/sotro\/showcase\/[a-z0-9-]+\.webp$/,
+        /\/products\/yenlume\/showcase\/[a-z0-9-]+\.webp$/,
       );
       await expect(theatre.locator('img[src*="identity"]')).toHaveCount(0);
     });

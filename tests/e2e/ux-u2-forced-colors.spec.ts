@@ -6,7 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
  * rendered pixels, not CSS strings.
  */
 
-const ROUTES = ["/vi/", "/en/", "/vi/products/sotro/"];
+const ROUTES = ["/vi/", "/en/", "/vi/products/yenlume/"];
 const SCHEMES = ["light", "dark"] as const;
 const MIN_INK = 0.02;
 

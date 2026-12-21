@@ -119,10 +119,10 @@ test("negative proof 1: a resource/performance regression fails", () => {
 
 test("negative proof 2: a dropped route or missing runs fails", () => {
   const summaries = allRoutes().filter(
-    (s) => s.route !== "/vi/products/sotro/",
+    (s) => s.route !== "/vi/products/yenlume/",
   );
   const { errors } = evaluate(summaries, budget);
-  assert.ok(errors.some((e) => e.startsWith("/vi/products/sotro/:")));
+  assert.ok(errors.some((e) => e.startsWith("/vi/products/yenlume/:")));
   const routes = [...budget.routes];
   routes.pop();
   assert.notDeepEqual(
@@ -141,8 +141,8 @@ test("warning fires at 85 % of a ceiling without failing", () => {
   assert.ok(warnings.some((w) => w.includes("largest-contentful-paint")));
 });
 
-// Route overrides (CI calibration of /vi/products/sotro/ resource bytes).
-const SOTRO = "/vi/products/sotro/";
+// Route overrides (CI calibration of /vi/products/yenlume/ resource bytes).
+const SOTRO = "/vi/products/yenlume/";
 const ciSotro = { resourceBytes: { image: 181611, total: 295564 } };
 // The mechanism is tested against a fixture override so the test does not
 // depend on whether the live budget currently carries one for this route.

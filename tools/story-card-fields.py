@@ -19,7 +19,7 @@ OUT = Path("public/showcase/2026-11/cards")
 
 # (centre x, centre y, icon size) as fractions of the card width/height.
 PLACE = {
-    "sotro": (0.62, 0.40, 1.35),
+    "yenlume": (0.62, 0.40, 1.35),
     "sotam": (0.58, 0.38, 1.45),
     "vungtaylai": (0.64, 0.40, 1.30),
 }

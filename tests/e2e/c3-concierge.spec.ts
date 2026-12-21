@@ -22,7 +22,7 @@ test("a product is found by its published description", async ({ page }) => {
   await expect(items).toHaveCount(1);
   await expect(items.first().locator("a")).toHaveAttribute(
     "href",
-    "/en/products/sotro/",
+    "/en/products/yenlume/",
   );
 });
 
@@ -48,7 +48,7 @@ test("a product is found by its locale's own description", async ({ page }) => {
   await expect(items).toHaveCount(1);
   await expect(items.first().locator("a")).toHaveAttribute(
     "href",
-    "/vi/products/sotro/",
+    "/vi/products/yenlume/",
   );
 });
 

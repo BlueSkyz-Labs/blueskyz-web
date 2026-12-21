@@ -76,7 +76,7 @@ for (const route of ROUTES) {
  */
 const CHOICE_ROUTES = [
   "/en/products/",
-  "/vi/products/sotro/",
+  "/vi/products/yenlume/",
   "/zh-hant/products/",
 ];
 

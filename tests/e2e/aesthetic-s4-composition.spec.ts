@@ -14,7 +14,7 @@ test.describe("S4 composition guards", () => {
     test(`${lang}: profile pages render no endorsed lockup and do not overflow`, async ({
       page,
     }) => {
-      for (const slug of ["sotro", "sotam"]) {
+      for (const slug of ["yenlume", "sotam"]) {
         await page.goto(`/${lang}/products/${slug}/`);
         for (const width of [390, 480, 640, 1440]) {
           await page.setViewportSize({ width, height: 900 });

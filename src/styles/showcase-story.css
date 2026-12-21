@@ -466,7 +466,7 @@
   color: var(--act-text);
   scroll-margin-top: 4rem;
 }
-.sc-act--sotro {
+.sc-act--yenlume {
   --act-ground: #170d0a;
   --act-text: #eadccf;
   --act-strong: #fff6ec;
@@ -1034,7 +1034,7 @@
 }
 
 /* Status-strip ground and ink, matched to the top edge of each capture. */
-.sc-tone--sotro {
+.sc-tone--yenlume {
   --status: #fefdf9;
   --status-ink: #1c1410;
 }

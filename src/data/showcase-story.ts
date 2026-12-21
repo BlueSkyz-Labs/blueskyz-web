@@ -32,7 +32,7 @@ export interface ShowcaseScreen {
 
 export interface ShowcaseAct {
   /** Product slug in the registry; also the section anchor. */
-  slug: "sotro" | "sotam" | "vungtaylai";
+  slug: "yenlume" | "sotam" | "vungtaylai";
   title: Localized;
   intro: Localized;
   screens: ShowcaseScreen[];
@@ -41,7 +41,7 @@ export interface ShowcaseAct {
 export const CAPTURE = {
   date: "2026-11-10",
   revisions: {
-    sotro: "0b9fc3e",
+    yenlume: "0b9fc3e",
     sotam: "55ef986",
     vungtaylai: "920013c",
   },
@@ -224,7 +224,7 @@ export const FOLD_SCREENS: Record<
     alt: Localized;
   }
 > = {
-  sotro: {
+  yenlume: {
     file: "sotro-fold",
     width: 1200,
     height: 1396,
@@ -284,7 +284,7 @@ export const FOLD_SCREENS: Record<
 
 export const SHOWCASE_ACTS: ShowcaseAct[] = [
   {
-    slug: "sotro",
+    slug: "yenlume",
     title: {
       vi: "Đầu tháng, ở một ngôi nhà có phòng cho thuê.",
       en: "The start of the month, in a house of rented rooms.",

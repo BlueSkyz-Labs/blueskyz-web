@@ -10,7 +10,7 @@ import { expect, test, type Page } from "@playwright/test";
 const PAGES = [
   "/",
   "/products/",
-  "/products/sotro/",
+  "/products/yenlume/",
   "/products/sotam/",
   "/about/",
   "/contact/",

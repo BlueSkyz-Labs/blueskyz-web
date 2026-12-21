@@ -24,7 +24,7 @@ const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 async function open(page: Page, lang: string, width: number, height = 900) {
   await page.setViewportSize({ width, height });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(`/${lang}/products/sotro/`);
+  await page.goto(`/${lang}/products/yenlume/`);
   // The showcase skips paint until it nears the viewport; render it all.
   await page.addStyleTag({
     // No transitions: the global reduced-motion floor animates every property
@@ -252,7 +252,7 @@ test("negative proof: a poster that is not the first story capture, or overlaps 
   await page.evaluate(() => {
     document
       .querySelector(".phero__art img")!
-      .setAttribute("src", "/products/sotro/showcase/op-00-pair.webp");
+      .setAttribute("src", "/products/yenlume/showcase/op-00-pair.webp");
     document.querySelector(".phero__art img")!.removeAttribute("srcset");
     document
       .querySelector<HTMLElement>("[data-hero-art-stage]")!

@@ -17,7 +17,7 @@ const SITE = "https://blueskyzlabs.com";
 /** The two products the public registry actually publishes (fixtures). */
 const PUBLIC_PRODUCTS = [
   {
-    slug: "sotro",
+    slug: "yenlume",
     name: "Sổ Trọ",
     description: "A tenancy journal for Vietnamese renters.",
   },

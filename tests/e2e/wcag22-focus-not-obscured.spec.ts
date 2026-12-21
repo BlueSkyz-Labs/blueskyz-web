@@ -14,7 +14,7 @@ const ROUTES = [
   "/en/",
   "/vi/",
   "/en/products/",
-  "/vi/products/sotro/",
+  "/vi/products/yenlume/",
   "/en/verify/",
 ];
 const MAX_TABS = 40;

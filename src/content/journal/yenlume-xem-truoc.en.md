@@ -1,5 +1,5 @@
 ---
-id: so-tro-xem-truoc
+id: yenlume-xem-truoc
 lang: en
 branch: news
 title: "YENLUME, a first look: a rent book for landlords in Vietnam"
@@ -10,14 +10,14 @@ updateNote: "Updated 13 December 2026: names and status brought up to date; the 
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/en/products/sotro/
+  - https://blueskyzlabs.com/en/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/671
 hero:
-  src: /images/journal/so-tro-xem-truoc/hero.en.webp
+  src: /images/journal/yenlume-xem-truoc/hero.en.webp
   alt: "YENLUME screenshots: the Collect rent page on desktop and two phone screens, Today and Collect rent."
   caption: "Screenshots from a test build with sample data."
 infographic:
-  src: /images/journal/so-tro-xem-truoc/infographic.en.webp
+  src: /images/journal/yenlume-xem-truoc/infographic.en.webp
   alt: "Summary infographic: four things YENLUME does for landlords (see it at a glance, record each payment once, everything in one place, large text and big buttons) and where it stands: web open to everyone, Android and iOS in development."
 draft: false
 ---
@@ -37,4 +37,4 @@ YENLUME, the rent book from BlueSkyz Labs, is for landlords in Vietnam. Open it 
 - Android and iOS apps are in development and not yet in the app stores.
 - The screenshots on the product page come from a test build with sample data.
 
-See the overview, screenshots and a short video on the [YENLUME page](/en/products/sotro/). When a new release ships, we will post it under Product updates.
+See the overview, screenshots and a short video on the [YENLUME page](/en/products/yenlume/). When a new release ships, we will post it under Product updates.

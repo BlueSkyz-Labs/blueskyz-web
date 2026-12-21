@@ -1,15 +1,15 @@
 /**
- * Art for "so-tro-ngay-dau-thang". The lead image composes real YENLUME screenshots
+ * Art for "yenlume-ngay-dau-thang". The lead image composes real YENLUME screenshots
  * (captured 2026-10-25 from a test build with sample data); the infographic
  * restates the post body.
  */
 import { COBALT, HATCH_DEFS, INK, TINT, page } from "../art-base.mjs";
 import { stampHtml } from "../stamp.mjs";
 
-const POST = "so-tro-ngay-dau-thang";
+const POST = "yenlume-ngay-dau-thang";
 const YEAR = 2026;
 const SHOTS = new URL(
-  "../../../public/products/sotro/showcase/",
+  "../../../public/products/yenlume/showcase/",
   import.meta.url,
 ).href;
 const MARK = `<img class="ig__mark" src="${SHOTS}launch-icon-512.webp" alt="">`;

@@ -6,7 +6,7 @@
 // plain static composition.
 import { expect, test, type Page } from "@playwright/test";
 
-const PROFILE = "/en/products/sotro/";
+const PROFILE = "/en/products/yenlume/";
 
 const pose = (page: Page) =>
   page.locator(".phero__art").evaluate((node) => ({

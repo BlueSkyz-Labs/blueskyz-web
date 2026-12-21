@@ -84,7 +84,7 @@ export const NEUTRAL_STORY_COPY = {
 >;
 
 /** Sổ Trọ is the one product whose screens tell a landlord's month. */
-export const isLandlordStory = (product: string) => product === "sotro";
+export const isLandlordStory = (product: string) => product === "yenlume";
 
 /** Title, lead and desktop kicker for one product's story. */
 export const storyFrame = (lang: Language, product: string) =>
