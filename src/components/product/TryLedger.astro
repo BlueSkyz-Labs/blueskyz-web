@@ -62,15 +62,24 @@ const payableRooms = [
       <div class="tl-stage">
         <figure class="tl-plate" data-plate>
           <img
-            src={`${plateBase}-1200.webp`}
-            srcset={`${plateBase}-1200.webp 1200w, ${plateBase}-2400.webp 2400w`}
+            data-plate-art
+            data-src={`${plateBase}-1200.webp`}
+            data-srcset={`${plateBase}-1200.webp 1200w, ${plateBase}-2400.webp 2400w`}
             sizes="(max-width: 60rem) calc(100vw - 2rem), min(60vw, 48rem)"
             width="1200"
             height="675"
             alt={copy.try.plateAlt}
-            loading="lazy"
             decoding="async"
           />
+          <noscript>
+            <img
+              src={`${plateBase}-1200.webp`}
+              width="1200"
+              height="675"
+              alt={copy.try.plateAlt}
+              loading="lazy"
+            />
+          </noscript>
           <i
             class="tl-win"
             data-win="A01"
@@ -328,6 +337,22 @@ const payableRooms = [
       function setCaption(text: string | null, all: boolean): void {
         captionEl.textContent = text ?? "";
         captionEl.classList.toggle("tl-is-all", all);
+      }
+
+      // The art is fetched when the section comes near (a tighter margin than
+      // the browser's own lazy loading), so it stays out of the first paint.
+      const art = plate.querySelector<HTMLImageElement>("[data-plate-art]");
+      if (art) {
+        const nearPlate = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            art.srcset = art.dataset.srcset ?? "";
+            art.src = art.dataset.src ?? "";
+            nearPlate.disconnect();
+          },
+          { rootMargin: "500px 0px" },
+        );
+        nearPlate.observe(root);
       }
 
       // Phones: the plate shows the amount left only once it is stuck to the
@@ -616,6 +641,10 @@ const payableRooms = [
     background: var(--launch-night);
     color: #fff;
     box-shadow: 0 30px 60px -30px rgba(16, 26, 46, 0.6);
+  }
+
+  .tl-plate img:not([src]) {
+    visibility: hidden;
   }
 
   .tl-plate img {
