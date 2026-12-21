@@ -6,7 +6,7 @@ import type { AuthorId } from "../../data/authors";
  * whose product it is).
  *
  * The scene is the illustrative one already published in the launch post
- * (`yenlume-so-tro-cho-chu-nha-tro`): it describes a common situation, not a
+ * (`yenlume-cho-chu-nha-tro`): it describes a common situation, not a
  * specific customer and not an event in the founder's life. Nothing here is a
  * price, a plan or a product claim beyond the profile's own capabilities.
  *
@@ -27,7 +27,7 @@ export const PRODUCT_MAKER_COPY: Record<
   string,
   Record<MakerLanguage, ProductMakerCopy>
 > = {
-  sotro: {
+  yenlume: {
     vi: {
       author: "tony-nguyen",
       heading: "Người làm ra YENLUME",

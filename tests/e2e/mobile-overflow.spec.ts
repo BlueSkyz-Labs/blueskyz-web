@@ -45,7 +45,7 @@ const FOLDABLE_ROUTES = ["en", "vi", "zh", "zh-hant"].flatMap((lang) => [
   `/${lang}/`,
   `/${lang}/about/`,
   `/${lang}/products/`,
-  `/${lang}/products/sotro/`,
+  `/${lang}/products/yenlume/`,
   `/${lang}/products/sotam/`,
 ]);
 

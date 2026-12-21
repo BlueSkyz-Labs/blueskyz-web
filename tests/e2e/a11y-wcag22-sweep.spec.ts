@@ -133,7 +133,7 @@ test.describe("WCAG 2.2 AA sweep", () => {
 
   test("the crawl reaches the whole public site", () => {
     expect(routes.length).toBeGreaterThanOrEqual(60);
-    for (const route of ["/en/products/sotro/", "/vi/decision-room/"]) {
+    for (const route of ["/en/products/yenlume/", "/vi/decision-room/"]) {
       expect(routes, route).toContain(route);
     }
   });

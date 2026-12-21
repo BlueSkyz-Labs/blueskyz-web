@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import type { CollectionEntry } from "astro:content";
 import { SHARED_LABELS, labelFor, type Language } from "@/data/site";
 import { getProductProfilePath } from "@/lib/product-routes";
@@ -86,7 +87,7 @@ const cta = resolveLifecycleCta(
 // an icon and one line each (deck hom-8, hom-9), Sổ Trọ only; any other
 // product falls back to its record capabilities, capped at two.
 const proofPoints: string[] =
-  data.slug === "sotro"
+  data.slug === "yenlume"
     ? HOME_PROOF_POINTS.map((point) => point[lang])
     : capabilities.slice(0, 2);
 // v12 S2: on the home act, one outcome line (the registry's second job,
@@ -335,9 +336,12 @@ const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
                 : "(min-width: 1024px) 34rem, 92vw"
             }
             smallSrc={
-              data.slug === "sotro"
+              data.slug === "yenlume"
                 ? {
-                    src: "/products/sotro/showcase/mgr-02-payments-768.webp",
+                    src: localizedCapture(
+                      "/products/yenlume/showcase/mgr-02-payments-768.webp",
+                      lang,
+                    ),
                     width: 768,
                   }
                 : undefined
@@ -352,9 +356,12 @@ const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
               class="c2-flagship-theatre__capture--narrow"
               sizes="15rem"
               smallSrc={
-                data.slug === "sotro"
+                data.slug === "yenlume"
                   ? {
-                      src: "/products/sotro/showcase/op-02-payments-480.webp",
+                      src: localizedCapture(
+                        "/products/yenlume/showcase/op-02-payments-480.webp",
+                        lang,
+                      ),
                       width: 480,
                     }
                   : undefined

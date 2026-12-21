@@ -13,8 +13,8 @@
 # tests/architecture/redirects-asset-safety.test.mjs.
 # (Workers Static Assets honors this file; builds also emit meta-refresh
 # stubs as a fallback for hosts that do not read _redirects.)
-/products/sotro/ /vi/products/sotro/ 301
-/products/sotro /vi/products/sotro/ 301
+/products/yenlume/ /vi/products/yenlume/ 301
+/products/yenlume /vi/products/yenlume/ 301
 /products/sotam/ /en/products/sotam/ 301
 /products/sotam /en/products/sotam/ 301
 # RT-03: explicit one-hop 301s for the no-slash forms so the platform's
@@ -53,17 +53,17 @@
 /en/evidence/security-reporting-is-private /en/evidence/security-reporting-is-private/ 301
 /en/journal /en/journal/ 301
 /en/journal/so-tam-ban-demo /en/journal/so-tam-ban-demo/ 301
-/en/journal/so-tro-ngay-dau-thang /en/journal/so-tro-ngay-dau-thang/ 301
-/en/journal/so-tro-xem-truoc /en/journal/so-tro-xem-truoc/ 301
-/en/journal/yenlume-so-tro-cho-chu-nha-tro /en/journal/yenlume-so-tro-cho-chu-nha-tro/ 301
+/en/journal/yenlume-ngay-dau-thang /en/journal/yenlume-ngay-dau-thang/ 301
+/en/journal/yenlume-xem-truoc /en/journal/yenlume-xem-truoc/ 301
+/en/journal/yenlume-cho-chu-nha-tro /en/journal/yenlume-cho-chu-nha-tro/ 301
 /en/journal/mau-phieu-thu-tien-phong-tro /en/journal/mau-phieu-thu-tien-phong-tro/ 301
 /en/journal/thue-cho-thue-tro-2026 /en/journal/thue-cho-thue-tro-2026/ 301
 /en/journal/vung-tay-lai-ban-demo /en/journal/vung-tay-lai-ban-demo/ 301
 /en/privacy /en/privacy/ 301
 /en/products /en/products/ 301
 /en/products/sotam /en/products/sotam/ 301
-/en/products/sotro /en/products/sotro/ 301
-/en/products/sotro/guide /en/products/sotro/guide/ 301
+/en/products/yenlume /en/products/yenlume/ 301
+/en/products/yenlume/guide /en/products/yenlume/guide/ 301
 /en/products/vungtaylai /en/products/vungtaylai/ 301
 /en/security /en/security/ 301
 /en/showcase /en/showcase/ 301
@@ -82,17 +82,17 @@
 /vi/evidence/security-reporting-is-private /vi/evidence/security-reporting-is-private/ 301
 /vi/journal /vi/journal/ 301
 /vi/journal/so-tam-ban-demo /vi/journal/so-tam-ban-demo/ 301
-/vi/journal/so-tro-ngay-dau-thang /vi/journal/so-tro-ngay-dau-thang/ 301
-/vi/journal/so-tro-xem-truoc /vi/journal/so-tro-xem-truoc/ 301
-/vi/journal/yenlume-so-tro-cho-chu-nha-tro /vi/journal/yenlume-so-tro-cho-chu-nha-tro/ 301
+/vi/journal/yenlume-ngay-dau-thang /vi/journal/yenlume-ngay-dau-thang/ 301
+/vi/journal/yenlume-xem-truoc /vi/journal/yenlume-xem-truoc/ 301
+/vi/journal/yenlume-cho-chu-nha-tro /vi/journal/yenlume-cho-chu-nha-tro/ 301
 /vi/journal/mau-phieu-thu-tien-phong-tro /vi/journal/mau-phieu-thu-tien-phong-tro/ 301
 /vi/journal/thue-cho-thue-tro-2026 /vi/journal/thue-cho-thue-tro-2026/ 301
 /vi/journal/vung-tay-lai-ban-demo /vi/journal/vung-tay-lai-ban-demo/ 301
 /vi/privacy /vi/privacy/ 301
 /vi/products /vi/products/ 301
 /vi/products/sotam /vi/products/sotam/ 301
-/vi/products/sotro /vi/products/sotro/ 301
-/vi/products/sotro/guide /vi/products/sotro/guide/ 301
+/vi/products/yenlume /vi/products/yenlume/ 301
+/vi/products/yenlume/guide /vi/products/yenlume/guide/ 301
 /vi/products/vungtaylai /vi/products/vungtaylai/ 301
 /vi/security /vi/security/ 301
 /vi/showcase /vi/showcase/ 301
@@ -113,8 +113,8 @@
 /zh-hant/privacy /zh-hant/privacy/ 301
 /zh-hant/products /zh-hant/products/ 301
 /zh-hant/products/sotam /zh-hant/products/sotam/ 301
-/zh-hant/products/sotro /zh-hant/products/sotro/ 301
-/zh-hant/products/sotro/guide /zh-hant/products/sotro/guide/ 301
+/zh-hant/products/yenlume /zh-hant/products/yenlume/ 301
+/zh-hant/products/yenlume/guide /zh-hant/products/yenlume/guide/ 301
 /zh-hant/products/vungtaylai /zh-hant/products/vungtaylai/ 301
 /zh-hant/security /zh-hant/security/ 301
 /zh-hant/showcase /zh-hant/showcase/ 301
@@ -135,13 +135,47 @@
 /zh/privacy /zh/privacy/ 301
 /zh/products /zh/products/ 301
 /zh/products/sotam /zh/products/sotam/ 301
-/zh/products/sotro /zh/products/sotro/ 301
-/zh/products/sotro/guide /zh/products/sotro/guide/ 301
+/zh/products/yenlume /zh/products/yenlume/ 301
+/zh/products/yenlume/guide /zh/products/yenlume/guide/ 301
 /zh/products/vungtaylai /zh/products/vungtaylai/ 301
 /zh/security /zh/security/ 301
 /zh/showcase /zh/showcase/ 301
 /zh/support /zh/support/ 301
 /zh/verify /zh/verify/ 301
+# 2026-12-15 (Owner): the public product slug moved from `sotro` to `yenlume`, and three journal
+# slugs lost the old name. Every old page URL answers one permanent hop to the new slug (exact
+# matches only, same-origin; never a splat, see the asset-safety note above). Old asset paths and the old social card URL are not redirected.
+/en/products/sotro /en/products/yenlume/ 301
+/en/products/sotro/ /en/products/yenlume/ 301
+/en/products/sotro/guide /en/products/yenlume/guide/ 301
+/en/products/sotro/guide/ /en/products/yenlume/guide/ 301
+/vi/products/sotro /vi/products/yenlume/ 301
+/vi/products/sotro/ /vi/products/yenlume/ 301
+/vi/products/sotro/guide /vi/products/yenlume/guide/ 301
+/vi/products/sotro/guide/ /vi/products/yenlume/guide/ 301
+/zh/products/sotro /zh/products/yenlume/ 301
+/zh/products/sotro/ /zh/products/yenlume/ 301
+/zh/products/sotro/guide /zh/products/yenlume/guide/ 301
+/zh/products/sotro/guide/ /zh/products/yenlume/guide/ 301
+/zh-hant/products/sotro /zh-hant/products/yenlume/ 301
+/zh-hant/products/sotro/ /zh-hant/products/yenlume/ 301
+/zh-hant/products/sotro/guide /zh-hant/products/yenlume/guide/ 301
+/zh-hant/products/sotro/guide/ /zh-hant/products/yenlume/guide/ 301
+/products/sotro /vi/products/yenlume/ 301
+/products/sotro/ /vi/products/yenlume/ 301
+/en/journal/so-tro-ngay-dau-thang /en/journal/yenlume-ngay-dau-thang/ 301
+/en/journal/so-tro-ngay-dau-thang/ /en/journal/yenlume-ngay-dau-thang/ 301
+/en/journal/so-tro-xem-truoc /en/journal/yenlume-xem-truoc/ 301
+/en/journal/so-tro-xem-truoc/ /en/journal/yenlume-xem-truoc/ 301
+/en/journal/yenlume-so-tro-cho-chu-nha-tro /en/journal/yenlume-cho-chu-nha-tro/ 301
+/en/journal/yenlume-so-tro-cho-chu-nha-tro/ /en/journal/yenlume-cho-chu-nha-tro/ 301
+/vi/journal/so-tro-ngay-dau-thang /vi/journal/yenlume-ngay-dau-thang/ 301
+/vi/journal/so-tro-ngay-dau-thang/ /vi/journal/yenlume-ngay-dau-thang/ 301
+/vi/journal/so-tro-xem-truoc /vi/journal/yenlume-xem-truoc/ 301
+/vi/journal/so-tro-xem-truoc/ /vi/journal/yenlume-xem-truoc/ 301
+/vi/journal/yenlume-so-tro-cho-chu-nha-tro /vi/journal/yenlume-cho-chu-nha-tro/ 301
+/vi/journal/yenlume-so-tro-cho-chu-nha-tro/ /vi/journal/yenlume-cho-chu-nha-tro/ 301
+
 # Dynamic rules (placeholders/splats) go LAST. Cloudflare counts every rule
 # from the first dynamic one onward against the 100-rule dynamic limit
 # (error 100324), so a dynamic rule near the top fails the deploy once the

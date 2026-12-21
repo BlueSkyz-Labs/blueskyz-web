@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import type { CollectionEntry } from "astro:content";
 import { SHARED_LABELS, labelFor, type Language } from "@/data/site";
 import {
@@ -64,8 +65,8 @@ const cta = resolveLifecycleCta(
 // Real in-repo capture per slug; any product without one gets the icon composition.
 const CAPTURES: Record<string, { src: string; width: number; height: number }> =
   {
-    sotro: {
-      src: "/products/sotro/showcase/op-01-home-288.webp",
+    yenlume: {
+      src: "/products/yenlume/showcase/op-01-home-288.webp",
       width: 288,
       height: 532,
     },
@@ -113,7 +114,7 @@ const nativeRoadmap = (
       >
         {capture ? (
           <img
-            src={capture.src}
+            src={localizedCapture(capture.src, lang)}
             width={capture.width}
             height={capture.height}
             alt=""

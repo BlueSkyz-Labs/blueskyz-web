@@ -16,13 +16,13 @@ import { stampHtml } from "../stamp.mjs";
 
 const YEAR = 2026;
 const SHOTS = new URL(
-  "../../../public/products/sotro/showcase/",
+  "../../../public/products/yenlume/showcase/",
   import.meta.url,
 ).href;
 const MARK = `<img class="ig__mark" src="${SHOTS}launch-icon-512.webp" alt="">`;
 
 const POSTS = {
-  "yenlume-so-tro-cho-chu-nha-tro": {
+  "yenlume-cho-chu-nha-tro": {
     vi: {
       heroTitle: "YENLUME trên điện thoại và máy tính",
       kicker: "Tóm tắt bài viết",

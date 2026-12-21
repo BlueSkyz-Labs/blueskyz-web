@@ -354,8 +354,8 @@ test("routeSourceFiles maps routes to real tracked sources", () => {
     "src/pages/en/dossier/index.astro",
   ]);
   assert.ok(
-    routeSourceFiles("/vi/products/sotro/").includes(
-      "src/content/products/sotro.yaml",
+    routeSourceFiles("/vi/products/yenlume/").includes(
+      "src/content/products/yenlume.yaml",
     ),
   );
   assert.deepEqual(routeSourceFiles("/en/no-such-page/"), []);

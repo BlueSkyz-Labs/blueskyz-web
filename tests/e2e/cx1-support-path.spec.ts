@@ -46,7 +46,7 @@ for (const lang of LANGS) {
     });
 
     test("Sổ Trọ guide button is Contact, not support", async ({ page }) => {
-      await page.goto(`/${lang}/products/sotro/guide/`);
+      await page.goto(`/${lang}/products/yenlume/guide/`);
       const btn = page.locator(".guide__footer a");
       await expect(btn).toHaveCount(1);
       expect(await btn.getAttribute("href")).toBe(`/${lang}/contact/`);

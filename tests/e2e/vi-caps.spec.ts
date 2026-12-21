@@ -9,7 +9,7 @@ for (const [lang, expected] of [
   test(`${lang}: ladder term text-transform is ${expected}`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const term = page.locator(".product-ladder__term").first();
     await expect(term).toBeVisible();
     expect(

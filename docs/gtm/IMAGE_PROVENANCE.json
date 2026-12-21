@@ -3,7 +3,7 @@
   "_note": "Image provenance for AI-generated art on blueskyzlabs.com (mirrors Sotro docs/gtm/IMAGE_PROVENANCE.json). AI art is never a screen capture; real captures live under /products/<slug>/showcase/.",
   "assets": [
     {
-      "path": "public/products/sotro/scene/night-lit-2400.webp",
+      "path": "public/products/yenlume/scene/night-lit-2400.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -18,7 +18,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/night-lit-1200.webp",
+      "path": "public/products/yenlume/scene/night-lit-1200.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -33,7 +33,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/night-dark-2400.webp",
+      "path": "public/products/yenlume/scene/night-dark-2400.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -48,7 +48,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/night-dark-1200.webp",
+      "path": "public/products/yenlume/scene/night-dark-1200.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -63,7 +63,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/day-2400.webp",
+      "path": "public/products/yenlume/scene/day-2400.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -78,7 +78,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/day-1200.webp",
+      "path": "public/products/yenlume/scene/day-1200.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -93,7 +93,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/m-night-lit-1080.webp",
+      "path": "public/products/yenlume/scene/m-night-lit-1080.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -108,7 +108,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/m-night-lit-720.webp",
+      "path": "public/products/yenlume/scene/m-night-lit-720.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -123,7 +123,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/m-day-1080.webp",
+      "path": "public/products/yenlume/scene/m-day-1080.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
@@ -138,7 +138,7 @@
       "rules": "no phone, no app screen, no people, no text, no logo; marketing surface only"
     },
     {
-      "path": "public/products/sotro/scene/m-day-720.webp",
+      "path": "public/products/yenlume/scene/m-day-720.webp",
       "origin": "ai-generated",
       "model": "gemini-nano-banana-3",
       "provider": "google_vertex_ai",
