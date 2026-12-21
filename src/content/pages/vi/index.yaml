@@ -6,7 +6,7 @@ sections:
   hero:
     heading: Công nghệ cho việc đời thường.
     subheading: Chúng tôi làm những sản phẩm thông minh, giúp mọi người làm việc nhẹ nhàng và hiệu quả hơn.
-    supporting: Nhìn cao hơn để xây một ngày mai sáng hơn.
+    supporting: Gọn một việc, nhẹ một ngày.
   onewhouse:
     heading: Một mái nhà
     intro: Rõ ràng từ đầu, vững vàng khi mở rộng. Sản phẩm của chúng tôi thuộc nhiều lĩnh vực khác nhau, nhưng đều bắt đầu từ cùng một cách nghĩ.
@@ -31,7 +31,7 @@ sections:
         href: /vi/support/
   about:
     heading: Về BlueSkyz
-    content: Chúng tôi làm những sản phẩm thông minh, giúp mọi người làm việc nhẹ nhàng và hiệu quả hơn. Nhìn cao hơn để xây một ngày mai sáng hơn.
+    content: Chúng tôi làm những sản phẩm thông minh, giúp mọi người làm việc nhẹ nhàng và hiệu quả hơn. Gọn một việc, nhẹ một ngày.
     founder_name: Tony Nguyen
     founder_title: Nhà sáng lập
   nextstep:

@@ -47,6 +47,10 @@ for (const lang of LANGS) {
     const form = page.locator("[data-feedback-form]");
     await form.scrollIntoViewIfNeeded();
     await expect(form).not.toHaveAttribute("action", /.+/);
+    // The form script is a deferred module: wait until its handlers are on.
+    await expect(
+      page.locator("[data-feedback][data-feedback-ready]"),
+    ).toHaveCount(1);
     await form.locator("[data-feedback-send]").click();
     await expect(page.locator("[data-feedback-error]")).toBeVisible();
     await form.locator("[data-feedback-message]").fill("x");
