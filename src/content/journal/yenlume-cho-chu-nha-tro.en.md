@@ -5,8 +5,8 @@ branch: news
 title: "YENLUME, a rent book for landlords"
 description: "YENLUME is a large-text rent book for landlords in Vietnam: itemised receipts, a VietQR code, sending through Zalo, and a free Hiên plan up to 15 rooms."
 datePublished: "2026-11-22"
-dateModified: "2026-11-23"
-updateNote: "Updated 23 November 2026: the web version is now open to everyone and is no longer in beta."
+dateModified: "2026-12-21"
+updateNote: "Updated 21 December 2026: the article no longer copies the price list; current prices are inside YENLUME. Updated 23 November 2026: the web version is now open to everyone and is no longer in beta."
 author: tony-nguyen
 aiAssisted: true
 sources:
@@ -41,14 +41,9 @@ YENLUME is made for people like her, with one rule: if an older person cannot us
 
 ## Plans
 
-| Plan | Rooms     | Price                                                     |
-| ---- | --------- | --------------------------------------------------------- |
-| Hiên | up to 15  | free                                                      |
-| Sân  | up to 50  | 99,000 VND/month (founding price; list price 149,000 VND) |
-| Ngõ  | up to 200 | 199,000 VND/month                                         |
-| Khu  | up to 500 | 499,000 VND/month                                         |
+YENLUME has a free plan and paid plans by number of rooms. The current price list is inside YENLUME.
 
-The Sân founding price is for the first 100 paying customers, who keep it. The product has no ads today.
+The product has no ads today.
 
 ## Where it stands
 

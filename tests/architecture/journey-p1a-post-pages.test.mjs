@@ -66,8 +66,8 @@ test("the author registry holds the Owner-directed copy verbatim", () => {
   assert.deepEqual(AUTHOR_IDS, ["tony-nguyen"]);
   const tony = AUTHORS["tony-nguyen"];
   assert.equal(tony.name, "Tony Nguyen");
-  assert.equal(tony.role.vi, "Nhà sáng lập kiêm CEO");
-  assert.equal(tony.role.en, "Founder & CEO");
+  assert.equal(tony.role.vi, "Nhà sáng lập");
+  assert.equal(tony.role.en, "Founder");
   assert.equal(tony.avatarAlt.vi, "Chân dung chibi minh hoạ Tony Nguyen");
   assert.equal(tony.avatarAlt.en, "Chibi illustration of Tony Nguyen");
   assert.equal(tony.aboutPath.vi, "/vi/about/");
@@ -78,7 +78,7 @@ test("the author registry holds the Owner-directed copy verbatim", () => {
   );
   assert.equal(
     tony.bio.vi.long,
-    "Tony Nguyen là nhà sáng lập kiêm CEO của BlueSkyz Labs, sống và làm việc tại TP. Hồ Chí Minh. Là một người làm IT đam mê công nghệ, Tony tin rằng công nghệ tốt nhất là thứ khiến những việc thường ngày trở nên nhẹ nhàng hơn. BlueSkyz Labs ra đời từ niềm tin ấy: góp một phần nhỏ để biến những ý tưởng thiết thực thành sản phẩm giúp đời sống của mọi người dễ dàng hơn mỗi ngày.",
+    "Tony Nguyen là nhà sáng lập BlueSkyz Labs, sống và làm việc tại TP. Hồ Chí Minh. Là một người làm IT đam mê công nghệ, Tony tin rằng công nghệ tốt nhất là thứ khiến những việc thường ngày trở nên nhẹ nhàng hơn. BlueSkyz Labs ra đời từ niềm tin ấy: góp một phần nhỏ để biến những ý tưởng thiết thực thành sản phẩm giúp đời sống của mọi người dễ dàng hơn mỗi ngày.",
   );
   assert.equal(
     tony.bio.en.short,
@@ -86,7 +86,7 @@ test("the author registry holds the Owner-directed copy verbatim", () => {
   );
   assert.equal(
     tony.bio.en.long,
-    "Tony Nguyen is the founder and CEO of BlueSkyz Labs, based in Ho Chi Minh City. An IT professional who loves technology, Tony believes the best technology makes everyday tasks feel lighter. BlueSkyz Labs grew out of that belief: to play a small part in turning practical ideas into products that make people's daily lives a little easier.",
+    "Tony Nguyen is the founder of BlueSkyz Labs, based in Ho Chi Minh City. An IT professional who loves technology, Tony believes the best technology makes everyday tasks feel lighter. BlueSkyz Labs grew out of that belief: to play a small part in turning practical ideas into products that make people's daily lives a little easier.",
   );
 });
 
@@ -96,7 +96,7 @@ test("the author's name and role match the about page record", () => {
     assert.match(about, /founder_name: Tony Nguyen/);
   }
   const en = readFileSync("src/content/pages/en/about.yaml", "utf8");
-  assert.match(en, /founder_title: Founder & CEO/);
+  assert.match(en, /founder_title: Founder$/m);
 });
 
 test("the avatar is a committed, EXIF-free WebP pair with honest provenance", () => {

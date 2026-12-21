@@ -5,8 +5,8 @@ branch: news
 title: "YENLUME, sổ thu tiền cho chủ nhà trọ"
 description: "YENLUME là sổ ghi tiền trọ chữ to cho chủ nhà trọ ở Việt Nam: phiếu thu ghi từng khoản, mã VietQR, gửi qua Zalo, gói Hiên miễn phí đến 15 phòng."
 datePublished: "2026-11-22"
-dateModified: "2026-11-23"
-updateNote: "Cập nhật 23/11/2026: bản web đã mở cho mọi người, không còn ở giai đoạn beta."
+dateModified: "2026-12-21"
+updateNote: "Cập nhật 21/12/2026: bài không còn chép bảng giá; giá hiện hành xem ngay trong YENLUME. Cập nhật 23/11/2026: bản web đã mở cho mọi người, không còn ở giai đoạn beta."
 author: tony-nguyen
 aiAssisted: true
 sources:
@@ -41,14 +41,9 @@ YENLUME được làm cho những người như vậy, với một nguyên tắc
 
 ## Các gói
 
-| Gói  | Số phòng | Giá                                                 |
-| ---- | -------- | --------------------------------------------------- |
-| Hiên | đến 15   | miễn phí                                            |
-| Sân  | đến 50   | 99.000đ/tháng (giá sáng lập; giá niêm yết 149.000đ) |
-| Ngõ  | đến 200  | 199.000đ/tháng                                      |
-| Khu  | đến 500  | 499.000đ/tháng                                      |
+YENLUME có gói miễn phí và các gói trả phí theo số phòng. Bảng giá hiện hành nằm ngay trong YENLUME.
 
-Giá sáng lập của gói Sân dành cho 100 khách trả tiền đầu tiên và được giữ nguyên. Hiện sản phẩm không có quảng cáo.
+Hiện sản phẩm không có quảng cáo.
 
 ## Hiện trạng
 

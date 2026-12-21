@@ -64,7 +64,7 @@ for (const [lang, queries] of [
         fallback.locator(`a[href="/${lang}/products/"]`),
       ).toBeVisible();
       await expect(
-        fallback.locator(`a[href="/${lang}/contact/"]`),
+        fallback.locator(`a[href="/${lang}/support/"]`),
       ).toBeVisible();
       const status = page.locator("[data-command-status]");
       if (q === "zzqx") {
@@ -150,7 +150,7 @@ test("status line exists for all four locales on a price intent", async ({
       STATUS[lang]!,
     );
     await expect(
-      page.locator(`[data-command-fallback] a[href="/${lang}/contact/"]`),
+      page.locator(`[data-command-fallback] a[href="/${lang}/support/"]`),
     ).toBeVisible();
   }
 });
