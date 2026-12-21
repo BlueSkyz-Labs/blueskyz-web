@@ -2170,7 +2170,7 @@ dd {
     0 1px 0 rgb(255 255 255 / 0.08) inset,
     0 18px 32px -14px rgb(0 0 0 / 0.55),
     0 6px 12px -8px rgb(0 0 0 / 0.35),
-    0 0 0 1px rgb(201 168 103 / 0.22);
+    0 0 0 1px color-mix(in srgb, var(--brand-porcelain) 22%, transparent);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -2207,7 +2207,8 @@ dd {
 }
 
 .back-to-top__bar {
-  stroke: #c9a867;
+  /* Brand accent on ink (the dark-surface cobalt), never a colour off the kit. */
+  stroke: color-mix(in srgb, var(--brand-cobalt) 62%, white);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 179.07;
@@ -2237,22 +2238,6 @@ dd {
   stroke-linejoin: round;
 }
 
-.back-to-top-nav.is-full .back-to-top {
-  animation: back-to-top-pop var(--motion-fast) var(--motion-ease-standard) 1;
-}
-
-@keyframes back-to-top-pop {
-  0% {
-    transform: scale(1);
-  }
-  45% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .back-to-top-nav,
   .back-to-top-nav.is-on {
@@ -2263,8 +2248,7 @@ dd {
   }
 
   .back-to-top,
-  .back-to-top__icon,
-  .back-to-top-nav.is-full .back-to-top {
+  .back-to-top__icon {
     transform: none !important;
     animation: none !important;
     transition: opacity 1ms linear;
@@ -2298,6 +2282,18 @@ dd {
 
   .back-to-top:focus-visible {
     outline-color: Highlight;
+  }
+}
+
+/* No script: a plain, always-visible anchor in the corner (no progress). */
+@media (scripting: none) {
+  .back-to-top-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    position: static;
+    margin: var(--space-4) var(--site-gutter) var(--space-4) auto;
   }
 }
 

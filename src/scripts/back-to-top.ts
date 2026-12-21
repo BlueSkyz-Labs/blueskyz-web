@@ -12,8 +12,6 @@ export function initBackToTop(): void {
   const SHOW_AFTER = 600;
   const SCROLL_DELTA = 4;
   const IDLE_MS = 3000;
-  const FULL_AT = 0.995;
-  const FULL_RESET_AT = 0.9;
 
   let lastY = window.scrollY;
   let shown = false;
@@ -21,7 +19,6 @@ export function initBackToTop(): void {
   let rafId = 0;
   let current = 0;
   let target = 0;
-  let fullFired = false;
   let cachedLift = -1;
 
   const motionQuery =
@@ -42,20 +39,32 @@ export function initBackToTop(): void {
     }
   }
 
+  function hasFocus(): boolean {
+    return nav.contains(document.activeElement);
+  }
+
   function restartIdle(): void {
     clearIdle();
     idleTimer = window.setTimeout(() => {
       idleTimer = undefined;
-      setShown(false);
+      if (hasFocus()) restartIdle();
+      else setShown(false);
     }, IDLE_MS);
   }
 
+  // Clear whatever is already parked in the bottom corner: a fixed journey
+  // bar, or the floating feedback link while it is on screen.
   function syncLift(): void {
-    const bar = document.querySelector<HTMLElement>("[data-journey-bar]");
-    const lift =
-      bar && window.getComputedStyle(bar).position === "fixed"
-        ? bar.offsetHeight
-        : 0;
+    let lift = 0;
+    for (const el of document.querySelectorAll<HTMLElement>(
+      "[data-journey-bar], [data-feedback-open]",
+    )) {
+      if (el.classList.contains("fb-is-hidden")) continue;
+      if (window.getComputedStyle(el).position !== "fixed") continue;
+      const top = el.getBoundingClientRect().top;
+      lift = Math.max(lift, Math.ceil(window.innerHeight - top) - 12);
+    }
+    lift = Math.max(0, lift);
     if (lift !== cachedLift) {
       cachedLift = lift;
       nav.style.setProperty("--btt-lift", `${lift}px`);
@@ -78,16 +87,6 @@ export function initBackToTop(): void {
     return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
   }
 
-  function updateFull(value: number): void {
-    if (value >= FULL_AT && !fullFired) {
-      fullFired = true;
-      nav.classList.add("is-full");
-    } else if (value < FULL_RESET_AT && fullFired) {
-      fullFired = false;
-      nav.classList.remove("is-full");
-    }
-  }
-
   function schedulePaint(): void {
     if (!rafId) rafId = window.requestAnimationFrame(paint);
   }
@@ -106,7 +105,6 @@ export function initBackToTop(): void {
 
     const value = Math.min(1, Math.max(0, current));
     nav.style.setProperty("--btt-progress", value.toFixed(4));
-    updateFull(value);
 
     if (current !== target) schedulePaint();
   }
@@ -121,7 +119,7 @@ export function initBackToTop(): void {
     } else if (delta < -SCROLL_DELTA) {
       setShown(true);
       restartIdle();
-    } else if (delta > SCROLL_DELTA) {
+    } else if (delta > SCROLL_DELTA && !hasFocus()) {
       setShown(false);
       clearIdle();
     } else if (shown && delta < 0) {
@@ -141,6 +139,8 @@ export function initBackToTop(): void {
   }
 
   function onClick(event: MouseEvent): void {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
     event.preventDefault();
     window.scrollTo({
       top: 0,
