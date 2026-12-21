@@ -89,11 +89,14 @@ test("desktop header shows exactly nine visible controls and a CTA distinct from
   // so the cap moves from six to seven controls. Owner 2026-10-24 (O-05):
   // Verify joins the desktop nav; with Journey (en/vi, TRU-15) the cap is
   // exactly nine, and the ordered link list below fails on any further addition.
+  // 2026-12-21 site review (Owner delegated the information architecture):
+  // Support takes Contact's place in the header; Contact stays in the footer
+  // and on the Support page. The cap is still nine.
   expect(names.length, names.join(" | ")).toBe(9);
   expect(names.join(" ")).not.toContain("Explore products");
   await expect(
     page.locator('header nav[aria-label="Primary"] a:visible'),
-  ).toHaveText(["About", "Contact", "Verify", "Journey", "Products"]);
+  ).toHaveText(["About", "Support", "Verify", "Journey", "Products"]);
 
   const products = page.locator('header nav a[href="/en/products/"]:visible');
   await expect(products).toHaveCount(1);
@@ -108,7 +111,7 @@ test("compact header keeps 44px targets and the full route list in the menu", as
   const menu = page.locator(
     'header nav[aria-label="Menu"], header details nav',
   );
-  for (const name of ["Products", "About", "Contact", "Verify"]) {
+  for (const name of ["Products", "About", "Support", "Verify"]) {
     await expect(menu.getByRole("link", { name })).toBeVisible();
   }
   const targets = menu.locator("a:visible, button:visible");

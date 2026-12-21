@@ -1,24 +1,32 @@
 /**
- * Art for the 2026-11-22 YENLUME posts. The lead image composes real Sổ Trọ screenshots
+ * Art for the 2026-11-22 YENLUME posts. The receipt guide leads with a painted
+ * plate (tools/journal-art/paint/phieu-thu.webp); the YENLUME post's lead image composes real screenshots
  * already published on the product page (captured 2026-09-30 from a test build
  * with sample data, as the post says); the infographic restates the post body.
  */
-import { COBALT, HATCH_DEFS, INK, TINT, page } from "../art-base.mjs";
+import {
+  COBALT,
+  HATCH_DEFS,
+  INK,
+  TINT,
+  page,
+  paintedHero,
+} from "../art-base.mjs";
 import { stampHtml } from "../stamp.mjs";
 
 const YEAR = 2026;
 const SHOTS = new URL(
-  "../../../public/products/sotro/showcase/",
+  "../../../public/products/yenlume/showcase/",
   import.meta.url,
 ).href;
 const MARK = `<img class="ig__mark" src="${SHOTS}launch-icon-512.webp" alt="">`;
 
 const POSTS = {
-  "yenlume-so-tro-cho-chu-nha-tro": {
+  "yenlume-cho-chu-nha-tro": {
     vi: {
       heroTitle: "YENLUME trên điện thoại và máy tính",
       kicker: "Tóm tắt bài viết",
-      title: "YENLUME: Sổ Trọ cho chủ nhà trọ",
+      title: "YENLUME, sổ thu tiền cho chủ nhà trọ",
       deck: "Sổ ghi tiền trọ chữ to cho chủ nhà trọ ở Việt Nam.",
       points: [
         [
@@ -44,12 +52,12 @@ const POSTS = {
         ],
       ],
       footer:
-        "Bản web đang beta, mở đăng ký. Ảnh chụp từ bản chạy thử, dữ liệu mẫu.",
+        "Bản web đã mở cho mọi người. Ảnh chụp từ bản chạy thử, dữ liệu mẫu.",
     },
     en: {
       heroTitle: "YENLUME on phone and desktop",
       kicker: "Article summary",
-      title: "YENLUME: Sổ Trọ, a rent book",
+      title: "YENLUME, a rent book",
       deck: "A large-text rent book for landlords in Vietnam.",
       points: [
         [
@@ -75,7 +83,7 @@ const POSTS = {
         ],
       ],
       footer:
-        "The web version is in beta, open for sign-up. Screenshots are from a test build with sample data.",
+        "The web version is open to everyone. Screenshots are from a test build with sample data.",
     },
   },
   "mau-phieu-thu-tien-phong-tro": {
@@ -210,7 +218,15 @@ export const FIGURES = Object.entries(POSTS).flatMap(([post, T]) =>
       height: 900,
       year: YEAR,
       title: T[lang].heroTitle,
-      html: () => hero(),
+      quality: post === "mau-phieu-thu-tien-phong-tro" ? 72 : undefined,
+      html: () =>
+        post === "mau-phieu-thu-tien-phong-tro"
+          ? paintedHero({
+              paint: "phieu-thu",
+              year: YEAR,
+              position: "left: 6%; bottom: 8%;",
+            })
+          : hero(),
     },
     {
       post,

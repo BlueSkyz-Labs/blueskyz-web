@@ -30,7 +30,7 @@ test("shell exposes skip link and product-led nav", async ({ page }) => {
     "We build intelligent products that empower people",
   );
   await expect(page.getByRole("contentinfo")).toContainText(
-    "Intelligence. Elevated. Impact.",
+    "Technology for everyday life.",
   );
 });
 

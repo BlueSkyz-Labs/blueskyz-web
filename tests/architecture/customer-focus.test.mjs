@@ -57,7 +57,7 @@ for (const lang of LANGS) {
   });
 
   test(`${lang}: product Next steps lead to /verify, not Compare claims`, () => {
-    const hrefs = getJourneyActions(`/${lang}/products/sotro/`, lang).map(
+    const hrefs = getJourneyActions(`/${lang}/products/yenlume/`, lang).map(
       (a) => a.href,
     );
     assert.ok(hrefs.includes(`/${lang}/verify/`), hrefs.join());

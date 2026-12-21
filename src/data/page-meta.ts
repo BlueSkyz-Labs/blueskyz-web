@@ -37,7 +37,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME đã mở, Sổ Tâm đang phát triển",
       description:
-        "YENLUME, sổ thu tiền cho người có nhà cho thuê ở Việt Nam, đã mở cho mọi người. Sổ Tâm, nhật ký riêng tư lưu trên máy, đang phát triển.",
+        "YENLUME, sổ thu tiền cho người có nhà cho thuê, đã mở cho mọi người. Sổ Tâm, nhật ký riêng tư lưu trên máy, đang phát triển.",
     },
     about: {
       title: "Về BlueSkyz",
@@ -95,7 +95,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME is open, Sổ Tâm in development",
       description:
-        "YENLUME, a rent ledger for landlords in Vietnam, is open to everyone. Sổ Tâm, a private journal kept on your phone, is in development.",
+        "YENLUME, a rent ledger for landlords, is open to everyone. Sổ Tâm, a private journal kept on your phone, is in development.",
     },
     about: {
       title: "About us",
@@ -121,7 +121,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "Products: YENLUME and Sổ Tâm",
       description:
-        "What YENLUME and Sổ Tâm do for you: a rent ledger for landlords in Vietnam, open to everyone, and a private journal kept on your phone, in development.",
+        "What YENLUME and Sổ Tâm do for you: a rent ledger for landlords, open to everyone, and a private journal kept on your phone, in development.",
     },
     verify: {
       title: "Verify our claims: trust routes and evidence",
@@ -154,7 +154,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME 已开放，Sổ Tâm 开发中",
       description:
-        "BlueSkyz Labs 的两款产品：给越南房东的收租账本 YENLUME 现已开放给所有人；保存在手机上的私密日记 Sổ Tâm 仍在开发中。",
+        "BlueSkyz Labs 的两款产品：给房东的收租账本 YENLUME 现已开放给所有人；保存在手机上的私密日记 Sổ Tâm 仍在开发中。",
     },
     about: {
       title: "关于我们",
@@ -180,7 +180,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "产品：YENLUME 已开放，Sổ Tâm 开发中",
       description:
-        "看看 YENLUME 与 Sổ Tâm 能为你做什么：给越南房东的收租账本，现已开放使用；以及保存在手机上的私密日记，仍在开发中。",
+        "看看 YENLUME 与 Sổ Tâm 能为你做什么：给房东的收租账本，现已开放使用；以及保存在手机上的私密日记，仍在开发中。",
     },
     verify: {
       title: "核验我们的声明：信任通道与证据",
@@ -213,7 +213,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME 已開放，Sổ Tâm 開發中",
       description:
-        "BlueSkyz Labs 的兩款產品：給越南房東的收租帳本 YENLUME 現已開放給所有人；儲存在手機裡的私密日記 Sổ Tâm 仍在開發中。",
+        "BlueSkyz Labs 的兩款產品：給房東的收租帳本 YENLUME 現已開放給所有人；儲存在手機裡的私密日記 Sổ Tâm 仍在開發中。",
     },
     about: {
       title: "關於我們",
@@ -239,7 +239,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "產品：YENLUME 已開放，Sổ Tâm 開發中",
       description:
-        "看看 YENLUME 與 Sổ Tâm 能為你做什麼：給越南房東的收租帳本，現已開放使用；以及儲存在手機裡的私密日記，仍在開發中。",
+        "看看 YENLUME 與 Sổ Tâm 能為你做什麼：給房東的收租帳本，現已開放使用；以及儲存在手機裡的私密日記，仍在開發中。",
     },
     verify: {
       title: "核驗我們的聲明：信任通道與證據",
@@ -271,26 +271,26 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
 
 /** Product profile pages, keyed by registry slug then locale. */
 export const PRODUCT_META: Record<string, Record<Language, PageMeta>> = {
-  sotro: {
+  yenlume: {
     vi: {
-      title: "YENLUME: sổ thu tiền nhà cho thuê",
+      title: "YENLUME: phần mềm quản lý nhà trọ",
       description:
-        "YENLUME giúp chủ nhà biết khoản nào chưa thu, thu và xác nhận mỗi khoản đúng một lần, có biên nhận gửi Zalo. Ảnh chụp từ bản thử, dữ liệu mẫu.",
+        "Phần mềm quản lý nhà trọ cho chủ nhà: biết khoản nào chưa thu, ghi điện nước, thu và xác nhận mỗi khoản một lần, có biên nhận gửi Zalo. Ảnh dùng dữ liệu mẫu.",
     },
     en: {
       title: "YENLUME: a rent ledger for landlords",
       description:
-        "For landlords in Vietnam: see who still owes, collect rent and confirm each payment once, with a receipt ready for Zalo. Screenshots use sample data.",
+        "For landlords: see who still owes, collect rent and confirm each payment once, with a receipt ready for Zalo. Screenshots use sample data.",
     },
     zh: {
       title: "YENLUME：房东的收租账本",
       description:
-        "YENLUME 是给越南房东的收租账本：一眼看出谁还没交租，收租后每笔款项只需确认一次，收据可直接发到 Zalo。截图使用示例数据。",
+        "YENLUME 是给给房东的收租账本：一眼看出谁还没交租，收租后每笔款项只需确认一次，收据可直接发到 Zalo。截图使用示例数据。",
     },
     "zh-hant": {
       title: "YENLUME：房東的收租帳本",
       description:
-        "YENLUME 是給越南房東的收租帳本：一眼看出誰還沒繳租，收租後每筆款項只需確認一次，收據可直接傳到 Zalo。畫面使用範例資料。",
+        "YENLUME 是給給房東的收租帳本：一眼看出誰還沒繳租，收租後每筆款項只需確認一次，收據可直接傳到 Zalo。畫面使用範例資料。",
     },
   },
   sotam: {
@@ -319,26 +319,26 @@ export const PRODUCT_META: Record<string, Record<Language, PageMeta>> = {
 
 /** YENLUME getting-started guide, keyed by registry slug then locale. */
 export const GUIDE_META: Record<string, Record<Language, PageMeta>> = {
-  sotro: {
+  yenlume: {
     vi: {
-      title: "Bắt đầu với YENLUME",
+      title: "Dùng YENLUME trong một tháng",
       description:
-        "Hướng dẫn từng bước cho YENLUME: tạo nhà cho thuê, ghép điện thoại cho người nhà, ghi điện nước và thu tiền. Các bước có thể thay đổi.",
+        "Một tháng với YENLUME: xem còn phải thu bao nhiêu, ghi điện nước, thu tiền và đánh dấu đã nhận, xem lại phòng, chỉnh chữ và giọng đọc cho dễ dùng.",
     },
     en: {
-      title: "YENLUME getting-started guide",
+      title: "How to use YENLUME in a month",
       description:
-        "Step-by-step guide to YENLUME: set up a building, pair family phones, record meter readings and collect rent. Steps may change.",
+        "A month with YENLUME: see what is still owed, record meter readings, collect rent and mark it received, check your rooms, then make text and voice easier.",
     },
     zh: {
-      title: "YENLUME 入门指南",
+      title: "一个月里怎么用 YENLUME",
       description:
-        "YENLUME 分步指南：创建楼栋、为家人配对手机、记录水电表读数并收租。步骤可能调整。",
+        "用 YENLUME 过一个月：看还有多少没收、抄水电表、收租并标记已收、查看房间，再把文字和语音调得更好用。",
     },
     "zh-hant": {
-      title: "YENLUME 入門指南",
+      title: "一個月裡怎麼用 YENLUME",
       description:
-        "YENLUME 的逐步指南：建立樓棟、為家人配對手機、記錄水電表度數並收租。步驟可能調整。",
+        "用 YENLUME 過一個月：看還有多少沒收、抄水電表、收租並標記已收、查看房間，再把文字和語音調得更好用。",
     },
   },
 };

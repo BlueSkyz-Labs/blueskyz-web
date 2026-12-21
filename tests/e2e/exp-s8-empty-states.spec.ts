@@ -20,10 +20,10 @@ const SHOWCASED = new Set(
 
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 const FOUNDER_TITLE: Record<(typeof LOCALES)[number], string> = {
-  en: "Founder & CEO",
-  vi: "Nhà sáng lập kiêm CEO",
-  zh: "创始人兼首席执行官",
-  "zh-hant": "創辦人兼執行長",
+  en: "Founder",
+  vi: "Nhà sáng lập",
+  zh: "创始人",
+  "zh-hant": "創辦人",
 };
 const MISSION = {
   en: /We build intelligent products that empower people and elevate the way work gets done\./,
@@ -122,7 +122,8 @@ for (const lang of LOCALES) {
       await page.goto(`/${lang}/about/`);
       const text = await page.locator("main").innerText();
       expect(size(lang, text), "about visible size").toBeLessThanOrEqual(
-        budget(lang, 150),
+        // 2026-12-21: 150 -> 200 for the two-sentence founder story.
+        budget(lang, 200),
       );
       const normalizedText = text.toLocaleLowerCase();
       expect(normalizedText).toContain("tony nguyen");

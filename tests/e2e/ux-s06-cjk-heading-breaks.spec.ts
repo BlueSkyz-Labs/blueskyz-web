@@ -16,7 +16,7 @@ const LANGS = ["zh", "zh-hant"] as const;
 const ROUTES = [
   "/",
   "/products/",
-  "/products/sotro/",
+  "/products/yenlume/",
   "/products/sotam/",
   "/about/",
   "/contact/",
@@ -266,7 +266,7 @@ for (const lang of LANGS) {
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 800 });
-    for (const route of ["/", "/products/", "/products/sotro/", "/about/"]) {
+    for (const route of ["/", "/products/", "/products/yenlume/", "/about/"]) {
       await page.goto(`/${lang}${route}`);
       await page.addStyleTag({ content: ZOOM_CSS });
       expect(await page.evaluate(WORD_TOO_WIDE), `${lang}${route}`).toEqual([]);

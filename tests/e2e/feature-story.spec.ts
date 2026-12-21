@@ -14,13 +14,7 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const CHAPTERS = ["today", "utilities", "collect", "rooms", "candlelight"];
 const HEADINGS: Record<string, string[]> = {
-  en: [
-    "Today",
-    "Meter readings",
-    "Collect rent",
-    "Rooms",
-    "Warm night colours",
-  ],
+  en: ["Today", "Meter readings", "Collect rent", "Rooms", "Warm night colors"],
   vi: ["Hôm nay", "Điện nước", "Thu tiền", "Phòng", "Màu ấm ban đêm"],
 };
 
@@ -91,7 +85,7 @@ for (const lang of ["en", "vi"]) {
   test(`${lang}: chapters follow the registry order, each named by its heading`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const chapters = page.locator("[data-story-chapter]");
     await expect(chapters).toHaveCount(CHAPTERS.length);
     for (const [index, id] of CHAPTERS.entries()) {
@@ -105,7 +99,7 @@ for (const lang of ["en", "vi"]) {
     }
     await expect(page.locator("[data-story-coda] h3")).toHaveCount(1);
     // Facts come from the record: Today, Meter readings and Collect rent
-    // carry one; Rooms and Warm night colours none.
+    // carry one; Rooms and Warm night colors none.
     await expect(page.locator("[data-story-fact]")).toHaveCount(3);
   });
 }
@@ -127,7 +121,7 @@ for (const lang of ["en", "vi", "zh", "zh-hant"]) {
   test(`${lang}: chapter and coda sections have unique accessible names`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const sections = page.locator("[data-story-chapter], [data-story-coda]");
     await expect(sections).toHaveCount(CHAPTERS.length + 1);
     const names = await sections.evaluateAll((els) =>
@@ -185,7 +179,7 @@ for (const width of [390, 1440]) {
       viewport: { width, height: 900 },
     });
     const page = await context.newPage();
-    await page.goto("/vi/products/sotro/");
+    await page.goto("/vi/products/yenlume/");
     await renderStory(page);
     expect(await sequenceProblems(page)).toEqual([]);
     await context.close();
@@ -200,7 +194,7 @@ test("no JS, 390, motion allowed: phones keep the vertical sequence", async ({
     viewport: { width: 390, height: 844 },
   });
   const page = await context.newPage();
-  await page.goto("/vi/products/sotro/");
+  await page.goto("/vi/products/yenlume/");
   await renderStory(page);
   // The rise has finished once each chapter has scrolled past.
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -213,7 +207,7 @@ test("reduced motion at 1440 shows the final state: every screen opaque, no stag
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/yenlume/");
   await renderStory(page);
   expect(await sequenceProblems(page)).toEqual([]);
   const animated = await page
@@ -230,7 +224,7 @@ test("1440, motion allowed: the sticky stage is never empty and each screen take
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/vi/products/sotro/");
+  await page.goto("/vi/products/yenlume/");
   const engaged = await page
     .locator("[data-story-screen]")
     .first()
@@ -262,7 +256,7 @@ test("1440, motion allowed: the sticky stage is never empty and each screen take
   expect(takesStageInOrder(samples, CHAPTERS.length)).toBe(true);
 });
 
-for (const route of ["/vi/products/sotro/", "/vi/", "/en/"]) {
+for (const route of ["/vi/products/yenlume/", "/vi/", "/en/"]) {
   for (const width of [320, 390, 768, 1024, 1440]) {
     test(`${route} ${width}: no horizontal overflow`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -278,10 +272,10 @@ for (const route of ["/vi/products/sotro/", "/vi/", "/en/"]) {
 }
 
 for (const route of [
-  "/vi/products/sotro/",
-  "/en/products/sotro/",
-  "/zh/products/sotro/",
-  "/zh-hant/products/sotro/",
+  "/vi/products/yenlume/",
+  "/en/products/yenlume/",
+  "/zh/products/yenlume/",
+  "/zh-hant/products/yenlume/",
 ]) {
   for (const colorScheme of ["light", "dark"] as const) {
     test(`axe ${colorScheme} ${route} with the story rendered`, async ({

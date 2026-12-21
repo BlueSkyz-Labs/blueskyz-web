@@ -3,7 +3,7 @@
  * the post body (src/content/journal/thue-cho-thue-tro-2026.{vi,en}.md); the
  * images add no claim the text does not make.
  */
-import { COBALT, HATCH_DEFS, INK, TINT, page } from "../art-base.mjs";
+import { COBALT, INK, page, paintedHero } from "../art-base.mjs";
 import { stampHtml } from "../stamp.mjs";
 
 const POST = "thue-cho-thue-tro-2026";
@@ -93,65 +93,12 @@ const T = {
   },
 };
 
-/** Lead illustration: an engraved boarding-house row, a ledger and the threshold gauge. */
-function hero(lang) {
-  const t = T[lang];
-  const W = 1600,
-    H = 900;
-  const doors = (y, n0, h = 150) =>
-    Array.from({ length: 5 }, (_, i) => {
-      const x = 230 + i * 170;
-      return `<rect x="${x}" y="${y}" width="96" height="${h}" fill="url(#h-mid)" stroke="${INK}" stroke-width="3"/>
-      <rect x="${x + 108}" y="${y + 24}" width="44" height="54" fill="url(#h-fine)" stroke="${INK}" stroke-width="2.5"/>
-      <circle cx="${x + 80}" cy="${y + 80}" r="4" fill="${TINT}"/>
-      <text x="${x + 48}" y="${y - 12}" text-anchor="middle" font-size="18" font-weight="600" fill="${INK}">${n0 + i}</text>`;
-    }).join("");
-  const balusters = Array.from(
-    { length: 46 },
-    (_, i) =>
-      `<path d="M${200 + i * 20} 452V500" stroke="${INK}" stroke-width="2.5"/>`,
-  ).join("");
-  const ledgerLines = Array.from({ length: 9 }, (_, i) => {
-    const y = 700 + i * 16;
-    return `<path d="M352 ${y}H530M588 ${y}H770" stroke="${INK}" stroke-opacity="0.55" stroke-width="1.6"/>`;
-  }).join("");
-  const ticks = Array.from(
-    { length: 11 },
-    (_, i) =>
-      `<path d="M1330 ${230 + i * 48}H${i % 5 === 0 ? 1362 : 1350}" stroke="${INK}" stroke-width="2.5"/>`,
-  ).join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Inter Variable">
-  <defs>${HATCH_DEFS}
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${TINT}"/><stop offset="1" stop-color="#f7f8fa"/></linearGradient>
-  </defs>
-  <rect width="${W}" height="${H}" fill="url(#sky)"/>
-  <rect x="0" y="0" width="${W}" height="260" fill="url(#h-fine)" opacity="0.10"/>
-  <!-- ground -->
-  <path d="M60 680H1540" stroke="${INK}" stroke-width="4"/>
-  <rect x="60" y="684" width="1480" height="40" fill="url(#h-diag)" opacity="0.35"/>
-  <!-- building -->
-  <rect x="180" y="250" width="920" height="430" fill="#ffffff" stroke="${INK}" stroke-width="4"/>
-  <rect x="160" y="226" width="960" height="28" fill="url(#h-cross)" stroke="${INK}" stroke-width="4"/>
-  <rect x="180" y="500" width="920" height="22" fill="url(#h-diag)" stroke="${INK}" stroke-width="3"/>
-  <path d="M190 452H1090" stroke="${INK}" stroke-width="3.5"/>${balusters}
-  ${doors(300, 201)}${doors(556, 101, 124)}
-  <rect x="1060" y="254" width="40" height="426" fill="url(#h-diag)" opacity="0.6"/>
-  <!-- ledger -->
-  <path d="M330 860L340 676Q450 650 560 676L560 860Q450 836 330 860Z" fill="#ffffff" stroke="${INK}" stroke-width="3.5"/>
-  <path d="M560 676Q670 650 790 676L800 860Q670 836 560 860Z" fill="#ffffff" stroke="${INK}" stroke-width="3.5"/>
-  <path d="M560 676V860" stroke="${INK}" stroke-width="3"/>${ledgerLines}
-  <path d="M600 712l10 12 20-24M600 760l10 12 20-24M600 808l10 12 20-24" fill="none" stroke="${COBALT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- threshold gauge -->
-  <rect x="1240" y="210" width="90" height="480" rx="10" fill="#ffffff" stroke="${INK}" stroke-width="4"/>
-  <rect x="1248" y="410" width="74" height="272" rx="6" fill="url(#h-cobalt)"/>${ticks}
-  <path d="M1170 410H1450" stroke="${COBALT}" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="1170" cy="410" r="9" fill="${COBALT}"/>
-  <text x="1144" y="422" text-anchor="end" font-size="34" font-weight="700" fill="${INK}">${t.threshold}</text>
-  </svg>`;
-  return page({
-    width: W,
-    height: H,
-    body: `${svg}${stampHtml({ year: YEAR, position: "right: 5%; bottom: 6%;" })}`,
+/** Lead image: the painted counter with the ledger, balance and room keys. */
+function hero() {
+  return paintedHero({
+    paint: "thue",
+    year: YEAR,
+    position: "left: 6%; bottom: 8%;",
   });
 }
 
@@ -222,7 +169,8 @@ export const FIGURES = ["vi", "en"].flatMap((lang) => [
     height: 900,
     year: YEAR,
     title: T[lang].heroTitle,
-    html: () => hero(lang),
+    quality: 72,
+    html: () => hero(),
   },
   {
     post: POST,

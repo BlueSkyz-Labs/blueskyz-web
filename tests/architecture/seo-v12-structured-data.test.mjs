@@ -87,7 +87,7 @@ test("SoftwareApplication is rebuilt from registry fields only, in every locale"
 });
 
 test("Sổ Trọ declares its category in the record and the node carries it", () => {
-  const sotro = publicRecords.find(({ facts }) => facts.slug === "sotro");
+  const sotro = publicRecords.find(({ facts }) => facts.slug === "yenlume");
   assert.ok(sotro, "sotro is a public record");
   assert.equal(sotro.facts.applicationCategory, "BusinessApplication");
   for (const lang of LANGS) {
@@ -390,7 +390,7 @@ test(
   },
   () => {
     const pages = builtPages();
-    const sotro = pages.find((p) => p.route === "/en/products/sotro/");
+    const sotro = pages.find((p) => p.route === "/en/products/yenlume/");
     const about = pages.find((p) => p.route === "/en/about/");
     assert.ok(sotro && about);
     const withApp = (mutate) =>

@@ -43,7 +43,7 @@ const PRODUCT_REPOSITORIES = {
   apexagent: "ApexAgent",
   fluentarc: "FluentArc",
   sotam: "sotam",
-  sotro: "Sotro",
+  yenlume: "Sotro",
   vungtaylai: "VungTayLai",
 };
 

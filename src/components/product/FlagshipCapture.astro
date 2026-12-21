@@ -1,4 +1,5 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
 import Dateline from "@/components/shared/Dateline.astro";
 import type { Language } from "@/lib/i18n";
 import { getShowcase } from "@/lib/showcases";
@@ -72,7 +73,7 @@ if (!item || !capture) {
 }
 const smallCandidates = smallSrc
   ? (Array.isArray(smallSrc) ? smallSrc : [smallSrc]).map(
-      (entry) => `${entry.src} ${entry.width}w`,
+      (entry) => `${localizedCapture(entry.src, lang)} ${entry.width}w`,
     )
   : [];
 const pct = (n: number) => `${Math.round(n * 10000) / 100}%`;
@@ -93,12 +94,12 @@ const LABEL: Record<Language, string> = {
   zh: "开发版本 · 示例数据",
   "zh-hant": "開發版本 · 範例資料",
 };
-// A public product's captures predate its public name: say so (Owner 2026-11-23).
+// A public product shows its real app screen (YENLUME recapture 2026-12-12).
 const LABEL_RENAMED: Record<Language, string> = {
-  en: "Captured when the product was still named Sổ Trọ · sample data",
-  vi: "Ảnh chụp khi sản phẩm còn tên Sổ Trọ · dữ liệu mẫu",
-  zh: "截图时产品名为 Sổ Trọ · 示例数据",
-  "zh-hant": "截圖時產品名為 Sổ Trọ · 範例資料",
+  en: "Real app screen · sample data",
+  vi: "Màn hình app thật · dữ liệu mẫu",
+  zh: "应用真实界面 · 示例数据",
+  "zh-hant": "應用真實畫面 · 範例資料",
 };
 const label = (renamed ? LABEL_RENAMED : LABEL)[lang];
 ---
@@ -117,10 +118,13 @@ const label = (renamed ? LABEL_RENAMED : LABEL)[lang];
   >
     <img
       class="flagship-capture__image"
-      src={item.src}
+      src={localizedCapture(item.src, lang)}
       srcset={
         smallCandidates.length > 0
-          ? [...smallCandidates, `${item.src} ${item.width}w`].join(", ")
+          ? [
+              ...smallCandidates,
+              `${localizedCapture(item.src, lang)} ${item.width}w`,
+            ].join(", ")
           : undefined
       }
       alt={item.alt[lang]}
@@ -130,7 +134,7 @@ const label = (renamed ? LABEL_RENAMED : LABEL)[lang];
       decoding="async"
       loading={priority ? "eager" : "lazy"}
       fetchpriority={lowPriority ? "low" : priority ? "high" : "auto"}
-      data-capture-src={item.src}
+      data-capture-src={localizedCapture(item.src, lang)}
       data-lcp-candidate={priority ? "" : undefined}
     />
   </div>

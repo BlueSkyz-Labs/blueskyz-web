@@ -45,7 +45,7 @@ for (const slug of ["sotam", "vungtaylai"]) {
 }
 
 test("guide shots offer 480/768 px derivatives", async ({ page }) => {
-  await page.goto("/en/products/sotro/guide/");
+  await page.goto("/en/products/yenlume/guide/");
   const shots = await readImgs(page, ".guide__shot img");
   expect(shots.length).toBeGreaterThanOrEqual(4);
   for (const shot of shots) expect(offersPhoneCut(shot, 768)).toBe(true);
@@ -54,7 +54,7 @@ test("guide shots offer 480/768 px derivatives", async ({ page }) => {
 test("journal figures offer an 800 px cut and the portrait a 128 px cut", async ({
   page,
 }) => {
-  await page.goto("/en/journal/so-tro-xem-truoc/");
+  await page.goto("/en/journal/yenlume-xem-truoc/");
   const figures = await readImgs(page, ".journal-figure__img");
   expect(figures.length).toBe(2);
   for (const fig of figures) expect(srcsetWidths(fig.srcset)).toContain(800);

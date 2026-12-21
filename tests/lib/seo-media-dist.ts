@@ -5,6 +5,8 @@
  * expected screenshots come from the record, never from the page under test.
  */
 
+import { localizedCapture } from "../../src/lib/locale-capture.ts";
+
 export const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 export type Locale = (typeof LOCALES)[number];
 
@@ -111,8 +113,12 @@ export function screenshotProblems(
     const parsed = pathOf(String(shot.url ?? ""));
     if (shot["@type"] !== "ImageObject")
       out.push(`${label}[${i}]: not ImageObject`);
-    if (!parsed || parsed.path !== screen.src || parsed.origin !== origin) {
-      out.push(`${label}[${i}]: url ${shot.url} is not ${origin}${screen.src}`);
+    // Real app captures exist once per page language (Owner 2026-12-13).
+    const expectedPath = localizedCapture(screen.src, lang);
+    if (!parsed || parsed.path !== expectedPath || parsed.origin !== origin) {
+      out.push(
+        `${label}[${i}]: url ${shot.url} is not ${origin}${expectedPath}`,
+      );
     } else if (!fileExists(parsed.path)) {
       out.push(`${label}[${i}]: ${parsed.path} is not a file in dist`);
     }

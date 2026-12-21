@@ -3,7 +3,7 @@
  * from Brand Kit v4, 2026-10-01, renamed and re-pinned 2026-11-23).
  * Record: docs/brand/DEVIATION_SOTRO_PRODUCT_ICON_2026-10-01.md.
  *
- * The website's product mark for slug `sotro` is the YENLUME icon of the app
+ * The website's product mark for slug `yenlume` is the YENLUME icon of the app
  * (Sotro public/icons/icon.svg) and the two endorsed lockups of brand kit
  * YENLUME 1.3 (Owner approved 2026-11-23 15:17 GMT+7). This guard (1) fails if
  * any published or built file is still a retired Sổ Trọ asset (blue house or
@@ -31,15 +31,15 @@ const KIT_13_LOCKUP_SHA256 = {
 const OLD_BLUE_HOUSE_SHA256 = new Map([
   [
     "fddcc299444795844acc12c06fbff43947139fb0ebb97f88939661ca78585c3f",
-    "products/sotro/icon.png (kit REFERENCE extraction)",
+    "products/yenlume/icon.png (kit REFERENCE extraction)",
   ],
   [
     "60b6461b278537a852f10ecc5e1222b3ac3d29360350442264ba56768f9a49bf",
-    "sotro.svg / products/sotro/icon.svg (kit product icon)",
+    "sotro.svg / products/yenlume/icon.svg (kit product icon)",
   ],
   [
     "b54635276bb0da878ce42ff49bab9d1d585b01743e5797fb83da3d4f4da810d0",
-    "products/sotro/identity.png (kit dark lockup PNG)",
+    "products/yenlume/identity.png (kit dark lockup PNG)",
   ],
   [
     "b839885effe4db4ac529d0f20abf0774eaf99895a4d80082b15c99f07b0a43b5",
@@ -56,15 +56,15 @@ const OLD_BLUE_HOUSE_SHA256 = new Map([
   ],
   [
     "6320980f0409ce5aa7c12d3acc8d79a00b2cec6d31e9c01b9f12537fae1d540f",
-    "retired red-book products/sotro/icon.png",
+    "retired red-book products/yenlume/icon.png",
   ],
   [
     "e8254c6cd563278c89b826a25b1647bc9a35ccda30ee523cce41ae1e6edc5c2b",
-    "retired red-book products/sotro/icon-112.png",
+    "retired red-book products/yenlume/icon-112.png",
   ],
   [
     "f7b38af7bcf20cf1336e94c2e9538bfefcc8bd698fc68039f01aeff6a194b4f1",
-    "retired red-book products/sotro/identity.png",
+    "retired red-book products/yenlume/identity.png",
   ],
   [
     "3011e4f19dbda1ca7172d89d5cfc59e9e6c81760037ae21367d2c252aab85df8",
@@ -160,13 +160,16 @@ test("negative proof: the offender scan catches an old asset and a house glyph",
     1,
     "house glyph by signature",
   );
-  assert.deepEqual(blueHouseOffenders(["public/products/sotro/icon.svg"]), []);
+  assert.deepEqual(
+    blueHouseOffenders(["public/products/yenlume/icon.svg"]),
+    [],
+  );
   // The hash path is live for every published Sổ Trọ file: pretend each current
   // file is retired and the scan must flag it; the real list must not.
   for (const file of [
-    "public/products/sotro/icon.svg",
-    "public/products/sotro/icon.png",
-    "public/products/sotro/identity.png",
+    "public/products/yenlume/icon.svg",
+    "public/products/yenlume/icon.png",
+    "public/products/yenlume/identity.png",
     `${PRODUCTS}/sotro_endorsed_lockup_light.svg`,
     `${PRODUCTS}/sotro_endorsed_lockup_dark.svg`,
   ]) {
@@ -184,7 +187,7 @@ test("negative proof: the offender scan catches an old asset and a house glyph",
 
 test("vector icon files are byte copies of the Owner-approved app icon.svg", () => {
   for (const path of [
-    "public/products/sotro/icon.svg",
+    "public/products/yenlume/icon.svg",
     `${PRODUCTS}/sotro.svg`,
   ]) {
     assert.equal(sha(readFileSync(path)), APP_ICON_SVG_SHA256, path);
@@ -192,12 +195,12 @@ test("vector icon files are byte copies of the Owner-approved app icon.svg", () 
 });
 
 test("raster icon and identity art have the documented sizes", () => {
-  const icon = pngHeader("public/products/sotro/icon.png");
+  const icon = pngHeader("public/products/yenlume/icon.png");
   assert.equal(icon.width, 256);
   assert.equal(icon.height, 256);
   // >= 2x the largest rendered icon (112 px tile with padding => 92 px content).
   assert.ok(icon.width >= 2 * 92);
-  const identity = pngHeader("public/products/sotro/identity.png");
+  const identity = pngHeader("public/products/yenlume/identity.png");
   assert.equal(identity.width, 1800);
   assert.equal(identity.height, 504);
 });

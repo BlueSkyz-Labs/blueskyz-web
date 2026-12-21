@@ -44,7 +44,7 @@ export interface ConciergeCorpusInput {
 }
 
 export interface ConciergeCorpusRecord {
-  /** Stable canonical id, e.g. `product:sotro`, `claim:<claim-id>`, `route:security`. */
+  /** Stable canonical id, e.g. `product:yenlume`, `claim:<claim-id>`, `route:security`. */
   id: string;
   kind: ConciergeKind;
   /** Verbatim from the canonical source. */

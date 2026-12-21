@@ -51,7 +51,7 @@ test.describe("text zoom reflow at 320px", () => {
   test.use({ viewport: { width: 320, height: 800 } });
 
   for (const locale of LOCALES) {
-    for (const slug of ["sotro", "sotam"]) {
+    for (const slug of ["yenlume", "sotam"]) {
       test(`/${locale}/products/${slug}/ does not scroll sideways`, async ({
         page,
       }) => {

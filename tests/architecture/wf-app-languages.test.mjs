@@ -13,7 +13,7 @@ import { productSchema } from "../../src/lib/product-schema.ts";
 import { productJsonLd } from "../../src/lib/seo.ts";
 
 const synthetic = (extra = {}) => ({
-  slug: "sotro",
+  slug: "yenlume",
   name: "Fixture Sổ Trọ",
   shortDescription: "Synthetic record for the language fact.",
   lifecycle: "development",
@@ -26,9 +26,9 @@ const synthetic = (extra = {}) => ({
   primaryAction: {
     type: "preview",
     label: "Preview",
-    href: "https://blueskyzlabs.com/en/products/sotro/",
+    href: "https://blueskyzlabs.com/en/products/yenlume/",
   },
-  proof: { publicUrl: "https://blueskyzlabs.com/en/products/sotro/" },
+  proof: { publicUrl: "https://blueskyzlabs.com/en/products/yenlume/" },
   endorsement: "A BlueSkyz Labs product",
   featuredTier: "hero",
   displayOrder: 1,
@@ -73,7 +73,7 @@ test("JSON-LD inLanguage is the code array only when the record has it", () => {
   const base = {
     name: "x",
     description: "d",
-    slug: "sotro",
+    slug: "yenlume",
     platforms: ["web"],
   };
   const withLang = productJsonLd(
@@ -86,9 +86,12 @@ test("JSON-LD inLanguage is the code array only when the record has it", () => {
   assert.equal(without.inLanguage, "en");
 });
 
-test("Sổ Trọ declares appLanguages: [vi] and every locale page renders the row", () => {
-  const record = readFileSync("src/content/products/sotro.yaml", "utf8");
-  assert.match(record, /^appLanguages:\n {2}- vi$/m);
+test("Sổ Trọ declares appLanguages: the four app languages and every locale page renders the row", () => {
+  const record = readFileSync("src/content/products/yenlume.yaml", "utf8");
+  assert.match(
+    record,
+    /^appLanguages:\n {2}- vi\n {2}- en\n {2}- zh-Hans\n {2}- zh-Hant$/m,
+  );
   for (const lang of ["en", "vi", "zh", "zh-hant"]) {
     const page = readFileSync(
       `src/pages/${lang}/products/[slug].astro`,

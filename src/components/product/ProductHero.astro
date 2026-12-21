@@ -1,4 +1,6 @@
 ---
+import { localizedCapture } from "@/lib/locale-capture";
+import type { Language } from "@/lib/i18n";
 import { phoneSmallSrc } from "@/components/product/story-copy";
 
 /**
@@ -17,8 +19,9 @@ import { phoneSmallSrc } from "@/components/product/story-copy";
  */
 interface Props {
   art?: { src: string; width: number; height: number } | null;
+  lang?: Language;
 }
-const { art = null } = Astro.props;
+const { art = null, lang = "en" } = Astro.props;
 // 18rem on wide screens, min(78vw, 17rem) on phones; the 480w derivative is
 // enough below 2x on most screens. Not lazy: the capture sits beside the copy
 // on wide screens and reaches the first phone viewport, where Lighthouse
@@ -43,8 +46,8 @@ const SIZES = "(min-width: 64rem) 18rem, min(78vw, 17rem)";
     <div class="phero__stage" data-hero-art-stage>
       <figure class="phero__art" data-depth-light="5">
         <img
-          src={art.src}
-          srcset={`${phoneSmallSrc(art.src)} 480w, ${art.src} ${art.width}w`}
+          src={localizedCapture(art.src, lang)}
+          srcset={`${localizedCapture(phoneSmallSrc(art.src), lang)} 480w, ${localizedCapture(art.src, lang)} ${art.width}w`}
           sizes={SIZES}
           alt=""
           width={art.width}

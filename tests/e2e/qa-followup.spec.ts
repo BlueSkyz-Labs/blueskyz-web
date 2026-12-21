@@ -15,7 +15,7 @@ test.describe("command palette covers existing pages", () => {
         .evaluateAll((els) => els.map((el) => el.getAttribute("href")));
       expect(hrefs).toContain(`/${lang}/decision-room/`);
       expect(hrefs).toContain(`/${lang}/verify/`);
-      expect(hrefs).toContain(`/${lang}/products/sotro/guide/`);
+      expect(hrefs).toContain(`/${lang}/products/yenlume/guide/`);
       for (const id of [
         "security-reporting-is-private",
         "privacy-no-tracking-on-this-site",
@@ -76,7 +76,7 @@ test.describe("command palette covers existing pages", () => {
     await input.fill("guide");
     await expect(
       page.locator(
-        '[data-command-item]:not([hidden]) a[href="/en/products/sotro/guide/"]',
+        '[data-command-item]:not([hidden]) a[href="/en/products/yenlume/guide/"]',
       ),
     ).toHaveCount(1);
     await input.fill("compare");

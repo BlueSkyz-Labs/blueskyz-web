@@ -12,7 +12,8 @@ import { expect, test, type Page } from "@playwright/test";
  * - EX-06: the static wide story keeps its text and phone pair on the centre
  *   line.
  * - EX-07: the "Features" cards carry no 01-05 numerals.
- * - EX-08: the guide is a secondary button right after the video; the English
+ * - EX-08: the guide is a secondary button right after the feature story (the
+ *   old intro video was retired 2026-12-12 with the YENLUME recapture); the English
  *   identity card is a small strip, not a full-width stage.
  * - EX-22: every "view larger image" link has its own accessible name, which
  *   names the step.
@@ -23,7 +24,7 @@ const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 async function open(page: Page, lang: string, width: number, height = 900) {
   await page.setViewportSize({ width, height });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(`/${lang}/products/sotro/`);
+  await page.goto(`/${lang}/products/yenlume/`);
   // The showcase skips paint until it nears the viewport; render it all.
   await page.addStyleTag({
     // No transitions: the global reduced-motion floor animates every property
@@ -176,12 +177,13 @@ for (const lang of LANGS) {
     expect(r.index).toBe(0);
     expect(r.lead).toBe(0);
   });
-  test(`${lang}: the guide is a secondary button right after the video, no identity strip on a live product`, async ({
+  test(`${lang}: the guide is a secondary button right after the story, no identity strip on a live product`, async ({
     page,
   }) => {
     await open(page, lang, 1440);
     const r = await page.evaluate(() => {
-      const video = document.querySelector(".showcase__video")!;
+      const video = (document.querySelector(".showcase__video") ??
+        document.querySelector("[data-feature-story]"))!;
       const guide = document.querySelector<HTMLAnchorElement>(
         "a[data-showcase-guide-link]",
       );
@@ -250,7 +252,7 @@ test("negative proof: a poster that is not the first story capture, or overlaps 
   await page.evaluate(() => {
     document
       .querySelector(".phero__art img")!
-      .setAttribute("src", "/products/sotro/showcase/op-00-pair.webp");
+      .setAttribute("src", "/products/yenlume/showcase/op-00-pair.webp");
     document.querySelector(".phero__art img")!.removeAttribute("srcset");
     document
       .querySelector<HTMLElement>("[data-hero-art-stage]")!

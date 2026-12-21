@@ -99,7 +99,7 @@ test("1440: the capture renders at a legible width", async ({ page }) => {
 });
 
 for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
-  for (const path of ["", "products/sotro/", "products/sotro/guide/"]) {
+  for (const path of ["", "products/yenlume/", "products/yenlume/guide/"]) {
     test(`/${lang}/${path}: no git revision in visible text`, async ({
       page,
     }) => {
@@ -126,13 +126,13 @@ test("the hero keeps the sample-data label and the date, not the revision", asyn
   await expect(caption).toContainText("sample data");
   // Wave G2: the visible date goes through Dateline (localized); the ISO
   // capture date stays pinned on the <time> element and the data hook.
-  await expect(caption).toContainText("October 25, 2026");
+  await expect(caption).toContainText("December 12, 2026");
   await expect(caption.locator("time")).toHaveAttribute(
     "datetime",
-    "2026-10-25",
+    "2026-12-12",
   );
   const capture = page.locator("[data-hero-flagship] [data-flagship-capture]");
-  await expect(capture).toHaveAttribute("data-capture-date", "2026-10-25");
+  await expect(capture).toHaveAttribute("data-capture-date", "2026-12-12");
   await expect(capture).toHaveAttribute(
     "data-capture-revision",
     /^[0-9a-f]{7}$/,
@@ -155,7 +155,7 @@ test("product line sits directly under the H1 and names both products as plain t
   ]);
   await expect(
     page.locator("[data-hero-flagship] [data-hero-primary]"),
-  ).toHaveAttribute("href", "/en/products/sotro/");
+  ).toHaveAttribute("href", "/en/products/yenlume/");
   await expect(page.locator("[data-hero-entry='sotam']")).toHaveAttribute(
     "href",
     "/en/products/sotam/",

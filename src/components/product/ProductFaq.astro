@@ -1,0 +1,91 @@
+---
+import type { Language } from "@/data/site";
+import { FAQ } from "@/components/product/faq-copy";
+
+interface Props {
+  slug: string;
+  lang: Language;
+}
+
+const { slug, lang } = Astro.props;
+const copy = FAQ[slug]?.[lang];
+---
+
+{copy ? (
+  <section
+    class="pf"
+    id="faq"
+    data-launch-section
+    aria-labelledby={`pf-heading-${slug}`}
+  >
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">{copy.eyebrow}</p>
+      <h2 class="pf-heading type-d2" id={`pf-heading-${slug}`}>
+        {copy.heading}
+      </h2>
+      <dl class="pf-list">
+        {copy.items.map((item) => (
+          <div class="pf-item">
+            <dt class="pf-q">{item.q}</dt>
+            <dd class="pf-a">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+) : null}
+
+<style>
+  .pf {
+    background: var(--surface-1);
+    color: var(--text-primary);
+  }
+
+  .pf-wrap {
+    width: min(100%, 72rem);
+    margin-inline: auto;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .pf-eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--text-muted);
+    font-size: var(--size-4);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  .pf-heading {
+    margin: 0;
+    font-size: var(--size-7);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .pf-list {
+    max-width: 52rem;
+    margin: 2rem 0 0;
+  }
+
+  .pf-item {
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .pf-q {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--size-5);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .pf-a {
+    margin: 0.4rem 0 0;
+    color: var(--text-secondary);
+    font-size: var(--size-5);
+    line-height: 1.5;
+  }
+</style>

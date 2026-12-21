@@ -8,12 +8,11 @@ datePublished: "2026-11-22"
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/en/products/sotro/
+  - https://blueskyzlabs.com/en/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/762
 hero:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/hero.en.webp
-  alt: "YENLUME screenshots: the Collect rent page on desktop and two phone screens, taken from a test build with sample data."
-  caption: "Screenshots from a test build with sample data."
+  alt: "Watercolour seen from above: an open receipt book, a pen, an envelope, a cup of tea and a small plant on a wooden table in morning light."
 infographic:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/infographic.en.webp
   alt: "Summary infographic: the four main parts of a boarding-room rent receipt (tenant and period, each charge, total, due date and how to pay)."
@@ -51,6 +50,6 @@ Send it through Zalo with a payment QR code so the tenant can pay straight away,
 
 ## When there are many rooms
 
-Writing every receipt by hand for a whole row makes it easy for numbers to slip. YENLUME lets you enter each room's readings and close the month in one go, with receipts that itemise each charge and carry a VietQR code. The Hiên plan is free up to 15 rooms and sends room by room; sending receipts for the whole row starts at the Sân plan (99,000 VND/month, founding price for the first 100 paying customers). See the [Sổ Trọ page](/en/products/sotro/).
+Writing every receipt by hand for a whole row makes it easy for numbers to slip. YENLUME lets you enter each room's readings and close the month in one go, with receipts that itemise each charge and carry a VietQR code. The Hiên plan is free up to 15 rooms and sends room by room; sending receipts for the whole row starts at the Sân plan (99,000 VND/month, founding price for the first 100 paying customers). See the [YENLUME page](/en/products/yenlume/).
 
 This is a reference template, not legal or tax advice.

@@ -162,9 +162,9 @@ test("og:image:alt and twitter:image:alt are localized per locale", () => {
     assert.equal(seen.has(alt), false, `${lang} alt must be its own string`);
     seen.add(alt);
   }
-  assert.match(DEFAULT_OG_IMAGE_ALT.vi, /Trí tuệ\. Tầm nhìn\. Tác động\./);
-  assert.match(DEFAULT_OG_IMAGE_ALT.zh, /智能。提升。影响。/);
-  assert.match(DEFAULT_OG_IMAGE_ALT["zh-hant"], /智慧。提升。影響。/);
+  assert.match(DEFAULT_OG_IMAGE_ALT.vi, /Công nghệ cho việc đời thường\./);
+  assert.match(DEFAULT_OG_IMAGE_ALT.zh, /为日常生活而做的科技。/);
+  assert.match(DEFAULT_OG_IMAGE_ALT["zh-hant"], /為日常生活而做的科技。/);
 });
 
 test("negative proof: an English alt on a non-English locale is detected", () => {
@@ -354,8 +354,8 @@ test("routeSourceFiles maps routes to real tracked sources", () => {
     "src/pages/en/dossier/index.astro",
   ]);
   assert.ok(
-    routeSourceFiles("/vi/products/sotro/").includes(
-      "src/content/products/sotro.yaml",
+    routeSourceFiles("/vi/products/yenlume/").includes(
+      "src/content/products/yenlume.yaml",
     ),
   );
   assert.deepEqual(routeSourceFiles("/en/no-such-page/"), []);

@@ -61,7 +61,7 @@ for (const lang of LANGS) {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     expect(await indentedLabels(page, ".footer-nav-link")).toEqual([]);
     expect(await indentedLabels(page, ".breadcrumb-link")).toEqual([]);
   });
@@ -111,7 +111,7 @@ for (const lang of LANGS) {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const button = await contactButton(page);
     expect(button.variant).toBe("secondary");
     expect(button.height).toBeGreaterThanOrEqual(44);
@@ -126,7 +126,7 @@ test("negative proof: a 14 px inline contact link is reported", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/yenlume/");
   await page.addStyleTag({
     content:
       "a[data-product-contact]{display:inline!important;min-height:0!important;padding:0!important;color:var(--text-secondary)!important}",

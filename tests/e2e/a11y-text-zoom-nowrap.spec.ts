@@ -18,7 +18,7 @@ const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 const ROUTES = [
   "/",
   "/products/",
-  "/products/sotro/",
+  "/products/yenlume/",
   "/products/sotam/",
   "/verify/",
   "/about/",
