@@ -31,10 +31,11 @@
   "routeOverrides": {
     "/vi/products/yenlume/": {
       "resourceBytes": {
+        "document": 26624,
         "image": 131072,
         "total": 262144
       },
-      "reason": "Showcase phone captures just below the fold are fetched by Chrome's native lazy-load distance threshold. After desktop captures moved to 768w derivatives, CI (exact head 07fe766, Lighthouse job 111290412367) measured image 114349 B and total 228416 B (was 181611 / 295564). Ceilings set at ~1.15x that CI measurement.",
+      "reason": "Showcase phone captures just below the fold are fetched by Chrome's native lazy-load distance threshold. After desktop captures moved to 768w derivatives, CI (exact head 07fe766, Lighthouse job 111290412367) measured image 114349 B and total 228416 B (was 181611 / 295564). Ceilings set at ~1.15x that CI measurement. Document: the launch page (PR 798, Owner decision 2026-12-21) adds the try-it ledger, film, task guide, facts and feedback sections; CI on exact head fee7409 (Lighthouse job 156470419342) measured 23121 B, ceiling ~1.15x.",
       "evidence": "docs/performance/experience-performance-friction-contract.md §2.2"
     }
   }
