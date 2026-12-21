@@ -106,7 +106,7 @@ const vi: LaunchCopy = {
     ask: "Bạn đã nhận đủ {amount} của phòng {id}?",
     confirm: "Xác nhận",
     notYet: "Chưa",
-    stamp: "ĐÃ THU",
+    stamp: "ĐÃ\u00a0THU",
     slipTitle: "Biên nhận mẫu · Phòng {id}",
     slipBody: "Đã nhận đủ {amount} tiền tháng 12/2026.",
     slipNote: "Trong ứng dụng, biên nhận là một tấm ảnh để gửi qua Zalo.",
