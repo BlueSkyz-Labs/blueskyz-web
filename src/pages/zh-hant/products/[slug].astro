@@ -23,6 +23,7 @@ import LaunchFilm from "@/components/product/LaunchFilm.astro";
 import LaunchFacts from "@/components/product/LaunchFacts.astro";
 import FeedbackSheet from "@/components/product/FeedbackSheet.astro";
 import TaskGuide from "@/components/product/TaskGuide.astro";
+import ProductFaq from "@/components/product/ProductFaq.astro";
 import { LAUNCH } from "@/components/product/launch-copy";
 import { PRODUCT_SCENE } from "@/components/product/product-scene-copy";
 import {
@@ -376,6 +377,7 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
             lang="zh-hant"
             guideHref={`/zh-hant/products/${data.slug}/guide/`}
           />
+          <ProductFaq slug={data.slug} lang="zh-hant" />
           <LaunchFacts
             slug={data.slug}
             lang="zh-hant"
