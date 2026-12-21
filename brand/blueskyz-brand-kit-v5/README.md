@@ -1,4 +1,4 @@
-# BlueSkyz Brand Kit v5 (website subset)
+# BlueSkyz Brand Kit v5 (website subset, 5.1.0)
 
 "House of BlueSkyz. One sky. Many worlds." Approved by the Owner on 2026-11-10.
 
@@ -22,6 +22,10 @@ Rules the website follows:
   header, footer and language gateway).
 - Display headings are set in Noto Serif Display at weight 300. Body and
   interface text stay Inter.
+- 5.1.0 (2026-12-21) adds `RULES.md` (tagline in four languages, mark sizes,
+  colour roles, type rules, byline), redraws the 16 and 32 px icons for small
+  sizes, renews the link preview with the new tagline and adds the tokens
+  Slate `#566178` and Cobalt Text `#1D4ED8`. Logo geometry is unchanged.
 - Colours: Night `#05070B`, Ink `#0B1020`, Porcelain `#F7F8FA`, Mist `#CBD5E1`,
   Cobalt `#2564FF`, Cobalt Sky `#8EA8FF`, Champagne `#D9C08C`.
 - Files here are copied from the kit, never redrawn. Vector files carry no
