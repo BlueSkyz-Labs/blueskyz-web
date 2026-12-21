@@ -115,11 +115,19 @@ test("production robots.txt carries the D-7 Content-Signal in every Allow group"
   );
   // Production branch: signal sits directly after the wildcard User-agent line.
   assert.match(robots, /"User-agent: \*",\s*CONTENT_SIGNAL,\s*"Allow: \/",/);
-  // Named AI crawlers read only their own group, so each group repeats it.
+  // Search and user-initiated agents read only their own group, so each repeats it.
   assert.match(
     robots,
-    /`User-agent: \$\{bot\}`,\s*CONTENT_SIGNAL,\s*"Allow: \/",/,
+    /AI_SEARCH_AGENTS\.flatMap[\s\S]*?`User-agent: \$\{bot\}`,\s*CONTENT_SIGNAL,\s*"Allow: \/",/,
   );
+  // ai-train=no is enforced, not only stated: training crawlers are disallowed.
+  assert.match(
+    robots,
+    /AI_TRAINING_CRAWLERS\.flatMap[\s\S]*?`User-agent: \$\{bot\}`,\s*"Disallow: \/",/,
+  );
+  for (const bot of ["GPTBot", "ClaudeBot", "OAI-SearchBot", "Claude-SearchBot"]) {
+    assert.match(robots, new RegExp(`"${bot}"`));
+  }
   // Non-production branch stays byte-identical fail-closed (no signal).
   assert.match(robots, /\["User-agent: \*", "Disallow: \/", ""\]/);
 });
