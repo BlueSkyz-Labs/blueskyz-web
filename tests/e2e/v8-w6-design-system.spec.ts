@@ -283,4 +283,19 @@ test.describe("back to top", () => {
     await expect(page.locator("a[data-back-to-top]")).toBeVisible();
     await context.close();
   });
+  test("stays in the corner on a phone where the feedback link is not shown", async ({
+    page,
+  }) => {
+    await page.goto("/en/products/yenlume/");
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight * 0.6),
+    );
+    await page.waitForTimeout(400);
+    await page.evaluate(() => scrollBy(0, -100));
+    const button = page.locator("a[data-back-to-top]");
+    await expect(button).toBeVisible();
+    await expect
+      .poll(async () => (await button.boundingBox())?.y ?? 0)
+      .toBeGreaterThan(844 - 120);
+  });
 });

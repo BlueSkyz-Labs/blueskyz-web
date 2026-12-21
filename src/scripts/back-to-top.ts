@@ -61,7 +61,8 @@ export function initBackToTop(): void {
     )) {
       if (el.classList.contains("fb-is-hidden")) continue;
       if (window.getComputedStyle(el).position !== "fixed") continue;
-      const top = el.getBoundingClientRect().top;
+      const { top, height } = el.getBoundingClientRect();
+      if (height === 0) continue; // display:none (the feedback link on phones)
       lift = Math.max(lift, Math.ceil(window.innerHeight - top) - 12);
     }
     lift = Math.max(0, lift);
