@@ -278,7 +278,7 @@ export function getNav(lang: Language): NavItem[] {
   return [
     { label: l.products, href: `/${lang}/products/` },
     { label: l.about, href: `/${lang}/about/` },
-    { label: l.contact, href: `/${lang}/contact/` },
+    { label: l.support, href: `/${lang}/support/` },
     { label: l.verify, href: `/${lang}/verify/` },
   ];
 }

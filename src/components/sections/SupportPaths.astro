@@ -1,0 +1,166 @@
+---
+import type { Language } from "@/data/site";
+import BlueSkyzIcon from "@/components/icon/BlueSkyzIcon.astro";
+import { SUPPORT_PATHS } from "@/data/support-copy";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const copy = SUPPORT_PATHS[lang];
+---
+
+<section class="sp" data-support-paths aria-labelledby="support-paths-title">
+  <h2 class="sp-heading" id="support-paths-title">
+    {copy.heading}
+  </h2>
+
+  <ul class="sp-list">
+    {copy.items.map((item) => (
+      <li class="sp-item">
+        <h3 class="sp-title">{item.title}</h3>
+        <p class="sp-body">{item.body}</p>
+        <a class="sp-link" href={item.href(lang)}>
+          <span class="sp-link-text">{item.link}</span>
+          <span class="sp-icon" aria-hidden="true">
+            <BlueSkyzIcon name="arrow-right" class="size-4" />
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .sp,
+  .sp *,
+  .sp *::before,
+  .sp *::after {
+    box-sizing: border-box;
+  }
+
+  .sp {
+    min-width: 0;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    overflow-wrap: anywhere;
+    color: var(--text-primary);
+    font-size: var(--size-4);
+    line-height: 1.6;
+  }
+
+  .sp-heading {
+    min-width: 0;
+    margin: 0 0 1.25rem;
+    color: var(--text-primary);
+    font-size: var(--size-6);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .sp-list {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sp-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .sp-title {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    max-width: 36rem;
+    margin: 0 0 0.35rem;
+    color: var(--text-primary);
+    font-size: var(--size-5);
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .sp-body {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    max-width: 36rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--size-4);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .sp-link {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    align-self: start;
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 4rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    overflow-wrap: anywhere;
+    color: var(--text-link, var(--action-fill));
+    font-size: var(--size-5);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .sp-link-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sp-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sp-icon :global(svg) {
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  .sp-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .sp-link:focus-visible {
+    outline: 3px solid var(--focus-ring, currentColor);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 46rem) {
+    .sp-item {
+      grid-template-columns: minmax(0, 36rem) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 2.5rem;
+    }
+
+    .sp-link {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      justify-self: end;
+      align-self: center;
+      margin-top: 0;
+    }
+  }
+</style>

@@ -6,6 +6,7 @@ import Container from "@/components/layout/Container.astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import { SITE } from "@/data/site";
+import SupportPaths from "@/components/sections/SupportPaths.astro";
 
 // A published support mailbox is the primary action: the visitor gets one
 // direct way to ask for help. Without it, Contact is primary (it renders a
@@ -51,6 +52,7 @@ const hasSupportEmail = Boolean(SITE.supportEmail);
           安全（僅限漏洞通報）
         </ButtonLink>
       </div>
+      <SupportPaths lang="zh-hant" />
     </Container>
   </section>
 </BaseLayout>
