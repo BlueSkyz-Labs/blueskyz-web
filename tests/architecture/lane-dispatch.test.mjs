@@ -42,10 +42,10 @@ test("model choice by complexity: Haiku 1-2, Sonnet 3-4, lead keeps 5", () => {
   assert.deepEqual(pickModel(1), { model: "claude-haiku-5-5", effort: "low" });
   assert.deepEqual(pickModel(2).model, "claude-haiku-5-5");
   assert.deepEqual(pickModel(3), {
-    model: "claude-sonnet-5-5",
+    model: "claude-sonnet-5-6",
     effort: "medium",
   });
-  assert.equal(pickModel(4).model, "claude-sonnet-5-5");
+  assert.equal(pickModel(4).model, "claude-sonnet-5-6");
   assert.equal(pickModel(5), null);
   assert.throws(() => pickModel(0), /complexity/);
   const sonnet = requestParams(pickModel(3), "x");
@@ -79,12 +79,12 @@ test("spend caps: reservations count until settled, day and month limits hold", 
     DEFAULT_CAPS.day,
   );
   assert.ok(
-    reserveUsd("claude-sonnet-5-5", 3000) >
+    reserveUsd("claude-sonnet-5-6", 3000) >
       reserveUsd("claude-haiku-5-5", 3000),
   );
   assert.ok(
     usageUsd("unknown-model", { output_tokens: 1000 }) >
-      usageUsd("claude-opus-5-5", { output_tokens: 1000 }),
+      usageUsd("claude-opus-5-6", { output_tokens: 1000 }),
   );
 });
 
@@ -243,7 +243,7 @@ test("chain end to end: free and Go fail, Claude API settles within caps, then c
       env,
     );
     assert.equal(sonnet.status, 0, sonnet.stderr);
-    assert.equal(seen[1].body.model, "claude-sonnet-5-5");
+    assert.equal(seen[1].body.model, "claude-sonnet-5-6");
     assert.equal(seen[1].body.fallbacks, "default");
     assert.match(String(seen[1].beta), /server-side-fallback-2026-07-01/);
 
