@@ -50,3 +50,14 @@
     display: none;
   }
 }
+
+/* The lower launch sections are long and far below the first screen: the
+   browser lays them out when they come near (same technique as the product
+   showcase). The size hint keeps the scrollbar steady before that. */
+.lf,
+.tg,
+.lx,
+.fb-panel {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44rem;
+}
