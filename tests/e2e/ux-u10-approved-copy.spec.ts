@@ -34,7 +34,7 @@ test.describe("U10 VI home, tagline and verify label", () => {
       "Đang phát triển: Sổ Trọ, sổ tay cho chủ trọ; Sổ Tâm, nhật ký riêng tư.",
     );
     await expect(page.getByRole("contentinfo")).toContainText(
-      "Trí tuệ. Tầm nhìn. Tác động.",
+      "Công nghệ cho việc đời thường.",
     );
     await expect(body).not.toContainText(OLD_H1);
     await expect(body).not.toContainText("Nâng tầm");

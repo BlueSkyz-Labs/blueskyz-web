@@ -8,8 +8,8 @@ export const SITE = {
   /** Owner-confirmed operating year; do not infer this from domain history. */
   operatingSinceYear: 2026,
   /** Primary hero line — BlueSkyz Labs Production Brand Kit v4. */
-  taglineLead: "Intelligence. Elevated.",
-  taglineAccent: "Impact.",
+  taglineLead: "Technology for",
+  taglineAccent: "everyday life.",
   /** Supporting sentence under the tagline. */
   proposition:
     "We build intelligent products that empower people and elevate the way work gets done.",
@@ -384,7 +384,7 @@ export const BRAND_TAGLINE: Record<
   { lead: string; accent: string }
 > = {
   en: { lead: SITE.taglineLead, accent: SITE.taglineAccent },
-  vi: { lead: "Trí tuệ. Tầm nhìn.", accent: "Tác động." },
-  zh: { lead: "智能。提升。", accent: "影响。" },
-  "zh-hant": { lead: "智慧。提升。", accent: "影響。" },
+  vi: { lead: "Công nghệ cho", accent: "việc đời thường." },
+  zh: { lead: "为日常生活", accent: "而做的科技。" },
+  "zh-hant": { lead: "為日常生活", accent: "而做的科技。" },
 };
