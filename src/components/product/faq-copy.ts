@@ -34,7 +34,7 @@ const vi: FaqCopy = {
     },
     {
       q: "Nhắc tiền và gửi phiếu thu cho người thuê thế nào?",
-      a: "YENLUME soạn sẵn tin nhắc, ghi rõ số tiền và cách chuyển khoản. Bạn chọn người nhận và tự gửi qua Zalo. Mỗi hóa đơn còn nợ có mã QR chuyển khoản vào tài khoản của bạn; người thuê trả ngoài ứng dụng.",
+      a: "YENLUME soạn sẵn tin nhắc, ghi rõ số tiền và cách chuyển khoản. Bạn chọn người nhận và tự gửi qua Zalo. Mỗi hóa đơn còn nợ có mã QR để chuyển khoản vào tài khoản của bạn; người thuê trả ngoài ứng dụng.",
     },
     {
       q: "Có ảnh phiếu thu để gửi không?",
@@ -46,11 +46,11 @@ const vi: FaqCopy = {
     },
     {
       q: "Số căn cước của người thuê có bị lộ không?",
-      a: "Trên danh sách chỉ hiện 4 số cuối. Tệp báo lưu trú có đủ số, dành cho chủ nhà.",
+      a: "Không. Trên danh sách chỉ hiện 4 số cuối. Tệp báo lưu trú vẫn có đủ số, dành cho chủ nhà.",
     },
     {
       q: "Tiền điện nước tính thế nào?",
-      a: "Trên web, tiền điện nước tính ngay khi bạn ghi số, và có cảnh báo khi số tăng vọt so với tháng trước.",
+      a: "Trên web, tiền điện nước tính ngay khi bạn ghi số. Web cảnh báo khi điện tăng từ gấp 2 lần hoặc nước từ gấp 1,5 lần tháng trước.",
     },
   ],
 };
@@ -81,11 +81,11 @@ const en: FaqCopy = {
     },
     {
       q: "Is a tenant's ID number exposed?",
-      a: "The list shows only the last 4 digits. The residence report file has the full number, for the landlord.",
+      a: "No. The list shows only the last 4 digits. The residence report file still has the full number, for the landlord.",
     },
     {
       q: "How are electricity and water charges worked out?",
-      a: "On the web, the charge is worked out as soon as you enter the reading, with a warning when the reading jumps against last month.",
+      a: "On the web, the charge is worked out as soon as you enter the reading. The web warns when electricity is at least 2 times, or water at least 1.5 times, last month.",
     },
   ],
 };
@@ -116,11 +116,11 @@ const zh: FaqCopy = {
     },
     {
       q: "租客的身份证号码会泄露吗？",
-      a: "名单上只显示后 4 位。暂住报告文件里有完整号码，给房东用。",
+      a: "不会。名单上只显示后 4 位。暂住报告文件里仍有完整号码，给房东用。",
     },
     {
       q: "水电费怎么算？",
-      a: "在网页上，你一记录读数，水电费就立即算好，读数比上个月猛增时会有提醒。",
+      a: "在网页上，你一记录读数，水电费就立即算好。电费达到上个月的 2 倍或水费达到 1.5 倍时，网页会提醒你。",
     },
   ],
 };
@@ -151,11 +151,11 @@ const zhHant: FaqCopy = {
     },
     {
       q: "租客的身分證號碼會洩漏嗎？",
-      a: "名單上只顯示後 4 位。暫住報告檔案裡有完整號碼，給房東用。",
+      a: "不會。名單上只顯示後 4 位。暫住報告檔案裡仍有完整號碼，給房東用。",
     },
     {
       q: "水電費怎麼算？",
-      a: "在網頁上，你一記錄讀數，水電費就立即算好，讀數比上個月暴增時會有提醒。",
+      a: "在網頁上，你一記錄讀數，水電費就立即算好。電費達到上個月的 2 倍或水費達到 1.5 倍時，網頁會提醒你。",
     },
   ],
 };
