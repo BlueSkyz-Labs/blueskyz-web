@@ -17,6 +17,7 @@ import ProductSides from "@/components/product/ProductSides.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
 import ProductScene from "@/components/product/ProductScene.astro";
 import LaunchHero from "@/components/product/LaunchHero.astro";
+import { launchPreloads } from "@/components/product/launch-preload";
 import TryLedger from "@/components/product/TryLedger.astro";
 import LaunchFilm from "@/components/product/LaunchFilm.astro";
 import LaunchFacts from "@/components/product/LaunchFacts.astro";
@@ -155,6 +156,7 @@ const launchScene = LAUNCH[data.slug]?.["en"]
 ---
 
 <BaseLayout
+  preloadImages={launchPreloads(data.slug)}
   journeyPrimary={awaitingScreens ? "contact" : undefined}
   lastUpdated
   title={meta.title}

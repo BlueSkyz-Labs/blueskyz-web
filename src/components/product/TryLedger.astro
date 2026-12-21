@@ -330,6 +330,17 @@ const payableRooms = [
         captionEl.classList.toggle("tl-is-all", all);
       }
 
+      // Phones: the plate shows the amount left only once it is stuck to the
+      // top, where it covers the summary card.
+      const markStuck = (): void => {
+        plate.classList.toggle(
+          "tl-is-stuck",
+          plate.getBoundingClientRect().top <= 9,
+        );
+      };
+      window.addEventListener("scroll", markStuck, { passive: true });
+      markStuck();
+
       function revealClosing(): void {
         if (!mobileFin) return;
 
@@ -411,6 +422,12 @@ const payableRooms = [
 
           room.classList.remove("tl-is-ask");
           room.classList.add("tl-is-paid");
+          // Only the newest receipt stays open, so the next room's button
+          // is never pushed off the screen.
+          root
+            .querySelectorAll(".tl-is-latest")
+            .forEach((el) => el.classList.remove("tl-is-latest"));
+          room.classList.add("tl-is-latest");
 
           if (status) {
             status.classList.remove("tl-status-owe");
@@ -444,6 +461,23 @@ const payableRooms = [
             revealClosing();
           } else {
             setCaption(captionEl.getAttribute("data-say-2"), false);
+            // Bring the next room still owing into view: the next step is
+            // always on the screen.
+            const next = dynamicRooms.find(
+              (r) => !r.classList.contains("tl-is-paid"),
+            );
+            window.setTimeout(
+              () =>
+                next?.scrollIntoView({
+                  block: "nearest",
+                  behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                  ).matches
+                    ? "auto"
+                    : "smooth",
+                }),
+              500,
+            );
           }
         });
 
@@ -502,6 +536,9 @@ const payableRooms = [
         wins.forEach((win) => win.classList.remove("tl-is-lit"));
 
         root.classList.remove("tl-is-done");
+        root
+          .querySelectorAll(".tl-is-latest")
+          .forEach((el) => el.classList.remove("tl-is-latest"));
         plate.classList.remove("tl-is-all");
         setCaption(captionEl.getAttribute("data-say-1"), false);
         setStep(0);
@@ -718,6 +755,8 @@ const payableRooms = [
 
   .tl-cta :global(a) {
     min-height: 4rem;
+    padding-inline: 1.5rem;
+    font-size: var(--size-5);
   }
 
   .tl-steps {
@@ -1066,7 +1105,7 @@ const payableRooms = [
     font-size: var(--size-4);
   }
 
-  .tl-room.tl-is-paid .tl-slip {
+  .tl-room.tl-is-paid.tl-is-latest .tl-slip {
     display: block;
     animation: tl-rise 0.6s 0.25s var(--ease, ease) both;
   }
@@ -1102,14 +1141,14 @@ const payableRooms = [
   }
 
   .tl-reset {
-    min-height: 3rem;
-    padding: 0.4rem 0.25rem;
-    border: 0;
+    min-height: 3.25rem;
+    padding: 0.4rem 1.25rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius-sm);
     background: none;
     color: inherit;
     font-size: var(--size-4);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+    font-weight: 600;
   }
 
   .tl :is(a, button, [role="button"], [tabindex]):focus-visible {
@@ -1146,7 +1185,7 @@ const payableRooms = [
     .tl-plate {
       order: 1;
       position: sticky;
-      top: 0.5rem;
+      top: 0;
       z-index: 4;
       border-radius: var(--radius-panel);
       box-shadow: 0 0.9rem 0.9rem -0.3rem rgba(11, 16, 32, 0.4);
@@ -1158,7 +1197,6 @@ const payableRooms = [
       position: absolute;
       top: 0.6rem;
       left: 1rem;
-      display: block;
       margin: 0;
       color: var(--launch-on-night);
       font-size: var(--size-4);
@@ -1176,9 +1214,26 @@ const payableRooms = [
       grid-template-columns: minmax(0, 1fr);
     }
 
+    /* Auto-scroll must land a room below the stuck plate, not under it. */
+    .tl-room,
+    .tl-fin-mobile {
+      scroll-margin-top: calc((100vw - 1.5rem) * 0.5625 + 1rem);
+    }
+
+    .tl-plate.tl-is-stuck .tl-left {
+      display: block;
+    }
+
+    /* All collected: receipts fold away so the closing action is next. */
+    .tl.tl-is-done .tl-room.tl-is-latest .tl-slip {
+      display: none;
+    }
+
     .tl-stamp {
       width: 3.8rem;
       height: 3.8rem;
+      font-size: var(--size-1);
+      white-space: nowrap;
     }
 
     .tl-book {

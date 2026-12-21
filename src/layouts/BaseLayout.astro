@@ -66,6 +66,9 @@ interface Props {
    * these, so no alternate points at a noindex page. Default: every language
    * the route exists in. x-default stays on English. */
   indexableLanguages?: readonly Language[];
+  /** Images the first paint depends on that the HTML does not name (a CSS
+   * backdrop). Each is fetched only when its media query matches. */
+  preloadImages?: readonly { href: string; media: string }[];
 }
 
 const {
@@ -85,6 +88,7 @@ const {
   lastUpdated = false,
   extraJsonLd = [],
   feed,
+  preloadImages = [],
   indexableLanguages,
 } = Astro.props;
 
@@ -231,6 +235,15 @@ const robotsContent =
         href={canonicalForPath(xDefaultPath(path), SITE.url)}
       />
     )}
+    {preloadImages.map((image) => (
+      <link
+        rel="preload"
+        as="image"
+        href={image.href}
+        media={image.media}
+        fetchpriority="high"
+      />
+    ))}
     {feed ? (
       <link
         rel="alternate"

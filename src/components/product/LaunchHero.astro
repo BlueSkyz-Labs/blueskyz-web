@@ -44,9 +44,7 @@ const hookParts = splitHook(hook);
 const plate = art
   ? [
       `--lh-day:url(${art.day}-1200.webp)`,
-      `--lh-day-2x:url(${art.day}-2400.webp)`,
       `--lh-night:url(${art.night.lit}-1200.webp)`,
-      `--lh-night-2x:url(${art.night.lit}-2400.webp)`,
       `--lh-day-m:url(${art.mobile.day}-720.webp)`,
       `--lh-night-m:url(${art.mobile.night}-720.webp)`,
     ].join(";")
@@ -95,24 +93,6 @@ const plate = art
     }
   }
 
-  @media (min-width: 80rem) {
-    .lh {
-      --lh-art: var(--lh-day-2x);
-    }
-
-    :global([data-theme="dark"]) .lh {
-      --lh-art: var(--lh-night-2x);
-    }
-  }
-
-  @media (min-width: 80rem) and (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .lh {
-      --lh-art: var(--lh-night-2x);
-    }
-  }
-
-  /* Full-bleed backdrop behind the hero; the scrim is the page surface, so
-     text sits on the same colour it has everywhere else. */
   .lh-plate {
     position: absolute;
     z-index: -1;
