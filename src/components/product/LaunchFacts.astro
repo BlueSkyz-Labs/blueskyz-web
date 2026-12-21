@@ -180,6 +180,11 @@ const copy = LAUNCH[slug]?.[lang];
       gap: 0;
     }
 
+    /* A three-character Chinese word must still fit one line at 200% text. */
+    .lx-fact-title {
+      font-size: var(--size-6);
+    }
+
     .lx-actions {
       flex-direction: column;
       align-items: stretch;
