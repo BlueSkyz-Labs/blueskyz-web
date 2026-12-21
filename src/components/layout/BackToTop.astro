@@ -17,7 +17,13 @@ const label = LABEL[lang] ?? LABEL.en;
 ---
 
 <nav class="back-to-top-nav" aria-label={label}>
-  <a class="back-to-top" href="#top" data-back-to-top aria-label={label}>
+  <a
+    class="back-to-top"
+    href="#top"
+    data-back-to-top
+    aria-label={label}
+    title={label}
+  >
     <svg
       class="back-to-top__ring"
       viewBox="0 0 64 64"

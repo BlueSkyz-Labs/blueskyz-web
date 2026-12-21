@@ -162,6 +162,14 @@ export function initBackToTop(): void {
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("focusin", onFocusIn, true);
   window.addEventListener("resize", schedulePaint, { passive: true });
+  // The feedback link can fade in after scrolling has stopped.
+  document.addEventListener("transitionend", (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.matches("[data-feedback-open]")
+    )
+      schedulePaint();
+  });
   if (motionQuery && typeof motionQuery.addEventListener === "function") {
     motionQuery.addEventListener("change", schedulePaint);
   }

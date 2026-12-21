@@ -2208,7 +2208,7 @@ dd {
 
 .back-to-top__bar {
   /* Brand accent on ink (the dark-surface cobalt), never a colour off the kit. */
-  stroke: color-mix(in srgb, var(--brand-cobalt) 62%, white);
+  stroke: #8ea8ff; /* kit Cobalt Sky */
   stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 179.07;
