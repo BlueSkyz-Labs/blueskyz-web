@@ -79,7 +79,7 @@ for (const lang of LOCALES) {
 test("showcase disclosure shows no raw ISO date on a product page", async ({
   page,
 }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/yenlume/");
   const disclosure = page.locator("[data-showcase-disclosure]");
   expect(await disclosure.count()).toBeGreaterThan(0);
   await expect(disclosure.first()).not.toHaveText(/\d{4}-\d{2}-\d{2}/);

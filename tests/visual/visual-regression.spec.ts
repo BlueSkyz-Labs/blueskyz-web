@@ -18,7 +18,7 @@ const ROUTES = [
   "/en/",
   "/vi/",
   "/en/products/",
-  "/vi/products/sotro/",
+  "/vi/products/yenlume/",
   "/en/about/",
   "/en/verify/",
 ] as const;

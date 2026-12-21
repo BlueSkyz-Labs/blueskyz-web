@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test";
  * yields one chapter whose list keeps one continuous step numbering.
  */
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
-const PATH = (lang: string) => `/${lang}/products/sotro/guide/`;
+const PATH = (lang: string) => `/${lang}/products/yenlume/guide/`;
 
 for (const lang of LANGS) {
   test(`${lang}: guide has no WCAG A/AA violations`, async ({ page }) => {

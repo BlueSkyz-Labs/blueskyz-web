@@ -22,6 +22,9 @@ async function doubleExposure(page: Page): Promise<number> {
               // EX-01: the hero poster repeats the first capture outside the
               // sticky stage; it is not a stage frame.
               !i.closest("[data-product-hero]") &&
+              // Launch page: the task guide shows one capture per task; it is
+              // not a stage frame either.
+              !i.closest("[data-task-guide]") &&
               i.getBoundingClientRect().left > 800,
           )
           .map((i) => {
@@ -49,7 +52,7 @@ test.describe("ACQ-01 story screens hard-swap", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/yenlume/");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: view()"),
     );
@@ -62,7 +65,7 @@ test.describe("ACQ-01 story screens hard-swap", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/yenlume/");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: view()"),
     );

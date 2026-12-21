@@ -40,8 +40,8 @@ export const AUTHORS = {
   "tony-nguyen": {
     name: "Tony Nguyen",
     role: {
-      vi: "Nhà sáng lập kiêm CEO",
-      en: "Founder & CEO",
+      vi: "Nhà sáng lập",
+      en: "Founder",
     },
     avatar: "/images/authors/tony-nguyen-256.webp",
     // 128 px cut of the same illustration for the 24-48 px byline and card.
@@ -61,12 +61,12 @@ export const AUTHORS = {
       vi: {
         short:
           "Người làm IT mê công nghệ, muốn góp một phần nhỏ đưa những ý tưởng thiết thực vào đời sống hằng ngày.",
-        long: "Tony Nguyen là nhà sáng lập kiêm CEO của BlueSkyz Labs, sống và làm việc tại TP. Hồ Chí Minh. Là một người làm IT đam mê công nghệ, Tony tin rằng công nghệ tốt nhất là thứ khiến những việc thường ngày trở nên nhẹ nhàng hơn. BlueSkyz Labs ra đời từ niềm tin ấy: góp một phần nhỏ để biến những ý tưởng thiết thực thành sản phẩm giúp đời sống của mọi người dễ dàng hơn mỗi ngày.",
+        long: "Tony Nguyen là nhà sáng lập BlueSkyz Labs, sống và làm việc tại TP. Hồ Chí Minh. Là một người làm IT đam mê công nghệ, Tony tin rằng công nghệ tốt nhất là thứ khiến những việc thường ngày trở nên nhẹ nhàng hơn. BlueSkyz Labs ra đời từ niềm tin ấy: góp một phần nhỏ để biến những ý tưởng thiết thực thành sản phẩm giúp đời sống của mọi người dễ dàng hơn mỗi ngày.",
       },
       en: {
         short:
           "An IT professional who loves technology and wants to play a small part in bringing practical ideas into everyday life.",
-        long: "Tony Nguyen is the founder and CEO of BlueSkyz Labs, based in Ho Chi Minh City. An IT professional who loves technology, Tony believes the best technology makes everyday tasks feel lighter. BlueSkyz Labs grew out of that belief: to play a small part in turning practical ideas into products that make people's daily lives a little easier.",
+        long: "Tony Nguyen is the founder of BlueSkyz Labs, based in Ho Chi Minh City. An IT professional who loves technology, Tony believes the best technology makes everyday tasks feel lighter. BlueSkyz Labs grew out of that belief: to play a small part in turning practical ideas into products that make people's daily lives a little easier.",
       },
     },
   },

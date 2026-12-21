@@ -1,0 +1,1319 @@
+---
+import "@/styles/launch.css";
+import type { Language } from "@/data/site";
+import { LAUNCH } from "@/components/product/launch-copy";
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+
+interface Props {
+  slug: string;
+  lang: Language;
+  /** The page's one app destination; every app link here repeats it. */
+  appHref?: string | undefined;
+  appLabel?: string | undefined;
+}
+
+const { slug, lang, appHref, appLabel } = Astro.props;
+const copy = LAUNCH[slug]?.[lang];
+
+const PLATE: Record<string, string> = {
+  yenlume: "/products/yenlume/scene/night-lit",
+};
+const plateBase = PLATE[slug];
+
+if (!copy || !plateBase) {
+  return null;
+}
+
+const locale = lang === "vi" ? "vi-VN" : lang === "en" ? "en-US" : "zh-CN";
+const formatter = new Intl.NumberFormat(locale);
+const formatAmount = (value: number) => `${formatter.format(value)}\u00a0đ`;
+
+type TokenValues = { id?: string; amount?: string; n?: number | string };
+const withTokens = (value: string, tokens: TokenValues) =>
+  value
+    .replace("{id}", tokens.id ?? "")
+    .replace("{amount}", tokens.amount ?? "")
+    .replace("{n}", String(tokens.n ?? ""));
+
+const initialTotal = 7300000;
+const initialPaid = 1;
+const paidAmount = 4000000;
+const payableRooms = [
+  { id: "A01", amount: 3500000, amountText: formatAmount(3500000) },
+  { id: "A04", amount: 3800000, amountText: formatAmount(3800000) },
+];
+---
+
+<section
+  data-launch-section
+  class="tl"
+  id="try"
+  data-try-ledger
+  data-locale={locale}
+  data-initial-total={initialTotal}
+  data-initial-paid={initialPaid}
+>
+  <div class="tl-wrap">
+    <p class="tl-eyebrow">{copy.try.eyebrow}</p>
+    <h2 class="tl-heading type-d2">{copy.try.heading}</h2>
+    <p class="tl-lede">{copy.try.lede}</p>
+
+    <div class="tl-grid">
+      <div class="tl-stage">
+        <figure class="tl-plate" data-plate>
+          <img
+            data-plate-art
+            data-src={`${plateBase}-1200.webp`}
+            data-srcset={`${plateBase}-1200.webp 1200w, ${plateBase}-2400.webp 2400w`}
+            sizes="(max-width: 60rem) calc(100vw - 2rem), min(60vw, 48rem)"
+            width="1200"
+            height="675"
+            alt={copy.try.plateAlt}
+            decoding="async"
+          />
+          <noscript>
+            <img
+              src={`${plateBase}-1200.webp`}
+              width="1200"
+              height="675"
+              alt={copy.try.plateAlt}
+              loading="lazy"
+            />
+          </noscript>
+          <i
+            class="tl-win"
+            data-win="A01"
+            aria-hidden="true"
+            style="left:75.9%;top:65.8%;width:5.35%;height:15%"
+          ></i>
+          <i
+            class="tl-win"
+            data-win="A04"
+            aria-hidden="true"
+            style="left:61.75%;top:35%;width:3.35%;height:9.8%"
+          ></i>
+          <figcaption
+            class="tl-say"
+            data-say
+            data-say-1={copy.try.say[0]}
+            data-say-2={copy.try.say[1]}
+            data-say-3={copy.try.say[2]}
+          >
+            {copy.try.say[0]}
+          </figcaption>
+          <p class="tl-left" aria-hidden="true">
+            {copy.try.left}
+            <b data-total-mirror>{formatAmount(initialTotal)}</b>
+          </p>
+        </figure>
+
+        <div class="tl-fin tl-fin-desktop">
+          <p class="tl-fin-copy">{copy.try.done}</p>
+          <div class="tl-cta">
+            {appHref && appLabel ? (
+              <ButtonLink href={appHref} variant="primary" icon="external">
+                {appLabel}
+              </ButtonLink>
+            ) : null}
+          </div>
+        </div>
+
+        <ol class="tl-steps" data-steps>
+          {copy.try.steps.map((step, index) => (
+            <li class:list={["tl-step", index === 0 && "tl-is-on"]} data-step>
+              <div>
+                <b>{step.title}</b>
+                <span>{step.body}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="tl-book" role="group" aria-label={copy.try.sample}>
+        <div class="tl-book-head">
+          <div>
+            <b>{copy.try.house}</b>
+            <span>{copy.try.month}</span>
+          </div>
+          <span class="tl-tag">{copy.try.sample}</span>
+        </div>
+
+        <div class="tl-summary">
+          <small>{copy.try.left}</small>
+          <output class="tl-total" data-total aria-live="polite">
+            {formatAmount(initialTotal)}
+          </output>
+          <div class="tl-doors">
+            <i
+              class="tl-door"
+              data-door="A01"
+              data-initial-lit="false"
+              aria-hidden="true"
+            ></i>
+            <i
+              class="tl-door tl-is-lit"
+              data-door="A02"
+              data-initial-lit="true"
+              aria-hidden="true"
+            ></i>
+            <i
+              class="tl-door"
+              data-door="A04"
+              data-initial-lit="false"
+              aria-hidden="true"
+            ></i>
+            <span
+              class="tl-door-text"
+              data-doors-text
+              data-doors={copy.try.doors}
+            >
+              {withTokens(copy.try.doors, { n: initialPaid })}
+            </span>
+          </div>
+        </div>
+
+        <ul class="tl-rooms">
+          {payableRooms.map((room) => (
+            <li class="tl-room" data-room={room.id} data-amount={room.amount}>
+              <div class="tl-room-top">
+                <b>{withTokens(copy.try.room, { id: room.id })}</b>
+                <span
+                  class="tl-status tl-status-owe"
+                  data-status
+                  data-paid={copy.try.paid}
+                  data-owe={copy.try.owing}
+                >
+                  {copy.try.owing}
+                </span>
+              </div>
+              <div class="tl-amount">{room.amountText}</div>
+              <button class="tl-btn tl-btn-ink tl-act" type="button" data-act>
+                {copy.try.received}
+              </button>
+              <div class="tl-confirm" data-confirm>
+                <p class="tl-confirm-text">
+                  {withTokens(copy.try.ask, {
+                    amount: room.amountText,
+                    id: room.id,
+                  })}
+                </p>
+                <button class="tl-btn tl-btn-ink tl-yes" type="button" data-yes>
+                  {copy.try.confirm}
+                </button>
+                <button class="tl-btn tl-btn-line tl-no" type="button" data-no>
+                  {copy.try.notYet}
+                </button>
+              </div>
+              <div class="tl-stamp" aria-hidden="true">
+                {copy.try.stamp}
+              </div>
+              <div class="tl-slip" data-slip>
+                <b data-slip-title>
+                  {withTokens(copy.try.slipTitle, { id: room.id })}
+                </b>
+                <span data-slip-body>
+                  {withTokens(copy.try.slipBody, {
+                    amount: room.amountText,
+                    id: room.id,
+                  })}
+                </span>
+                <small class="tl-slip-note">{copy.try.slipNote}</small>
+                <button
+                  class="tl-copy"
+                  type="button"
+                  data-copy
+                  data-copied={copy.try.copied}
+                >
+                  {copy.try.copyReceipt}
+                </button>
+              </div>
+            </li>
+          ))}
+
+          <li
+            class="tl-room tl-is-paid tl-is-static"
+            data-room="A02"
+            data-amount={paidAmount}
+            data-static
+          >
+            <div class="tl-room-top">
+              <b>{withTokens(copy.try.room, { id: "A02" })}</b>
+              <span
+                class="tl-status tl-status-paid"
+                data-status
+                data-paid={copy.try.paid}
+                data-owe={copy.try.owing}
+              >
+                {copy.try.paid}
+              </span>
+            </div>
+            <div class="tl-amount">{formatAmount(paidAmount)}</div>
+            <div class="tl-stamp" aria-hidden="true">
+              {copy.try.stamp}
+            </div>
+          </li>
+        </ul>
+
+        <div class="tl-book-foot">
+          <span>{copy.try.vacant}</span>
+          <button class="tl-reset" type="button" data-reset>
+            {copy.try.reset}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-fin tl-fin-mobile" data-fin-mobile>
+      <p class="tl-fin-copy">{copy.try.done}</p>
+      <div class="tl-cta">
+        {appHref && appLabel ? (
+          <ButtonLink href={appHref} variant="primary" icon="external">
+            {appLabel}
+          </ButtonLink>
+        ) : null}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-try-ledger]")
+    .forEach((root) => {
+      const plate = root.querySelector<HTMLElement>("[data-plate]");
+      const caption = root.querySelector<HTMLElement>("[data-say]");
+      const totalOutput = root.querySelector<HTMLOutputElement>("[data-total]");
+      const doorsText = root.querySelector<HTMLElement>("[data-doors-text]");
+      const resetButton = root.querySelector<HTMLButtonElement>("[data-reset]");
+      const mobileFin = root.querySelector<HTMLElement>("[data-fin-mobile]");
+      const steps = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-step]"),
+      );
+      const dynamicRooms = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-room]:not([data-static])"),
+      );
+      const doors = Array.from(
+        root.querySelectorAll<HTMLElement>("[data-door]"),
+      );
+      const wins = Array.from(root.querySelectorAll<HTMLElement>("[data-win]"));
+
+      if (!plate || !caption || !totalOutput || !doorsText || !resetButton) {
+        return;
+      }
+
+      const totalEl = totalOutput;
+      const captionEl = caption;
+      const doorsEl = doorsText;
+
+      const locale = root.dataset.locale || "vi-VN";
+      const formatter = new Intl.NumberFormat(locale);
+      const formatAmount = (value: number) =>
+        `${formatter.format(value)}\u00a0đ`;
+
+      const configuredTotal = Number(root.dataset.initialTotal ?? "7300000");
+      const configuredPaid = Number(root.dataset.initialPaid ?? "1");
+      let total = Number.isFinite(configuredTotal) ? configuredTotal : 7300000;
+      let paidCount = Number.isFinite(configuredPaid) ? configuredPaid : 1;
+
+      function writeTotal(): void {
+        totalEl.textContent = formatAmount(total);
+        const mirror = root.querySelector<HTMLElement>("[data-total-mirror]");
+        if (mirror) mirror.textContent = totalEl.textContent;
+      }
+
+      function setStep(index: number): void {
+        steps.forEach((step, stepIndex) => {
+          step.classList.toggle("tl-is-done", stepIndex < index);
+          step.classList.toggle("tl-is-on", stepIndex === index);
+        });
+      }
+
+      function updateDoors(): void {
+        const template = doorsEl.getAttribute("data-doors") ?? "";
+        doorsEl.textContent = template.replace("{n}", String(paidCount));
+      }
+
+      function setCaption(text: string | null, all: boolean): void {
+        captionEl.textContent = text ?? "";
+        captionEl.classList.toggle("tl-is-all", all);
+      }
+
+      // The art is fetched when the section comes near (a tighter margin than
+      // the browser's own lazy loading), so it stays out of the first paint.
+      const art = plate.querySelector<HTMLImageElement>("[data-plate-art]");
+      if (art) {
+        const nearPlate = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            art.srcset = art.dataset.srcset ?? "";
+            art.src = art.dataset.src ?? "";
+            nearPlate.disconnect();
+          },
+          { rootMargin: "500px 0px" },
+        );
+        nearPlate.observe(root);
+      }
+
+      // Phones: the plate shows the amount left only once it is stuck to the
+      // top, where it covers the summary card.
+      const markStuck = (): void => {
+        plate.classList.toggle(
+          "tl-is-stuck",
+          plate.getBoundingClientRect().top <= 9,
+        );
+      };
+      window.addEventListener("scroll", markStuck, { passive: true });
+      markStuck();
+
+      function revealClosing(): void {
+        if (!mobileFin) return;
+
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const isMobile = window.matchMedia("(max-width: 60rem)").matches;
+
+        if (!isMobile) return;
+
+        window.setTimeout(
+          () =>
+            mobileFin.scrollIntoView({
+              block: "nearest",
+              behavior: reduceMotion ? "auto" : "smooth",
+            }),
+          reduceMotion ? 0 : 900,
+        );
+      }
+
+      const roomBindings = dynamicRooms.map((room) => {
+        const act = room.querySelector<HTMLButtonElement>("[data-act]");
+        const yes = room.querySelector<HTMLButtonElement>("[data-yes]");
+        const no = room.querySelector<HTMLButtonElement>("[data-no]");
+        const status = room.querySelector<HTMLElement>("[data-status]");
+        const copyButton = room.querySelector<HTMLButtonElement>("[data-copy]");
+        const slipTitle = room.querySelector<HTMLElement>("[data-slip-title]");
+        const slipBody = room.querySelector<HTMLElement>("[data-slip-body]");
+        const roomId = room.dataset.room ?? "";
+        const parsedAmount = Number(room.dataset.amount ?? "0");
+        const amount = Number.isFinite(parsedAmount) ? parsedAmount : 0;
+        const originalCopyLabel = copyButton?.textContent ?? "";
+
+        return {
+          room,
+          act,
+          yes,
+          no,
+          status,
+          copyButton,
+          slipTitle,
+          slipBody,
+          roomId,
+          amount,
+          originalCopyLabel,
+        };
+      });
+
+      roomBindings.forEach((binding) => {
+        const {
+          room,
+          act,
+          yes,
+          no,
+          status,
+          slipTitle,
+          slipBody,
+          roomId,
+          amount,
+          originalCopyLabel,
+        } = binding;
+
+        act?.addEventListener("click", () => {
+          if (room.classList.contains("tl-is-paid")) return;
+          room.classList.add("tl-is-ask");
+          setStep(1);
+          yes?.focus();
+        });
+
+        no?.addEventListener("click", () => {
+          if (room.classList.contains("tl-is-paid")) return;
+          room.classList.remove("tl-is-ask");
+          setStep(0);
+          act?.focus();
+        });
+
+        yes?.addEventListener("click", () => {
+          if (room.classList.contains("tl-is-paid")) return;
+
+          room.classList.remove("tl-is-ask");
+          room.classList.add("tl-is-paid");
+          // Only the newest receipt stays open, so the next room's button
+          // is never pushed off the screen.
+          root
+            .querySelectorAll(".tl-is-latest")
+            .forEach((el) => el.classList.remove("tl-is-latest"));
+          room.classList.add("tl-is-latest");
+
+          if (status) {
+            status.classList.remove("tl-status-owe");
+            status.classList.add("tl-status-paid");
+            const paidLabel = status.getAttribute("data-paid");
+            if (paidLabel !== null) {
+              status.textContent = paidLabel;
+            }
+          }
+
+          total -= amount;
+          paidCount += 1;
+          writeTotal();
+          updateDoors();
+
+          doors
+            .find((door) => door.dataset.door === roomId)
+            ?.classList.add("tl-is-lit");
+          wins
+            .find((win) => win.dataset.win === roomId)
+            ?.classList.add("tl-is-lit");
+
+          setStep(steps.length);
+
+          const allPaid = paidCount >= 3;
+          root.classList.toggle("tl-is-done", allPaid);
+          plate.classList.toggle("tl-is-all", allPaid);
+
+          if (allPaid) {
+            setCaption(captionEl.getAttribute("data-say-3"), true);
+            revealClosing();
+          } else {
+            setCaption(captionEl.getAttribute("data-say-2"), false);
+            // Bring the next room still owing into view: the next step is
+            // always on the screen.
+            const next = dynamicRooms.find(
+              (r) => !r.classList.contains("tl-is-paid"),
+            );
+            window.setTimeout(
+              () =>
+                next?.scrollIntoView({
+                  block: "nearest",
+                  behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)",
+                  ).matches
+                    ? "auto"
+                    : "smooth",
+                }),
+              500,
+            );
+          }
+        });
+
+        const clipboardButton = binding.copyButton;
+        if (clipboardButton) {
+          clipboardButton.addEventListener("click", async () => {
+            const slipText = [
+              slipTitle?.textContent ?? "",
+              slipBody?.textContent ?? "",
+            ]
+              .filter(Boolean)
+              .join("\n");
+
+            try {
+              await navigator.clipboard.writeText(slipText);
+              clipboardButton.textContent =
+                clipboardButton.dataset.copied ?? originalCopyLabel;
+              clipboardButton.classList.add("tl-is-copied");
+            } catch {
+              return;
+            }
+          });
+        }
+      });
+
+      resetButton.addEventListener("click", () => {
+        total = Number.isFinite(configuredTotal) ? configuredTotal : 7300000;
+        paidCount = Number.isFinite(configuredPaid) ? configuredPaid : 1;
+        writeTotal();
+        updateDoors();
+
+        roomBindings.forEach((binding) => {
+          binding.room.classList.remove("tl-is-paid", "tl-is-ask");
+
+          if (binding.status) {
+            binding.status.classList.remove("tl-status-paid");
+            binding.status.classList.add("tl-status-owe");
+            const oweLabel = binding.status.getAttribute("data-owe");
+            if (oweLabel !== null) {
+              binding.status.textContent = oweLabel;
+            }
+          }
+
+          if (binding.copyButton) {
+            binding.copyButton.textContent = binding.originalCopyLabel;
+            binding.copyButton.classList.remove("tl-is-copied");
+          }
+        });
+
+        doors.forEach((door) => {
+          door.classList.toggle(
+            "tl-is-lit",
+            door.dataset.initialLit === "true",
+          );
+        });
+        wins.forEach((win) => win.classList.remove("tl-is-lit"));
+
+        root.classList.remove("tl-is-done");
+        root
+          .querySelectorAll(".tl-is-latest")
+          .forEach((el) => el.classList.remove("tl-is-latest"));
+        plate.classList.remove("tl-is-all");
+        setCaption(captionEl.getAttribute("data-say-1"), false);
+        setStep(0);
+      });
+    });
+</script>
+
+<style>
+  .tl {
+    background: var(--surface-2);
+    color: var(--text-primary);
+    font-size: var(--size-4);
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+  }
+
+  .tl * {
+    box-sizing: border-box;
+  }
+
+  .tl-wrap {
+    width: min(100% - 2rem, 76rem);
+    margin-inline: auto;
+  }
+
+  .tl-eyebrow {
+    margin: 0 0 0.6rem;
+    color: var(--text-muted);
+    font-size: var(--size-4);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .tl-heading {
+    max-width: 50rem;
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--size-8);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .tl-lede {
+    max-width: 48rem;
+    margin: 1.1rem 0 0;
+    color: var(--text-secondary);
+    font-size: var(--size-4);
+    line-height: 1.6;
+  }
+
+  .tl-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: clamp(2rem, 6vw, 5.5rem);
+    align-items: start;
+    margin-top: 2.75rem;
+  }
+
+  .tl-stage {
+    position: sticky;
+    top: 1.25rem;
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .tl-plate {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    margin: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: var(--launch-night);
+    color: #fff;
+    box-shadow: 0 30px 60px -30px rgba(16, 26, 46, 0.6);
+  }
+
+  .tl-plate img:not([src]) {
+    visibility: hidden;
+  }
+
+  .tl-plate img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 2.2s ease 0.5s;
+  }
+
+  .tl-plate::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: "";
+    background: linear-gradient(
+      0deg,
+      rgba(11, 16, 32, 0.9) 0%,
+      rgba(11, 16, 32, 0.35) 30%,
+      rgba(11, 16, 32, 0) 48%
+    );
+  }
+
+  .tl-plate::before {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    content: "";
+    background: radial-gradient(
+      70% 80% at 68% 50%,
+      rgba(246, 190, 96, 0.3),
+      transparent 70%
+    );
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2.2s ease 0.5s;
+  }
+
+  .tl-plate.tl-is-all::before {
+    opacity: 1;
+  }
+
+  .tl-plate.tl-is-all img {
+    filter: brightness(1.16) saturate(1.08);
+  }
+
+  .tl-win {
+    position: absolute;
+    z-index: 3;
+    border-radius: 0.25rem;
+    background:
+      linear-gradient(
+        90deg,
+        transparent 45%,
+        var(--launch-mullion) 45% 55%,
+        transparent 55%
+      ),
+      linear-gradient(
+        0deg,
+        transparent 60%,
+        var(--launch-mullion) 60% 65%,
+        transparent 65%
+      ),
+      radial-gradient(
+        130% 95% at 50% 38%,
+        var(--launch-lamp-core) 0%,
+        var(--launch-lamp) 58%,
+        var(--launch-lamp-edge) 100%
+      );
+    filter: blur(0.7px);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.6s ease;
+  }
+
+  .tl-win::after {
+    position: absolute;
+    inset: -140% -190%;
+    content: "";
+    background: radial-gradient(
+      closest-side,
+      rgba(246, 184, 84, 0.5),
+      rgba(246, 184, 84, 0.16) 55%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .tl-win.tl-is-lit {
+    opacity: 0.9;
+  }
+
+  .tl-say {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1.1rem;
+    left: 1.4rem;
+    z-index: 4;
+    margin: 0;
+    color: #fff;
+    font-size: var(--size-6);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .tl-say.tl-is-all {
+    color: var(--launch-gold);
+  }
+
+  .tl-fin {
+    display: none;
+  }
+
+  .tl.tl-is-done .tl-fin {
+    display: block;
+    animation: tl-rise 0.7s 0.4s var(--ease, ease) both;
+  }
+
+  .tl-fin-copy {
+    max-width: 44rem;
+    margin: 0 0 1rem;
+    color: var(--text-secondary);
+    font-size: var(--size-5);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .tl-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .tl-cta :global(a) {
+    min-height: 4rem;
+    padding-inline: 1.5rem;
+    font-size: var(--size-5);
+  }
+
+  .tl-steps {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: tl-step;
+  }
+
+  .tl-step {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    counter-increment: tl-step;
+    transition: color 0.3s;
+  }
+
+  .tl-step::before {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 50%;
+    color: var(--text-secondary);
+    content: counter(tl-step);
+    font-size: var(--size-6);
+    transition:
+      background 0.4s var(--ease, ease),
+      border-color 0.4s var(--ease, ease),
+      color 0.4s var(--ease, ease);
+  }
+
+  .tl-step b {
+    display: block;
+    color: var(--text-primary);
+    font-size: var(--size-5);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .tl-step span {
+    display: block;
+    font-size: var(--size-4);
+    line-height: 1.5;
+  }
+
+  .tl-step.tl-is-on::before {
+    border-color: var(--action-primary);
+    background: var(--action-fill);
+    color: var(--surface-1);
+  }
+
+  .tl-step.tl-is-done::before {
+    border-color: var(--action-primary);
+    background: var(--action-fill);
+    color: var(--surface-1);
+    content: "✓";
+    font-family: system-ui, sans-serif;
+    font-size: var(--size-4);
+  }
+
+  .tl-book {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--launch-paper-line);
+    border-radius: var(--radius-panel);
+    background: var(--launch-paper);
+    color: #0b1020;
+    box-shadow:
+      0 30px 60px -28px rgba(20, 24, 40, 0.45),
+      0 2px 0 #fff inset;
+  }
+
+  .tl-book-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem 1rem;
+  }
+
+  .tl-book-head b {
+    display: block;
+    font-size: var(--size-5);
+    font-weight: 700;
+  }
+
+  .tl-book-head span {
+    display: block;
+    color: var(--launch-paper-muted);
+    font-size: var(--size-4);
+  }
+
+  .tl-tag {
+    border: 1.5px solid var(--launch-ochre);
+    border-radius: var(--radius-pill);
+    background: var(--launch-paper);
+    color: var(--launch-ochre-deep);
+    font-size: var(--size-4);
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.2rem 0.7rem;
+    text-align: center;
+  }
+
+  .tl-summary {
+    min-width: 0;
+    margin: 0 1rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--radius-panel);
+    background: linear-gradient(
+      170deg,
+      var(--launch-night-raised),
+      var(--launch-night-deep)
+    );
+    color: #fff;
+  }
+
+  .tl-summary small {
+    display: block;
+    color: var(--launch-on-night-quiet);
+    font-size: var(--size-4);
+  }
+
+  .tl-total {
+    display: block;
+    font-size: var(--size-7);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .tl-doors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+  }
+
+  .tl-door {
+    width: 1.15rem;
+    height: 1.6rem;
+    border: 1.5px solid var(--launch-gold-soft);
+    border-radius: 0.25rem;
+    transition:
+      background 0.6s,
+      box-shadow 0.6s;
+  }
+
+  .tl-door.tl-is-lit {
+    background: var(--launch-gold);
+    box-shadow: 0 0 14px 2px rgba(233, 184, 92, 0.7);
+  }
+
+  .tl-door-text {
+    margin-left: 0.4rem;
+    color: var(--launch-on-night-quiet);
+    font-size: var(--size-4);
+  }
+
+  .tl-rooms {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.6rem 1rem 1rem;
+    list-style: none;
+  }
+
+  .tl-room {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1.5px solid var(--launch-paper-line);
+    border-radius: var(--radius-panel);
+    background: var(--launch-paper-raised);
+    padding: 1rem 1.1rem;
+    color: #0b1020;
+  }
+
+  .tl-room.tl-is-paid {
+    background: var(--launch-paper);
+  }
+
+  .tl-room-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .tl-room-top b {
+    font-size: var(--size-5);
+    font-weight: 700;
+  }
+
+  .tl-status {
+    font-size: var(--size-4);
+    font-weight: 600;
+  }
+
+  .tl-status-owe {
+    color: var(--launch-owe);
+  }
+
+  .tl-status-paid {
+    color: var(--launch-paid);
+  }
+
+  .tl-amount {
+    margin: 0.1rem 0 0.7rem;
+    font-size: var(--size-7);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .tl-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 4rem;
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: var(--size-4);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .tl-btn-ink {
+    border-color: #0b1020;
+    background: #0b1020;
+    color: #fff;
+  }
+
+  .tl-btn-line {
+    border-color: #0b1020;
+    background: transparent;
+    color: #0b1020;
+  }
+
+  .tl-act {
+    width: 100%;
+  }
+
+  .tl-confirm {
+    display: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .tl-confirm-text {
+    grid-column: 1 / -1;
+    margin: 0 0 0.2rem;
+    color: var(--launch-paper-muted);
+    font-size: var(--size-5);
+    line-height: 1.4;
+  }
+
+  .tl-room.tl-is-ask .tl-act {
+    display: none;
+  }
+
+  .tl-room.tl-is-ask .tl-confirm {
+    display: grid;
+  }
+
+  .tl-room.tl-is-paid .tl-act,
+  .tl-room.tl-is-paid .tl-confirm {
+    display: none;
+  }
+
+  /* Once the stamp lands it says "paid" for the eye; the status word stays
+     for assistive tech only, so the two never overlap. */
+  .tl-room.tl-is-paid .tl-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tl-left {
+    display: none;
+  }
+
+  .tl-slip-note {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--launch-paper-muted);
+    font-size: var(--size-4);
+    line-height: 1.4;
+  }
+
+  .tl-stamp {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 2.5px solid var(--launch-paid);
+    border-radius: 50%;
+    color: var(--launch-paid);
+    font-size: var(--size-2);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    transform: rotate(-14deg) scale(2.2);
+  }
+
+  .tl-stamp::after {
+    position: absolute;
+    inset: 4px;
+    content: "";
+    border: 1px solid var(--launch-paid);
+    border-radius: 50%;
+  }
+
+  .tl-room.tl-is-paid .tl-stamp {
+    animation: tl-stamp 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+  }
+
+  .tl-slip {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border: 1.5px dashed var(--launch-paper-line);
+    border-radius: var(--radius-card);
+    background: var(--launch-paper-raised);
+    font-size: var(--size-4);
+  }
+
+  .tl-room.tl-is-paid.tl-is-latest .tl-slip {
+    display: block;
+    animation: tl-rise 0.6s 0.25s var(--ease, ease) both;
+  }
+
+  .tl-slip b,
+  .tl-slip span {
+    display: block;
+    line-height: 1.5;
+  }
+
+  .tl-copy {
+    width: 100%;
+    min-height: 3.25rem;
+    margin-top: 0.8rem;
+    padding: 0.6rem 1rem;
+    border: 1.5px solid #0b1020;
+    border-radius: var(--radius-pill);
+    background: var(--launch-paper-raised);
+    color: #0b1020;
+    font-size: var(--size-4);
+    font-weight: 600;
+  }
+
+  .tl-book-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 1.4rem 1.2rem;
+    color: var(--launch-paper-muted);
+    font-size: var(--size-4);
+  }
+
+  .tl-reset {
+    min-height: 3.25rem;
+    padding: 0.4rem 1.25rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: inherit;
+    font-size: var(--size-4);
+    font-weight: 600;
+  }
+
+  .tl :is(a, button, [role="button"], [tabindex]):focus-visible {
+    outline: 3px solid var(--focus-ring, currentColor);
+    outline-offset: 3px;
+  }
+
+  .tl-cta :global(a:focus-visible) {
+    outline: 3px solid var(--focus-ring, currentColor);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 60.01rem) {
+    .tl-fin-mobile {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .tl-wrap {
+      width: min(100% - 1.5rem, 76rem);
+    }
+
+    .tl-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .tl-stage {
+      display: contents;
+    }
+
+    .tl-plate {
+      order: 1;
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      border-radius: var(--radius-panel);
+      box-shadow: 0 0.9rem 0.9rem -0.3rem rgba(11, 16, 32, 0.4);
+    }
+
+    /* The plate stays in view while the rooms scroll under it, so it also
+       carries the amount left: the answer to each tap is always on screen. */
+    .tl-left {
+      position: absolute;
+      top: 0.6rem;
+      left: 1rem;
+      margin: 0;
+      color: var(--launch-on-night);
+      font-size: var(--size-4);
+      line-height: 1.3;
+    }
+
+    .tl-left b {
+      display: block;
+      color: var(--launch-lamp-core);
+      font-size: var(--size-6);
+      font-weight: 700;
+    }
+
+    .tl-confirm {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Auto-scroll must land a room below the stuck plate, not under it. */
+    .tl-room,
+    .tl-fin-mobile {
+      scroll-margin-top: calc((100vw - 1.5rem) * 0.5625 + 1rem);
+    }
+
+    .tl-plate.tl-is-stuck .tl-left {
+      display: block;
+    }
+
+    /* All collected: receipts fold away so the closing action is next. */
+    .tl.tl-is-done .tl-room.tl-is-latest .tl-slip {
+      display: none;
+    }
+
+    .tl-stamp {
+      width: 3.8rem;
+      height: 3.8rem;
+      font-size: var(--size-1);
+    }
+
+    .tl-book {
+      order: 2;
+    }
+
+    .tl-steps,
+    .tl-fin-desktop {
+      display: none !important;
+    }
+
+    .tl-say {
+      right: 1rem;
+      bottom: 0.7rem;
+      left: 1rem;
+      font-size: var(--size-5);
+    }
+
+    .tl-fin-mobile {
+      margin-top: 1.5rem;
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .tl-wrap {
+      width: calc(100% - 1rem);
+    }
+
+    .tl-book-head,
+    .tl-book-foot {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .tl-confirm {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tl-summary,
+    .tl-rooms {
+      margin-inline: 0.75rem;
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tl *,
+    .tl *::before,
+    .tl *::after {
+      animation: none !important;
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+  }
+</style>

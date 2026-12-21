@@ -122,10 +122,12 @@ test("W7 negative proof: the keyword guard catches a one-keyword locale", () => 
   assert.deepEqual(shortLists(aliasLocaleLists(broken)), [1]);
 });
 
-/* OG-2 option A: tagline stays English with lang="en" outside vi. */
+/* Kit 5.1.0 (Owner 2026-12-21): the tagline is localized in every language,
+   so the footer line needs no lang override. */
 const taglineLangOk = (src) =>
-  /<p\s+lang=\{isVi \? undefined : "en"\}\s+class="footer-tagline/.test(src);
-test("W7: footer tagline carries lang=en outside Vietnamese", () => {
+  /<p\s+class="footer-tagline/.test(src) &&
+  !/<p\s+lang=[^>]*class="footer-tagline/.test(src);
+test("W7: footer tagline is localized and carries no lang override", () => {
   assert.ok(taglineLangOk(read("src/components/layout/Footer.astro")));
-  assert.ok(!taglineLangOk('<p class="footer-tagline'));
+  assert.ok(!taglineLangOk('<p lang="en" class="footer-tagline'));
 });

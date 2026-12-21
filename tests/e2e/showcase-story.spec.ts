@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
  * no sideways scroll on a phone, and one current screen per pinned stage.
  */
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
-const ACTS = ["sotro", "sotam", "vungtaylai"] as const;
+const ACTS = ["yenlume", "sotam", "vungtaylai"] as const;
 const route = (lang: string): string => `/${lang}/showcase/`;
 
 /** Scroll the whole page once so every lazy image is requested. */
@@ -155,7 +155,7 @@ test("wide screens pin one stage and show exactly one current screen", async ({
     "data-live",
     "",
   );
-  const reel = page.locator("section#sotro [data-reel]");
+  const reel = page.locator("section#yenlume [data-reel]");
   const third = reel.locator("[data-step]").nth(2);
   await third.evaluate((element) =>
     element.scrollIntoView({ block: "center", behavior: "instant" }),

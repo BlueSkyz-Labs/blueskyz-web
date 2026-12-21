@@ -101,8 +101,8 @@ test("published icons carry nothing the kit does not", () => {
   assert.deepEqual(walk("public/icons"), ICON_FILES);
 });
 
-test("the committed kit subset reports 5.0.0 and keeps the type licence", () => {
-  assert.match(readFileSync(`${KIT}/VERSION.txt`, "utf8"), /^5\.0\.0\s*$/);
+test("the committed kit subset reports 5.1.0 and keeps the type licence", () => {
+  assert.match(readFileSync(`${KIT}/VERSION.txt`, "utf8"), /^5\.1\.0\s*$/);
   assert.match(
     readFileSync(`${KIT}/03_Type/OFL-NotoSerifDisplay.txt`, "utf8"),
     /SIL OPEN FONT LICENSE Version 1\.1/i,

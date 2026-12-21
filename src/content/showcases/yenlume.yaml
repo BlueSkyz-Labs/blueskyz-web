@@ -6,7 +6,7 @@
 # interface, see src/lib/locale-capture.ts; the `-en`, `-zh`, `-zh-hant` files sit
 # next to the Vietnamese master); desktop screens: 1440x900 CSS px at 4/3x, one capture per page language as well. Wording describes only what each
 # screen shows at that revision. zh-hant: model-drafted, pending native review.
-product: sotro
+product: yenlume
 capture:
   kind: ui-screenshot
   data: synthetic-demo
@@ -18,7 +18,7 @@ capture:
 screens:
   - id: today
     surface: phone
-    src: /products/sotro/showcase/op-01-home.webp
+    src: /products/yenlume/showcase/op-01-home.webp
     width: 780
     height: 1440
     title:
@@ -38,7 +38,7 @@ screens:
       zh-hant: "手機螢幕「安平排屋」顯示「還需收款」「7,300,000 đ」，「已收 4,000,000 đ」「2 個房間未收」和「前往收款」按鈕。"
   - id: utilities
     surface: phone
-    src: /products/sotro/showcase/op-03-utilities.webp
+    src: /products/yenlume/showcase/op-03-utilities.webp
     width: 780
     height: 1440
     title:
@@ -58,7 +58,7 @@ screens:
       zh-hant: "螢幕「抄錶」含分頁「抄錶 · 還剩 3」「發帳單」「收款」，以及清單「未記錄（3）」：房間 A01、A02、A04。"
   - id: collect
     surface: phone
-    src: /products/sotro/showcase/op-02-payments.webp
+    src: /products/yenlume/showcase/op-02-payments.webp
     width: 780
     height: 1440
     title:
@@ -78,7 +78,7 @@ screens:
       zh-hant: "螢幕「收款」顯示「待收款 · 2 間 · 7,300,000 đ」和深色卡片「房間 A01 · 欠款 · 3,500,000 đ」，附「已收到款項」按鈕。"
   - id: rooms
     surface: phone
-    src: /products/sotro/showcase/op-04-rooms.webp
+    src: /products/yenlume/showcase/op-04-rooms.webp
     width: 780
     height: 1440
     title:
@@ -98,7 +98,7 @@ screens:
       zh-hant: "螢幕「房間」含篩選「全部 4」「有人住 3」「空房 1」「欠款 2」，以及房間卡片 A01「欠款」、A02「有人住」、A03「空房」、A04「欠款」。"
   - id: pair
     surface: phone
-    src: /products/sotro/showcase/op-00-pair.webp
+    src: /products/yenlume/showcase/op-00-pair.webp
     width: 780
     height: 1688
     title:
@@ -118,7 +118,7 @@ screens:
       zh-hant: "螢幕「設定」顯示「字級 標準 · 100%」「朗讀聲音 Thùy Dung · 南方口音」「外觀 自動」和「語言 繁體中文」。"
   - id: candlelight
     surface: phone
-    src: /products/sotro/showcase/op-05-candlelight.webp
+    src: /products/yenlume/showcase/op-05-candlelight.webp
     width: 780
     height: 1440
     title:
@@ -138,7 +138,7 @@ screens:
       zh-hant: "深色外觀下的「安平排屋」今日頁面：「還需收款」「7,300,000 đ」和「前往收款」按鈕。"
   - id: property
     surface: desktop
-    src: /products/sotro/showcase/mgr-01-property.webp
+    src: /products/yenlume/showcase/mgr-01-property.webp
     width: 1920
     height: 1200
     title:
@@ -158,7 +158,7 @@ screens:
       zh-hant: "寬螢幕：側邊欄「今天」「房間」「抄錶」「收款」「設定」；左側房間卡片，選中「房間 A01 · 欠款」，附「收款」和「抄水電表」按鈕。"
   - id: owner-collect
     surface: desktop
-    src: /products/sotro/showcase/mgr-02-payments.webp
+    src: /products/yenlume/showcase/mgr-02-payments.webp
     width: 1920
     height: 1200
     title:
@@ -178,7 +178,7 @@ screens:
       zh-hant: "寬螢幕「收款」：左側「待收款 7,300,000 đ」下列出房間 A01、A04，右側「已收 (1)」下列出房間 A02：「已收」「現金 · 21/12/2026」4,000,000 đ。"
   - id: family
     surface: desktop
-    src: /products/sotro/showcase/mgr-03-devices.webp
+    src: /products/yenlume/showcase/mgr-03-devices.webp
     width: 1920
     height: 1200
     title:
@@ -198,7 +198,7 @@ screens:
       zh-hant: "寬螢幕「設定」，含側邊欄和分組「出租房」「閱讀與朗讀」（「字級 標準 · 100%」「朗讀聲音 Thùy Dung · 南方口音」）。"
   - id: setup
     surface: desktop
-    src: /products/sotro/showcase/mgr-04-onboarding.webp
+    src: /products/yenlume/showcase/mgr-04-onboarding.webp
     width: 1920
     height: 1200
     title:
@@ -219,7 +219,7 @@ screens:
 
 # Feature story (v12 S1): a landlord's month told with the screens above, in
 # the order the month runs. Each chapter names one phone screen; `fact` binds
-# the registered job or capability (src/content/products/sotro.yaml, 1-based)
+# the registered job or capability (src/content/products/yenlume.yaml, 1-based)
 # this chapter's task relates to. It is not a claim about what the screen
 # shows. Rooms and Night mode bind none: no registered entry is their task.
 # The coda is the owner's desktop view of the same month.

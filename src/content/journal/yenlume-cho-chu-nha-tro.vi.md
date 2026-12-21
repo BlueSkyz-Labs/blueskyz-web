@@ -1,23 +1,23 @@
 ---
-id: yenlume-so-tro-cho-chu-nha-tro
+id: yenlume-cho-chu-nha-tro
 lang: vi
 branch: news
 title: "YENLUME, sổ thu tiền cho chủ nhà trọ"
 description: "YENLUME là sổ ghi tiền trọ chữ to cho chủ nhà trọ ở Việt Nam: phiếu thu ghi từng khoản, mã VietQR, gửi qua Zalo, gói Hiên miễn phí đến 15 phòng."
 datePublished: "2026-11-22"
-dateModified: "2026-11-23"
-updateNote: "Cập nhật 23/11/2026: bản web đã mở cho mọi người, không còn ở giai đoạn beta."
+dateModified: "2026-12-21"
+updateNote: "Cập nhật 21/12/2026: bài không còn chép bảng giá; giá hiện hành xem ngay trong YENLUME. Cập nhật 23/11/2026: bản web đã mở cho mọi người, không còn ở giai đoạn beta."
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/vi/products/sotro/
+  - https://blueskyzlabs.com/vi/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/762
 hero:
-  src: /images/journal/yenlume-so-tro-cho-chu-nha-tro/hero.vi.webp
+  src: /images/journal/yenlume-cho-chu-nha-tro/hero.vi.webp
   alt: "Ảnh màn hình YENLUME: trang Thu tiền trên máy tính và hai màn hình điện thoại, Hôm nay và Thu tiền."
   caption: "Ảnh màn hình chụp từ bản chạy thử, dùng dữ liệu mẫu."
 infographic:
-  src: /images/journal/yenlume-so-tro-cho-chu-nha-tro/infographic.vi.webp
+  src: /images/journal/yenlume-cho-chu-nha-tro/infographic.vi.webp
   alt: "Infographic tóm tắt YENLUME: ba điều khách nhận được (phiếu ghi từng khoản, chốt sổ cả dãy, chữ to nút lớn) và bốn gói Hiên, Sân, Ngõ, Khu theo số phòng."
 draft: false
 ---
@@ -41,17 +41,12 @@ YENLUME được làm cho những người như vậy, với một nguyên tắc
 
 ## Các gói
 
-| Gói  | Số phòng | Giá                                                 |
-| ---- | -------- | --------------------------------------------------- |
-| Hiên | đến 15   | miễn phí                                            |
-| Sân  | đến 50   | 99.000đ/tháng (giá sáng lập; giá niêm yết 149.000đ) |
-| Ngõ  | đến 200  | 199.000đ/tháng                                      |
-| Khu  | đến 500  | 499.000đ/tháng                                      |
+YENLUME có gói miễn phí và các gói trả phí theo số phòng. Bảng giá hiện hành nằm ngay trong YENLUME.
 
-Giá sáng lập của gói Sân dành cho 100 khách trả tiền đầu tiên và được giữ nguyên. Hiện sản phẩm không có quảng cáo.
+Hiện sản phẩm không có quảng cáo.
 
 ## Hiện trạng
 
 Bản web đã mở cho mọi người, chủ nhà mới đăng ký là dùng được. Ứng dụng Android và iOS đang phát triển, chưa có trên cửa hàng ứng dụng. Ảnh màn hình chụp từ bản chạy thử với dữ liệu mẫu.
 
-Xem thêm ảnh màn hình tại [trang YENLUME](/vi/products/sotro/).
+Xem thêm ảnh màn hình tại [trang YENLUME](/vi/products/yenlume/).

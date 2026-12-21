@@ -10,7 +10,7 @@ test.describe("zh-Hant Sổ Trọ guide uses Taiwan-standard wording", () => {
   test("guide uses Taiwan-standard terms and avoids mainland / mis-converted ones", async ({
     page,
   }) => {
-    await page.goto("/zh-hant/products/sotro/guide/");
+    await page.goto("/zh-hant/products/yenlume/guide/");
     const main = page.locator("main");
     await expect(main).toContainText("電表");
     await expect(main).toContainText("範例資料");

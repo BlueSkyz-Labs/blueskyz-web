@@ -25,6 +25,13 @@ overrides:
   "ws@>=8.0.0 <8.23.0": 8.23.2
   "ws@>=7.0.0 <7.5.14": 7.5.15
   css-what: 8.1.0
+  # 2026-12-16: GHSA-rfgr-cjwv-66j6 node-semver ReDoS (moderate, vulnerable
+  # >=7.0.0 <7.8.6, fixed 7.8.6). Ranged so semver 5/6 consumers keep their major.
+  "semver@>=7.0.0 <7.8.6": 7.8.6
+  # 2026-12-17: GHSA-p4f5-76q4-ffq7 Vite dev server remote code execution
+  # (critical, vulnerable >=8.3.0 <8.3.7, fixed 8.3.7). Dev server only; the
+  # site ships static files. Ranged so other vite majors are untouched.
+  "vite@>=8.3.0 <8.3.7": 8.3.7
   # LHCI's old launcher requires glob@7 internals that minimatch 11 removed.
   # Match it to the launcher version already used by Lighthouse.
   "@lhci/cli>chrome-launcher": 1.2.1

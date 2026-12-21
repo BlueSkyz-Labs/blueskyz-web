@@ -22,8 +22,8 @@ import {
 
 const read = (path) => readFileSync(path, "utf8");
 const STORY = "src/components/product/FeatureStory.astro";
-const SHOWCASE = "src/content/showcases/sotro.yaml";
-const PRODUCT = "src/content/products/sotro.yaml";
+const SHOWCASE = "src/content/showcases/yenlume.yaml";
+const PRODUCT = "src/content/products/yenlume.yaml";
 
 /** Screens (id + surface) and the story block of a showcase record. */
 export function parseShowcase(text) {

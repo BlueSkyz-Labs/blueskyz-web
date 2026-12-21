@@ -10,10 +10,10 @@ test("homepage explains BlueSkyz and rejects old positioning", async ({
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     hasPublicProducts
       ? /We build intelligent products/i
-      : /Intelligence\.\s*Elevated\./i,
+      : /Technology for\s*everyday life\./i,
   );
   await expect(page.getByRole("contentinfo")).toContainText(
-    /Intelligence\.\s*Elevated\.\s*Impact\./i,
+    /Technology for\s*everyday life\./i,
   );
   await expect(page.locator("[data-hero-primary]")).toBeVisible();
   await expect(

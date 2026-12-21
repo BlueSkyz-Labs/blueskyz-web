@@ -5,19 +5,30 @@ import { isNonProductionSiteUrl } from "@/lib/truth";
 
 export const prerender = true;
 
-// AI crawlers are explicitly welcomed on production for GEO/AI discoverability
-// (2026-10-07 geo-ai-visibility bundle). Named stanzas sit alongside the
-// wildcard so AI systems and auditors can read the intent without ambiguity.
-// Non-production keeps the fail-closed Disallow variant byte-identical.
-const AI_CRAWLERS = [
-  "GPTBot",
+// Crawler stance (2026-12-21 SEO/AEO review): the Owner decision is ai-train=no, so
+// training crawlers are disallowed, and search and user-initiated agents are allowed
+// so the site can appear in AI answers. One stance, no contradiction with the
+// Cloudflare-managed block that precedes this file on the live zone.
+// Official roles: OpenAI docs (GPTBot training, OAI-SearchBot search, ChatGPT-User user
+// fetch), Anthropic help centre (ClaudeBot training, Claude-SearchBot search,
+// Claude-User user fetch). Read 2026-12-21. Non-production keeps the fail-closed
+// Disallow variant byte-identical.
+const AI_SEARCH_AGENTS = [
+  "OAI-SearchBot",
   "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+];
+const AI_TRAINING_CRAWLERS = [
+  "GPTBot",
   "ClaudeBot",
   "anthropic-ai",
-  "PerplexityBot",
   "Google-Extended",
   "Applebot-Extended",
   "Bytespider",
+  "CCBot",
   "Diffbot",
   "cohere-ai",
 ];
@@ -37,10 +48,15 @@ export const GET: APIRoute = () => {
         CONTENT_SIGNAL,
         "Allow: /",
         "",
-        ...AI_CRAWLERS.flatMap((bot) => [
+        ...AI_SEARCH_AGENTS.flatMap((bot) => [
           `User-agent: ${bot}`,
           CONTENT_SIGNAL,
           "Allow: /",
+          "",
+        ]),
+        ...AI_TRAINING_CRAWLERS.flatMap((bot) => [
+          `User-agent: ${bot}`,
+          "Disallow: /",
           "",
         ]),
         `Sitemap: ${sitemap}`,

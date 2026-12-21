@@ -8,7 +8,7 @@ datePublished: "2026-11-22"
 author: tony-nguyen
 aiAssisted: true
 sources:
-  - https://blueskyzlabs.com/vi/products/sotro/
+  - https://blueskyzlabs.com/vi/products/yenlume/
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/762
 hero:
   src: /images/journal/mau-phieu-thu-tien-phong-tro/hero.vi.webp
@@ -50,6 +50,6 @@ Gửi qua Zalo kèm mã chuyển khoản để người thuê trả ngay, rồi 
 
 ## Khi có nhiều phòng
 
-Ra từng phiếu bằng tay cho cả dãy rất dễ lệch số. YENLUME cho nhập số từng phòng rồi chốt một lượt, phiếu ghi đủ từng khoản kèm mã VietQR. Gói Hiên miễn phí đến 15 phòng và gửi từng phòng; gửi phiếu cả dãy có từ gói Sân (99.000đ/tháng, giá sáng lập cho 100 khách trả tiền đầu tiên). Xem thêm ở [trang YENLUME](/vi/products/sotro/).
+Ra từng phiếu bằng tay cho cả dãy rất dễ lệch số. YENLUME cho nhập số từng phòng rồi chốt một lượt, phiếu ghi đủ từng khoản kèm mã VietQR. Gói Hiên miễn phí đến 15 phòng và gửi từng phòng; gửi phiếu cả dãy có từ gói Sân (99.000đ/tháng, giá sáng lập cho 100 khách trả tiền đầu tiên). Xem thêm ở [trang YENLUME](/vi/products/yenlume/).
 
 Đây là mẫu tham khảo, không phải tư vấn pháp lý hay thuế.

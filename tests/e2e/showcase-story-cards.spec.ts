@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test";
  * row never makes the page scroll sideways on a phone.
  */
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
-const ACTS = ["sotro", "sotam", "vungtaylai"] as const;
+const ACTS = ["yenlume", "sotam", "vungtaylai"] as const;
 
 for (const lang of LOCALES) {
   test(`${lang}: one story card per chapter, each linking to it`, async ({

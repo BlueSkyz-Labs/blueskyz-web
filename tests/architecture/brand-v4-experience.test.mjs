@@ -18,8 +18,8 @@ test("hero keeps the horizon field and the header carries the v5 lockup", () => 
   assert.match(hero, /HorizonField/);
   assert.match(hero, /hero-plane--ink/);
   assert.doesNotMatch(hero, /hero-art-frame|brandAssets\.hero/);
-  assert.match(site, /taglineLead: "Intelligence\. Elevated\."/);
-  assert.match(site, /taglineAccent: "Impact\."/);
+  assert.match(site, /taglineLead: "Technology for"/);
+  assert.match(site, /taglineAccent: "everyday life\."/);
   assert.match(
     lockup,
     /\/brand\/blueskyz\/v5\/logos\/lockup-compact-labs-paper\.svg/,

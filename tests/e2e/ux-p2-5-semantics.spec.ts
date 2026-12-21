@@ -75,7 +75,7 @@ test.describe("UX-P2-5 heading outline", () => {
 });
 
 test.describe("UX-P2-5 link names", () => {
-  const ROUTES = ["", "products/", "products/sotro/", "products/sotam/"];
+  const ROUTES = ["", "products/", "products/yenlume/", "products/sotam/"];
   for (const lang of LOCALES) {
     for (const route of ROUTES) {
       test(`${lang}/${route || "home"}: no main link name repeats a phrase`, async ({

@@ -79,10 +79,10 @@ test.describe("raster magic bytes", () => {
 // as an in-page <img> (the hero shows the real app captures), so decode every
 // shipped variant in the browser from that page; the lockup is still the
 // identity art for metadata and the product index.
-test("YENLUME identity variants decode on /en/products/sotro/", async ({
+test("YENLUME identity variants decode on /en/products/yenlume/", async ({
   page,
 }) => {
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/yenlume/");
   const widths = await page.evaluate(async () => {
     const out: Record<string, number> = {};
     for (const f of [
@@ -92,7 +92,7 @@ test("YENLUME identity variants decode on /en/products/sotro/", async ({
       "identity.png",
     ]) {
       const im = new Image();
-      im.src = `/products/sotro/${f}`;
+      im.src = `/products/yenlume/${f}`;
       try {
         await im.decode();
       } catch {

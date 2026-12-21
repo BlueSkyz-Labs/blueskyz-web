@@ -14,10 +14,12 @@ const WITH_POST = [
 ] as const;
 
 for (const { lang, heading } of WITH_POST) {
-  test(`/${lang}/products/sotro/ links its journal posts`, async ({ page }) => {
-    const expected = postsCitingProduct(lang, "sotro");
+  test(`/${lang}/products/yenlume/ links its journal posts`, async ({
+    page,
+  }) => {
+    const expected = postsCitingProduct(lang, "yenlume");
     expect(expected.length).toBeGreaterThan(0);
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const section = page.locator("[data-product-journal]");
     await expect(section).toHaveCount(1);
     await expect(section.getByRole("heading", { level: 2 })).toHaveText(
@@ -67,10 +69,10 @@ for (const { lang, heading } of WITH_POST) {
 }
 
 for (const lang of ["zh", "zh-hant"]) {
-  test(`/${lang}/products/sotro/ renders no journal section`, async ({
+  test(`/${lang}/products/yenlume/ renders no journal section`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     await expect(page.locator("[data-product-journal]")).toHaveCount(0);
   });
 }

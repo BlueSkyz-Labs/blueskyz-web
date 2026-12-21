@@ -48,7 +48,7 @@ test.describe("motion welcome", () => {
   test("the product story chapters rise in and end fully visible", async ({
     page,
   }) => {
-    await page.goto("/en/products/sotro/", { waitUntil: "load" });
+    await page.goto("/en/products/yenlume/", { waitUntil: "load" });
     test.skip(
       !(await supportsViewTimeline(page)),
       "this browser has no scroll-driven animations",
@@ -77,7 +77,7 @@ test.describe("entrances and tap targets", () => {
   // content-visibility), so this reads the keyframes instead of a rendered
   // size: a scroll-driven entrance on a block that holds a link or a button
   // must never scale it, or a 44px target measures 43px.
-  for (const route of ["/en/products/sotro/", "/en/"]) {
+  for (const route of ["/en/products/yenlume/", "/en/"]) {
     test(`${route} no scroll-driven entrance scales a link or button`, async ({
       page,
     }) => {
@@ -122,7 +122,7 @@ test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("no entrance is attached", async ({ page }) => {
-    await page.goto("/en/products/sotro/", { waitUntil: "load" });
+    await page.goto("/en/products/yenlume/", { waitUntil: "load" });
     expect(await animationOf(page, ".story__text")).toBe("none");
     expect(await animationOf(page, ".site-footer", "::before")).toBe("none");
   });

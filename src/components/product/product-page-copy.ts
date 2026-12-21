@@ -24,7 +24,7 @@ const DECK: Record<
   string,
   Record<Language, { oneLiner: string; whatItDoes: string[] }>
 > = {
-  sotro: {
+  yenlume: {
     en: {
       oneLiner:
         "The landlord’s rent book, now on a phone. Each payment is recorded once, with a receipt to send the tenant on Zalo.",

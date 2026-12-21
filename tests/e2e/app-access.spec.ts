@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 // Owner 2026-09-28: Sổ Trọ and Sổ Tâm only; native apps in development.
-const PUBLISHED = ["sotro", "sotam"];
+const PUBLISHED = ["yenlume", "sotam"];
 const SIGN_IN: Record<string, string> = {
-  sotro: "https://sotro.blueskyzlabs.com/login",
+  yenlume: "https://sotro.blueskyzlabs.com/login",
   sotam: "https://sotam.blueskyzlabs.com/auth/login",
 };
 const HIDDEN = ["apexagent", "fluentarc"];
@@ -19,7 +19,7 @@ const IN_DEVELOPMENT: Record<string, string> = {
 };
 // Owner 2026-11-23: YENLUME's web app is open to everyone; Sổ Tâm is not.
 const WEB_LINE: Record<string, [string, string]> = {
-  sotro: ["open", "Web: đã mở cho mọi người"],
+  yenlume: ["open", "Web: đã mở cho mọi người"],
   sotam: ["in-development", "Web: đang phát triển"],
 };
 

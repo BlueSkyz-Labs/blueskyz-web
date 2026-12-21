@@ -1,4 +1,5 @@
 ---
+import { ABOUT_FOUNDER_STORY } from "@/data/about-copy";
 import BlueSkyzIcon from "@/components/icon/BlueSkyzIcon.astro";
 import Container from "@/components/layout/Container.astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
@@ -110,6 +111,12 @@ const founderLocation =
                 {founderName}
               </h2>
               <p class="about-founder__meta text-pretty">{founderLocation}</p>
+              <p
+                class="about-founder__story text-pretty"
+                data-about-founder-story
+              >
+                {ABOUT_FOUNDER_STORY[lang]}
+              </p>
             </section>
           )}
           <p class="about-founded" data-organization-founding-year>
@@ -306,6 +313,13 @@ const founderLocation =
   }
   .about-founded {
     margin: 0;
+  }
+  .about-founder__story {
+    max-width: 36rem;
+    margin: 1rem 0 0;
+    font-size: var(--size-3);
+    line-height: var(--lh-3);
+    color: color-mix(in srgb, var(--brand-porcelain) 86%, transparent);
   }
   .about-founder__art {
     aspect-ratio: 4 / 5;

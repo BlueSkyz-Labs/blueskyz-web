@@ -9,13 +9,13 @@ for (const lang of ["en", "vi", "zh", "zh-hant"] as const) {
   test(`${lang}: story and gallery link to the actual showcase capture`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
 
     const story = page.locator("[data-feature-story]");
     const chapter = story.locator("[data-story-chapter]").first();
     const original = chapter.locator("[data-capture-inspect]");
     const capturedSrc = await chapter.locator("figure img").getAttribute("src");
-    expect(capturedSrc).toMatch(/^\/products\/sotro\/showcase\/.*\.webp$/);
+    expect(capturedSrc).toMatch(/^\/products\/yenlume\/showcase\/.*\.webp$/);
     await expect(original).toHaveAttribute("href", capturedSrc!);
     await expect(original).toHaveAttribute("aria-label", /.+/);
     await expect(original).toBeVisible();
@@ -53,7 +53,7 @@ test("original capture stays inspectable without JavaScript at phone width", asy
   });
   try {
     const page = await context.newPage();
-    await page.goto("/vi/products/sotro/");
+    await page.goto("/vi/products/yenlume/");
     const chapter = page.locator("[data-story-chapter]").first();
     const imageSrc = await chapter.locator("img").getAttribute("src");
     const inspect = chapter.locator("[data-capture-inspect]");
