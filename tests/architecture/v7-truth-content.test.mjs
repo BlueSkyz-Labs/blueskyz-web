@@ -416,10 +416,10 @@ test("D-05: zh and zh-hant taglines are the renderings already published on the 
       `${BRAND_TAGLINE.en.lead} ${BRAND_TAGLINE.en.accent}`,
     );
   }
-  assert.equal(BRAND_TAGLINE.vi.lead, "Trí tuệ. Tầm nhìn.");
+  assert.equal(BRAND_TAGLINE.vi.lead, "Công nghệ cho");
   assert.match(
     read("docs/notes/zh-localization-glossary.md"),
-    /智能。提升。影响。/,
+    /为日常生活而做的科技。/,
   );
   // Negative proof: an English tagline in zh would be caught by the comparison.
   assert.notEqual(

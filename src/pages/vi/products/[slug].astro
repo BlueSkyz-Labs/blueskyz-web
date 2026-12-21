@@ -16,6 +16,16 @@ import ProductJournalLink from "@/components/product/ProductJournalLink.astro";
 import ProductSides from "@/components/product/ProductSides.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
 import ProductScene from "@/components/product/ProductScene.astro";
+import LaunchHero from "@/components/product/LaunchHero.astro";
+import { launchPreloads } from "@/components/product/launch-preload";
+import TryLedger from "@/components/product/TryLedger.astro";
+import LaunchFilm from "@/components/product/LaunchFilm.astro";
+import LaunchFacts from "@/components/product/LaunchFacts.astro";
+import FeedbackSheet from "@/components/product/FeedbackSheet.astro";
+import TaskGuide from "@/components/product/TaskGuide.astro";
+import ProductFaq from "@/components/product/ProductFaq.astro";
+import { LAUNCH } from "@/components/product/launch-copy";
+import { PRODUCT_SCENE } from "@/components/product/product-scene-copy";
 import {
   AVAILABILITY,
   PAGE_LABELS,
@@ -140,9 +150,14 @@ const appLanguage = appLanguageNames(data.appLanguages, lang);
 const isIdentityArt = media?.kind === "identity-art";
 // UX-U5: a profile with no real screens yet (Sổ Tâm) gets next steps, no lockup.
 const awaitingScreens = !showcase && isIdentityArt;
+// Launch page (opt-in per slug): the same hero slots, on the night scene.
+const launchScene = LAUNCH[data.slug]?.["vi"]
+  ? PRODUCT_SCENE[data.slug]?.["vi"]
+  : undefined;
 ---
 
 <BaseLayout
+  preloadImages={launchPreloads(data.slug)}
   journeyPrimary={awaitingScreens ? "contact" : undefined}
   lastUpdated
   title={meta.title}
@@ -187,95 +202,107 @@ const awaitingScreens = !showcase && isIdentityArt;
         </ol>
       </nav>
 
-      <ProductHero art={heroShot} lang="vi">
-        <Fragment slot="intro">
-          <!-- Text zoom: the icon is rem-sized and grows with 200% text, so the
+      <LaunchHero slug={data.slug} lang="vi" hook={launchScene?.hook ?? ""}>
+        <ProductHero art={heroShot} lang="vi">
+          <Fragment slot="intro">
+            <!-- Text zoom: the icon is rem-sized and grows with 200% text, so the
                title block may drop under it instead of squeezing to ~40px. -->
-          <header class="flex flex-wrap items-center gap-5 sm:gap-6">
-            <div
-              class="relative flex size-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 shadow-[0_12px_32px_-8px_rgba(11,16,32,0.35)] ring-1 ring-inset ring-white/10 sm:size-28 sm:p-2.5"
-              aria-hidden="true"
-            >
-              <img
-                src={getProductIconThumbPath(data.slug)}
-                alt=""
-                class="h-full w-full rounded-[22%] object-contain"
-                loading="eager"
-                fetchpriority="low"
-                decoding="async"
-                width="128"
-                height="128"
-              />
-            </div>
-            <div class="min-w-0 flex-1 basis-40">
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h1
-                  class="type-d2 profile-title text-[var(--text-primary)]"
-                  style={productTransitionStyle("card", data.slug)}
-                  data-product-profile-title
-                >
-                  {data.name}
-                </h1>
-                <ProductStatus label={data.publicLabel} lang="vi" />
+            <header class="flex flex-wrap items-center gap-5 sm:gap-6">
+              <div
+                class="relative flex size-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 shadow-[0_12px_32px_-8px_rgba(11,16,32,0.35)] ring-1 ring-inset ring-white/10 sm:size-28 sm:p-2.5"
+                aria-hidden="true"
+              >
+                <img
+                  src={getProductIconThumbPath(data.slug)}
+                  alt=""
+                  class="h-full w-full rounded-[22%] object-contain"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                  width="128"
+                  height="128"
+                />
               </div>
-            </div>
-          </header>
-          <HorizonSeam class="horizon-rule" data-horizon-rule />
+              <div class="min-w-0 flex-1 basis-40">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <h1
+                    class="type-d2 profile-title text-[var(--text-primary)]"
+                    style={productTransitionStyle("card", data.slug)}
+                    data-product-profile-title
+                  >
+                    {data.name}
+                  </h1>
+                  <ProductStatus label={data.publicLabel} lang="vi" />
+                </div>
+              </div>
+            </header>
+            <HorizonSeam class="horizon-rule" data-horizon-rule />
 
-          <p class="mt-8 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl">
-            {page.oneLiner}
-          </p>
-        </Fragment>
-        <Fragment slot="actions">
-          {openApp ? (
-            <ButtonLink
-              href={openApp.href}
-              data-primary-action
-              data-product-cta="try"
-            >
-              {openApp.label}
-            </ButtonLink>
-          ) : showTryCta ? (
-            <ButtonLink
-              href={cta.href}
-              data-primary-action
-              data-product-cta={cta.verb}
-            >
-              {cta.label}
-            </ButtonLink>
-          ) : showcase ? (
-            <ButtonLink href="#profile-showcase" data-primary-action>
-              {PAGE_LABELS.seeScreens[lang]}
-            </ButtonLink>
-          ) : null}
-          <ProductContactAction
-            appAccess={data.appAccess}
-            lang="vi"
-            webPreview={webPreviewOpen(data)}
-          />
-        </Fragment>
-        <Fragment slot="status">
-          <ProductSides showcase={showcase} lang="vi" />
-          <AppAccess
-            appAccess={data.appAccess}
-            lang="vi"
-            web={data.platforms.includes("web")}
-            webPreview={webPreviewOpen(data)}
-            webOpen={data.availability === "public"}
-          />
-          {appLanguage ? (
-            <p
-              class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]"
-              data-app-language
-            >
-              {PAGE_LABELS.appLanguage[lang]}
-              {AVAILABILITY.colon[lang]}
-              {appLanguage}
+            <p class="mt-8 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl">
+              {page.oneLiner}
             </p>
-          ) : null}
-          <ProductLadder lifecycle={data.lifecycle} lang="vi" />
-        </Fragment>
-      </ProductHero>
+          </Fragment>
+          <Fragment slot="actions">
+            {openApp ? (
+              <ButtonLink
+                href={openApp.href}
+                data-primary-action
+                data-product-cta="try"
+              >
+                {openApp.label}
+              </ButtonLink>
+            ) : showTryCta ? (
+              <ButtonLink
+                href={cta.href}
+                data-primary-action
+                data-product-cta={cta.verb}
+              >
+                {cta.label}
+              </ButtonLink>
+            ) : showcase ? (
+              <ButtonLink href="#profile-showcase" data-primary-action>
+                {PAGE_LABELS.seeScreens[lang]}
+              </ButtonLink>
+            ) : null}
+            {launchScene ? (
+              <ButtonLink
+                href="#try"
+                variant="secondary"
+                icon="none"
+                data-launch-try
+              >
+                {LAUNCH[data.slug]?.["vi"]?.hero.tryHere}
+              </ButtonLink>
+            ) : null}
+            <ProductContactAction
+              appAccess={data.appAccess}
+              lang="vi"
+              webPreview={webPreviewOpen(data)}
+            />
+          </Fragment>
+          <Fragment slot="status">
+            <ProductSides showcase={showcase} lang="vi" />
+            <AppAccess
+              appAccess={data.appAccess}
+              lang="vi"
+              web={data.platforms.includes("web")}
+              webPreview={webPreviewOpen(data)}
+              webOpen={data.availability === "public"}
+            />
+            {appLanguage ? (
+              <p
+                class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]"
+                data-app-language
+              >
+                {PAGE_LABELS.appLanguage[lang]}
+                {AVAILABILITY.colon[lang]}
+                {appLanguage}
+              </p>
+            ) : null}
+            <ProductLadder lifecycle={data.lifecycle} lang="vi" />
+          </Fragment>
+        </ProductHero>
+      </LaunchHero>
       {!showcase && shownMedia && !isIdentityArt ? (
         <NoCaptureStage media={shownMedia} lang="vi" />
       ) : null}
@@ -291,7 +318,19 @@ const awaitingScreens = !showcase && isIdentityArt;
         </p>
       ) : null}
 
-      <ProductScene slug={data.slug} lang="vi" />
+      {launchScene ? (
+        <>
+          <TryLedger
+            slug={data.slug}
+            lang="vi"
+            appHref={openApp?.href}
+            appLabel={openApp?.label}
+          />
+          <LaunchFilm slug={data.slug} lang="vi" />
+        </>
+      ) : (
+        <ProductScene slug={data.slug} lang="vi" />
+      )}
 
       {page.whatItDoes.length > 0 ? (
         <section class="profile-jobs mt-14" aria-labelledby="profile-jobs">
@@ -332,6 +371,30 @@ const awaitingScreens = !showcase && isIdentityArt;
             {PAGE_LABELS.artCaption[lang]}
           </figcaption>
         </figure>
+      ) : null}
+
+      {launchScene ? (
+        <>
+          <TaskGuide
+            slug={data.slug}
+            lang="vi"
+            guideHref={`/vi/products/${data.slug}/guide/`}
+          />
+          <ProductFaq slug={data.slug} lang="vi" />
+          <LaunchFacts
+            slug={data.slug}
+            lang="vi"
+            appHref={openApp?.href}
+            appLabel={openApp?.label}
+          />
+          {SITE.contactEmail ? (
+            <FeedbackSheet
+              name={data.name}
+              lang="vi"
+              email={SITE.contactEmail}
+            />
+          ) : null}
+        </>
       ) : null}
 
       <ProductMaker slug={data.slug} lang="vi" />

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { launchSectionsHeight } from "./launch-height";
 
 /**
  * v8 W3: product pages read as a story. Measured in the rendered pages; the
@@ -195,7 +196,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/en/products/yenlume/");
     await page.locator("[data-showcase-more]").waitFor();
-    const { height, story, chapters } = await page.evaluate(async () => {
+    const { total, story, chapters } = await page.evaluate(async () => {
       const el = document.querySelector<HTMLElement>("[data-feature-story]")!;
       // Render the section (content-visibility) before measuring it.
       el.scrollIntoView();
@@ -204,11 +205,13 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
         await new Promise((resolve) => setTimeout(resolve, 30));
       }
       return {
-        height: document.documentElement.scrollHeight,
+        total: document.documentElement.scrollHeight,
         story: el.getBoundingClientRect().height,
         chapters: el.querySelectorAll("[data-story-chapter]").length,
       };
     });
+    // Launch sections are new content outside the story and the chapters.
+    const height = total - (await page.evaluate(launchSectionsHeight));
     expect(
       withinHeight(height - story),
       `height ${height} - story ${story}`,

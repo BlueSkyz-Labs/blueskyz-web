@@ -23,7 +23,7 @@ async function measure(page: import("@playwright/test").Page) {
       h1: document.querySelectorAll("h1").length,
       height: document.documentElement.scrollHeight,
       tagline: (
-        document.body.innerText.match(/Intelligence\. Elevated\./g) ?? []
+        document.body.innerText.match(/Technology for everyday life\./g) ?? []
       ).length,
       primary: document.querySelectorAll("[data-hero-primary]").length,
     };

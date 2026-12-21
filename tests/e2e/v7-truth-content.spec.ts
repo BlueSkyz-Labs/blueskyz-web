@@ -306,9 +306,15 @@ for (const lang of LOCALES) {
     await expect(page.locator("[data-app-signin]")).toHaveCount(0);
     // Public launch (Owner 2026-11-22): the one primary action opens the app
     // origin; it is the only link to it.
-    await expect(
-      page.locator('main a[href^="https://yenlume.blueskyzlabs.com"]'),
-    ).toHaveCount(1);
+    // Launch page (2026-12-21, pending Owner approval on the PR): later
+    // sections repeat that one action; no link opens any other app address.
+    const appLinks = await page
+      .locator('main a[href^="https://yenlume.blueskyzlabs.com"]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(appLinks.length).toBeGreaterThanOrEqual(1);
+    expect(new Set(appLinks)).toEqual(
+      new Set(["https://yenlume.blueskyzlabs.com/"]),
+    );
     await expect(page.locator("[data-primary-action]")).toHaveAttribute(
       "href",
       "https://yenlume.blueskyzlabs.com/",

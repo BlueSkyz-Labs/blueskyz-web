@@ -13,6 +13,7 @@ product, trust and evidence surfaces.
 | ------------------------------- | -------------------------------- | ------------------------- |
 | BlueSkyz Labs                   | BlueSkyz Labs                    | BlueSkyz Labs（保留原文） |
 | Intelligence. Elevated. Impact. | Trí tuệ. Nâng tầm. Tác động.     | 智能。提升。影响。        |
+| Technology for everyday life.   | Công nghệ cho việc đời thường.   | 为日常生活而做的科技。    |
 | Intelligence                    | Trí tuệ                          | 智能                      |
 | Elevation                       | Nâng tầm                         | 提升                      |
 | Trust                           | Tin cậy                          | 信任                      |

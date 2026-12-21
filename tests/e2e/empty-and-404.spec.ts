@@ -42,11 +42,9 @@ test("homepage renders hero proposition", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     hasPublicProducts
       ? /We build intelligent products/
-      : /Intelligence|Elevated|Impact/,
+      : /Technology for everyday life/,
   );
-  await expect(page.getByRole("contentinfo")).toContainText(
-    /Intelligence\. Elevated\./,
-  );
+  await expect(page.getByRole("contentinfo")).toContainText(/Technology for/);
   await expect(page.locator("main#main-content")).toBeVisible();
 });
 
