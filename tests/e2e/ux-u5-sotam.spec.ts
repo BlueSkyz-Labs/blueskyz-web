@@ -88,12 +88,12 @@ test("negative proofs: the guards detect the old shapes", async ({
   expect(await isTapEntry(page.locator("#a"))).toBe(false);
   // Sổ Trọ shows real screens, so its journey bar keeps no Contact primary:
   // the primary check is driven by the profile, not true everywhere.
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/yenlume/");
   expect(await journeyPrimaries(page)).not.toContain("/en/contact/");
   // BB-03: no profile renders the small endorsed lockup. Prove the selector
   // measures something: a page that still had one is counted.
   await page.setContent(`<div class="profile-lockup"><img alt="" /></div>`);
   await expect(page.locator(".profile-lockup")).toHaveCount(1);
-  await page.goto("/en/products/sotro/");
+  await page.goto("/en/products/yenlume/");
   await expect(page.locator(".profile-lockup")).toHaveCount(0);
 });

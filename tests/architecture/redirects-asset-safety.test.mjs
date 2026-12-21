@@ -73,7 +73,7 @@ test("no redirect source matches a non-HTML static asset in public/", () => {
   const assets = assetUrlPaths(join(ROOT, "public"));
   assert.ok(assets.length > 0, "public/ must contain static assets");
   assert.ok(
-    assets.includes("/products/sotro/icon.png"),
+    assets.includes("/products/yenlume/icon.png"),
     "sanity: known product asset must be discovered",
   );
   const offenders = assets.flatMap((asset) =>
@@ -114,8 +114,8 @@ test("legacy page redirects still exist and target the localized routes", () => 
   assert.equal(bySource.get("/products/:slug")?.destination, "/en/products/");
 
   for (const [from, to] of [
-    ["/products/sotro/", "/vi/products/sotro/"],
-    ["/products/sotro", "/vi/products/sotro/"],
+    ["/products/yenlume/", "/vi/products/yenlume/"],
+    ["/products/yenlume", "/vi/products/yenlume/"],
     ["/products/sotam/", "/en/products/sotam/"],
     ["/products/sotam", "/en/products/sotam/"],
     ["/products/apexagent/", "/en/products/"],
@@ -128,21 +128,21 @@ test("legacy page redirects still exist and target the localized routes", () => 
 
 test("specific product rules precede the :slug catch-alls (OG-12)", () => {
   const idx = (src) => rules.findIndex((r) => r.source === src);
-  for (const specific of ["/products/sotro/", "/products/sotro"]) {
+  for (const specific of ["/products/yenlume/", "/products/yenlume"]) {
     assert.ok(idx(specific) >= 0, `missing ${specific}`);
   }
-  assert.ok(idx("/products/sotro/") < idx("/products/:slug/"));
-  assert.ok(idx("/products/sotro") < idx("/products/:slug"));
+  assert.ok(idx("/products/yenlume/") < idx("/products/:slug/"));
+  assert.ok(idx("/products/yenlume") < idx("/products/:slug"));
   assert.ok(idx("/products/sotam/") < idx("/products/:slug/"));
   assert.ok(idx("/products/sotam") < idx("/products/:slug"));
 });
 
 test("negative proof: a catch-all placed before the sotro rule is detected", () => {
   const bad = parseRedirects(
-    "/products/:slug/ /en/products/ 301\n/products/sotro/ /vi/products/sotro/ 301\n",
+    "/products/:slug/ /en/products/ 301\n/products/yenlume/ /vi/products/yenlume/ 301\n",
   );
   assert.equal(
-    matches(bad, "/products/sotro/")[0].destination,
+    matches(bad, "/products/yenlume/")[0].destination,
     "/en/products/",
   );
 });
@@ -152,9 +152,9 @@ test("negative proof: the old greedy /products/* rule is detected", () => {
     "/products/ /en/products/ 301\n/products/* /en/products/ 301\n",
   );
   for (const asset of [
-    "/products/sotro/icon.png",
-    "/products/sotro/showcase/intro.mp4",
-    "/products/sotro/showcase/en.vtt",
+    "/products/yenlume/icon.png",
+    "/products/yenlume/showcase/intro.mp4",
+    "/products/yenlume/showcase/en.vtt",
   ]) {
     assert.ok(
       matches(oldRules, asset).some((r) => r.source === "/products/*"),
@@ -164,6 +164,6 @@ test("negative proof: the old greedy /products/* rule is detected", () => {
   const fixed = parseRedirects(
     "/products/:slug/ /en/products/ 301\n/products/:slug /en/products/ 301\n",
   );
-  assert.equal(matches(fixed, "/products/sotro/icon.png").length, 0);
-  assert.equal(matches(fixed, "/products/sotro/").length, 1);
+  assert.equal(matches(fixed, "/products/yenlume/icon.png").length, 0);
+  assert.equal(matches(fixed, "/products/yenlume/").length, 1);
 });

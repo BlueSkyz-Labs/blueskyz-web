@@ -32,7 +32,7 @@ const emptyDescription =
             ? "Products appear here when they are ready to evaluate. We publish only what you can verify."
             : allInDevelopment
               ? "Both are in development. Each page states its status."
-              : "Each product page states its status and what backs it."
+              : "Each product shows its stage and what works today."
         }
       />
       {products.length === 0 ? (
@@ -64,6 +64,14 @@ const emptyDescription =
               />
             ))}
           </div>
+          <p class="mt-10">
+            <a
+              href="/en/showcase/"
+              class="inline-flex min-h-11 items-center font-semibold text-[var(--action-primary)] underline underline-offset-4 hover:no-underline"
+            >
+              See the newest screens
+            </a>
+          </p>
         </section>
       )}
     </Container>

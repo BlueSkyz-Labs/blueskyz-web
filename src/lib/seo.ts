@@ -1,3 +1,4 @@
+import { localizedCapture } from "./locale-capture.ts";
 import {
   SUPPORTED_LANGUAGES,
   LANGUAGES,
@@ -155,7 +156,10 @@ export function productJsonLd(
       ? {
           screenshot: product.screenshots.map((shot) => ({
             "@type": "ImageObject",
-            url: absoluteUrl(siteUrl, shot.src),
+            url: absoluteUrl(
+              siteUrl,
+              localizedCapture(shot.src, lang as Language),
+            ),
             width: shot.width,
             height: shot.height,
             caption: shot.alt[lang] ?? shot.alt.en,
@@ -252,7 +256,7 @@ export function defaultOgImagePath(): string {
 export const DEFAULT_OG_IMAGE = {
   width: 1200,
   height: 630,
-  alt: 'BlueSkyz Labs wordmark and the line "Intelligence. Elevated. Impact." beside a bright angular mark over the Earth seen from space',
+  alt: 'BlueSkyz Labs wordmark and the line "Technology for everyday life." beside the three-facet sail mark on a night ground',
 } as const;
 
 /**
@@ -263,10 +267,10 @@ export const DEFAULT_OG_IMAGE = {
  */
 export const DEFAULT_OG_IMAGE_ALT: Record<Language, string> = {
   en: DEFAULT_OG_IMAGE.alt,
-  vi: 'Chữ BlueSkyz Labs và khẩu hiệu "Trí tuệ. Tầm nhìn. Tác động." cạnh biểu tượng góc cạnh phát sáng, nền là Trái Đất nhìn từ vũ trụ',
-  zh: "BlueSkyz Labs 字标与标语“智能。提升。影响。”，旁边是明亮的棱角标志，背景为从太空俯瞰的地球",
+  vi: 'Chữ BlueSkyz Labs và khẩu hiệu "Công nghệ cho việc đời thường." cạnh biểu tượng cánh buồm ba mặt, trên nền đêm',
+  zh: "BlueSkyz Labs 字标与标语“为日常生活而做的科技。”，旁边是三面风帆标志，夜色背景",
   "zh-hant":
-    "BlueSkyz Labs 字標與標語「智慧。提升。影響。」，旁邊是明亮的稜角標誌，背景為從太空俯瞰的地球",
+    "BlueSkyz Labs 字標與標語「為日常生活而做的科技。」，旁邊是三面風帆標誌，夜色背景",
 };
 
 export function canonicalForPath(path: string, siteUrl: string): string {
@@ -303,6 +307,7 @@ export function xDefaultPath(path: string): string {
 export const PUBLIC_STATIC_PATHS = [
   "/en/",
   "/en/decision-room/",
+  "/en/showcase/",
   "/en/products/",
   "/en/about/",
   "/en/contact/",
@@ -315,6 +320,7 @@ export const PUBLIC_STATIC_PATHS = [
   "/en/dossier/print/",
   "/vi/",
   "/vi/decision-room/",
+  "/vi/showcase/",
   "/vi/products/",
   "/vi/about/",
   "/vi/contact/",
@@ -327,6 +333,7 @@ export const PUBLIC_STATIC_PATHS = [
   "/vi/dossier/print/",
   "/zh/",
   "/zh/decision-room/",
+  "/zh/showcase/",
   "/zh/products/",
   "/zh/about/",
   "/zh/contact/",
@@ -339,6 +346,7 @@ export const PUBLIC_STATIC_PATHS = [
   "/zh/dossier/print/",
   "/zh-hant/",
   "/zh-hant/decision-room/",
+  "/zh-hant/showcase/",
   "/zh-hant/products/",
   "/zh-hant/about/",
   "/zh-hant/contact/",

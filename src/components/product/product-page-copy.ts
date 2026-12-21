@@ -24,10 +24,10 @@ const DECK: Record<
   string,
   Record<Language, { oneLiner: string; whatItDoes: string[] }>
 > = {
-  sotro: {
+  yenlume: {
     en: {
       oneLiner:
-        "Collect rent room by room, confirm each payment once, receipt ready for Zalo. Made for landlords in Vietnam.",
+        "The landlord’s rent book, now on a phone. Each payment is recorded once, with a receipt to send the tenant on Zalo.",
       whatItDoes: [
         "See at a glance who still owes this month and what needs doing today",
         "Review, then confirm: each payment is recorded once",
@@ -38,17 +38,18 @@ const DECK: Record<
     },
     vi: {
       oneLiner:
-        "Thu tiền từng phòng, mỗi khoản xác nhận đúng một lần, có biên nhận gửi Zalo. Làm riêng cho chủ trọ Việt Nam.",
+        "Cuốn sổ thu tiền của chủ nhà, giờ nằm trong điện thoại. Mỗi khoản thu ghi một lần, có biên nhận để gửi người thuê qua Zalo.",
       whatItDoes: [
-        "Nhìn một lần là biết tháng này ai còn nợ và hôm nay cần làm gì",
+        "Nhìn một lần là biết tháng này phòng trọ, căn hộ nào còn nợ và hôm nay cần làm gì",
         "Xem lại rồi mới xác nhận: mỗi khoản thu chỉ ghi một lần",
         "Mã QR chuyển khoản ngân hàng, và ảnh biên nhận sao chép gửi qua Zalo",
-        "Chữ to, nút lớn; người nhà tham gia chỉ bằng cách quét mã QR",
-        "Chỉ số điện nước, khoản thu hằng tháng và bảng C06 tạm trú",
+        "Chữ to, nút lớn cho chủ nhà lớn tuổi; người nhà tham gia chỉ bằng cách quét mã QR",
+        "Chỉ số điện nước, khoản thu hằng tháng của nhà trọ hay căn hộ, và bảng C06 tạm trú",
       ],
     },
     zh: {
-      oneLiner: "逐间收租，每笔只确认一次，收据可发到 Zalo。为越南房东打造。",
+      oneLiner:
+        "房东的收租账本，现在放进了手机。每笔收款只记一次，收据可以在 Zalo 上发给租客。",
       whatItDoes: [
         "本月谁还欠租、今天要做什么",
         "先核对再确认：每笔收款只记一次",
@@ -58,7 +59,8 @@ const DECK: Record<
       ],
     },
     "zh-hant": {
-      oneLiner: "逐間收租，每筆只確認一次，收據可傳到 Zalo。為越南房東打造。",
+      oneLiner:
+        "房東的收租帳本，現在放進了手機。每筆收款只記一次，收據可以用 Zalo 傳給房客。",
       whatItDoes: [
         "本月誰還欠租、今天要做什麼",
         "先核對再確認：每筆收款只記一次",
@@ -74,9 +76,9 @@ const DECK: Record<
       whatItDoes: [
         "Write private reflections at your own pace",
         "Reread your entries and memories",
-        "Local-first writing in a private Personal Vault",
-        "Export your reflections to your device, when you choose",
-        "Private Vault storage with clearly defined recovery limits",
+        "Your writing stays on your own device first, in a private Personal Vault",
+        "Export your reflections to your device whenever you choose",
+        "Vault storage that states plainly what can and cannot be recovered",
       ],
     },
     vi: {
@@ -85,9 +87,9 @@ const DECK: Record<
       whatItDoes: [
         "Viết suy nghĩ riêng tư theo nhịp của bạn",
         "Đọc lại nhật ký và kỷ niệm",
-        "Nhật ký ưu tiên lưu trên máy, trong kho cá nhân riêng tư",
+        "Nhật ký của bạn lưu trên máy trước tiên, trong kho cá nhân riêng tư",
         "Tự xuất bài viết ra máy khi bạn muốn",
-        "Lưu trong kho cá nhân riêng tư, với giới hạn khôi phục được nêu rõ",
+        "Lưu trong kho cá nhân riêng tư, nói rõ điều gì khôi phục được và điều gì không",
       ],
     },
     zh: {
@@ -196,6 +198,13 @@ export const AVAILABILITY = {
     "预览版已开放，名额有限",
     "預覽版已開放，名額有限",
   ),
+  // Public availability (Owner 2026-11-23): the web app is open to everyone.
+  open: S(
+    "open to everyone",
+    "đã mở cho mọi người",
+    "已开放使用",
+    "已開放使用",
+  ),
   native: S(
     "Android and iOS",
     "Android và iOS",
@@ -222,6 +231,13 @@ export function webPreviewOpen(data: ProductData): boolean {
     ["beta", "active", "maintenance"].includes(data.lifecycle) &&
     ["preview", "public"].includes(data.availability)
   );
+}
+
+/** Web availability wording: `open` when public, `preview` while limited. */
+export function webStateLabel(data: ProductData, lang: Language): string {
+  return data.availability === "public"
+    ? AVAILABILITY.open[lang]
+    : AVAILABILITY.preview[lang];
 }
 
 /**

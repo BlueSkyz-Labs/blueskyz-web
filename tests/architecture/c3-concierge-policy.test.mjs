@@ -19,7 +19,7 @@ import {
 
 const PRODUCTS = [
   {
-    slug: "sotro",
+    slug: "yenlume",
     name: "Sổ Trọ",
     description: "A tenancy journal for Vietnamese renters.",
   },

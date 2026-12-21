@@ -5,6 +5,7 @@ import Container from "@/components/layout/Container.astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import { SITE } from "@/data/site";
+import SupportPaths from "@/components/sections/SupportPaths.astro";
 
 // A published support mailbox is the primary action: the visitor gets one
 // direct way to ask for help. Without it, Contact is primary (it renders a
@@ -24,7 +25,7 @@ const hasSupportEmail = Boolean(SITE.supportEmail);
         title="如何获得帮助"
         lede={
           hasSupportEmail
-            ? "对我们的应用有疑问？请发邮件给我们。"
+            ? "对我们的应用有疑问？请发邮件，简单说说你想做什么。"
             : "目前尚未公布通用支持邮箱。安全漏洞报告仅用于漏洞。"
         }
       />
@@ -50,6 +51,7 @@ const hasSupportEmail = Boolean(SITE.supportEmail);
           安全（仅限漏洞报告）
         </ButtonLink>
       </div>
+      <SupportPaths lang="zh" />
     </Container>
   </section>
 </BaseLayout>

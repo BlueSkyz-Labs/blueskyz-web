@@ -5,14 +5,16 @@ import { expect, test } from "@playwright/test";
  * Each guard asserts the corrected string renders and the old one is absent.
  */
 test.describe("zh-Hant Sổ Trọ guide uses Taiwan-standard wording", () => {
-  test("pairing step uses 並 and avoids mainland / mis-converted terms", async ({
+  // The guide was rewritten for the 2026-12-12 app recapture (no pairing or
+  // checkout step any more); the Taiwan-standard terms still hold.
+  test("guide uses Taiwan-standard terms and avoids mainland / mis-converted ones", async ({
     page,
   }) => {
-    await page.goto("/zh-hant/products/sotro/guide/");
+    await page.goto("/zh-hant/products/yenlume/guide/");
     const main = page.locator("main");
-    await expect(main).toContainText("並為其手機建立配對碼或連結");
     await expect(main).toContainText("電表");
-    await expect(main).toContainText("結帳");
+    await expect(main).toContainText("範例資料");
+    await expect(main).not.toContainText("示例資料");
     await expect(main).not.toContainText("併為其手機");
     await expect(main).not.toContainText("電錶");
     await expect(main).not.toContainText("結賬");

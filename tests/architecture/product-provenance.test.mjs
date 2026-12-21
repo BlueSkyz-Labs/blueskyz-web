@@ -29,7 +29,7 @@ const FIXTURE_REPOSITORIES = {
   apexagent: "BlueSkyz-Labs/ApexAgent",
   fluentarc: "BlueSkyz-Labs/FluentArc",
   sotam: "BlueSkyz-Labs/sotam",
-  sotro: "BlueSkyz-Labs/Sotro",
+  yenlume: "BlueSkyz-Labs/Sotro",
   vungtaylai: "BlueSkyz-Labs/VungTayLai",
 };
 const HEAD = execFileSync("git", ["rev-parse", "HEAD"], {
@@ -77,7 +77,7 @@ function writeQualificationFixture(dir, revision = FOREIGN_REVISION) {
 function withFixture(
   lines,
   assertion,
-  productFile = "sotro.yaml",
+  productFile = "yenlume.yaml",
   {
     qualificationRevision = FOREIGN_REVISION,
     includeQualification = true,
@@ -101,14 +101,14 @@ function withFixture(
 
 function record(overrides = {}) {
   const {
-    slug = "sotro",
+    slug = "yenlume",
     name = "Example",
     repositoryUrl = "https://github.com/BlueSkyz-Labs/Sotro",
     revision = FOREIGN_REVISION,
     media = [
       "media:",
       "  kind: identity-art",
-      "  src: /products/sotro/identity.png",
+      "  src: /products/yenlume/identity.png",
       "  alt: Sotro by BlueSkyz Labs - brand identity artwork",
     ],
     extra = [],
@@ -191,13 +191,13 @@ test("a repositoryUrl on a foreign organisation fails closed", () => {
 test("a product that is not allow-listed fails closed", () => {
   withFixture(
     record({
-      slug: "sotro",
+      slug: "yenlume",
       repositoryUrl: "https://github.com/BlueSkyz-Labs/Other",
     }),
     (dir) => {
       const result = run(dir);
       assert.equal(result.status, 1);
-      assert.match(result.stderr, /FAIL .*sotro\.yaml/);
+      assert.match(result.stderr, /FAIL .*yenlume\.yaml/);
     },
   );
 });
@@ -228,12 +228,12 @@ test("negative proof: EXACT_DEFAULT_HEAD cannot name a different checked head", 
     "docs/evidence/product-source-qualification.json",
   );
   const registry = JSON.parse(readFileSync(qualificationPath, "utf8"));
-  registry.products.sotro.checkedDefaultHead =
+  registry.products.yenlume.checkedDefaultHead =
     "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
   writeFileSync(qualificationPath, JSON.stringify(registry, null, 2) + "\n");
 
   writeFileSync(
-    join(dir, "src/content/products/sotro.yaml"),
+    join(dir, "src/content/products/yenlume.yaml"),
     `${record().join("\n")}\n`,
   );
 
@@ -257,7 +257,7 @@ test("a product record cannot pass when the qualification registry is missing", 
       assert.equal(result.status, 1);
       assert.match(result.stderr, /qualification registry is missing/);
     },
-    "sotro.yaml",
+    "yenlume.yaml",
     { includeQualification: false },
   );
 });
@@ -289,7 +289,7 @@ test("a missing repositoryUrl fails closed", () => {
 test("identity art claimed as a bare screenshot fails closed", () => {
   withFixture(
     record({
-      media: ["screenshot:", "  src: /products/sotro/screenshot.png"],
+      media: ["screenshot:", "  src: /products/yenlume/screenshot.png"],
     }),
     (dir) => {
       const result = run(dir);
@@ -305,7 +305,7 @@ test("positive control: a screenshot-kind record with matching evidence passes",
       media: [
         "media:",
         "  kind: ui-screenshot",
-        "  src: /products/sotro/screenshot.png",
+        "  src: /products/yenlume/screenshot.png",
         "  alt: Screenshot of the running Sotro application",
       ],
     }),
@@ -330,7 +330,7 @@ test("negative proof: ui-screenshot kind with identity-art caption fails closed"
       media: [
         "media:",
         "  kind: ui-screenshot",
-        "  src: /products/sotro/screenshot.png",
+        "  src: /products/yenlume/screenshot.png",
         "  alt: Sotro by BlueSkyz Labs - brand identity artwork",
       ],
     }),
@@ -351,7 +351,7 @@ test("negative proof: ui-screenshot kind on an identity asset fails closed", () 
       media: [
         "media:",
         "  kind: ui-screenshot",
-        "  src: /products/sotro/identity.png",
+        "  src: /products/yenlume/identity.png",
         "  alt: Screenshot of the running Sotro application",
       ],
     }),
@@ -369,7 +369,7 @@ test("negative proof: identity-art kind claiming a screenshot fails closed", () 
       media: [
         "media:",
         "  kind: identity-art",
-        "  src: /products/sotro/screenshot.png",
+        "  src: /products/yenlume/screenshot.png",
         "  alt: Screenshot of the running Sotro application",
       ],
     }),
@@ -390,7 +390,7 @@ test("negative proof: identity-art kind claiming a screenshot fails closed", () 
 
 test("a missing media kind fails closed", () => {
   withFixture(
-    record({ media: ["media:", "  src: /products/sotro/identity.png"] }),
+    record({ media: ["media:", "  src: /products/yenlume/identity.png"] }),
     (dir) => {
       const result = run(dir);
       assert.equal(result.status, 1);
@@ -405,7 +405,7 @@ test("an unknown media kind fails closed", () => {
       media: [
         "media:",
         "  kind: promo-render",
-        "  src: /products/sotro/identity.png",
+        "  src: /products/yenlume/identity.png",
       ],
     }),
     (dir) => {

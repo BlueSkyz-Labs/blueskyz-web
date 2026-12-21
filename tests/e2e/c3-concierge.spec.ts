@@ -22,7 +22,7 @@ test("a product is found by its published description", async ({ page }) => {
   await expect(items).toHaveCount(1);
   await expect(items.first().locator("a")).toHaveAttribute(
     "href",
-    "/en/products/sotro/",
+    "/en/products/yenlume/",
   );
 });
 
@@ -43,12 +43,12 @@ test("a surface is found by what its published claims say", async ({
 test("a product is found by its locale's own description", async ({ page }) => {
   await page.goto("/vi/");
   await page.keyboard.press("Control+k");
-  await page.locator("[data-command-input]").fill("chủ trọ");
+  await page.locator("[data-command-input]").fill("nhà cho thuê");
   const items = page.locator(visible);
   await expect(items).toHaveCount(1);
   await expect(items.first().locator("a")).toHaveAttribute(
     "href",
-    "/vi/products/sotro/",
+    "/vi/products/yenlume/",
   );
 });
 

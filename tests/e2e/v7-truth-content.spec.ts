@@ -262,7 +262,7 @@ test("negative proof: an ISO date in the visible text would fail the date guard"
 
 test("product pages state the current stage only", async ({ page }) => {
   for (const lang of LOCALES) {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     const stage = page.locator("[data-product-ladder]");
     await expect(stage).toHaveCount(1);
     await expect(stage.locator("li, details, ol")).toHaveCount(0);
@@ -298,21 +298,33 @@ test("zh-hant carries no mainland terms and zh no 您 on the rendered trust page
 // D-14 superseded by the Owner on 2026-10-12: the profile and the guide show
 // no app sign-in; the guide footer keeps Support as its one action.
 for (const lang of LOCALES) {
-  test(`/${lang}/products/sotro/ keeps one primary action and no sign-in link`, async ({
+  test(`/${lang}/products/yenlume/ keeps one primary action and no sign-in link`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/`);
+    await page.goto(`/${lang}/products/yenlume/`);
     await expect(page.locator("[data-primary-action]")).toHaveCount(1);
     await expect(page.locator("[data-app-signin]")).toHaveCount(0);
-    await expect(
-      page.locator('main a[href^="https://sotro.blueskyzlabs.com"]'),
-    ).toHaveCount(0);
+    // Public launch (Owner 2026-11-22): the one primary action opens the app
+    // origin; it is the only link to it.
+    // Launch page (2026-12-21, pending Owner approval on the PR): later
+    // sections repeat that one action; no link opens any other app address.
+    const appLinks = await page
+      .locator('main a[href^="https://yenlume.blueskyzlabs.com"]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(appLinks.length).toBeGreaterThanOrEqual(1);
+    expect(new Set(appLinks)).toEqual(
+      new Set(["https://yenlume.blueskyzlabs.com/"]),
+    );
+    await expect(page.locator("[data-primary-action]")).toHaveAttribute(
+      "href",
+      "https://yenlume.blueskyzlabs.com/",
+    );
   });
 
-  test(`/${lang}/products/sotro/guide/ ends with Contact and no sign-in`, async ({
+  test(`/${lang}/products/yenlume/guide/ ends with Contact and no sign-in`, async ({
     page,
   }) => {
-    await page.goto(`/${lang}/products/sotro/guide/`);
+    await page.goto(`/${lang}/products/yenlume/guide/`);
     const links = page.locator(".guide__footer a");
     await expect(links).toHaveCount(1);
     expect(await links.first().getAttribute("href")).toBe(`/${lang}/contact/`);

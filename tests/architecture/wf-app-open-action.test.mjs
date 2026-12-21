@@ -10,42 +10,46 @@ import { appOpenAction } from "../../src/lib/app-open-action.ts";
 import { lifecycleCtaVerbLabel } from "../../src/lib/lifecycle-cta.ts";
 import { productSchema } from "../../src/lib/product-schema.ts";
 
-const SIGN_IN = "https://sotro.blueskyzlabs.com/login";
+const SIGN_IN = "https://yenlume.blueskyzlabs.com/login";
 const LANGS = ["en", "vi", "zh", "zh-hant"];
 
 test("publicSignup false or absent: no action (decision #575 holds)", () => {
   for (const lang of LANGS) {
     assert.equal(
-      appOpenAction("sotro", { signInUrl: SIGN_IN, publicSignup: false }, lang),
+      appOpenAction(
+        "yenlume",
+        { signInUrl: SIGN_IN, publicSignup: false },
+        lang,
+      ),
       null,
     );
-    assert.equal(appOpenAction("sotro", { signInUrl: SIGN_IN }, lang), null);
-    assert.equal(appOpenAction("sotro", undefined, lang), null);
+    assert.equal(appOpenAction("yenlume", { signInUrl: SIGN_IN }, lang), null);
+    assert.equal(appOpenAction("yenlume", undefined, lang), null);
   }
 });
 
 test("publicSignup true: the action points at the origin, with the existing label", () => {
   for (const lang of LANGS) {
     const action = appOpenAction(
-      "sotro",
+      "yenlume",
       { signInUrl: SIGN_IN, publicSignup: true },
       lang,
     );
     assert.deepEqual(action, {
-      href: "https://sotro.blueskyzlabs.com/",
+      href: "https://yenlume.blueskyzlabs.com/",
       label: lifecycleCtaVerbLabel("try", lang),
     });
   }
 });
 
 test("publicSignup true but no or foreign sign-in URL: fail closed", () => {
-  assert.equal(appOpenAction("sotro", { publicSignup: true }, "en"), null);
+  assert.equal(appOpenAction("yenlume", { publicSignup: true }, "en"), null);
   assert.equal(
     appOpenAction(
-      "sotro",
+      "yenlume",
       {
         publicSignup: true,
-        signInUrl: "https://sotro.blueskyzlabs.com.evil.test/login",
+        signInUrl: "https://yenlume.blueskyzlabs.com.evil.test/login",
       },
       "en",
     ),
@@ -55,13 +59,26 @@ test("publicSignup true but no or foreign sign-in URL: fail closed", () => {
     appOpenAction("sotam", { publicSignup: true, signInUrl: SIGN_IN }, "en"),
     null,
   );
+  // The retired slug host is no longer this product's app origin.
+  assert.equal(
+    appOpenAction(
+      "yenlume",
+      { publicSignup: true, signInUrl: "https://sotro.blueskyzlabs.com/login" },
+      "en",
+    ),
+    null,
+  );
 });
 
-test("the schema defaults publicSignup to false and Sổ Trọ records false", () => {
-  const record = readFileSync("src/content/products/sotro.yaml", "utf8");
-  assert.match(record, /^ {2}publicSignup: false$/m);
+test("the schema defaults publicSignup to false; Sổ Trọ opted in for the public launch (Owner 2026-11-22)", () => {
+  const record = readFileSync("src/content/products/yenlume.yaml", "utf8");
+  assert.match(record, /^ {2}publicSignup: true$/m);
+  assert.match(
+    record,
+    /signInUrl: https:\/\/yenlume\.blueskyzlabs\.com\/login/,
+  );
   const parsed = productSchema.safeParse({
-    slug: "sotro",
+    slug: "yenlume",
     name: "Fixture",
     shortDescription: "Synthetic.",
     lifecycle: "development",
@@ -74,9 +91,9 @@ test("the schema defaults publicSignup to false and Sổ Trọ records false", (
     primaryAction: {
       type: "preview",
       label: "Preview",
-      href: "https://blueskyzlabs.com/en/products/sotro/",
+      href: "https://blueskyzlabs.com/en/products/yenlume/",
     },
-    proof: { publicUrl: "https://blueskyzlabs.com/en/products/sotro/" },
+    proof: { publicUrl: "https://blueskyzlabs.com/en/products/yenlume/" },
     appAccess: { signInUrl: SIGN_IN },
     endorsement: "A BlueSkyz Labs product",
     featuredTier: "hero",
@@ -108,12 +125,12 @@ test("negative proof: a flag that ignores publicSignup would be caught", () => {
   // The gate is the first statement of the helper; flipping it must change
   // the outcome for a record that did not opt in.
   const optedOut = appOpenAction(
-    "sotro",
+    "yenlume",
     { signInUrl: SIGN_IN, publicSignup: false },
     "en",
   );
   const optedIn = appOpenAction(
-    "sotro",
+    "yenlume",
     { signInUrl: SIGN_IN, publicSignup: true },
     "en",
   );

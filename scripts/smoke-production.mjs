@@ -57,7 +57,7 @@ check(
     const response = await get("/en/");
     assert(response.status === 200, `status ${response.status}`);
     const html = await response.text();
-    assert(html.includes("Intelligence. Elevated."), "hero tagline missing");
+    assert(html.includes("Technology for"), "hero tagline missing");
     assert(
       !/<meta\s+name="robots"[^>]*noindex/i.test(html),
       "unexpected robots noindex on the production home",

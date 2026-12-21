@@ -152,7 +152,10 @@ test("descriptions fall in their length band (EN/VI 120-160, CJK 40-85)", () => 
 test("Vietnamese home description does not start in English", () => {
   const { description } = PAGE_META.vi.home;
   assert.doesNotMatch(description, /^Intelligence/);
-  assert.match(description, /^BlueSkyz Labs đang xây dựng/);
+  // Copy v1 2026-11-23: the description opens with the open product's name and
+  // its Vietnamese one-line meaning, not with an English sentence.
+  assert.match(description, /^YENLUME, sổ thu tiền cho người có nhà cho thuê/);
+  assert.match(description, /đã mở cho mọi người/);
 });
 
 /** Stage words per language, keyed by the registry stage of a product. */
@@ -169,23 +172,40 @@ const STAGE = {
     zh: /预览/,
     "zh-hant": /預覽/,
   },
+  // A product open to everyone: the home description says so, and a product's
+  // own description never keeps the older "preview" wording.
+  open: {
+    en: /is open/i,
+    vi: /đã mở/i,
+    zh: /已开放/,
+    "zh-hant": /已開放/,
+  },
 };
 
-/** "preview" once the registry lists the web app as open, else "development". */
+/** "open" for an active public product, "preview" for an open preview, else "development". */
 function registryStage(slug) {
   const record = readFileSync(`src/content/products/${slug}.yaml`, "utf8");
   const lifecycle = /^lifecycle:\s*(\S+)/m.exec(record)?.[1];
   const availability = /^availability:\s*(\S+)/m.exec(record)?.[1];
-  const open =
+  if (
+    ["active", "maintenance"].includes(lifecycle) &&
+    availability === "public"
+  )
+    return "open";
+  const preview =
     ["beta", "active", "maintenance"].includes(lifecycle) &&
     ["preview", "public"].includes(availability);
-  return open ? "preview" : "development";
+  return preview ? "preview" : "development";
 }
 
 /** Products whose description in `lang` does not state their registry stage. */
 function missingStage(meta, lang, stages) {
   return Object.entries(stages)
-    .filter(([slug, stage]) => !STAGE[stage][lang].test(meta[slug]))
+    .filter(([slug, stage]) =>
+      stage === "open"
+        ? STAGE.preview[lang].test(meta[slug])
+        : !STAGE[stage][lang].test(meta[slug]),
+    )
     .map(([slug]) => slug);
 }
 
@@ -208,22 +228,38 @@ test("product and home descriptions state each product's registry stage", () => 
 });
 
 test("negative proof: a description without its product's stage is rejected", () => {
-  const stages = { sotro: "preview", sotam: "development" };
+  const stages = { yenlume: "preview", sotam: "development" };
   assert.deepEqual(
     missingStage(
-      { sotro: "Sổ Trọ is in development.", sotam: "In development." },
+      { yenlume: "Sổ Trọ is in development.", sotam: "In development." },
       "en",
       stages,
     ),
-    ["sotro"],
+    ["yenlume"],
   );
   assert.deepEqual(
     missingStage(
-      { sotro: "Bản xem trước.", sotam: "Bản xem trước." },
+      { yenlume: "Bản xem trước.", sotam: "Bản xem trước." },
       "vi",
       stages,
     ),
     ["sotam"],
+  );
+});
+
+test("negative proof: an open product's description that keeps the preview wording is rejected", () => {
+  const stages = { yenlume: "open" };
+  assert.deepEqual(
+    missingStage({ yenlume: "YENLUME is now in preview." }, "en", stages),
+    ["yenlume"],
+  );
+  assert.deepEqual(
+    missingStage({ yenlume: "YENLUME đang mở bản xem trước." }, "vi", stages),
+    ["yenlume"],
+  );
+  assert.deepEqual(
+    missingStage({ yenlume: "YENLUME: see who still owes." }, "en", stages),
+    [],
   );
 });
 
@@ -252,7 +288,7 @@ test("WebSite and SoftwareApplication declare inLanguage", () => {
   const tags = { en: "en", vi: "vi", zh: "zh-Hans", "zh-hant": "zh-Hant" };
   for (const lang of LANGS) {
     const app = productJsonLd(
-      { name: "Sổ Trọ", description: "d", slug: "sotro", platforms: ["web"] },
+      { name: "Sổ Trọ", description: "d", slug: "yenlume", platforms: ["web"] },
       "https://blueskyzlabs.com",
       lang,
     );
@@ -272,7 +308,7 @@ test("Organization carries the square mark as logo; sameAs/contactPoint stay abs
     assert.equal(field in org, false, field);
   }
   const app = productJsonLd(
-    { name: "Sổ Trọ", description: "d", slug: "sotro", platforms: ["web"] },
+    { name: "Sổ Trọ", description: "d", slug: "yenlume", platforms: ["web"] },
     "https://blueskyzlabs.com",
     "en",
   );
@@ -319,19 +355,24 @@ test("product breadcrumb mirrors Home > Products > product (> guide)", () => {
       (item) => item.href === `/${lang}/products/`,
     );
     assert.ok(home, `${lang} footer declares the Products label`);
-    const trail = getProductBreadcrumbTrail(lang, "sotro", "Sổ Trọ");
+    const trail = getProductBreadcrumbTrail(lang, "yenlume", "Sổ Trọ");
     assert.deepEqual(
       trail.map((crumb) => crumb.path),
-      [`/${lang}/`, `/${lang}/products/`, `/${lang}/products/sotro/`],
+      [`/${lang}/`, `/${lang}/products/`, `/${lang}/products/yenlume/`],
     );
     assert.equal(trail[1].name, home.label);
     assert.equal(trail[2].name, "Sổ Trọ");
 
-    const guideTrail = getProductBreadcrumbTrail(lang, "sotro", "Sổ Trọ", "G");
+    const guideTrail = getProductBreadcrumbTrail(
+      lang,
+      "yenlume",
+      "Sổ Trọ",
+      "G",
+    );
     assert.equal(guideTrail.length, 4);
-    assert.equal(guideTrail[3].path, `/${lang}/products/sotro/guide/`);
+    assert.equal(guideTrail[3].path, `/${lang}/products/yenlume/guide/`);
 
-    const ld = productBreadcrumbJsonLd(lang, "sotro", "Sổ Trọ", SITE.url);
+    const ld = productBreadcrumbJsonLd(lang, "yenlume", "Sổ Trọ", SITE.url);
     assert.equal(ld["@type"], "BreadcrumbList");
     assert.deepEqual(
       ld.itemListElement.map((item) => item.position),
@@ -355,16 +396,16 @@ test("the visible product breadcrumb label matches the JSON-LD label", () => {
       `src/pages/${lang}/products/[slug].astro`,
       "utf8",
     );
-    const trail = getProductBreadcrumbTrail(lang, "sotro", "Sổ Trọ");
+    const trail = getProductBreadcrumbTrail(lang, "yenlume", "Sổ Trọ");
     assert.equal(trail[1].name, expected[lang], lang);
     assert.ok(source.includes(expected[lang]), `${lang} visible label`);
   }
 });
 
 test("negative proof: the guide crumb appears only when a guide name is given", () => {
-  assert.equal(getProductBreadcrumbTrail("en", "sotro", "Sổ Trọ").length, 3);
+  assert.equal(getProductBreadcrumbTrail("en", "yenlume", "Sổ Trọ").length, 3);
   assert.equal(
-    getProductBreadcrumbTrail("en", "sotro", "Sổ Trọ", "Guide").length,
+    getProductBreadcrumbTrail("en", "yenlume", "Sổ Trọ", "Guide").length,
     4,
   );
 });

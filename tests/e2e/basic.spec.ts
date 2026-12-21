@@ -11,11 +11,9 @@ test.describe("Smoke — Astro foundation", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       hasPublicProducts
         ? "We build intelligent products that empower people"
-        : "Intelligence. Elevated.",
+        : "Technology for",
     );
-    await expect(page.getByRole("contentinfo")).toContainText(
-      "Intelligence. Elevated.",
-    );
+    await expect(page.getByRole("contentinfo")).toContainText("Technology for");
     await expect(page.locator("main#main-content")).toBeVisible();
   });
 
@@ -38,8 +36,8 @@ test.describe("Smoke — Astro foundation", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       hasPublicProducts
         ? /Chúng\s+tôi\s+làm\s+những\s+sản\s+phẩm\s+thông\s+minh,\s+giúp\s+mọi\s+người\s+làm\s+việc\s+nhẹ\s+nhàng/
-        : /Trí tuệ|Tầm nhìn|Tác động/,
+        : /Công nghệ cho|việc đời thường/,
     );
-    await expect(page.getByRole("contentinfo")).toContainText(/Trí tuệ/);
+    await expect(page.getByRole("contentinfo")).toContainText(/Công nghệ cho/);
   });
 });

@@ -22,6 +22,9 @@ async function doubleExposure(page: Page): Promise<number> {
               // EX-01: the hero poster repeats the first capture outside the
               // sticky stage; it is not a stage frame.
               !i.closest("[data-product-hero]") &&
+              // Launch page: the task guide shows one capture per task; it is
+              // not a stage frame either.
+              !i.closest("[data-task-guide]") &&
               i.getBoundingClientRect().left > 800,
           )
           .map((i) => {
@@ -49,7 +52,7 @@ test.describe("ACQ-01 story screens hard-swap", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/yenlume/");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: view()"),
     );
@@ -62,7 +65,7 @@ test.describe("ACQ-01 story screens hard-swap", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "scroll-driven animation sampler");
-    await page.goto("/en/products/sotro/");
+    await page.goto("/en/products/yenlume/");
     const supported = await page.evaluate(() =>
       CSS.supports("animation-timeline: view()"),
     );
@@ -92,11 +95,13 @@ test.describe("ACQ-02 task words find the product", () => {
     ["vi", "thu tiền"],
     ["vi", "nhà trọ"],
     ["vi", "điện nước"],
+    ["vi", "phòng trọ"],
+    ["vi", "chủ nhà"],
   ];
   for (const [lang, q] of cases) {
-    test(`${lang} "${q}" returns Sổ Trọ first`, async ({ page }) => {
+    test(`${lang} "${q}" returns YENLUME first`, async ({ page }) => {
       const links = await results(page, lang, q);
-      await expect(links.first()).toHaveText("Sổ Trọ");
+      await expect(links.first()).toHaveText("YENLUME");
     });
   }
 

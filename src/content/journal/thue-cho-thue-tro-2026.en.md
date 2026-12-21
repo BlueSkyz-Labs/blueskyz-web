@@ -17,8 +17,7 @@ sources:
 ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/671
 hero:
   src: /images/journal/thue-cho-thue-tro-2026/hero.en.webp
-  alt: "Engraved illustration: a two-storey row of rental rooms, a ledger and a gauge marked at the 1 billion dong threshold."
-  caption: "Illustration: the 1 billion dong annual revenue threshold, applied from 1 January 2026."
+  alt: "Watercolour: a wooden counter with an open ledger, a small brass balance, a few folded banknotes and a bunch of room keys; behind it, the corridor of a two-storey rental block."
 infographic:
   src: /images/journal/thue-cho-thue-tro-2026/infographic.en.webp
   alt: "Summary infographic: a 1 billion dong a year threshold from 1 January 2026; the 10 December 2025 and 29 April 2026 milestones; above it, 5% PIT on the excess and 5% VAT on revenue; a 1.2 billion dong example owes 10 million dong PIT; renting out property does not require e-invoices."
@@ -60,4 +59,4 @@ Decree 141/2026/NĐ-CP requires household and individual businesses with annual 
 
 ## Clear records keep you in control
 
-Below or above the threshold, recording every payment is a simple way to know your annual revenue. [Sổ Trọ](/en/products/sotro/), a BlueSkyz Labs product now in preview, helps landlords collect rent and record each payment once.
+Below or above the threshold, recording every payment is a simple way to know your annual revenue. [YENLUME](/en/products/yenlume/), a BlueSkyz Labs product, helps landlords collect rent and record each payment once.

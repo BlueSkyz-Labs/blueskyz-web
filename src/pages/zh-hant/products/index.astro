@@ -34,7 +34,7 @@ const emptyDescription = "產品僅在具備可核驗的公開證據時發布。
             ? "產品將在可評估時展示於此。我們只發布你可以核驗的內容。"
             : allInDevelopment
               ? "兩項產品都在開發中。每個頁面都說明其狀態。"
-              : "每個頁面都註明產品狀態與依據。"
+              : "每個產品都註明所處階段、現在能做什麼、還有哪些在開發中。"
         }
       />
       {products.length === 0 ? (
@@ -66,6 +66,14 @@ const emptyDescription = "產品僅在具備可核驗的公開證據時發布。
               />
             ))}
           </div>
+          <p class="mt-10">
+            <a
+              href="/zh-hant/showcase/"
+              class="inline-flex min-h-11 items-center font-semibold text-[var(--action-primary)] underline underline-offset-4 hover:no-underline"
+            >
+              檢視每款應用的最新介面
+            </a>
+          </p>
         </section>
       )}
     </Container>

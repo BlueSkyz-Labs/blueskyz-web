@@ -35,11 +35,11 @@ const PAGE = `
 <script src="/_astro/app.abc.js" type="module"></script>
 </head><body>
 <a href="/en/about/">About</a>
-<img src="/products/sotro/hero.png" srcset="/products/sotro/h-1x.webp 1x, /products/sotro/h-2x.webp 2x">
-<video poster="/products/sotro/poster.jpg"><source src="/products/sotro/demo.mp4" type="video/mp4">
-<track src="/products/sotro/demo.vtt" kind="captions"></video>
+<img src="/products/yenlume/hero.png" srcset="/products/yenlume/h-1x.webp 1x, /products/yenlume/h-2x.webp 2x">
+<video poster="/products/yenlume/poster.jpg"><source src="/products/yenlume/demo.mp4" type="video/mp4">
+<track src="/products/yenlume/demo.vtt" kind="captions"></video>
 <img src="data:image/gif;base64,AAAA"><img src="//evil.example/p.png">
-<img src="/products/sotro/hero.png#frag">
+<img src="/products/yenlume/hero.png#frag">
 </body></html>`;
 
 test("asset extraction keeps exact same-origin assets and drops the rest", () => {
@@ -49,12 +49,12 @@ test("asset extraction keeps exact same-origin assets and drops the rest", () =>
     "/_astro/app.abc.js",
     "/favicon.svg",
     "/og/home.png?v=1&w=2",
-    "/products/sotro/demo.mp4",
-    "/products/sotro/demo.vtt",
-    "/products/sotro/h-1x.webp",
-    "/products/sotro/h-2x.webp",
-    "/products/sotro/hero.png",
-    "/products/sotro/poster.jpg",
+    "/products/yenlume/demo.mp4",
+    "/products/yenlume/demo.vtt",
+    "/products/yenlume/h-1x.webp",
+    "/products/yenlume/h-2x.webp",
+    "/products/yenlume/hero.png",
+    "/products/yenlume/poster.jpg",
   ]);
 });
 
@@ -128,12 +128,12 @@ test("smoke fetches assets without following redirects, bounded", () => {
 });
 
 test("product pages are discovered from the products index only", () => {
-  const html = `<a href="/en/products/sotro/">a</a><a href="/en/products/sotam/">b</a>
-  <a href="/en/products/">index</a><a href="/en/products/sotro/deep/">c</a>
-  <a href="/vi/products/sotro/">other locale</a><a href="/en/products/sotro/#x">d</a>`;
+  const html = `<a href="/en/products/yenlume/">a</a><a href="/en/products/sotam/">b</a>
+  <a href="/en/products/">index</a><a href="/en/products/yenlume/deep/">c</a>
+  <a href="/vi/products/yenlume/">other locale</a><a href="/en/products/yenlume/#x">d</a>`;
   assert.deepEqual(extractProductPaths(html, "en"), [
     "/en/products/sotam/",
-    "/en/products/sotro/",
+    "/en/products/yenlume/",
   ]);
 });
 

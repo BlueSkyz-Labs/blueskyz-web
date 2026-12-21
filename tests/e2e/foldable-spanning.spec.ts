@@ -4,7 +4,7 @@ const ROUTES = ["en", "vi", "zh", "zh-hant"].flatMap((locale) => [
   `/${locale}/`,
   `/${locale}/about/`,
   `/${locale}/products/`,
-  `/${locale}/products/sotro/`,
+  `/${locale}/products/yenlume/`,
   `/${locale}/products/sotam/`,
   `/${locale}/contact/`,
 ]);

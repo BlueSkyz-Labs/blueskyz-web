@@ -7,7 +7,7 @@ import { isInlineSentenceLink } from "./helpers/inline-target";
 const ROUTES = [
   "/en/",
   "/en/products/",
-  "/en/products/sotro/",
+  "/en/products/yenlume/",
   "/en/products/sotam/",
   "/en/about/",
   "/en/contact/",
@@ -17,7 +17,7 @@ const ROUTES = [
   "/en/verify/",
   "/vi/",
   "/vi/products/",
-  "/vi/products/sotro/",
+  "/vi/products/yenlume/",
   "/vi/products/sotam/",
   "/vi/about/",
   "/vi/contact/",
@@ -27,10 +27,10 @@ const ROUTES = [
   "/vi/verify/",
   "/zh/",
   "/zh/verify/",
-  "/zh/products/sotro/",
+  "/zh/products/yenlume/",
   "/zh/products/sotam/",
   "/zh-hant/",
-  "/zh-hant/products/sotro/",
+  "/zh-hant/products/yenlume/",
   "/zh-hant/products/sotam/",
   "/zh-hant/verify/",
 ] as const;
@@ -115,11 +115,11 @@ const TARGET_ROUTES = [
   "/en/",
   "/vi/",
   "/zh/",
-  "/en/products/sotro/",
-  "/vi/products/sotro/",
-  "/zh/products/sotro/",
+  "/en/products/yenlume/",
+  "/vi/products/yenlume/",
+  "/zh/products/yenlume/",
   "/zh-hant/",
-  "/zh-hant/products/sotro/",
+  "/zh-hant/products/yenlume/",
 ] as const;
 
 for (const route of TARGET_ROUTES) {

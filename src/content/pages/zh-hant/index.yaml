@@ -5,9 +5,9 @@ title: BlueSkyz Labs
 description: 我們打造智慧化產品，賦能個人並提升工作方式。
 sections:
   hero:
-    heading: 智慧。提升。影響。
+    heading: 為日常生活而做的科技。
     subheading: 我們打造智慧化產品，賦能個人並提升工作方式。
-    supporting: 更高的視角，成就更明亮的明天。
+    supporting: 辦好一件事，輕鬆一整天。
   onewhouse:
     heading: 同一團隊
     intro: 清晰構建。從容擴展。我們不圍繞單一品類，而是圍繞一種思維方式。
@@ -32,6 +32,6 @@ sections:
         href: /zh-hant/support/
   about:
     heading: 關於 BlueSkyz
-    content: 我們打造智慧化產品，賦能個人並提升工作方式。更高的視角，成就更明亮的明天。
+    content: 我們打造智慧化產品，賦能個人並提升工作方式。辦好一件事，輕鬆一整天。
     founder_name: Tony Nguyen
-    founder_title: 創辦人兼執行長
+    founder_title: 創辦人

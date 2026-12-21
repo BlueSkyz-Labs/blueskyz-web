@@ -19,16 +19,22 @@ test.describe("U10 VI home, tagline and verify label", () => {
     await page.goto("/vi/");
     const body = page.locator("body");
     await expect(page.locator("h1")).toContainText(NEW_H1);
-    // Preview 2026-10-15 replaces the 2026-10-12 sub-line (Owner review of
-    // the new copy pending); the old line must be gone.
+    // Copy polish 2026-11-11 (Owner asked for customer-centred editing)
+    // replaces the 2026-10-15 preview sub-line; the 2026-10-12 line stays gone.
+    // Copy v1 2026-11-23 (flagship Lead): the product is open, positioned as
+    // a rent ledger for people with homes to rent. The product name comes from
+    // the registry, so it is matched, not pinned.
     await expect(body).toContainText(
-      "Đang mở bản xem trước: Sổ Trọ, sổ tay cho chủ trọ. Đang phát triển: Sổ Tâm, nhật ký riêng tư.",
+      /Đã mở: \S.*, cuốn sổ thu tiền cho người có nhà cho thuê\. Đang phát triển: Sổ Tâm, cuốn nhật ký của riêng bạn\./,
+    );
+    await expect(body).not.toContainText(
+      "Đang mở bản xem trước: Sổ Trọ, sổ tay giúp chủ trọ quản lý phòng.",
     );
     await expect(body).not.toContainText(
       "Đang phát triển: Sổ Trọ, sổ tay cho chủ trọ; Sổ Tâm, nhật ký riêng tư.",
     );
     await expect(page.getByRole("contentinfo")).toContainText(
-      "Trí tuệ. Tầm nhìn. Tác động.",
+      "Công nghệ cho việc đời thường.",
     );
     await expect(body).not.toContainText(OLD_H1);
     await expect(body).not.toContainText("Nâng tầm");
@@ -72,7 +78,7 @@ const CONTACT = {
 
 for (const lang of Object.keys(CONTACT) as (keyof typeof CONTACT)[]) {
   for (const [slug, text, state] of [
-    ["sotro", CONTACT[lang], "web-preview"],
+    ["yenlume", CONTACT[lang], "web-preview"],
     ["sotam", CONTACT[lang], "closed"],
   ] as const) {
     test(`/${lang}/products/${slug}/ shows its ${state} note linking to Contact`, async ({
