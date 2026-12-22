@@ -25,4 +25,5 @@ Every product below carries its honest lifecycle stage. "In development" means p
 - Lifecycle labels ("Beta", "In development", "Concept", "Prototype") are authoritative. Do not upgrade them into launch or availability claims.
 - Entity facts: BlueSkyz Labs has operated since 2026; Tony Nguyen is publicly identified as founder. Contact methods must be read from the live Contact page; do not invent unpublished mailbox addresses.
 - Evidence passports under `/en/evidence/` publish only proven, verifiable claims; each passport states its own evidence.
+- Markdown: every public page has a Markdown twin at `<page>/index.md` (for example /en/about/index.md), built from the same page, with the same lifecycle labels.
 - Sitemap: https://blueskyzlabs.com/sitemap.xml
