@@ -97,6 +97,7 @@ Còn wave/plan/task ACTIONABLE → chạy end-to-end, KHÔNG dừng hỏi/báo c
 
 - Việc tay chân đi qua sgps harness (`scripts/lane-dispatch.mjs`); hook `scripts/harness-tool-hook.mjs`, `harness-edit-budget-hook.mjs` và `harness-session-start.mjs` (cấu hình ở `.claude/settings.json`) chặn subagent làm tay, chặn gõ tay quá ngân sách phiên và nhắc luật đầu phiên. Commit hơn 30 dòng code mang `Drafted-by:` hoặc `No-Go: <loại> <lý do>`.
 - Memory (AMG 1.4): hook đầu phiên in mục lục quyết định. Trước khi hỏi Owner hoặc suy lại một quyết định cũ, chạy `python3 scripts/sgps_memory.py find <từ khóa>`; khi chốt một quyết định thì `add` một episode. Repo thắng trí nhớ.
+
 ## Harness-first default (SGPS-HFD-1, MANDATORY for every agent: Claude, Codex, Antigravity, Gemini, Hermes, DeepSeek, Cursor, any other)
 
 - The session model directs and reviews; the SGPS harness does hands-on work (code to a spec, drafts, scans, digests, tests) through `scripts/sgps-free-worker.mjs` or the project's `lane-dispatch`: free, then OpenCode Go, then Mistral, then Claude API. No Owner reminder is needed.
