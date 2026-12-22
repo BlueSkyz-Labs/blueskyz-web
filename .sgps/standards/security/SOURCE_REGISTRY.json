@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "standard": "golden-security-review",
+  "version": "1.0.0",
+  "sources": [
+    {"id":"NIST-SSDF-1.1","title":"NIST SP 800-218 SSDF 1.1","url":"https://csrc.nist.gov/pubs/sp/800/218/final","status":"current-final","last_verified":"2026-08-18","use":"Secure development lifecycle and vulnerability root-cause baseline."},
+    {"id":"NIST-SSDF-1.2-DRAFT","title":"NIST SP 800-218 Rev.1 SSDF 1.2","url":"https://csrc.nist.gov/Projects/ssdf/publications","status":"watch-draft","last_verified":"2026-08-18","use":"Watch only; 1.2 remains draft while 1.1 is final."},
+    {"id":"CISA-SBD","title":"CISA Secure by Design","url":"https://www.cisa.gov/news-events/news/applying-secure-design-thinking-events-news","status":"current-community","last_verified":"2026-08-18","use":"Security outcome ownership, transparency and safer defaults."},
+    {"id":"OWASP-ASVS-5","title":"OWASP ASVS 5.0.0","url":"https://owasp.org/www-project-application-security-verification-standard/","status":"current-community","last_verified":"2026-08-18","use":"Web application security verification reference."},
+    {"id":"OWASP-API-2023","title":"OWASP API Security Top 10 2023","url":"https://owasp.org/API-Security/editions/2023/en/0x11-t10/","status":"current-community","last_verified":"2026-08-18","use":"API authorization, business-flow, SSRF and inventory risk reference."},
+    {"id":"NIST-800-63-4","title":"NIST SP 800-63-4 Digital Identity Guidelines","url":"https://csrc.nist.gov/pubs/sp/800/63/4/final","status":"current-final","last_verified":"2026-08-18","use":"Identity proofing, authentication and federation reference."},
+    {"id":"NIST-800-61R3","title":"NIST SP 800-61 Rev.3","url":"https://csrc.nist.gov/pubs/sp/800/61/r3/final","status":"current-final","last_verified":"2026-08-18","use":"Incident response, detection, response and recovery reference."},
+    {"id":"NIST-800-131AR2","title":"NIST SP 800-131A Rev.2","url":"https://csrc.nist.gov/pubs/sp/800/131/a/r2/final","status":"current-final","last_verified":"2026-08-18","use":"Cryptographic transition and crypto-agility reference; later revision drafts are WATCH."},
+    {"id":"OPENSSF-OSPS-2026-02-19","title":"OpenSSF OSPS Baseline v2026.02.19","url":"https://baseline.openssf.org/versions/2026-02-19","status":"current-community","last_verified":"2026-08-18","use":"Security assessment, threat modeling, dependency/SAST policy and release benchmark."},
+    {"id":"SLSA-1.2-SOURCE","title":"SLSA v1.2 Source Requirements","url":"https://slsa.dev/spec/v1.2/source-requirements","status":"current-community","last_verified":"2026-08-18","use":"Source history, provenance and enforceable source-control concepts."},
+    {"id":"CISA-KEV","title":"CISA Known Exploited Vulnerabilities Catalog","url":"https://www.cisa.gov/known-exploited-vulnerabilities-catalog","status":"current-community","last_verified":"2026-08-18","use":"Known-active exploitation input to prioritization."},
+    {"id":"FIRST-EPSS","title":"FIRST Exploit Prediction Scoring System","url":"https://www.first.org/epss/faq.html","status":"current-community","last_verified":"2026-08-18","use":"Exploit probability input; explicitly not a complete risk score."},
+    {"id":"SEI-SSVC-2","title":"SEI Stakeholder-Specific Vulnerability Categorization 2.0","url":"https://www.sei.cmu.edu/library/prioritizing-vulnerability-response-a-stakeholder-specific-vulnerability-categorization-version-20/","status":"reference","last_verified":"2026-08-18","use":"Contextual vulnerability action-prioritization model."},
+    {"id":"OWASP-MASVS","title":"OWASP MASVS / MASTG","url":"https://mas.owasp.org/MASVS/","status":"current-community","last_verified":"2026-08-18","use":"Mobile security controls and verification reference."},
+    {"id":"NIST-800-218A","title":"NIST SP 800-218A","url":"https://csrc.nist.gov/pubs/sp/800/218/a/final","status":"current-final","last_verified":"2026-08-18","use":"SSDF community profile for GenAI/foundation-model development."},
+    {"id":"OWASP-LLMSVS-2","title":"OWASP LLMSVS 2.0","url":"https://owasp.org/www-project-llm-verification-standard/LLMSVS-v2.0-en.html","status":"current-community","last_verified":"2026-08-18","use":"LLM/agent integration, plugin, dependency and monitoring verification reference."},
+    {"id":"OWASP-AGENTIC-2026","title":"OWASP Top 10 for Agentic Applications 2026","url":"https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/","status":"current-community","last_verified":"2026-08-18","use":"Agent goal hijack, tool misuse, identity/privilege, agentic supply chain and execution risk reference."}
+  ]
+}

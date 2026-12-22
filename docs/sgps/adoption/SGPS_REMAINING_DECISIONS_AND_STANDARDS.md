@@ -1,7 +1,7 @@
 # SGPS remaining local mappings — DEC-001, 014, 022, 024 + GTS, GSRS, GECAS, Repository Health
 
 **Bound to:** `main@c9198a5` (2026-10-04, GMT+7).
-**Pin:** `v1.13.0`, unchanged.
+**Pin:** `v1.15.0` since 2026-12-22 (was `v1.13.0`; see `docs/sgps/EFFECTIVE_SGPS_CONTEXT.md`).
 **Index:** `docs/sgps/EFFECTIVE_SGPS_CONTEXT.md`.
 
 This record closes the PARTIAL rows the 2026-10-04 SGPS FULL round left for agent work. Owner-gated items stay named as such.

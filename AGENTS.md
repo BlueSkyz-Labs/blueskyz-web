@@ -1,5 +1,11 @@
 # Agent guide — BlueSkyz Labs Web (blueskyz-web)
 
+> **Agent entry pointers (moved from CLAUDE.md on 2026-12-22, SGPS v1.15.0 requires CLAUDE.md to be exactly `@AGENTS.md`):**
+>
+> Agent model routing and token rules: `.claude/AGENT_ROUTING.md`. Durable operating rules (Vietnamese Owner comms, GMT+7, flow, FinOps, learning loop): `.claude/OPERATING_RULES.md`. Active plan: `docs/superpowers/plans/2026-10-02-v9-completion-golive.md`. **Before any action you MUST read its §8 (agent execution contract) and your task card in §9, and follow them; §8 overrides other plan text.** The v8 plan is history.
+>
+> Parallel plan (APPROVED 2026-10-03 under the Owner plan-delegation; Track A active; must not delay go-live): `docs/superpowers/plans/2026-10-03-v10-global-elite-experience-full.md`. Its §7 adds MANDATORY rules on top of v9 §8.
+
 > **2026-10-21 OPERATING RULES (durable):** Read `.claude/OPERATING_RULES.md` every session: Owner comms in Vietnamese with GMT+7 12h times, flow/merge discipline, local hygiene, harness/multi-agent lanes, FinOps and the weekly learning loop.
 
 > **2026-11-08 FINOPS WORKER LANES:** The lead delegates grunt engineering drafts through `scripts/lane-dispatch.mjs` / `scripts/opencode-fanout.mjs --escalate`: free pool, then DeepSeek Flash on OpenCode Go (reuses `blackangelz/blueskyz-studio` `go_first.py`), then the capped Claude API (Haiku 5.5 / Sonnet 5.5), and only then Claude subscription subagents, per `.claude/AGENT_ROUTING.md`. The lead reviews and runs gates. Never send secrets, visitor data, public copy, claims or security/release verdicts. Runbook: `docs/runbooks/opencode-go-worker.md`.

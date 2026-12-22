@@ -1,0 +1,30 @@
+{
+  "schema": "sgps.project-inheritance/1",
+  "project": "sgps-marketing",
+  "kind": "app-web",
+  "traits": ["app_ui", "app_public_web"],
+  "note": "Static Astro site on an assets-only Cloudflare Worker (blueskyzlabs.com). No backend, no sign-in, no payment, no AI runtime. Statuses are presence and mapping only; see docs/portfolio/GOLDEN_PATH_ADOPTION.md.",
+  "baselines": [
+    {
+      "id": "GRB-1",
+      "status": "IN_PROGRESS",
+      "evidence": "docs/sgps/EFFECTIVE_SGPS_CONTEXT.md"
+    },
+    {
+      "id": "SBD-1",
+      "status": "IN_PROGRESS",
+      "evidence": "docs/sgps/adoption/SGPS_DEC_2026_017_SECURITY_BY_DEFAULT.md"
+    },
+    {
+      "id": "CIL-1",
+      "status": "IN_PROGRESS",
+      "evidence": "docs/finops/FINOPS_CONTRACT.json"
+    },
+    {
+      "id": "GPP-1",
+      "status": "IN_PROGRESS",
+      "evidence": "docs/portfolio/GOLDEN_PATH_ADOPTION.md"
+    }
+  ],
+  "exceptions": []
+}
