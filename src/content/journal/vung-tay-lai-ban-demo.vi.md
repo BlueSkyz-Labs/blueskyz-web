@@ -3,6 +3,7 @@ id: vung-tay-lai-ban-demo
 lang: vi
 branch: news
 title: "Vững Tay Lái, bản demo: ôn lý thuyết lái xe hạng B, hiểu rồi mới thi"
+seoTitle: "Vững Tay Lái, bản demo: ôn lý thuyết lái xe hạng B"
 description: "Bản demo đang hoàn thiện: Vững Tay Lái cho người học lái xe hạng B luyện câu hỏi, ghi mức tự tin và xem lời giải thích kèm nguồn pháp lý."
 datePublished: "2026-10-25"
 author: tony-nguyen

@@ -3,6 +3,7 @@ id: so-tam-ban-demo
 lang: vi
 branch: news
 title: "Sổ Tâm, bản demo: một trang viết riêng, theo nhịp của bạn"
+seoTitle: "Sổ Tâm, bản demo: cuốn nhật ký riêng tư"
 description: "Bản demo, đang trong giai đoạn hoàn thiện: Sổ Tâm là cuốn nhật ký riêng tư để viết, nhìn lại và lưu giữ điều có ý nghĩa. Tình huống minh họa."
 datePublished: "2026-10-25"
 author: tony-nguyen
