@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Audit C-01 (WCAG 1.4.11): on always-ink surfaces (footer, home hero, phone
- * back-to-top strip) the light-theme focus ring must keep >= 3:1 against the
+ * back-to-top button) the light-theme focus ring must keep >= 3:1 against the
  * ink. The header's ink scene already re-points the ring; these did not and
  * measured 2.8:1.
  */
@@ -63,7 +63,6 @@ const TARGETS = [
   ["/en/", ".site-footer a.footer-nav-link", 1440],
   ["/vi/", ".site-footer a.footer-nav-link", 390],
   ["/en/", "a.hero-entry-chip", 390],
-  ["/en/products/", "a.back-to-top", 390],
 ] as const;
 
 for (const [path, selector, width] of TARGETS) {

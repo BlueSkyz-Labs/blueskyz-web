@@ -207,20 +207,95 @@ test.describe("print", () => {
 
 test.describe("back to top", () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  test("is a visible plain anchor on phones and returns to the top", async ({
+  test("is hidden at the top and shown only when scrolling back up", async ({
     page,
   }) => {
     await page.goto("/en/security/");
     const link = page.locator("a[data-back-to-top]");
-    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeHidden();
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy(0, -100));
     await expect(link).toBeVisible();
     expect(await link.getAttribute("href")).toBe("#top");
+    await expect
+      .poll(async () => (await link.boundingBox())?.width ?? 0)
+      .toBeGreaterThanOrEqual(64);
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(64);
+  });
+  test("progress ring follows the scroll and the click returns to the top", async ({
+    page,
+  }) => {
+    await page.goto("/en/security/");
+    const link = page.locator("a[data-back-to-top]");
+    const progress = () =>
+      page
+        .locator(".back-to-top-nav")
+        .evaluate((el) =>
+          Number.parseFloat(el.style.getPropertyValue("--btt-progress")),
+        );
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy(0, -40));
+    await expect(link).toBeVisible();
+    await expect.poll(progress).toBeGreaterThan(0.9);
     await link.click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(50);
+    await expect.poll(progress).toBeLessThan(0.05);
   });
-  test("is hidden on desktop (negative proof)", async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 800 });
+  test("is also available on desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 500 });
     await page.goto("/en/security/");
-    await expect(page.locator("a[data-back-to-top]")).toBeHidden();
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await page.waitForTimeout(120);
+    await page.evaluate(() => scrollBy(0, -100));
+    await expect(page.locator("a[data-back-to-top]")).toBeVisible();
+  });
+  test("never covers the floating feedback link", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 700 });
+    await page.goto("/en/products/yenlume/");
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight * 0.6),
+    );
+    await page.waitForTimeout(400);
+    await page.evaluate(() => scrollBy(0, -100));
+    const button = page.locator("a[data-back-to-top]");
+    await expect(button).toBeVisible();
+    await expect(page.locator("[data-feedback-open]")).toBeVisible();
+    await expect
+      .poll(async () => {
+        const a = await button.boundingBox();
+        const b = await page.locator("[data-feedback-open]").boundingBox();
+        return !!a && !!b && a.y + a.height <= b.y;
+      })
+      .toBe(true);
+  });
+  test("works without script as a plain link", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/en/security/");
+    await expect(page.locator("a[data-back-to-top]")).toBeVisible();
+    await context.close();
+  });
+  test("stays in the corner on a phone where the feedback link is not shown", async ({
+    page,
+  }) => {
+    await page.goto("/en/products/yenlume/");
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight * 0.6),
+    );
+    await page.waitForTimeout(400);
+    await page.evaluate(() => scrollBy(0, -100));
+    const button = page.locator("a[data-back-to-top]");
+    await expect(button).toBeVisible();
+    await expect
+      .poll(async () => (await button.boundingBox())?.y ?? 0)
+      .toBeGreaterThan(844 - 120);
   });
 });
