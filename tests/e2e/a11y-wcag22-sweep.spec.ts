@@ -156,6 +156,12 @@ test.describe("WCAG 2.2 AA sweep", () => {
       const problems: string[] = [];
       for (const route of routes) {
         await page.goto(route);
+        // Lay out every content-visibility:auto section first: off-screen
+        // placeholders make axe sample the background of whatever sits at the
+        // estimated position (a false 1.8:1 over the ink footer).
+        await page.addStyleTag({
+          content: "*{content-visibility:visible!important}",
+        });
         const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
         for (const violation of results.violations) {
           problems.push(
