@@ -126,13 +126,13 @@ test("the hero keeps the sample-data label and the date, not the revision", asyn
   await expect(caption).toContainText("sample data");
   // Wave G2: the visible date goes through Dateline (localized); the ISO
   // capture date stays pinned on the <time> element and the data hook.
-  await expect(caption).toContainText("December 12, 2026");
+  await expect(caption).toContainText("December 22, 2026");
   await expect(caption.locator("time")).toHaveAttribute(
     "datetime",
-    "2026-12-12",
+    "2026-12-22",
   );
   const capture = page.locator("[data-hero-flagship] [data-flagship-capture]");
-  await expect(capture).toHaveAttribute("data-capture-date", "2026-12-12");
+  await expect(capture).toHaveAttribute("data-capture-date", "2026-12-22");
   await expect(capture).toHaveAttribute(
     "data-capture-revision",
     /^[0-9a-f]{7}$/,
