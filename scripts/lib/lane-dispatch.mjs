@@ -4,7 +4,7 @@
  * Pure helpers; the CLI is scripts/lane-dispatch.mjs.
  *
  * Channel order, cheapest first: free pool -> OpenCode Go (DeepSeek Flash)
- * -> Mistral credit (public/synthetic data only; Owner 2026-11-22) -> Claude API (Haiku 5.5 / Sonnet 5.5, capped) -> Claude subscription
+ * -> Mistral credit (public/synthetic data only; Owner 2026-11-22) -> Claude API (Haiku 5.5 / Sonnet 5.6, capped) -> Claude subscription
  * (the lead or its own subagents). Each step runs only if the previous one
  * produced nothing. Work that is never delegated returns "claude_sub" at once.
  */
