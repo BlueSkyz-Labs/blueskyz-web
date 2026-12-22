@@ -50,7 +50,13 @@ overrides:
   source-map-js: 1.2.2
   compression: 1.8.2
   smol-toml: 1.9.0
-  postcss-selector-parser: 7.1.6
+  # 2026-12-23: 7.1.6 falls in GHSA-67xj-gfww-g738 (>=7.0.0 <7.1.8).
+  postcss-selector-parser: 7.1.8
+  # 2026-12-23 domutils batch (2 high, 4 moderate, fixed in 4.1.0), reached
+  # through astro>svgo>css-select at build time. css-select 7 is the first
+  # release that declares domutils 4, so both move together.
+  domutils: 4.1.2
+  css-select: 7.0.0
   # http-cache-semantics 4.3.0 (published 2026-10-04) is outside the recorded
   # vulnerable range (<=4.2.0): the GHSA-ch52-4w7c-c8xp exception's own
   # removeWhen condition is satisfied, so it closes via override.
