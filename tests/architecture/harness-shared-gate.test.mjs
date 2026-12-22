@@ -42,8 +42,15 @@ function setup(
     snap,
     config,
     env,
-    writeConfig: (v) => writeFileSync(config, "hooksPath = " + v),
+    writeConfig: (v) => writeFileSync(config, `[core]\n\thooksPath = ${v}\n`),
   };
+}
+
+/** A complete snapshot in the wrong place: only the path check can refuse it. */
+function plant(dir) {
+  mkdirSync(join(dir, "scripts"), { recursive: true });
+  writeFileSync(join(dir, ".ok"), "");
+  writeFileSync(join(dir, "scripts", "harness-tool-hook.mjs"), "");
 }
 
 test("sharedHookPath finds the snapshot and accepts quotes", (t) => {
@@ -63,26 +70,59 @@ test("sharedHookPath requires the .ok marker", (t) => {
 
 test("sharedHookPath rejects a hooksPath outside the home folder", (t) => {
   const s = setup(t);
-  s.writeConfig(join(s.root, "elsewhere", ".githooks"));
+  plant(join(s.root, "elsewhere", HEX));
+  s.writeConfig(join(s.root, "elsewhere", HEX, ".githooks"));
   assert.equal(sharedHookPath({ env: s.env }), null);
 });
 
 test("sharedHookPath refuses a traversal escape", (t) => {
   const s = setup(t);
-  s.writeConfig(join(s.home, HEX) + "/../../evil/.githooks");
+  plant(join(s.root, "evil", HEX));
+  s.writeConfig(join(s.home, HEX) + `/../../evil/${HEX}/.githooks`);
   assert.equal(sharedHookPath({ env: s.env }), null);
 });
 
 test("sharedHookPath uses the last hooksPath line", (t) => {
   const s = setup(t);
   const good = join(s.home, HEX, ".githooks");
+  const found = join(s.home, HEX, "scripts", "harness-tool-hook.mjs");
   writeFileSync(
     s.config,
-    ["HooksPath = /outside/.githooks", `hooksPath = "${good}"`].join("\n"),
+    ["[core]", "hooksPath = /outside/.githooks", `hooksPath = "${good}"`].join(
+      "\n",
+    ),
+  );
+  assert.equal(sharedHookPath({ env: s.env }), found);
+  writeFileSync(
+    s.config,
+    [
+      "[Core]",
+      `HooksPath = ${good} # installed`,
+      "[alias]",
+      "hooksPath = /outside/.githooks",
+    ].join("\n"),
+  );
+  assert.equal(sharedHookPath({ env: s.env }), found);
+  writeFileSync(s.config, `[core] hooksPath = ~/gates/${HEX}/.githooks`);
+  assert.equal(sharedHookPath({ env: s.env }), found);
+  writeFileSync(
+    s.config,
+    ["[core]", `hooksPath = ${good}`, "hooksPath = /outside/.githooks"].join(
+      "\n",
+    ),
+  );
+  assert.equal(sharedHookPath({ env: s.env }), null);
+});
+
+test("sharedHookPath reads nothing when git has its global config switched off", (t) => {
+  const s = setup(t);
+  writeFileSync(
+    join(s.root, ".gitconfig"),
+    `[core]\nhooksPath = ${join(s.home, HEX, ".githooks")}\n`,
   );
   assert.equal(
-    sharedHookPath({ env: s.env }),
-    join(s.home, HEX, "scripts", "harness-tool-hook.mjs"),
+    sharedHookPath({ env: { ...s.env, GIT_CONFIG_GLOBAL: "" } }),
+    null,
   );
 });
 
@@ -169,12 +209,19 @@ test("installSharedGates fails when no clone is available", async (t) => {
 });
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
-const ask = (env, input) =>
-  spawnSync(process.execPath, [join(ROOT, "scripts/harness-tool-hook.mjs")], {
-    input: JSON.stringify(input),
-    encoding: "utf8",
-    env: { PATH: process.env.PATH, CLAUDE_PROJECT_DIR: ROOT, ...env },
-  }).stdout;
+const ask = (env, input) => {
+  const run = spawnSync(
+    process.execPath,
+    [join(ROOT, "scripts/harness-tool-hook.mjs")],
+    {
+      input: JSON.stringify(input),
+      encoding: "utf8",
+      env: { PATH: process.env.PATH, CLAUDE_PROJECT_DIR: ROOT, ...env },
+    },
+  );
+  assert.equal(run.status, 0, run.stderr);
+  return run.stdout;
+};
 
 test("this repo asks the shared gate first and keeps its own rules after it", (t) => {
   const deny = (r) =>

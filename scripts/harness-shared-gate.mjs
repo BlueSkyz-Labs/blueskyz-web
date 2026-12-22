@@ -14,15 +14,22 @@ export function sharedHookPath({
     const home =
       env.SGPS_GATES_HOME || join(env.HOME || homedir(), ".sgps-gates");
     const cfg =
-      env.GIT_CONFIG_GLOBAL || join(env.HOME || homedir(), ".gitconfig");
+      env.GIT_CONFIG_GLOBAL ?? join(env.HOME || homedir(), ".gitconfig");
     let value = null;
+    let inCore = false;
     for (const line of read(cfg, "utf8").split(/\r?\n/)) {
-      const m = /^\s*hooksPath\s*=\s*(.*?)\s*$/i.exec(line);
-      if (m) value = m[1].replace(/^(["'])(.*)\1$/, "$2");
+      const section = /^\s*\[([^\]]*)\](.*)$/.exec(line);
+      if (section) inCore = section[1].trim().toLowerCase() === "core";
+      const m =
+        inCore &&
+        /^\s*hooksPath\s*=\s*(?:"([^"]*)"|([^#;]*?))\s*(?:[#;].*)?$/i.exec(
+          section ? section[2] : line,
+        );
+      if (m) value = m[1] ?? m[2];
     }
     if (value == null) return null;
     const root = resolve(home);
-    const hooks = resolve(value);
+    const hooks = resolve(value.replace(/^~(?=[\\/])/, env.HOME || homedir()));
     const m = /^([0-9a-f]{12})[\\/]\.githooks$/.exec(relative(root, hooks));
     if (!m) return null;
     const snap = join(root, m[1]);
@@ -48,7 +55,11 @@ export async function sharedDecision(
     if (typeof mod?.hookOutput !== "function") return { asked: false };
     const output = await mod.hookOutput(input, { repoRoot });
     return { asked: true, output: output ?? null };
-  } catch {
+  } catch (error) {
+    // Not a refusal: a broken shared copy would lock every tool in every session. The repo's own rules and the git hooks still run.
+    console.error(
+      `Cổng lệnh chung hỏng, đang dùng luật riêng của repo: ${error?.message ?? error}`,
+    );
     return { asked: false };
   }
 }
