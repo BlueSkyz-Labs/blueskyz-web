@@ -5,11 +5,14 @@ import type { Language } from "../lib/i18n.ts";
  * as three short stories, with the newest screens of each.
  *
  * Truth rules (PUBLIC_CONTENT_STANDARD C3/C4, showcase truth rules):
- * - Every screen is a real capture of the running application, taken on
- *   2026-11-10 (GMT+7) from a local test build of the revision in `CAPTURE`,
- *   with synthetic demo data only: no real tenant, journal text or account.
- *   Phone screens are 390 CSS px wide at 2x; the unfolded-screen captures
- *   are 768 (YENLUME, Vững Tay Lái) and 700 (Sổ Tâm) CSS px wide at 2x.
+ * - Every screen is a real capture of the running application, with synthetic
+ *   demo data only: no real tenant, journal text or account.
+ * - YENLUME screens come from the product's own showcase record, so their
+ *   date and revision are the record's. Sổ Tâm and Vững Tay Lái screens were
+ *   taken on 2026-11-10 (GMT+7) from a local test build of the revisions in
+ *   `CAPTURE`: 390 CSS px wide at 2x on a phone, 700 (Sổ Tâm) and 768 (Vững
+ *   Tay Lái) unfolded. YENLUME has no current unfolded capture, so it shows
+ *   none.
  * - The device frames (status strip, camera cut-out, hinge) are illustration
  *   drawn in CSS around the captures; they name no device maker or model.
  * - Each sentence describes only what its screen shows at that revision. The
@@ -20,13 +23,27 @@ import type { Language } from "../lib/i18n.ts";
  */
 type Localized = Record<Language, string>;
 
-export interface ShowcaseScreen {
+interface ScreenText {
+  title: Localized;
+  body: Localized;
+}
+
+/**
+ * A screen shown from the product's own showcase record
+ * (`src/content/showcases/<slug>.yaml`): image, size, alt text and capture
+ * date come from there, so this page cannot keep an older app than the
+ * product page. Wording here names no figure that a new capture may change.
+ */
+export interface RecordScreen extends ScreenText {
+  /** Screen id in the record. */
+  capture: string;
+}
+
+export interface ShowcaseScreen extends ScreenText {
   /** File stem under /showcase/2026-11/ (`<stem>.webp`, `<stem>-480.webp`). */
   file: string;
   width: number;
   height: number;
-  title: Localized;
-  body: Localized;
   alt: Localized;
 }
 
@@ -35,19 +52,17 @@ export interface ShowcaseAct {
   slug: "yenlume" | "sotam" | "vungtaylai";
   title: Localized;
   intro: Localized;
-  screens: ShowcaseScreen[];
+  screens: (RecordScreen | ShowcaseScreen)[];
 }
 
 export const CAPTURE = {
   date: "2026-11-10",
   revisions: {
-    yenlume: "0b9fc3e",
     sotam: "55ef986",
     vungtaylai: "920013c",
   },
 } as const;
 
-const PHONE_SHORT = { width: 780, height: 1440 } as const;
 const PHONE_TALL = { width: 780, height: 1688 } as const;
 
 export const SHOWCASE_META: Record<
@@ -57,22 +72,22 @@ export const SHOWCASE_META: Record<
   vi: {
     title: "Showcase: chuyện thường ngày, kể bằng ba ứng dụng",
     description:
-      "Đi qua giao diện mới nhất của YENLUME, Sổ Tâm và Vững Tay Lái trong ba câu chuyện ngắn. Ảnh chụp từ bản đang phát triển ngày 10/11/2026, dùng dữ liệu mẫu.",
+      "Đi qua giao diện của YENLUME, Sổ Tâm và Vững Tay Lái trong ba câu chuyện ngắn. Ảnh là màn hình thật của từng ứng dụng, dùng dữ liệu mẫu.",
   },
   en: {
     title: "Showcase: three everyday stories, told in three apps",
     description:
-      "Walk through the newest screens of YENLUME, Sổ Tâm and Vững Tay Lái in three short stories. Captured from development builds on 10 November 2026 with sample data.",
+      "Walk through YENLUME, Sổ Tâm and Vững Tay Lái in three short stories. The images are real screens of each app, shown with sample data.",
   },
   zh: {
     title: "展示：三款应用，讲三个日常故事",
     description:
-      "通过三个小故事查看 YENLUME、Sổ Tâm 和 Vững Tay Lái 的最新界面。截图于 2026 年 11 月 10 日取自开发中的版本，使用示例数据。",
+      "通过三个小故事查看 YENLUME、Sổ Tâm 和 Vững Tay Lái 的界面。图片是各应用的真实界面，使用示例数据。",
   },
   "zh-hant": {
     title: "展示：三款應用，講三個日常故事",
     description:
-      "透過三個小故事檢視 YENLUME、Sổ Tâm 和 Vững Tay Lái 的最新介面。截圖於 2026 年 11 月 10 日取自開發中的版本，使用範例資料。",
+      "透過三個小故事檢視 YENLUME、Sổ Tâm 和 Vững Tay Lái 的介面。圖片是各應用的真實介面，使用範例資料。",
   },
 };
 
@@ -100,10 +115,10 @@ export const SHOWCASE_COPY: Record<
   }
 > = {
   vi: {
-    eyebrow: "Showcase · tháng 11, 2026",
+    eyebrow: "Showcase",
     title: "Chuyện thường ngày, kể bằng ba ứng dụng.",
     lede: "Một chủ nhà đi thu tiền đầu tháng. Một người ngồi lại viết vài dòng cho mình. Một người sắp thi bằng lái. Mời bạn đi cùng họ qua những màn hình mới nhất của ba ứng dụng chúng tôi đang làm.",
-    note: "Ảnh chụp ngày 10 tháng 11, 2026 từ bản đang phát triển. Dữ liệu trong ảnh là dữ liệu mẫu.",
+    note: "Ảnh chụp từ bản chạy thử, ngày chụp ghi ở cuối trang. Dữ liệu trong ảnh là dữ liệu mẫu.",
     jump: "Đi tới từng câu chuyện",
     readStory: "Đọc câu chuyện",
     chapter: "Chương",
@@ -117,15 +132,15 @@ export const SHOWCASE_COPY: Record<
       "Trang riêng của mỗi ứng dụng nói rõ nó đang ở giai đoạn nào, và hôm nay bạn dùng được những gì.",
     provenanceTitle: "Về các ảnh trên trang này",
     provenanceBody:
-      "Mọi ảnh là màn hình thật của ứng dụng đang chạy, chụp ngày 10 tháng 11, 2026 từ bản đang phát triển. Dữ liệu trong ảnh là dữ liệu mẫu: không có người thuê, bài viết hay tài khoản thật.",
+      "Mọi ảnh là màn hình thật của ứng dụng đang chạy, chụp từ bản chạy thử vào ngày ghi bên dưới. Dữ liệu trong ảnh là dữ liệu mẫu: không có người thuê, bài viết hay tài khoản thật.",
     revisionLabel: "mã nguồn",
     productsLink: "Tất cả sản phẩm",
   },
   en: {
-    eyebrow: "Showcase · November 2026",
+    eyebrow: "Showcase",
     title: "Three everyday stories, told in three apps.",
     lede: "A landlord doing the rounds at the start of the month. Someone sitting down to write a few lines for themselves. Someone with a driving test coming up. Walk with them through the newest screens of the three apps we are building.",
-    note: "Captured on 10 November 2026 from development builds. The data in the images is sample data.",
+    note: "Captured from test builds; the dates are at the end of the page. The data in the images is sample data.",
     jump: "Go to each story",
     readStory: "Read the story",
     chapter: "Chapter",
@@ -139,15 +154,15 @@ export const SHOWCASE_COPY: Record<
       "Each app's own page says which stage it is in and what you can use today.",
     provenanceTitle: "About the images on this page",
     provenanceBody:
-      "Every image is a real screen of the running app, captured on 10 November 2026 from a development build. The data in the images is sample data: no real tenant, journal entry or account.",
+      "Every image is a real screen of the running app, captured from a test build on the date below. The data in the images is sample data: no real tenant, journal entry or account.",
     revisionLabel: "source",
     productsLink: "All products",
   },
   zh: {
-    eyebrow: "展示 · 2026 年 11 月",
+    eyebrow: "展示",
     title: "三个日常故事，由三款应用来讲。",
     lede: "一位房东在月初挨间收租。一个人坐下来，为自己写几行字。一个人快要考驾照了。请跟着他们，看看我们正在开发的三款应用的最新界面。",
-    note: "截图于 2026 年 11 月 10 日取自开发中的版本。图中的数据是示例数据。",
+    note: "截图取自测试版本，截图日期写在页面末尾。图中的数据是示例数据。",
     jump: "前往各个故事",
     readStory: "阅读这个故事",
     chapter: "第",
@@ -161,15 +176,15 @@ export const SHOWCASE_COPY: Record<
       "每款应用自己的页面都写明它处于哪个阶段，以及你今天能用到什么。",
     provenanceTitle: "关于本页的图片",
     provenanceBody:
-      "每张图片都是应用运行时的真实界面，于 2026 年 11 月 10 日取自开发中的版本。图片中的数据是示例数据：没有真实的租客、日记或账号。",
+      "每张图片都是应用运行时的真实界面，于下方日期取自测试版本。图片中的数据是示例数据：没有真实的租客、日记或账号。",
     revisionLabel: "源代码",
     productsLink: "全部产品",
   },
   "zh-hant": {
-    eyebrow: "展示 · 2026 年 11 月",
+    eyebrow: "展示",
     title: "三個日常故事，由三款應用來講。",
     lede: "一位房東在月初挨間收租。一個人坐下來，為自己寫幾行字。一個人快要考駕照了。請跟著他們，看看我們正在開發的三款應用的最新介面。",
-    note: "截圖於 2026 年 11 月 10 日取自開發中的版本。圖中的資料是範例資料。",
+    note: "截圖取自測試版本，截圖日期寫在頁面末尾。圖中的資料是範例資料。",
     jump: "前往各個故事",
     readStory: "閱讀這個故事",
     chapter: "第",
@@ -183,7 +198,7 @@ export const SHOWCASE_COPY: Record<
       "每款應用自己的頁面都寫明它處於哪個階段，以及你今天能用到什麼。",
     provenanceTitle: "關於本頁的圖片",
     provenanceBody:
-      "每張圖片都是應用執行時的真實介面，於 2026 年 11 月 10 日取自開發中的版本。圖片中的資料是範例資料：沒有真實的租客、日記或帳號。",
+      "每張圖片都是應用執行時的真實介面，於下方日期取自測試版本。圖片中的資料是範例資料：沒有真實的租客、日記或帳號。",
     revisionLabel: "原始碼",
     productsLink: "全部產品",
   },
@@ -191,9 +206,7 @@ export const SHOWCASE_COPY: Record<
 
 /** The owner's desktop view that closes the YENLUME story (1440x900 CSS px). */
 export const OWNER_DESK = {
-  file: "sotro-owner-desk",
-  width: 1920,
-  height: 1200,
+  capture: "setup",
   body: {
     vi: "Về đến bàn, chủ nhà gặp lại đúng những con số ấy trên trang tổng quan: còn phải thu bao nhiêu, hôm nay làm gì trước.",
     en: "Back at the desk, the same numbers are waiting on the owner's overview: how much is still to collect, and what to do first today.",
@@ -201,48 +214,25 @@ export const OWNER_DESK = {
     "zh-hant":
       "回到桌前，同樣的數字已經在房東的總覽頁上等著：還有多少待收，今天先做哪件事。",
   },
-  alt: {
-    vi: "Trang “Tổng quan quản trị” của YENLUME trên máy tính, với thẻ “Còn phải thu” 12.290.000 đ và danh sách “Hôm nay cần làm gì?”.",
-    en: "YENLUME owner overview “Tổng quan quản trị” on a computer, with a “Còn phải thu” card showing 12.290.000 đ and the list “Hôm nay cần làm gì?”.",
-    zh: "电脑上的 YENLUME 房东总览页“Tổng quan quản trị”，含“Còn phải thu”卡片（12.290.000 đ）和“Hôm nay cần làm gì?”列表。",
-    "zh-hant":
-      "電腦上的 YENLUME 房東總覽頁「Tổng quan quản trị」，含「Còn phải thu」卡片（12.290.000 đ）和「Hôm nay cần làm gì?」清單。",
-  },
 } as const;
 
 /**
  * One capture per story at an unfolded-screen width (same build, same data).
+ * YENLUME has none: its current app has no capture at that width yet.
  * Shown in a book-style frame that opens as it scrolls into view.
  */
-export const FOLD_SCREENS: Record<
-  ShowcaseAct["slug"],
-  {
-    file: string;
-    width: number;
-    height: number;
-    body: Localized;
-    alt: Localized;
-  }
+export const FOLD_SCREENS: Partial<
+  Record<
+    ShowcaseAct["slug"],
+    {
+      file: string;
+      width: number;
+      height: number;
+      body: Localized;
+      alt: Localized;
+    }
+  >
 > = {
-  yenlume: {
-    file: "sotro-fold",
-    width: 1200,
-    height: 1396,
-    body: {
-      vi: "Mở rộng màn hình, trang điện nước tách làm hai: bên trái là danh sách phòng, bên phải là lịch sử và đối soát.",
-      en: "Given more room, the meter page splits in two: the room list on the left, history and checks on the right.",
-      zh: "屏幕一展开，水电页面就分成两半：左边是房间列表，右边是历史与核对。",
-      "zh-hant":
-        "螢幕一展開，水電頁面就分成兩半：左邊是房間清單，右邊是歷史與核對。",
-    },
-    alt: {
-      vi: "Trang “Nhập điện nước” của YENLUME ở chiều rộng 768 px, hai cột: danh sách phòng và ô “Lịch sử & Đối soát Điện Nước”.",
-      en: "YENLUME meter page “Nhập điện nước” at 768 px wide, in two columns: the room list and the panel “Lịch sử & Đối soát Điện Nước”.",
-      zh: "768 像素宽的 YENLUME 水电页面“Nhập điện nước”，分两栏：房间列表和“Lịch sử & Đối soát Điện Nước”面板。",
-      "zh-hant":
-        "768 像素寬的 YENLUME 水電頁面「Nhập điện nước」，分兩欄：房間清單和「Lịch sử & Đối soát Điện Nước」面板。",
-    },
-  },
   sotam: {
     file: "sotam-fold",
     width: 1200,
@@ -292,88 +282,63 @@ export const SHOWCASE_ACTS: ShowcaseAct[] = [
       "zh-hant": "月初，在一棟出租屋裡。",
     },
     intro: {
-      vi: "Nhà cho thuê trong dữ liệu mẫu có 15 phòng, do ba mẹ trông nom. Việc của cả tháng nằm gọn trong vài màn hình, chữ to, nút lớn.",
-      en: "The building in the sample data has 15 rooms, looked after by Mum and Dad. A month of work sits on a few screens, with large type and big buttons.",
-      zh: "示例数据里的出租屋有 15 间房，由爸妈照看。一整个月的事，都收在几个大字、大按钮的界面里。",
+      vi: "Dãy nhà trong dữ liệu mẫu có 4 phòng. Việc của cả tháng nằm gọn trong vài màn hình, chữ to, nút lớn.",
+      en: "The building in the sample data has 4 rooms. A month of work sits on a few screens, with large type and big buttons.",
+      zh: "示例数据里的出租屋有 4 间房。一整个月的事，都收在几个大字、大按钮的界面里。",
       "zh-hant":
-        "範例資料裡的出租屋有 15 間房，由爸媽照看。一整個月的事，都收在幾個大字、大按鈕的介面裡。",
+        "範例資料裡的出租屋有 4 間房。一整個月的事，都收在幾個大字、大按鈕的介面裡。",
     },
     screens: [
       {
-        file: "sotro-today",
-        ...PHONE_SHORT,
+        capture: "today",
         title: {
-          vi: "Mở máy, việc đã xếp sẵn",
-          en: "Open it, and the day is already sorted",
-          zh: "一打开，事情已经排好",
-          "zh-hant": "一打開，事情已經排好",
+          vi: "Mở máy, thấy ngay còn phải thu bao nhiêu",
+          en: "Open it and see what is still to collect",
+          zh: "一打开，就看到还需收多少",
+          "zh-hant": "一打開，就看到還需收多少",
         },
         body: {
-          vi: "YENLUME chào theo buổi, rồi đưa việc cần làm ngay lên đầu. Hôm nay là bốn phòng còn nợ kỳ trước.",
-          en: "YENLUME greets you by the time of day, then puts what cannot wait at the top. Today that is four rooms still owing from the previous period.",
-          zh: "YENLUME 按时段问候，再把不能等的事放到最上面。今天是四间房还欠着上一期的款。",
+          vi: "Dưới lời chào là số tiền còn phải thu trong tháng, số đã thu và nút “Đi thu tiền”.",
+          en: "Below the greeting are the amount still to collect this month, the amount already collected and a “Collect rent” button.",
+          zh: "问候语下面是本月还需收款的金额、已收的金额，和“去收款”按钮。",
           "zh-hant":
-            "YENLUME 依時段問候，再把不能等的事放到最上面。今天是四間房還欠著上一期的款。",
-        },
-        alt: {
-          vi: "Màn hình chính YENLUME trên điện thoại: “Hôm nay cần làm gì?”, mục “Việc cần làm ngay” với thẻ “4 phòng còn nợ kỳ trước”.",
-          en: "YENLUME phone home screen: “Hôm nay cần làm gì?”, with a “Việc cần làm ngay” section and the card “4 phòng còn nợ kỳ trước”.",
-          zh: "YENLUME 手机首页：“Hôm nay cần làm gì?”，“Việc cần làm ngay”栏目及“4 phòng còn nợ kỳ trước”卡片。",
-          "zh-hant":
-            "YENLUME 手機首頁：「Hôm nay cần làm gì?」，「Việc cần làm ngay」欄目及「4 phòng còn nợ kỳ trước」卡片。",
+            "問候語下面是本月還需收款的金額、已收的金額，和「前往收款」按鈕。",
         },
       },
       {
-        file: "sotro-meters",
-        ...PHONE_SHORT,
+        capture: "utilities",
         title: {
           vi: "Ghi điện nước, phòng này nối phòng kia",
           en: "Meter readings, one door after the next",
           zh: "抄水电表，一间接着一间",
-          "zh-hant": "抄水電表，一間接著一間",
+          "zh-hant": "抄水電錶，一間接著一間",
         },
         body: {
-          vi: "Chọn phòng, nhập chỉ số tháng này, bấm “Ghi phòng tiếp theo”. Phòng nào chưa ghi, nhãn màu vàng nhắc ngay trên thẻ.",
-          en: "Pick a room, enter this month's reading, tap “Ghi phòng tiếp theo” (record the next room). Any room not yet read carries an amber label on its card.",
-          zh: "选一间房，输入本月读数，点“Ghi phòng tiếp theo”（记录下一间）。还没抄的房间，卡片上有一枚黄色标签提醒。",
+          vi: "Danh sách “Chưa ghi” cho biết còn phòng nào. Bấm “Ghi phòng tiếp theo” để ghi lần lượt.",
+          en: "The “Not recorded” list shows which rooms are left. Tap “Record the next room” to go through them in turn.",
+          zh: "“未记录”列表告诉你还剩哪些房间。点“记录下一间房”，一间一间抄下去。",
           "zh-hant":
-            "選一間房，輸入本月度數，點「Ghi phòng tiếp theo」（記錄下一間）。還沒抄的房間，卡片上有一枚黃色標籤提醒。",
-        },
-        alt: {
-          vi: "Màn hình “Nhập điện nước” của YENLUME: nút “Ghi phòng tiếp theo” và phòng P01 có nhãn “Chưa ghi tháng 11/2026”.",
-          en: "YENLUME “Nhập điện nước” screen: a “Ghi phòng tiếp theo” button and room P01 labelled “Chưa ghi tháng 11/2026”.",
-          zh: "YENLUME“Nhập điện nước”界面：“Ghi phòng tiếp theo”按钮，P01 房间标有“Chưa ghi tháng 11/2026”。",
-          "zh-hant":
-            "YENLUME「Nhập điện nước」介面：「Ghi phòng tiếp theo」按鈕，P01 房間標有「Chưa ghi tháng 11/2026」。",
+            "「未記錄」清單告訴你還剩哪些房間。點「記錄下一間房」，一間一間抄下去。",
         },
       },
       {
-        file: "sotro-collect",
-        ...PHONE_SHORT,
+        capture: "collect",
         title: {
-          vi: "Thu tiền, đưa biên nhận",
-          en: "Collect the rent, hand over a receipt",
-          zh: "收租，递上收据",
-          "zh-hant": "收租，遞上收據",
+          vi: "Nhận tiền phòng nào, đánh dấu phòng đó",
+          en: "Rent comes in, mark that room",
+          zh: "收到哪间的钱，就标记哪间",
+          "zh-hant": "收到哪間的錢，就標記哪間",
         },
         body: {
-          vi: "Danh sách “Cần thu” đưa phòng cần xử lý trước lên đầu. Ngay tại đây có nút in biên nhận hàng loạt và nút bàn giao tiền mặt.",
-          en: "The “Cần thu” (to collect) list puts the rooms that need attention first. Right here are the buttons to print receipts in a batch and to hand over cash.",
-          zh: "“Cần thu”（待收）列表把最该先处理的房间排在前面。批量打印收据和交接现金的按钮也在这里。",
+          vi: "Mục “Cần thu” ghi rõ từng phòng còn nợ bao nhiêu. Nhận tiền rồi thì bấm “Đã nhận tiền”.",
+          en: "“To collect” shows how much each room still owes. Once the money is in, tap “Money received”.",
+          zh: "“待收款”写明每间房还欠多少。收到钱后，点“已收到款项”。",
           "zh-hant":
-            "「Cần thu」（待收）清單把最該先處理的房間排在前面。批次列印收據和交接現金的按鈕也在這裡。",
-        },
-        alt: {
-          vi: "Màn hình “Thu tiền” của YENLUME: nút “In biên nhận loạt”, “Bàn giao tiền mặt” và danh sách “Cần thu”.",
-          en: "YENLUME “Thu tiền” screen: the buttons “In biên nhận loạt” and “Bàn giao tiền mặt”, and the “Cần thu” list.",
-          zh: "YENLUME“Thu tiền”界面：“In biên nhận loạt”和“Bàn giao tiền mặt”按钮，以及“Cần thu”列表。",
-          "zh-hant":
-            "YENLUME「Thu tiền」介面：「In biên nhận loạt」和「Bàn giao tiền mặt」按鈕，以及「Cần thu」清單。",
+            "「待收款」寫明每間房還欠多少。收到錢後，點「已收到款項」。",
         },
       },
       {
-        file: "sotro-night",
-        ...PHONE_SHORT,
+        capture: "candlelight",
         title: {
           vi: "Tối đến, màn hình dịu lại",
           en: "Come evening, the screen softens",
@@ -381,17 +346,10 @@ export const SHOWCASE_ACTS: ShowcaseAct[] = [
           "zh-hant": "到了晚上，螢幕柔和下來",
         },
         body: {
-          vi: "Màu ấm ban đêm là tùy chọn: tự bật khi muốn, hoặc hẹn giờ từ 21:00.",
-          en: "Warm night colours are optional: switch them on when you like, or schedule them from 9 pm.",
-          zh: "夜间暖色是可选的：想用时自己打开，或者设定从晚上 9 点开始。",
-          "zh-hant":
-            "夜間暖色是可選的：想用時自己開啟，或者設定從晚上 9 點開始。",
-        },
-        alt: {
-          vi: "Màn hình chính YENLUME ở chế độ màu ấm ban đêm: nền tối, chữ vàng ấm.",
-          en: "YENLUME home screen in warm night colours: a dark background with warm amber text.",
-          zh: "夜间暖色下的 YENLUME 首页：深色背景，暖黄色文字。",
-          "zh-hant": "夜間暖色下的 YENLUME 首頁：深色背景，暖黃色文字。",
+          vi: "Vẫn là màn hình Hôm nay, đổi sang nền tối và màu ấm.",
+          en: "The same Today screen, on a dark background with warm colours.",
+          zh: "还是今天的界面，换成深色背景和暖色。",
+          "zh-hant": "還是今天的介面，換成深色背景和暖色。",
         },
       },
     ],

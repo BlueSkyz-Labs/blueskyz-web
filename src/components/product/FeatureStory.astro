@@ -42,13 +42,17 @@ const scope = story.chapters.map((_, index) => timeline(index)).join(", ");
 // Phones render at most 19rem in the stage and min(64vw, 15rem) in the
 // sequence, so the 480w derivative is enough below 2x on most screens.
 const PHONE_SIZES = "(min-width: 64rem) 19rem, min(64vw, 15rem)";
+/** The stage takes the tallest screen's shape, so no capture outgrows it. */
+const frameRatio = Math.min(
+  ...story.chapters.map(({ screen }) => screen.width / screen.height),
+).toFixed(4);
 const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
 ---
 
 <div class="story" data-feature-story>
   <div
     class="story__chapters"
-    style={`timeline-scope: ${scope}; --story-rows: ${total}`}
+    style={`timeline-scope: ${scope}; --story-rows: ${total}; --story-ratio: ${frameRatio}`}
   >
     <div class="story__frame" aria-hidden="true">
       <span class="story__glass"></span>
@@ -384,9 +388,15 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) and (timeline-scope: --story) {
       .story__chapters {
-        --stage-w: min(19rem, calc((100svh - 11rem) * 0.5417 + 1.25rem));
+        --stage-w: min(
+          19rem,
+          calc((100svh - 11rem) * var(--story-ratio) + 1.25rem)
+        );
         --stage-pad: 0.625rem;
-        --stage-top: max(5.5rem, calc(50svh + 2.25rem - var(--stage-w) * 0.92));
+        --stage-top: max(
+          5.5rem,
+          calc(50svh + 2.25rem - var(--stage-w) * 0.5 / var(--story-ratio))
+        );
         grid-template-columns: minmax(0, 28rem) var(--stage-w);
         grid-template-rows: repeat(var(--story-rows), auto);
         justify-content: center;
@@ -434,7 +444,7 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
       }
       .story__glass {
         display: block;
-        aspect-ratio: 780 / 1440;
+        aspect-ratio: var(--story-ratio);
         border-radius: var(--radius-card);
         background: var(--surface-raised);
       }
