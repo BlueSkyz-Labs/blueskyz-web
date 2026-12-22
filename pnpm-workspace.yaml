@@ -35,7 +35,7 @@ overrides:
   # LHCI's old launcher requires glob@7 internals that minimatch 11 removed.
   # Match it to the launcher version already used by Lighthouse.
   "@lhci/cli>chrome-launcher": 1.2.1
-  sharp: 0.35.5
+  sharp: 0.35.6
   unifont>undici: 8.12.2
   miniflare>undici: 7.30.1
   # 2026-11-15: GHSA-5pm8-86m8-9m6r and GHSA-r4jh-29pc-gfqr (moderate, fixed in 6.2.4).
