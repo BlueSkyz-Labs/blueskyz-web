@@ -19,3 +19,4 @@ public/site.webmanifest
 
 # SGPS shared runner (GP-80): copied byte-for-byte from sgps-core, never reformatted.
 scripts/sgps-pdv-run.mjs
+docs/memory/INDEX.md

@@ -43,19 +43,27 @@ jobs:
           SHA: ${{ github.sha }}
         run: |
           served=""
-          for i in $(seq 1 80); do
+          tries=80
+          # Since 2026-12-15 Workers Builds only uploads a version on merge
+          # (`wrangler versions upload`); a person runs `versions deploy`. A push
+          # that is not served yet is therefore not a failure: skip, and run this
+          # workflow by hand (workflow_dispatch) after the deploy.
+          if [ "${EVENT}" = "push" ]; then tries=4; fi
+          for i in $(seq 1 ${tries}); do
             served=$(curl -fsS --max-time 15 https://blueskyzlabs.com/version.json | sed -n 's/.*"commit":"\([0-9a-f]*\)".*/\1/p' || true)
             if [ "${EVENT}" != "push" ] && [ -n "${served}" ]; then break; fi
             if [ "${served}" = "${SHA}" ]; then break; fi
             sleep 15
           done
           if [ "${EVENT}" = "push" ] && [ "${served}" != "${SHA}" ]; then
-            echo "::error::Workers Builds has not served ${SHA} after 20 minutes (served: ${served:-nothing}). Check the Workers Builds run."
-            exit 1
+            echo "::notice::${SHA} is not served yet (served: ${served:-nothing}). Upload-only deploys wait for a manual versions deploy; run this workflow by hand afterwards."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+            exit 0
           fi
           if [ -z "${served}" ]; then echo "::error::/version.json serves no commit"; exit 1; fi
           echo "commit=${served}" >> "${GITHUB_OUTPUT}"
       - name: Install Playwright Chromium outside the workspace
+        if: ${{ steps.wait.outputs.skip != 'true' }}
         run: |
           mkdir -p "${RUNNER_TEMP}/pdv"
           cd "${RUNNER_TEMP}/pdv"
@@ -63,6 +71,7 @@ jobs:
           npm install --no-audit --no-fund --ignore-scripts playwright@1.64.1
           npx playwright install --with-deps chromium
       - name: Run the shared PDV runner
+        if: ${{ steps.wait.outputs.skip != 'true' }}
         env:
           COMMIT: ${{ steps.wait.outputs.commit }}
         run: |
@@ -72,7 +81,7 @@ jobs:
             --record "${GITHUB_WORKSPACE}/docs/operations/POST_DEPLOY_VERIFICATION.json" \
             --out "${RUNNER_TEMP}/pdv-out"
       - name: Keep the report and screenshots
-        if: ${{ always() }}
+        if: ${{ always() && steps.wait.outputs.skip != 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: pdv-${{ steps.wait.outputs.commit || github.sha }}
