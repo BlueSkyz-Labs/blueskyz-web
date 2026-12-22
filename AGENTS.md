@@ -92,3 +92,8 @@ Architecture-affecting changes must regenerate/check derived views with `pnpm ar
 ## LONG-RUNNING — LUẬT TOÀN HERMES (Owner chốt 2026-09-19, BẮT BUỘC mọi dự án/mọi agent)
 
 Còn wave/plan/task ACTIONABLE → chạy end-to-end, KHÔNG dừng hỏi/báo cáo; hết wave tự mở wave mới, tự merge an toàn (branch→PR→exact-head gate→merge). Chỉ dừng khi EXTERNAL/MANUAL/BLOCKED-SAFETY hoặc Owner lệnh dừng. Precedence: Safety/Policy/Provider > Mandatory SGPS > Product Truth > ADR/Spec mới > active Plan > repo contracts > impl > conventions. SGPS = discover-everything / ACTIVATE-applicable, exact-identity.
+
+## Harness và trí nhớ (mọi agent)
+
+- Việc tay chân đi qua sgps harness (`scripts/lane-dispatch.mjs`); hook `scripts/harness-tool-hook.mjs`, `harness-edit-budget-hook.mjs` và `harness-session-start.mjs` (cấu hình ở `.claude/settings.json`) chặn subagent làm tay, chặn gõ tay quá ngân sách phiên và nhắc luật đầu phiên. Commit hơn 30 dòng code mang `Drafted-by:` hoặc `No-Go: <loại> <lý do>`.
+- Memory (AMG 1.4): hook đầu phiên in mục lục quyết định. Trước khi hỏi Owner hoặc suy lại một quyết định cũ, chạy `python3 scripts/sgps_memory.py find <từ khóa>`; khi chốt một quyết định thì `add` một episode. Repo thắng trí nhớ.
