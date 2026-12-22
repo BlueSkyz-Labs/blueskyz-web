@@ -40,8 +40,8 @@ export const MAX_TOKENS = 16_000;
  */
 export const PRICES = {
   "claude-haiku-5-5": { in: 0.1, out: 0.5 },
-  "claude-sonnet-5-5": { in: 2, out: 10 },
-  "claude-opus-5-5": { in: 4, out: 20 },
+  "claude-sonnet-5-6": { in: 2, out: 10 },
+  "claude-opus-5-6": { in: 4, out: 20 },
 };
 const UNKNOWN_PRICE = { in: 10, out: 50 };
 
@@ -56,7 +56,7 @@ export function pickModel(complexity) {
   if (!Number.isInteger(complexity) || complexity < 1 || complexity > 5)
     throw new Error("complexity must be an integer 1-5");
   if (complexity <= 2) return { model: "claude-haiku-5-5", effort: "low" };
-  if (complexity <= 4) return { model: "claude-sonnet-5-5", effort: "medium" };
+  if (complexity <= 4) return { model: "claude-sonnet-5-6", effort: "medium" };
   return null;
 }
 
@@ -169,7 +169,7 @@ export function requestParams({ model, effort }, prompt) {
       "You are a worker drafting engineering changes for a lead engineer who reviews and tests everything. Reply with the requested code or text only.",
     messages: [{ role: "user", content: prompt }],
   };
-  if (model === "claude-sonnet-5-5") {
+  if (model === "claude-sonnet-5-6") {
     params.betas = ["server-side-fallback-2026-07-01"];
     params.fallbacks = "default";
   }

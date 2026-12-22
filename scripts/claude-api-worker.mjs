@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Claude API escalation worker (paid, capped): Haiku 5.5 for complexity 1-2,
- * Sonnet 5.5 for 3-4. Complexity 5 is refused here and stays with the lead.
+ * Sonnet 5.6 for 3-4. Complexity 5 is refused here and stays with the lead.
  *
  *   echo "<prompt>" | node scripts/claude-api-worker.mjs --thread lane-x --complexity 2 [--task coding]
  *
