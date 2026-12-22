@@ -48,21 +48,27 @@ test("Sổ Tâm: the enlarge link sits on its own line under the caption", async
   page,
 }) => {
   await page.goto("/vi/products/sotam/");
+  // Captions inside the closed "more screens" block have no settled layout,
+  // and browsers disagree on what they report for it: open it first.
+  await page.locator("[data-showcase-more] > summary").click();
   const links = page.locator(".showcase__inspect");
-  expect(await links.count()).toBeGreaterThan(0);
-  const shared = await links.evaluateAll(
-    (elements) =>
-      elements.filter((element) => {
-        const range = document.createRange();
-        range.setStart(element.parentElement as Element, 0);
-        range.setEndBefore(element);
-        const top = element.getBoundingClientRect().top;
-        return [...range.getClientRects()].some(
-          (rect) => rect.width > 0 && rect.bottom > top + 4,
-        );
-      }).length,
+  const count = await links.count();
+  expect(count).toBeGreaterThan(3);
+  await expect(links.last()).toBeVisible();
+  const joined = await links.evaluateAll((elements) =>
+    elements.flatMap((element) => {
+      const top = element.getBoundingClientRect().top;
+      const caption = element.previousElementSibling as Element;
+      const lines = [...caption.getClientRects()].filter(
+        (line) => line.width > 0,
+      );
+      const last = Math.max(...lines.map((line) => line.bottom));
+      return last <= top + 4
+        ? []
+        : [`${element.getAttribute("aria-label")}: ${last - top}px`];
+    }),
   );
-  expect(shared).toBe(0);
+  expect(joined).toEqual([]);
 });
 
 test("About: product names keep a clear gap from their stage badge", async ({
