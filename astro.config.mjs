@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import cjkHeadingBreaks from "./src/integrations/cjk-heading-breaks.mjs";
+import markdownTwins from "./src/integrations/markdown-twins.mjs";
 import localizedNotFound from "./src/integrations/localized-not-found.mjs";
 import { execSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -81,7 +82,12 @@ function buildStamp() {
 export default defineConfig({
   site,
   // cjkHeadingBreaks runs first so the copied localized 404 pages carry it too.
-  integrations: [cjkHeadingBreaks(), localizedNotFound(), buildStamp()],
+  integrations: [
+    cjkHeadingBreaks(),
+    localizedNotFound(),
+    markdownTwins(),
+    buildStamp(),
+  ],
   output: "static",
   trailingSlash: "always",
   vite: {
