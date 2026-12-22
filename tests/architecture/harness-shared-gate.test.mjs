@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
+  existsSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
@@ -188,7 +189,7 @@ test("installSharedGates installs through the first available clone", async (t) 
   mkdirSync(join(clone, "scripts", "lib"), { recursive: true });
   writeFileSync(
     join(clone, "scripts", "lib", "machine-gates.mjs"),
-    "export async function installMachineGates() { return { ok: true }; }",
+    "import { writeFileSync } from 'node:fs'; export async function installMachineGates({ repoRoot }) { writeFileSync(repoRoot + '/installed', ''); return { ok: true }; }",
   );
   const env = { ...s.env, CLAUDE_CODE_REMOTE: "true" };
   const res = await installSharedGates({
@@ -196,6 +197,10 @@ test("installSharedGates installs through the first available clone", async (t) 
     clones: [join(s.root, "missing"), clone],
   });
   assert.equal(res, "Cổng lệnh chung: vừa cài");
+  assert.ok(
+    existsSync(join(clone, "installed")),
+    "the installer of that clone really ran",
+  );
 });
 
 test("installSharedGates fails when no clone is available", async (t) => {
