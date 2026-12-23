@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { basename } from "path";
 import { existsSync } from "fs";
+import { installSharedGates } from "./harness-shared-gate.mjs";
 
 export function rulesText(repo, env = process.env, exists = existsSync) {
   const header = `HARNESS ${repo} (luật chung BlueSkyz, đọc lại sau mỗi lần nén ngữ cảnh):`;
@@ -33,11 +34,12 @@ export function rulesText(repo, env = process.env, exists = existsSync) {
   return `${header}\n${list}\n${status}`;
 }
 
-function main() {
+async function main() {
   try {
     const env = process.env;
     const repo = basename(env.CLAUDE_PROJECT_DIR ?? process.cwd());
-    const text = rulesText(repo, env);
+    const gates = await installSharedGates({ env });
+    const text = `${rulesText(repo, env)}\n${gates}`;
     if (process.argv.includes("--text")) {
       console.log(text);
     } else {
