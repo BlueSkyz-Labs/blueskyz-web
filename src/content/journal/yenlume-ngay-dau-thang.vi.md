@@ -3,6 +3,7 @@ id: yenlume-ngay-dau-thang
 lang: vi
 branch: news
 title: "Một ngày đầu tháng với YENLUME: ghi điện nước, thu tiền, người nhà phụ giúp"
+seoTitle: "Đầu tháng với YENLUME: ghi điện nước, thu tiền"
 description: "Một ngày đầu tháng của chủ nhà với YENLUME, từ ghi điện nước, thu tiền trọ đến nhờ người nhà giúp. Tình huống minh họa."
 datePublished: "2026-10-25"
 dateModified: "2026-12-13"

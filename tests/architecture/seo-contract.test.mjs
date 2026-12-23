@@ -133,6 +133,14 @@ test("production robots.txt carries the D-7 Content-Signal in every Allow group"
   ]) {
     assert.match(robots, new RegExp(`"${bot}"`));
   }
+  // Vendor docs name model training for these too (read 2026-12-22), and no
+  // training crawler may also sit in the allowed search list.
+  const list = (name) =>
+    robots.match(new RegExp(`const ${name} = \\[([^\\]]*)\\]`))[1];
+  for (const bot of ["Amazonbot", "meta-externalagent", "MistralAI-Training"]) {
+    assert.match(list("AI_TRAINING_CRAWLERS"), new RegExp(`"${bot}"`));
+    assert.doesNotMatch(list("AI_SEARCH_AGENTS"), new RegExp(`"${bot}"`));
+  }
   // Non-production branch stays byte-identical fail-closed (no signal).
   assert.match(robots, /\["User-agent: \*", "Disallow: \/", ""\]/);
 });
