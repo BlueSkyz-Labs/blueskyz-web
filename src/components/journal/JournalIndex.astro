@@ -96,7 +96,7 @@ const cardArt = (entry: JournalEntry) => {
         aria-labelledby={`journal-${branch}`}
         data-journal-branch={branch}
       >
-        <h2 id={`journal-${branch}`} class="journal-branch__heading">
+        <h2 id={`journal-${branch}`} class="journal-branch__heading type-d2">
           {heading[branch]}
         </h2>
         <div class="journal-rail" data-journal-rail>
@@ -217,30 +217,12 @@ const cardArt = (entry: JournalEntry) => {
 </script>
 
 <style>
-  /* Wave G1 eyebrow voice: small, tracked, one cobalt hairline before the
-     label. Only existing tokens. */
   .journal-branch {
     margin-block-start: var(--space-12);
   }
   .journal-branch__heading {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
     margin: 0;
-    font-size: var(--c4-type-meta);
-    font-weight: 600;
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-  :lang(vi) .journal-branch__heading {
-    text-transform: none;
-  }
-  .journal-branch__heading::before {
-    content: "";
-    inline-size: var(--space-6);
-    border-block-start: 1px solid var(--action-primary);
-    flex: none;
+    color: var(--text-primary);
   }
 
   /* ---- The rail: a native horizontal scroll row. It bleeds to the

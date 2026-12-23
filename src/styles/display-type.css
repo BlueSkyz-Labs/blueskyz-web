@@ -30,13 +30,6 @@
   --type-d1: var(--size-8);
   --type-d1-leading: 1.08;
   --type-d1-tracking: -0.03em;
-  /* VALIDATED in S4 screenshots: a sentence-length promise in the ~540 px hero
-     column at the full d1 72 px wrapped to five lines on /vi/ at 1440 px, so
-     the promise variant caps at 3.5rem (56 px). Its 390 px floor is 1.75rem
-     (28 px, the display minimum): at 36 px the same sentence took 5 (EN) to 7
-     (VI) lines and pushed the flagship CTA below the 844 px fold. Short display
-     statements keep d1. */
-  --type-d1-promise: var(--size-7);
   --type-d2: var(--size-7);
   --type-d2-leading: 1.15;
   --type-d2-tracking: -0.022em;
@@ -64,9 +57,6 @@
 .hero-headline {
   font-size: var(--type-d1);
 }
-.hero-headline--promise {
-  font-size: var(--type-d1-promise);
-}
 /* LCP contract: the hero headline, its descendants and pseudo-elements never
    animate or transition. The global reduced-motion floor and the fidelity-tier
    rules give every element a 0.01 ms transition-duration with the default
@@ -81,14 +71,6 @@
 .hero-headline::after {
   animation: none !important;
   transition: none !important;
-}
-/* From 640 px up the promise steps down (Owner 2026-10-01: same wording,
-   visually shorter): 32 px -> 45 px cap (still above the 44 px d2), so the H1 holds 3-4 lines at 1440 and
-   4 at 1024 and the flagship card, capture and CTA stay in the first screen. */
-@media (min-width: 640px) {
-  .hero-headline--promise {
-    font-size: var(--size-7);
-  }
 }
 .type-d2 {
   font-size: var(--type-d2);
@@ -142,13 +124,6 @@
 @media (min-width: 768px) {
   :root {
     --type-t1: var(--size-6);
-  }
-}
-@media (min-width: 768px) {
-  /* G10: the home H1 steps up at the same 768 px breakpoint as the inner-page
-     H1 (PageHeader), so it never reads smaller than the 32 px section H2s. */
-  .hero-headline--promise {
-    font-size: var(--size-8);
   }
 }
 @media (min-width: 1024px) {

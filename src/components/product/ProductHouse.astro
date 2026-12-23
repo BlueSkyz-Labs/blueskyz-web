@@ -2,17 +2,9 @@
 import type { CollectionEntry } from "astro:content";
 import { SHARED_LABELS, labelFor, type Language } from "@/data/site";
 import { getProductIndexPath } from "@/lib/product-routes";
-import {
-  getProductIconThumbPath,
-  getProductProfilePath,
-} from "@/lib/product-routes";
 import { productCopy } from "@/lib/product-copy";
-import {
-  lifecycleCtaAccessibleName,
-  resolveLifecycleCta,
-} from "@/lib/lifecycle-cta";
 import { HOME_ONE_LINER } from "@/data/home-copy";
-import { SCENE_ART } from "@/components/product/product-scene-copy";
+import ProductTile from "./ProductTile.astro";
 import type ProductCardComponent from "./ProductCard.astro";
 import ProofFirstEmptyState from "./ProofFirstEmptyState.astro";
 
@@ -65,39 +57,13 @@ const headingLabel = labelFor(
 );
 const ctaLabel = labelFor(SHARED_LABELS.exploreAllProducts, lang);
 const indexPath = getProductIndexPath(lang);
-// v8 W2: on the home the continuation is one full-width horizontal row per
-// product: icon, name, badge, one-liner (deck hom-14) and the lifecycle CTA.
-// Owner 2026-10-20 (ACQ-10): one primary link per product per section, so the
-// name is plain text when the CTA already leads to the same profile URL.
-const rows = (compact && isContinuation ? visibleProducts : []).map(
-  (product) => {
-    const copy = productCopy(product.data, lang);
-    const slug = product.data.slug;
-    return {
-      product,
-      statusLabel: copy.statusLabel,
-      line: HOME_ONE_LINER[slug]?.[lang] ?? copy.shortDescription,
-      href: getProductProfilePath(lang, slug),
-      icon: getProductIconThumbPath(slug),
-      // Decorative scene art for the card-style row, when the slug has any.
-      art: SCENE_ART[slug],
-      cta: resolveLifecycleCta(
-        {
-          slug,
-          lifecycle: product.data.lifecycle,
-          availability: product.data.availability,
-          primaryActionHref: product.data.primaryAction.href,
-          productName: product.data.name,
-        },
-        lang,
-      ),
-    };
-  },
-);
+// Home continuation: the shared product tile, one per product. The sentence
+// is the home one-liner (deck hom-14), else the registry description.
+const rows = compact && isContinuation ? visibleProducts : [];
 
 // CSS diet (D-06): ProductCard carries its own scoped stylesheet and Astro
 // bundles CSS per static or dynamic import, rendered or not. The compact home
-// continuation renders `rows` and never mounts a card, so the card component is
+// continuation renders product tiles and never mounts a card, so the card component is
 // injected by the callers that do render cards instead of being imported here.
 // A type-only import is erased at build time and ships no CSS.
 const ProductCard = card as typeof ProductCardComponent;
@@ -153,77 +119,17 @@ if (!compact && products.length > 0 && !card) {
       <ProofFirstEmptyState lang={lang} />
     </div>
   ) : rows.length > 0 ? (
-    <div class="product-rows mt-6 grid gap-4">
-      {rows.map((row) => (
-        <article
-          class:list={["product-row", row.art && "product-row--art"]}
-          data-product-card
-          data-product-tier={row.product.data.featuredTier}
-        >
-          {row.art && (
-            <div class="product-row__art" aria-hidden="true">
-              <img
-                src={`${row.art.day}-1200.webp`}
-                width="1200"
-                height="675"
-                alt=""
-                class="product-row__art-img product-row__art-img--light"
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                src={`${row.art.night.lit}-1200.webp`}
-                width="1200"
-                height="675"
-                alt=""
-                class="product-row__art-img product-row__art-img--dark"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          )}
-          <img
-            class="product-row__icon"
-            src={row.icon}
-            alt=""
-            width="48"
-            height="48"
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="product-row__main">
-            <h3 class="product-row__name">
-              {row.cta.href === row.href ? (
-                <span data-product-name>{row.product.data.name}</span>
-              ) : (
-                <a
-                  href={row.href}
-                  class="inline-flex min-h-11 items-center text-inherit no-underline hover:underline"
-                >
-                  {row.product.data.name}
-                </a>
-              )}
-              <span
-                data-product-status={row.product.data.publicLabel}
-                class="status-badge"
-              >
-                {row.statusLabel}
-              </span>
-            </h3>
-            <p class="product-row__line">{row.line}</p>
-          </div>
-          <a
-            href={row.cta.href}
-            data-product-cta={row.cta.verb}
-            aria-label={lifecycleCtaAccessibleName(
-              row.cta.label,
-              row.product.data.name,
-            )}
-            class="product-row__cta"
-          >
-            {row.cta.label}
-          </a>
-        </article>
+    <div class="product-rows mt-6 grid gap-5">
+      {rows.map((product) => (
+        <ProductTile
+          product={product}
+          lang={lang}
+          line={
+            HOME_ONE_LINER[product.data.slug]?.[lang] ??
+            productCopy(product.data, lang).shortDescription
+          }
+          sizes="(min-width: 48rem) min(50vw, 38rem), 92vw"
+        />
       ))}
     </div>
   ) : (
@@ -246,251 +152,15 @@ if (!compact && products.length > 0 && !card) {
   )}
 </section>
 
-<script>
-  // Pointer light for the product rows: records where a fine pointer is
-  // inside the row so the hover highlight follows it. Presentation only.
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    for (const row of document.querySelectorAll<HTMLElement>(".product-row")) {
-      row.addEventListener(
-        "pointermove",
-        (event) => {
-          const box = row.getBoundingClientRect();
-          row.style.setProperty("--spot-x", `${event.clientX - box.left}px`);
-          row.style.setProperty("--spot-y", `${event.clientY - box.top}px`);
-        },
-        { passive: true },
-      );
-    }
-  }
-</script>
-
 <style>
-  .product-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    min-width: 0;
-    align-items: center;
-    gap: 0.75rem 1rem;
-    padding: 1rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    background: var(--surface-raised);
-  }
-  /* Decorative scene art: hidden until the card-style md layout, where it
-     becomes the row's background layer. */
-  .product-row__art {
-    display: none;
-  }
-  /* A fine pointer lights the row it rests on: the light follows the pointer
-     (two custom properties written by the script below) and the row lifts a
-     little. Hover only, so touch and keyboard see the plain row. */
-  @media (hover: hover) and (pointer: fine) {
-    .product-row {
-      transition:
-        transform var(--motion-quick, 180ms) var(--ease-standard, ease),
-        border-color var(--motion-quick, 180ms) var(--ease-standard, ease),
-        box-shadow var(--motion-quick, 180ms) var(--ease-standard, ease);
-    }
-    .product-row:hover {
-      transform: translateY(-2px);
-      border-color: color-mix(
-        in srgb,
-        var(--brand-cobalt) 45%,
-        var(--border-subtle)
-      );
-      background:
-        radial-gradient(
-          24rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
-          color-mix(in srgb, var(--brand-cobalt) 9%, transparent),
-          transparent 62%
-        ),
-        var(--surface-raised);
-      box-shadow: 0 14px 34px -22px
-        color-mix(in srgb, var(--brand-cobalt) 55%, transparent);
-    }
-  }
-  @media (forced-colors: active) {
-    .product-row:hover {
-      transform: none;
-      background: Canvas;
-    }
-  }
-  /* Dark keeps the quieter hairline (LOW-5: only light was near-invisible). */
-  :global([data-theme="dark"]) .product-row {
-    border-color: var(--border-hairline);
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .product-row {
-      border-color: var(--border-hairline);
-    }
-  }
   /* Keeps the d2 face, weight, VI leading and CJK stack; only the size steps
      down. Compound selector so it outranks .type-d2 in any bundle order. */
   .type-d2.product-act-intro__title--secondary {
     font-size: var(--size-6);
   }
-  .product-row__main {
-    min-width: 0;
-  }
-  /* Fixed px: at 200% text a 3rem icon took the name column down to about
-     one glyph (46px at 320px), so a status word could not fit. The icon is
-     not text and does not need to grow with it; 48px equals 3rem at 100%. */
-  .product-row__icon {
-    width: 48px;
-    height: 48px;
-    border-radius: var(--radius-card);
-  }
-  .product-row__name {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.75rem;
-    margin: 0;
-    font-size: var(--size-5);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-  }
-  .product-row__line {
-    margin: 0.25rem 0 0;
-    font-size: var(--size-2);
-    line-height: 1.5;
-    color: var(--text-secondary);
-  }
-  .product-row__cta {
-    grid-column: 1 / -1;
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-pill);
-    padding: 0.375rem 1rem;
-    font-size: var(--size-2);
-    font-weight: 600;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-  .product-row__cta:hover {
-    border-color: var(--action-primary);
-  }
-  /* Portfolio cards (Owner 2026-11-10): from md each product in development is
-     a card with room for its mark, name and one line, two to a row, instead of
-     a thin list row. Same record-backed content and the same single action. */
-  @media (min-width: 768px) {
+  @media (min-width: 48rem) {
     .product-rows {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-    .product-row {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.25rem;
-      min-height: 15rem;
-      padding: 2rem;
-      overflow: hidden;
-      background: linear-gradient(
-        160deg,
-        color-mix(in srgb, var(--brand-cobalt) 10%, var(--surface-raised)),
-        var(--surface-raised) 55%
-      );
-    }
-    .product-row::after {
-      content: "";
-      position: absolute;
-      top: -4rem;
-      right: -4rem;
-      width: 16rem;
-      height: 16rem;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        color-mix(in srgb, var(--brand-cobalt) 22%, transparent),
-        transparent 70%
-      );
-      pointer-events: none;
-    }
-    /* Row content sits above the art layer. */
-    .product-row__icon,
-    .product-row__main {
-      position: relative;
-      z-index: 1;
-    }
-    .product-row__icon {
-      width: 64px;
-      height: 64px;
-    }
-    .product-row__name {
-      font-size: var(--size-6);
-    }
-    .product-row__line {
-      max-width: 30rem;
-      font-size: var(--size-3);
-    }
-    .product-row__cta {
-      position: relative;
-      z-index: 1;
-      margin-top: auto;
-    }
-  }
-  /* Scene art only where the row is wide enough to keep text and drawing
-     apart (two columns from 64rem); narrower rows keep the cobalt blob. */
-  @media (min-width: 64rem) {
-    .product-row--art::after {
-      display: none;
-    }
-    .product-row--art .product-row__line {
-      max-width: 46%;
-    }
-    .product-row__art {
-      display: block;
-      position: absolute;
-      inset: 0 0 0 46%;
-      z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-      /* Fades in from its left edge, so the name and line never sit on
-         drawn detail. */
-      mask-image: linear-gradient(90deg, transparent 0%, rgb(0 0 0) 55%);
-      -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgb(0 0 0) 55%
-      );
-    }
-    .product-row__art-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      /* The art paints edge to edge with its subject on the right. */
-      object-position: 80% 60%;
-    }
-    /* Theme art swap, same contract as ProductScene: exactly one plate is
-       displayed; display:none also removes it from the a11y tree. */
-    .product-row__art-img--dark {
-      display: none;
-    }
-    :global([data-theme="dark"]) .product-row__art-img--light {
-      display: none;
-    }
-    :global([data-theme="dark"]) .product-row__art-img--dark {
-      display: block;
-    }
-    @media (prefers-color-scheme: dark) {
-      :global(:root:not([data-theme="light"])) .product-row__art-img--light {
-        display: none;
-      }
-      :global(:root:not([data-theme="light"])) .product-row__art-img--dark {
-        display: block;
-      }
-    }
-  }
-  @media (forced-colors: active) {
-    .product-row::after,
-    .product-row__art {
-      display: none;
     }
   }
 </style>

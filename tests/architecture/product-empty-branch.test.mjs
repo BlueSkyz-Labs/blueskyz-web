@@ -108,7 +108,7 @@ test("the empty state is mounted only behind the empty-registry condition", () =
     );
     assert.match(
       listing,
-      /ProductCard|ProductGrid|data-product-card/,
+      /products\.map\([\s\S]*<ProductTile\s+product=\{product\}/,
       `${lang} listing must render the published products`,
     );
   }

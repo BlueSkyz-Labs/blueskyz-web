@@ -71,9 +71,11 @@ for (const viewport of VIEWPORTS) {
         await expect(page.locator("[data-final-action]")).toHaveCount(0);
         await expect(page.locator("[data-journey-bar]")).toHaveCount(0);
         for (const label of ONE_HOUSE_CONCEPTS[locale.lang]) {
-          await expect(page.getByRole("heading", { name: label })).toHaveCount(
-            0,
-          );
+          // The removed blocks were headings made of the word alone; the closing
+          // line's sentence ("Build with clarity.") is not one of them.
+          await expect(
+            page.getByRole("heading", { name: label, exact: true }),
+          ).toHaveCount(0);
         }
       });
 

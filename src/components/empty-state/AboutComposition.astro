@@ -3,7 +3,7 @@ import { ABOUT_FOUNDER_STORY } from "@/data/about-copy";
 import BlueSkyzIcon from "@/components/icon/BlueSkyzIcon.astro";
 import Container from "@/components/layout/Container.astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
-import ProductStatus from "@/components/product/ProductStatus.astro";
+import ProductTile from "@/components/product/ProductTile.astro";
 import { EMPTY_STATE_COPY } from "@/data/empty-state-copy";
 import { SITE, labelFor, SHARED_LABELS, type Language } from "@/data/site";
 import { getPublicProducts } from "@/lib/products";
@@ -22,8 +22,8 @@ import { getEntry } from "astro:content";
  * Absent fields are still omitted, never padded. The founder feature uses
  * decorative brand artwork rather than implying an unverified portrait.
  *
- * UI upgrade F12 (presentation only): products render as hairline cards whose
- * whole surface is the link target; each checkable claim is a full-width row
+ * UI upgrade F12 (presentation only): products render as the shared
+ * product tile, whose whole surface is the link target; each checkable claim is a full-width row
  * with a trailing arrow, so the link affordance no longer depends on an
  * underlined sentence. Product and claim copy remain authored by their sources.
  *
@@ -54,12 +54,7 @@ interface AboutContent {
 }
 
 const { lang, part, title } = Astro.props;
-const products = (await getPublicProducts()).map((product) => ({
-  slug: product.data.slug,
-  name: product.data.name,
-  description: productPageCopy(product.data, lang).oneLiner,
-  publicLabel: product.data.publicLabel,
-}));
+const products = await getPublicProducts();
 
 const aboutEntry = await getEntry("pages", `${lang}-about`);
 const aboutContent = aboutEntry?.data.sections?.content as
@@ -146,38 +141,26 @@ const founderLocation =
     <div class="about-grid" data-about-composition>
       {products.length > 0 ? (
         <section aria-labelledby="about-make">
-          <h2 id="about-make" class="about-label">
-            <span class="about-label__text">
-              {labelFor(EMPTY_STATE_COPY.aboutWhatWeMake, lang)}
-            </span>
+          <h2 id="about-make" class="about-label type-d2">
+            {labelFor(EMPTY_STATE_COPY.aboutWhatWeMake, lang)}
           </h2>
-          <ul class="about-products">
+          <ul class="about-products product-tiles">
             {products.map((product) => (
-              <li class="about-product" data-about-product>
-                <a
-                  href={`/${lang}/products/${product.slug}/`}
-                  class="about-product__name"
-                >
-                  {product.name}
-                  <BlueSkyzIcon
-                    name="arrow-right"
-                    class="about-arrow h-4 w-4 shrink-0"
-                  />
-                </a>
-                <ProductStatus label={product.publicLabel} lang={lang} />
-                <p class="about-product__desc text-pretty">
-                  {product.description}
-                </p>
+              <li data-about-product>
+                <ProductTile
+                  product={product}
+                  lang={lang}
+                  line={productPageCopy(product.data, lang).oneLiner}
+                  sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 48vw, 92vw"
+                />
               </li>
             ))}
           </ul>
         </section>
       ) : null}
       <section aria-labelledby="about-check" data-about-check>
-        <h2 id="about-check" class="about-label">
-          <span class="about-label__text">
-            {labelFor(EMPTY_STATE_COPY.aboutCheck, lang)}
-          </span>
+        <h2 id="about-check" class="about-label type-d2">
+          {labelFor(EMPTY_STATE_COPY.aboutCheck, lang)}
         </h2>
         <ul class="about-checks">
           <li data-claim-id="privacy-no-tracking-on-this-site">
@@ -402,107 +385,15 @@ const founderLocation =
     gap: 3rem;
     margin-block-start: 3rem;
   }
-  @media (min-width: 48rem) {
-    .about-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3.5rem;
-    }
-  }
   .about-label {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
     margin: 0;
-    font-size: var(--size-1);
-    font-weight: 600;
-    letter-spacing: var(--tracking-eyebrow, 0.12em);
-    text-transform: uppercase;
-    color: var(--text-secondary);
-  }
-
-  /* Vietnamese: sentence case (cross-subset kerning, see .eyebrow). */
-  :lang(vi) .about-label {
-    text-transform: none;
-    letter-spacing: var(--tracking-eyebrow, 0.03em);
-  }
-  /* One flex item for the words: the zh build wraps each word in .cjk-word,
-     and as separate flex items they took the 0.75rem gap between them and
-     could not wrap under 200% text. */
-  .about-label__text {
-    min-inline-size: 0;
-  }
-  .about-label::before {
-    content: "";
-    inline-size: 1.5rem;
-    border-block-start: 1px solid var(--action-primary);
-    flex: none;
-  }
-  :lang(vi) .about-label {
-    letter-spacing: 0.06em;
-  }
-  :lang(zh) .about-label {
-    letter-spacing: 0.04em;
+    color: var(--text-primary);
   }
   .about-products,
   .about-checks {
-    display: grid;
     margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
-  }
-  .about-products {
-    gap: 1rem;
-  }
-  .about-product {
-    position: relative;
-    padding: 1.25rem 1.5rem 1.5rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-card);
-    background: var(--surface-raised);
-    transition: border-color 150ms var(--brand-ease-standard, ease);
-  }
-  .about-product:hover {
-    border-color: var(--text-secondary);
-  }
-  .about-product__name {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    font-size: var(--size-4);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-    text-decoration: none;
-  }
-  /* The whole card is the target; the name stays the accessible link text. */
-  .about-product__name::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    border-radius: inherit;
-  }
-  /* The badge is a child component, so it is reached through :global(). */
-  .about-product :global([data-product-status]) {
-    position: relative;
-    z-index: 1;
-    margin-inline-start: 0.75rem;
-    pointer-events: none;
-    vertical-align: middle;
-  }
-  .about-product__name:focus-visible {
-    outline: none;
-  }
-  .about-product__name:focus-visible::after {
-    outline: 2px solid var(--brand-cobalt);
-    outline-offset: 2px;
-  }
-  .about-product__desc {
-    margin: 0;
-    font-size: var(--size-2);
-    line-height: 1.6;
-    color: var(--text-secondary);
   }
   /* The icon is rendered by a child component, so it is styled through
      :global() under this component's scoped ancestors. */
@@ -510,11 +401,11 @@ const founderLocation =
     color: var(--action-primary);
     transition: translate 150ms var(--brand-ease-standard, ease);
   }
-  .about-product:hover :global(.about-arrow),
   .about-check:hover :global(.about-arrow) {
     translate: 0.1875rem 0;
   }
   .about-checks {
+    display: grid;
     border-block-end: 1px solid var(--border-subtle);
   }
   .about-check {
@@ -547,17 +438,14 @@ const founderLocation =
     text-decoration: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .about-product,
     .about-grid :global(.about-arrow) {
       transition: none;
     }
-    .about-product:hover :global(.about-arrow),
     .about-check:hover :global(.about-arrow) {
       translate: none;
     }
   }
   @media (forced-colors: active) {
-    .about-label::before,
     .about-founder,
     .about-founder__meta {
       border-color: CanvasText;

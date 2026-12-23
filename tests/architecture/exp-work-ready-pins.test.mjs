@@ -87,6 +87,7 @@ test("development preview products resolve to the recorded-status CTA", () => {
 test("product surfaces never author Try verbs inline", () => {
   const surfaces = [
     "src/components/product/ProductCard.astro",
+    "src/components/product/ProductTile.astro",
     "src/components/product/FlagshipTheatre.astro",
     "src/components/product/ProductHouse.astro",
     "src/components/sections/Hero.astro",

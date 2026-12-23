@@ -1,13 +1,15 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// G10: the home H1 steps from 32px to 44px at 768px (the inner-page H1
-// breakpoint) instead of 1024px, so it never reads smaller than a 32px H2.
+// G10: the home H1 never reads smaller than an H2. Since the short headline
+// (2026-12-23) it holds 44px up to 1023px and 64px from 1024px.
 
 const LOCALES = ["en", "vi", "zh", "zh-hant"] as const;
 const CASES = [
-  { width: 767, h1: 32 },
+  { width: 390, h1: 44 },
+  { width: 767, h1: 44 },
   { width: 768, h1: 44 },
   { width: 1023, h1: 44 },
+  { width: 1024, h1: 64 },
 ] as const;
 
 /** Problems with the home H1 at the current viewport; empty means correct. */

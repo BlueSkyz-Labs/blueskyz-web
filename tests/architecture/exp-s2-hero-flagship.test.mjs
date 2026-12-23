@@ -11,7 +11,12 @@ const read = (path) => readFileSync(path, "utf8");
 /** The hero contract: promise H1, labelled real capture, one primary CTA. */
 export function heroContractHolds(hero, capture) {
   const h1 = hero.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "";
-  const promiseH1 = /\bproposition\b/.test(h1) && !/\bjobs\b/.test(h1);
+  // 2026-12-23: the H1 is the short authored headline and the proposition is
+  // the one sentence right under it.
+  const promiseH1 =
+    /\bheadline\b/.test(h1.replace(/hero-headline/g, "")) &&
+    !/\bjobs\b/.test(h1) &&
+    /<\/h1>\s*<p[^>]*>\s*\{proposition\}\s*<\/p>/.test(hero);
   const eagerCapture =
     /<FlagshipCapture[\s\S]*?\bpriority\b[\s\S]*?\/>/.test(hero) &&
     /fetchpriority=\{lowPriority \? "low" : priority \? "high"/.test(capture) &&
@@ -34,10 +39,31 @@ test("hero: promise H1, eager sized capture, visible label, one primary action",
 
 test("negative proof: registry job line as H1 is rejected", () => {
   const regressed = read(HERO).replace(
-    /(<h1[\s\S]*?)\bproposition\b/,
+    /(<h1[\s\S]*?\n\s+)headline\b/,
     "$1copy.jobs[0]",
   );
+  assert.notEqual(regressed, read(HERO));
   assert.equal(heroContractHolds(regressed, read(CAPTURE)), false);
+});
+
+test("negative proof: a hero without the proposition under the H1 is rejected", () => {
+  const regressed = read(HERO).replace("{proposition}", "{flagshipLine}");
+  assert.notEqual(regressed, read(HERO));
+  assert.equal(heroContractHolds(regressed, read(CAPTURE)), false);
+});
+
+test("the headline is the line already authored in every home page record", () => {
+  const map = read("src/data/home-copy.ts").match(
+    /HOME_HEADLINE[^=]*=\s*\{([^}]*)\}/,
+  )[1];
+  for (const lang of ["en", "vi", "zh", "zh-hant"]) {
+    const line = map.match(new RegExp(`"?${lang}"?:\\s*"([^"]+)"`))?.[1];
+    const authored = read(`src/content/pages/${lang}/index.yaml`).match(
+      /^ {4}supporting: (.+)$/m,
+    )?.[1];
+    assert.ok(line, lang);
+    assert.equal(line, authored, lang);
+  }
 });
 
 test("negative proof: an unlabelled capture is rejected", () => {

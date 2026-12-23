@@ -76,7 +76,7 @@ test.describe("CSS diet (D-05, D-06)", () => {
       const sheets = linkedStylesheets(html);
       expect(sheets.filter((s) => /ProofFirstEmptyState/.test(s))).toEqual([]);
       // The cards are rendered here, so their stylesheet is expected.
-      expect(sheets.some((s) => /ProductCard/.test(s))).toBe(true);
+      expect(sheets.some((s) => /ProductTile/.test(s))).toBe(true);
     });
   }
 

@@ -1,0 +1,30 @@
+---
+import "@/styles/phone-frame.css";
+
+/**
+ * The one phone frame around a real app capture (design refresh 2026-12).
+ *
+ * The capture goes in the slot. The frame takes the capture's own shape, so
+ * nothing is cropped or hidden, and the status strip sits above the capture,
+ * never over it. The strip's colour is matched to the capture's top edge by
+ * `tone` (see phone-frame.css). Drawn parts are hidden from assistive tech.
+ */
+interface Props {
+  /** Product slug, or `yenlume-night` for the dark capture. */
+  tone: string;
+}
+const { tone } = Astro.props;
+---
+
+<div class="phone-device">
+  <div class:list={["phone", `phone--${tone}`]}>
+    <div class="phone__screen">
+      <div class="phone__status" aria-hidden="true">
+        <span class="phone__signal"></span>
+        <span class="phone__island"></span>
+        <span class="phone__batt"></span>
+      </div>
+      <slot />
+    </div>
+  </div>
+</div>

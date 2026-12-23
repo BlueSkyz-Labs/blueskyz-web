@@ -91,7 +91,7 @@ test("product status chrome avoids universal pills and all-caps", () => {
   // No consumer re-draws the badge as a pill inline.
   for (const file of [
     "src/components/sections/Hero.astro",
-    "src/components/product/ProductHouse.astro",
+    "src/components/product/ProductTile.astro",
     "src/components/product/ProductCard.astro",
   ]) {
     const src = readFileSync(file, "utf8");
