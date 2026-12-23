@@ -2,23 +2,32 @@
 import "@/styles/showcase-story.css";
 import BlueSkyzIcon from "@/components/icon/BlueSkyzIcon.astro";
 import {
+  desktopSmallSrc,
+  phoneSmallSrc,
+} from "@/components/product/story-copy";
+import {
   CAPTURE,
   FOLD_SCREENS,
   OWNER_DESK,
   SHOWCASE_ACTS,
   SHOWCASE_COPY,
+  type RecordScreen,
+  type ShowcaseScreen,
 } from "@/data/showcase-story";
 import type { Language } from "@/lib/i18n";
 import { statusLabelFor } from "@/lib/product-copy";
+import { localizedCapture } from "@/lib/locale-capture";
 import { getPublicProducts } from "@/lib/products";
+import { getShowcase, type ShowcaseEntry } from "@/lib/showcases";
 
 /**
  * Showcase story (Owner 2026-11-10): the three products told as three short
  * stories with their newest real screens.
  *
  * Presentation only. Product names, stages and links come from the product
- * registry; an act whose product is not public is not rendered. Screens and
- * their wording come from `src/data/showcase-story.ts`.
+ * registry; an act whose product is not public is not rendered. Wording comes
+ * from `src/data/showcase-story.ts`; YENLUME's screens come from its own
+ * showcase record, so this page and the product page show the same app.
  *
  * Experience contract:
  * - Static first. Without JS every chapter shows its own screen beside its
@@ -37,16 +46,58 @@ interface Props {
 }
 const { lang } = Astro.props;
 const copy = SHOWCASE_COPY[lang];
+const base = "/showcase/2026-11/";
 
 const registry = new Map(
   (await getPublicProducts()).map((product) => [product.data.slug, product]),
 );
+/** Every product tells its story with one resolved shape of screen. */
+const record = await getShowcase("yenlume");
+const recordScreen = (id: string) => {
+  const screen = record?.data.screens.find(
+    (item: ShowcaseEntry["data"]["screens"][number]) => item.id === id,
+  );
+  if (!screen) throw new Error(`showcase: no recorded screen "${id}"`);
+  const small = screen.surface === "phone" ? phoneSmallSrc : desktopSmallSrc;
+  return {
+    src: localizedCapture(screen.src, lang),
+    small: localizedCapture(small(screen.src), lang),
+    width: screen.width,
+    height: screen.height,
+    alt: screen.alt[lang],
+  };
+};
+const resolveScreen = (screen: RecordScreen | ShowcaseScreen) =>
+  "capture" in screen
+    ? { ...recordScreen(screen.capture), tone: screen.capture }
+    : {
+        src: `${base}${screen.file}.webp`,
+        small: `${base}${screen.file}-480.webp`,
+        width: screen.width,
+        height: screen.height,
+        alt: screen.alt[lang],
+        tone: screen.file,
+      };
+const desk = recordScreen(OWNER_DESK.capture);
 const acts = SHOWCASE_ACTS.flatMap((act) => {
   const product = registry.get(act.slug);
   return product
     ? [
         {
           ...act,
+          screens: act.screens.map((screen) => ({
+            title: screen.title,
+            body: screen.body,
+            ...resolveScreen(screen),
+          })),
+          fold: FOLD_SCREENS[act.slug],
+          source:
+            act.slug === "yenlume"
+              ? {
+                  revision: record!.data.capture.sourceRevision.slice(0, 7),
+                  date: record!.data.capture.capturedAt,
+                }
+              : { revision: CAPTURE.revisions[act.slug], date: CAPTURE.date },
           name: product.data.name,
           status: statusLabelFor(product.data.publicLabel, lang),
           href: `/${lang}/products/${act.slug}/`,
@@ -58,25 +109,28 @@ const acts = SHOWCASE_ACTS.flatMap((act) => {
 
 /** Product names are Vietnamese; mark them on pages in another language. */
 const nameLang = lang === "vi" ? undefined : "vi";
-const base = "/showcase/2026-11/";
 const two = (n: number) => String(n).padStart(2, "0");
 const chapterLabel = (n: number) =>
   lang === "zh" || lang === "zh-hant"
     ? `${copy.chapter} ${n} 章`
     : `${copy.chapter} ${n}`;
-const captureDate = new Intl.DateTimeFormat(
+const dateFormat = new Intl.DateTimeFormat(
   lang === "zh-hant" ? "zh-Hant" : lang === "zh" ? "zh-Hans" : lang,
   { dateStyle: "long", timeZone: "UTC" },
-).format(new Date(`${CAPTURE.date}T00:00:00Z`));
+);
+const captureDate = (date: string | Date) => dateFormat.format(new Date(date));
 /** One opening screen per story for the hero. */
 const fan = acts.map((act) => ({ slug: act.slug, screen: act.screens[0]! }));
 
 /** Status-strip tone class, matched to the capture's top edge (see CSS). */
-const toneClass = (slug: string, file: string) =>
-  `sc-tone--${file === "sotro-night" ? file : slug}`;
-/** Whole-frame width / height: capture plus status strip and bezels. */
-const frameRatio = (width: number, height: number) =>
-  (width / (height + width * 0.14)).toFixed(4);
+const toneClass = (slug: string, tone: string) =>
+  `sc-tone--${tone === "candlelight" ? "yenlume-night" : slug}`;
+/**
+ * Whole-frame width / height: capture plus status strip and bezels, and for
+ * YENLUME the strip that keeps its tab labels clear of the round corners.
+ */
+const frameRatio = (slug: string, width: number, height: number) =>
+  (width / (height + width * (slug === "yenlume" ? 0.2 : 0.14))).toFixed(4);
 ---
 
 <div class="sc" data-showcase>
@@ -95,7 +149,7 @@ const frameRatio = (width: number, height: number) =>
         {fan.map(({ slug, screen }, index) => (
           <div class="sc-fan__phone" style={`--slot:${index - 1}`}>
             <div class="sc-device">
-              <div class:list={["sc-phone", toneClass(slug, screen.file)]}>
+              <div class:list={["sc-phone", toneClass(slug, screen.tone)]}>
                 <div class="sc-phone__screen">
                   <div class="sc-phone__status">
                     <span class="sc-phone__signal" />
@@ -103,7 +157,7 @@ const frameRatio = (width: number, height: number) =>
                     <span class="sc-phone__batt" />
                   </div>
                   <img
-                    src={`${base}${screen.file}-480.webp`}
+                    src={screen.small}
                     alt=""
                     width="480"
                     height={Math.round((screen.height * 480) / screen.width)}
@@ -222,11 +276,11 @@ const frameRatio = (width: number, height: number) =>
                 class="sc-shot"
                 data-shot
                 data-state={index === 0 ? "active" : "next"}
-                style={`--ratio:${frameRatio(screen.width, screen.height)}`}
+                style={`--ratio:${frameRatio(act.slug, screen.width, screen.height)}`}
               >
                 <div class="sc-device">
                   <div
-                    class:list={["sc-phone", toneClass(act.slug, screen.file)]}
+                    class:list={["sc-phone", toneClass(act.slug, screen.tone)]}
                   >
                     <div class="sc-phone__screen">
                       <div class="sc-phone__status" aria-hidden="true">
@@ -235,10 +289,10 @@ const frameRatio = (width: number, height: number) =>
                         <span class="sc-phone__batt" />
                       </div>
                       <img
-                        src={`${base}${screen.file}.webp`}
-                        srcset={`${base}${screen.file}-480.webp 480w, ${base}${screen.file}.webp ${screen.width}w`}
+                        src={screen.src}
+                        srcset={`${screen.small} 480w, ${screen.src} ${screen.width}w`}
                         sizes="(min-width: 64rem) 20rem, 72vw"
-                        alt={screen.alt[lang]}
+                        alt={screen.alt}
                         width={screen.width}
                         height={screen.height}
                         loading="lazy"
@@ -252,44 +306,46 @@ const frameRatio = (width: number, height: number) =>
           ))}
         </div>
 
-        <figure class="sc-foldfig">
-          <figcaption class="sc-foldfig__caption">
-            <p class="sc-step__num">{copy.foldLabel}</p>
-            <p class="sc-step__body">{FOLD_SCREENS[act.slug].body[lang]}</p>
-          </figcaption>
-          <div class="sc-device sc-device--fold">
-            <div class="sc-fold">
-              <div class="sc-fold__half sc-fold__half--l">
-                <div class="sc-fold__pane">
-                  <img
-                    src={`${base}${FOLD_SCREENS[act.slug].file}.webp`}
-                    srcset={`${base}${FOLD_SCREENS[act.slug].file}-720.webp 720w, ${base}${FOLD_SCREENS[act.slug].file}.webp ${FOLD_SCREENS[act.slug].width}w`}
-                    sizes="(min-width: 64rem) 36rem, 92vw"
-                    alt={FOLD_SCREENS[act.slug].alt[lang]}
-                    width={FOLD_SCREENS[act.slug].width}
-                    height={FOLD_SCREENS[act.slug].height}
-                    loading="lazy"
-                    decoding="async"
-                  />
+        {act.fold && (
+          <figure class="sc-foldfig">
+            <figcaption class="sc-foldfig__caption">
+              <p class="sc-step__num">{copy.foldLabel}</p>
+              <p class="sc-step__body">{act.fold.body[lang]}</p>
+            </figcaption>
+            <div class="sc-device sc-device--fold">
+              <div class="sc-fold">
+                <div class="sc-fold__half sc-fold__half--l">
+                  <div class="sc-fold__pane">
+                    <img
+                      src={`${base}${act.fold.file}.webp`}
+                      srcset={`${base}${act.fold.file}-720.webp 720w, ${base}${act.fold.file}.webp ${act.fold.width}w`}
+                      sizes="(min-width: 64rem) 36rem, 92vw"
+                      alt={act.fold.alt[lang]}
+                      width={act.fold.width}
+                      height={act.fold.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </div>
-              </div>
-              <div class="sc-fold__half sc-fold__half--r" aria-hidden="true">
-                <div class="sc-fold__pane">
-                  <img
-                    src={`${base}${FOLD_SCREENS[act.slug].file}.webp`}
-                    srcset={`${base}${FOLD_SCREENS[act.slug].file}-720.webp 720w, ${base}${FOLD_SCREENS[act.slug].file}.webp ${FOLD_SCREENS[act.slug].width}w`}
-                    sizes="(min-width: 64rem) 36rem, 92vw"
-                    alt=""
-                    width={FOLD_SCREENS[act.slug].width}
-                    height={FOLD_SCREENS[act.slug].height}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                <div class="sc-fold__half sc-fold__half--r" aria-hidden="true">
+                  <div class="sc-fold__pane">
+                    <img
+                      src={`${base}${act.fold.file}.webp`}
+                      srcset={`${base}${act.fold.file}-720.webp 720w, ${base}${act.fold.file}.webp ${act.fold.width}w`}
+                      sizes="(min-width: 64rem) 36rem, 92vw"
+                      alt=""
+                      width={act.fold.width}
+                      height={act.fold.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </figure>
+          </figure>
+        )}
 
         {act.slug === "yenlume" && (
           <figure class="sc-desk">
@@ -304,12 +360,12 @@ const frameRatio = (width: number, height: number) =>
                 <span />
               </div>
               <img
-                src={`${base}${OWNER_DESK.file}.webp`}
-                srcset={`${base}${OWNER_DESK.file}-960.webp 960w, ${base}${OWNER_DESK.file}.webp ${OWNER_DESK.width}w`}
+                src={desk.src}
+                srcset={`${desk.small} 768w, ${desk.src} ${desk.width}w`}
                 sizes="(min-width: 64rem) 60rem, 92vw"
-                alt={OWNER_DESK.alt[lang]}
-                width={OWNER_DESK.width}
-                height={OWNER_DESK.height}
+                alt={desk.alt}
+                width={desk.width}
+                height={desk.height}
                 loading="lazy"
                 decoding="async"
               />
@@ -369,7 +425,7 @@ const frameRatio = (width: number, height: number) =>
           {acts.map((act) => (
             <li>
               <span lang={nameLang}>{act.name}</span>: {copy.revisionLabel}{" "}
-              <code>{CAPTURE.revisions[act.slug]}</code>, {captureDate}
+              <code>{act.source.revision}</code>, {captureDate(act.source.date)}
             </li>
           ))}
         </ul>
