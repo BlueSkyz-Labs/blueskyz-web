@@ -24,9 +24,7 @@ async function scrollThrough(page: Page): Promise<void> {
 }
 
 for (const lang of LOCALES) {
-  test(`${lang}: three stories, each with four screens and a folding screen`, async ({
-    page,
-  }) => {
+  test(`${lang}: three stories, each with four screens`, async ({ page }) => {
     await page.goto(route(lang));
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toBeVisible();
@@ -35,7 +33,10 @@ for (const lang of LOCALES) {
       await expect(act.locator("h2")).toBeVisible();
       await expect(act.locator(".sc-badge")).not.toBeEmpty();
       await expect(act.locator("[data-shot] img")).toHaveCount(4);
-      await expect(act.locator(".sc-fold")).toHaveCount(1);
+      // YENLUME has no current capture at the unfolded width, so it shows none.
+      await expect(act.locator(".sc-fold")).toHaveCount(
+        slug === "yenlume" ? 0 : 1,
+      );
       await expect(
         act.locator(`a[href="/${lang}/products/${slug}/"]`),
       ).toHaveCount(1);
@@ -46,12 +47,26 @@ for (const lang of LOCALES) {
       .evaluateAll((images) =>
         images.map((image) => (image.getAttribute("alt") ?? "").trim()),
       );
-    expect(alts).toHaveLength(16);
+    expect(alts).toHaveLength(15);
     for (const alt of alts) expect(alt.length).toBeGreaterThan(20);
     // Depth is CSS only: no canvas anywhere in the story.
     await expect(page.locator("[data-showcase] canvas")).toHaveCount(0);
   });
 }
+
+test("YENLUME is shown with the same screens as its product page", async ({
+  page,
+}) => {
+  await page.goto(route("vi"));
+  const sources = await page
+    .locator("section#yenlume [data-shot] img, .sc-desk img")
+    .evaluateAll((images) => images.map((image) => image.getAttribute("src")));
+  expect(sources).toHaveLength(5);
+  for (const source of sources)
+    expect(source).toMatch(/^\/products\/yenlume\/showcase\//);
+  // The November captures carry an older app and an older brand mark.
+  expect(await page.content()).not.toContain("/showcase/2026-11/sotro-");
+});
 
 test("every screen is a real image that loads", async ({ page }) => {
   await page.goto(route("vi"));
