@@ -43,7 +43,7 @@ const extraJsonLd = [
 ---
 
 <BaseLayout
-  title={post.title}
+  title={post.seoTitle ?? post.title}
   description={post.description}
   path={journalPostPath("en", post.id)}
   extraJsonLd={extraJsonLd}

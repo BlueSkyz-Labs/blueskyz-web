@@ -3,6 +3,7 @@ id: yenlume-ngay-dau-thang
 lang: en
 branch: news
 title: "A day at the start of the month with YENLUME: meter readings, rent, family help"
+seoTitle: "Start of the month with YENLUME: meters and rent"
 description: "An illustrative first-of-the-month day for a landlord using YENLUME, from meter readings and rent to help from family."
 datePublished: "2026-10-25"
 dateModified: "2026-12-13"
