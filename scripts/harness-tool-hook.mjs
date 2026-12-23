@@ -2,6 +2,7 @@
 // Claude Code PreToolUse hook: reads hook JSON from stdin, prints deny JSON to stdout, never throws.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { sharedDeny } from "./harness-shared-gate.mjs";
 
 const ALLOWED_SUBAGENTS = new Set([
   "scout",
@@ -158,7 +159,7 @@ function denyJson(reason) {
   });
 }
 
-function main() {
+async function main() {
   try {
     let input;
     try {
@@ -167,6 +168,13 @@ function main() {
       return;
     }
     if (!input || typeof input !== "object" || Array.isArray(input)) return;
+    const shared = await sharedDeny(input, {
+      repoRoot: process.env.CLAUDE_PROJECT_DIR,
+    });
+    if (shared) {
+      process.stdout.write(JSON.stringify(shared));
+      return;
+    }
     if (input.tool_name === "Agent") {
       const result = agentDecision(input);
       if (result.decision === "deny")

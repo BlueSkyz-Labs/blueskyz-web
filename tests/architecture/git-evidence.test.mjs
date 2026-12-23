@@ -201,6 +201,25 @@ test("an unverifiable model never yields a PASS verdict", () => {
   }
 });
 
+test("a lowercase origin is the same repository; another name is still skipped", () => {
+  const root = mkdtempSync(join(tmpdir(), "git-evidence-origin-"));
+  const git = (...args) =>
+    execFileSync("git", ["-C", root, ...args], { env: CLEAN_GIT_ENV });
+  const statusOf = (repository) =>
+    verifyModelSourceEvidence(
+      { sourceEvidence: { repository, revision: FAKE_REVISION } },
+      root,
+    ).results[0].status;
+  try {
+    git("init", "-q");
+    git("remote", "add", "origin", "https://github.com/acme/web-site.git");
+    assert.notEqual(statusOf("Acme/Web-Site"), "SKIPPED");
+    assert.equal(statusOf("Acme/other"), "SKIPPED");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("verifyAncestry rejects a real commit orphaned from HEAD", () => {
   const root = mkdtempSync(join(tmpdir(), "git-evidence-ancestry-"));
   // The sandbox must be a fresh repository: a stale .git (leaked by an earlier
