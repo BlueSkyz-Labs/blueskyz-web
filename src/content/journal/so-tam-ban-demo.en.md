@@ -3,6 +3,7 @@ id: so-tam-ban-demo
 lang: en
 branch: news
 title: "Sổ Tâm demo: a private page to write on, at your own pace"
+seoTitle: "Sổ Tâm demo: a private journal"
 description: "A demo, still being finished: Sổ Tâm is a private journal for writing, looking back and keeping what matters. An illustrative scenario."
 datePublished: "2026-10-25"
 author: tony-nguyen

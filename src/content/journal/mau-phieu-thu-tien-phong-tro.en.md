@@ -3,6 +3,7 @@ id: mau-phieu-thu-tien-phong-tro
 lang: en
 branch: news
 title: "A rent receipt template for boarding rooms, line by line"
+seoTitle: "Rent receipt template for boarding rooms"
 description: "What a boarding-room rent receipt should contain, a template to fill in and how to send it, so both sides see what is being paid and received."
 datePublished: "2026-11-22"
 author: tony-nguyen

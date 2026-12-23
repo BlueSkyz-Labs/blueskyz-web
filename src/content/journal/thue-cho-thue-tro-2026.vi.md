@@ -3,6 +3,7 @@ id: thue-cho-thue-tro-2026
 lang: vi
 branch: news
 title: "Thuế cho thuê trọ năm 2026: ngưỡng 1 tỷ đồng và những điều chủ trọ cần biết"
+seoTitle: "Thuế cho thuê trọ 2026: ngưỡng 1 tỷ đồng"
 description: "Từ 1/1/2026, ngưỡng doanh thu không phải nộp thuế của hộ, cá nhân kinh doanh là 1 tỷ đồng/năm. Tóm tắt điểm chính cho chủ trọ, kèm nguồn."
 datePublished: "2026-10-23"
 author: tony-nguyen

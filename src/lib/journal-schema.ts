@@ -57,6 +57,8 @@ export const journalEntrySchema = z
     author: z.enum(AUTHOR_IDS),
     aiAssisted: z.boolean().default(false),
     title: z.string().min(1).max(110),
+    /** Shorter <title>/og:title so search results do not cut it; H1 keeps `title`. */
+    seoTitle: z.string().min(1).max(50).optional(),
     description: z.string().min(50).max(160),
     datePublished: z.string().regex(ISO_DATE),
     dateModified: z.string().regex(ISO_DATE).optional(),
