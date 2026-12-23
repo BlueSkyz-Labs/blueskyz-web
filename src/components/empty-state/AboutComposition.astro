@@ -352,12 +352,49 @@ const founderLocation =
       margin-inline: 0;
       justify-self: end;
       inline-size: 100%;
-      mask-image: linear-gradient(to right, transparent, #000 32%);
+      /* Eased stops: a straight ramp over pale paint read as a grey smear. */
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        rgb(0 0 0 / 0.04) 8%,
+        rgb(0 0 0 / 0.2) 20%,
+        rgb(0 0 0 / 0.55) 34%,
+        rgb(0 0 0 / 0.86) 46%,
+        #000 58%
+      );
+      position: relative;
+      isolation: isolate;
+    }
+    /* Tint the fading side blue, so pale paint turns to dusk, not to grey. */
+    .about-founder__art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        var(--brand-cobalt),
+        transparent 62%
+      );
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+  }
+  /* Dark theme: the dawn painting dims to dusk, so it does not outshine the
+     text beside it. Pinned dark and system dark, as in global.css. */
+  :global([data-theme="dark"]) .about-founder__art img {
+    filter: brightness(0.55) saturate(0.9);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .about-founder__art img {
+      filter: brightness(0.55) saturate(0.9);
     }
   }
   @media (forced-colors: active) {
     .about-founder__art {
       mask-image: none;
+    }
+    .about-founder__art::after {
+      content: none;
     }
   }
   .about-grid {
@@ -446,7 +483,8 @@ const founderLocation =
     inset: 0;
     border-radius: inherit;
   }
-  .about-product [data-product-status] {
+  /* The badge is a child component, so it is reached through :global(). */
+  .about-product :global([data-product-status]) {
     position: relative;
     z-index: 1;
     margin-inline-start: 0.75rem;

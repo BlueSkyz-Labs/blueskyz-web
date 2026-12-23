@@ -444,7 +444,9 @@ const defaultTrack = wanted
       0 36px 60px -28px color-mix(in srgb, var(--brand-cobalt) 40%, transparent);
   }
   .showcase__inspect {
-    display: inline-flex;
+    /* On its own line: inline, it joined the caption's last words. */
+    display: flex;
+    width: fit-content;
     min-height: 2.75rem;
     align-items: center;
     gap: 0.5rem;

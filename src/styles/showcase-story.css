@@ -1035,12 +1035,17 @@
 
 /* Status-strip ground and ink, matched to the top edge of each capture. */
 .sc-tone--yenlume {
-  --status: #fefdf9;
+  --status: #f7f3eb;
   --status-ink: #1c1410;
 }
-.sc-tone--sotro-night {
-  --status: #1d1410;
+.sc-tone--yenlume-night {
+  --status: #0a0d15;
   --status-ink: #f3e6d6;
+}
+/* YENLUME's tab labels run to the capture's bottom corners. The strip below
+   them, in the capture's own colour, stops the round corners cutting them. */
+:is(.sc-tone--yenlume, .sc-tone--yenlume-night) .sc-phone__screen {
+  padding-bottom: 6cqi;
 }
 .sc-tone--sotam {
   --status: #e3e2dc;
