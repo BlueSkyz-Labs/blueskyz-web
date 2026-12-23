@@ -3,6 +3,7 @@ id: yenlume-xem-truoc
 lang: en
 branch: news
 title: "YENLUME, a first look: a rent book for landlords in Vietnam"
+seoTitle: "YENLUME, a first look: a landlord's rent book"
 description: "A first look at YENLUME, a rent book for landlords in Vietnam: see who owes rent, collect it with a review step, and use large text and big buttons."
 datePublished: "2026-10-23"
 dateModified: "2026-12-13"

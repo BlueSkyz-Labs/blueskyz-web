@@ -3,6 +3,7 @@ id: vung-tay-lai-ban-demo
 lang: en
 branch: news
 title: "Vững Tay Lái demo: learn the class-B driving theory by understanding it"
+seoTitle: "Vững Tay Lái demo: class-B driving theory"
 description: "A demo still being finished: Vững Tay Lái lets class-B learner drivers practise questions, record how sure they are and read explanations with legal sources."
 datePublished: "2026-10-25"
 author: tony-nguyen

@@ -11,8 +11,9 @@ export const prerender = true;
 // Cloudflare-managed block that precedes this file on the live zone.
 // Official roles: OpenAI docs (GPTBot training, OAI-SearchBot search, ChatGPT-User user
 // fetch), Anthropic help centre (ClaudeBot training, Claude-SearchBot search,
-// Claude-User user fetch). Read 2026-12-21. Non-production keeps the fail-closed
-// Disallow variant byte-identical.
+// Claude-User user fetch). Read 2026-12-21. Amazon (Amazonbot), Meta (Meta-ExternalAgent)
+// and Mistral (MistralAI-Training) crawler docs each name model training; read 2026-12-22.
+// Non-production keeps the fail-closed Disallow variant byte-identical.
 const AI_SEARCH_AGENTS = [
   "OAI-SearchBot",
   "ChatGPT-User",
@@ -31,6 +32,9 @@ const AI_TRAINING_CRAWLERS = [
   "CCBot",
   "Diffbot",
   "cohere-ai",
+  "Amazonbot",
+  "meta-externalagent",
+  "MistralAI-Training",
 ];
 
 // Owner decision D-7 (journey-blog design spec section 13): Cloudflare Content

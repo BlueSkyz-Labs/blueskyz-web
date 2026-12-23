@@ -3,6 +3,7 @@ id: thue-cho-thue-tro-2026
 lang: en
 branch: news
 title: "Renting out rooms in Vietnam in 2026: the 1 billion dong tax threshold"
+seoTitle: "Vietnam rental tax 2026: 1 billion dong threshold"
 description: "From 1 January 2026, household and individual businesses in Vietnam owe no VAT or income tax up to 1 billion dong a year. A summary for landlords, with sources."
 datePublished: "2026-10-23"
 author: tony-nguyen

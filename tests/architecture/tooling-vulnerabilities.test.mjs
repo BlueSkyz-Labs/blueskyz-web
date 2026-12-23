@@ -49,6 +49,10 @@ test("tooling graph excludes known traversal and resource-exhaustion advisories"
   // 2026-12-12 batch: cross-spawn (critical), ws, css-what.
   assertAllLockedAt("cross-spawn", "7.1.1");
   assertAllLockedAt("css-what", "8.1.0");
+  // 2026-12-23 batch: domutils (high) and postcss-selector-parser.
+  assertAllLockedAt("domutils", "4.1.2");
+  assertAllLockedAt("css-select", "7.0.0");
+  assertAllLockedAt("postcss-selector-parser", "7.1.8");
   assert.doesNotMatch(
     lockfile,
     /\n\s*ws@(?:8\.(?:[0-9]|1[0-9]|2[0-2])\.|7\.(?:[0-4]\.|5\.(?:[0-9]|1[0-3])(?:\D|$)))/,
