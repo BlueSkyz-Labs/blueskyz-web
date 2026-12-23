@@ -358,7 +358,8 @@ export function verifyModelSourceEvidence(model, cwd = process.cwd()) {
     if (
       localRepository &&
       typeof repository === "string" &&
-      repository !== localRepository
+      // GitHub names ignore letter case, and cloud clones use a lowercase origin.
+      repository.toLowerCase() !== localRepository.toLowerCase()
     ) {
       results.push({
         status: "SKIPPED",
