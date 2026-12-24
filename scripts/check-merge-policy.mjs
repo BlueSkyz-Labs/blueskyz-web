@@ -17,6 +17,7 @@
  * Offline and deterministic: only `git` is invoked.
  */
 import { execFileSync } from "node:child_process";
+import { inflateSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 
 export const APPROVAL_LABEL = "owner-approved";
@@ -176,12 +177,150 @@ export function packageJsonRisks(baseText, headText) {
   return risks.sort();
 }
 
+// Visual baselines (Owner, 2026-12-24): a PNG baseline that drifts only a
+// little from BOTH its fork-point version and the pinned anchor stops being a
+// protected change. Self-contained on purpose: CI runs this file from a temp
+// dir before dependencies are installed, so PNG decoding uses node:zlib only.
+export const BASELINE_DIR = "tests/visual/visual-regression.spec.ts-snapshots/";
+export const LIMITS = { 1440: 0.03, 390: 0.15 };
+
+export function widthOf(path) {
+  const m = /^[a-z0-9-]*?-(1440|390)px-(?:light|dark)-visual-linux\.png$/.exec(
+    path.slice(BASELINE_DIR.length),
+  );
+  return m ? Number(m[1]) : null;
+}
+
+export function decodePng(buf) {
+  const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (!Buffer.isBuffer(buf) || !buf.subarray(0, 8).equals(sig)) {
+    throw new Error("unsupported png");
+  }
+  let pos = 8;
+  let hdr = null;
+  const idat = [];
+  let ended = false;
+  while (pos + 8 <= buf.length) {
+    const len = buf.readUInt32BE(pos);
+    const type = buf.toString("latin1", pos + 4, pos + 8);
+    const body = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === "IHDR") hdr = body;
+    else if (type === "IDAT") idat.push(body);
+    else if (type === "IEND") {
+      ended = true;
+      break;
+    } else throw new Error("unsupported png"); // tRNS, gAMA, iCCP, acTL, ...
+    pos += 12 + len;
+  }
+  if (!hdr || !ended) throw new Error("unsupported png");
+  const width = hdr.readUInt32BE(0);
+  const height = hdr.readUInt32BE(4);
+  const [depth, color, , , interlace] = [8, 9, 10, 11, 12].map((i) => hdr[i]);
+  const channels = color === 2 ? 3 : color === 6 ? 4 : 0;
+  if (depth !== 8 || !channels || interlace !== 0) {
+    throw new Error("unsupported png");
+  }
+  const stride = width * channels;
+  const expected = (stride + 1) * height;
+  if (
+    !width ||
+    !height ||
+    width > 20000 ||
+    height > 60000 ||
+    expected > 64 * 1024 * 1024
+  ) {
+    throw new Error("unsupported png");
+  }
+  // Bounded inflate: a decompression bomb throws instead of exhausting memory.
+  const raw = inflateSync(Buffer.concat(idat), { maxOutputLength: expected });
+  if (raw.length !== expected) throw new Error("unsupported png");
+  const data = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y++) {
+    const filter = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const cur = raw[y * (stride + 1) + 1 + x];
+      const a = x >= channels ? data[y * stride + x - channels] : 0;
+      const b = y > 0 ? data[(y - 1) * stride + x] : 0;
+      const c =
+        x >= channels && y > 0 ? data[(y - 1) * stride + x - channels] : 0;
+      let add;
+      if (filter === 0) add = 0;
+      else if (filter === 1) add = a;
+      else if (filter === 2) add = b;
+      else if (filter === 3) add = (a + b) >> 1;
+      else if (filter === 4) {
+        const p = a + b - c;
+        const pa = Math.abs(p - a);
+        const pb = Math.abs(p - b);
+        const pc = Math.abs(p - c);
+        add = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      } else throw new Error("unsupported png");
+      data[y * stride + x] = (cur + add) & 255;
+    }
+  }
+  return { width, height, channels, data };
+}
+
+export function driftRatio(a, b) {
+  if (
+    a.width !== b.width ||
+    a.height !== b.height ||
+    a.channels !== b.channels
+  ) {
+    throw new Error("size differs");
+  }
+  let diff = 0;
+  const n = a.width * a.height;
+  for (let i = 0; i < n; i++) {
+    const o = i * a.channels;
+    let d = 0;
+    for (let c = 0; c < a.channels; c++) {
+      d = Math.max(d, Math.abs(a.data[o + c] - b.data[o + c]));
+    }
+    if (d > 25) diff++; // all channels, alpha included
+  }
+  return diff / n;
+}
+
+/** Paths whose PNG baseline drift is small against base AND anchor. Fails closed. */
+export function visualBaselineExempt({
+  changedFiles,
+  readBase,
+  readHead,
+  readAnchor,
+}) {
+  const exempt = new Set();
+  for (const path of changedFiles) {
+    if (!path.startsWith(BASELINE_DIR) || !path.endsWith("-visual-linux.png")) {
+      continue;
+    }
+    try {
+      const limit = LIMITS[widthOf(path)];
+      const [b, h, a] = [readBase(path), readHead(path), readAnchor(path)];
+      if (!limit || !b || !h || !a) continue;
+      const head = decodePng(h);
+      if (head.width !== widthOf(path)) continue; // name must match the real width
+      const vsBase = driftRatio(decodePng(b), head);
+      const vsAnchor = driftRatio(decodePng(a), head);
+      if (vsBase <= limit && vsAnchor <= limit) exempt.add(path);
+    } catch {
+      // unsupported or mismatched image: stays protected
+    }
+  }
+  return exempt;
+}
+
 export function evaluateMergePolicy({
   changedFiles,
   labels,
   packageJsonRisks: risks = [],
+  exempt = [],
 }) {
-  const protectedFiles = [...changedFiles.filter(isProtected), ...risks].sort();
+  const free = new Set(exempt);
+  const protectedFiles = [
+    ...changedFiles.filter((f) => isProtected(f) && !free.has(f)),
+    ...risks,
+  ].sort();
   const approved = labels.includes(APPROVAL_LABEL);
   return {
     ok: protectedFiles.length === 0 || approved,
@@ -226,6 +365,26 @@ function fileAt(commit, path) {
   }
 }
 
+function blobAt(commit, path) {
+  try {
+    return execFileSync("git", ["show", `${commit}:${path}`], {
+      stdio: ["ignore", "pipe", "pipe"],
+      maxBuffer: 64 * 1024 * 1024,
+    });
+  } catch {
+    return null;
+  }
+}
+
+function anchorCommit(rev) {
+  try {
+    const { commit } = JSON.parse(fileAt(rev, "scripts/visual-anchor.json"));
+    return /^[0-9a-f]{40}$/.test(commit) ? commit : null;
+  } catch {
+    return null;
+  }
+}
+
 function main() {
   const { base, head } = parseArgs(process.argv.slice(2));
   let labels;
@@ -243,9 +402,21 @@ function main() {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   }).trim();
+  const anchor = anchorCommit(base); // main tip, not the older fork point
+  const exempt = anchor
+    ? visualBaselineExempt({
+        changedFiles,
+        readBase: (p) => blobAt(forkPoint, p),
+        readHead: (p) => blobAt(head, p),
+        readAnchor: (p) => blobAt(anchor, p),
+      })
+    : new Set();
+  for (const path of exempt)
+    console.log(`EXEMPT: ${path} (drift within limit)`);
   const result = evaluateMergePolicy({
     changedFiles,
     labels,
+    exempt: [...exempt],
     packageJsonRisks: changedFiles.includes("package.json")
       ? packageJsonRisks(
           fileAt(forkPoint, "package.json"),
