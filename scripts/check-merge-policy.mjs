@@ -185,7 +185,9 @@ export const BASELINE_DIR = "tests/visual/visual-regression.spec.ts-snapshots/";
 export const LIMITS = { 1440: 0.03, 390: 0.15 };
 
 export function widthOf(path) {
-  const m = /-(1440|390)px-/.exec(path.slice(BASELINE_DIR.length));
+  const m = /^[a-z0-9-]*?-(1440|390)px-(?:light|dark)-visual-linux\.png$/.exec(
+    path.slice(BASELINE_DIR.length),
+  );
   return m ? Number(m[1]) : null;
 }
 
@@ -197,16 +199,20 @@ export function decodePng(buf) {
   let pos = 8;
   let hdr = null;
   const idat = [];
+  let ended = false;
   while (pos + 8 <= buf.length) {
     const len = buf.readUInt32BE(pos);
     const type = buf.toString("latin1", pos + 4, pos + 8);
     const body = buf.subarray(pos + 8, pos + 8 + len);
     if (type === "IHDR") hdr = body;
     else if (type === "IDAT") idat.push(body);
-    else if (type === "IEND") break;
+    else if (type === "IEND") {
+      ended = true;
+      break;
+    } else throw new Error("unsupported png"); // tRNS, gAMA, iCCP, acTL, ...
     pos += 12 + len;
   }
-  if (!hdr) throw new Error("unsupported png");
+  if (!hdr || !ended) throw new Error("unsupported png");
   const width = hdr.readUInt32BE(0);
   const height = hdr.readUInt32BE(4);
   const [depth, color, , , interlace] = [8, 9, 10, 11, 12].map((i) => hdr[i]);
@@ -214,9 +220,14 @@ export function decodePng(buf) {
   if (depth !== 8 || !channels || interlace !== 0) {
     throw new Error("unsupported png");
   }
-  const raw = inflateSync(Buffer.concat(idat));
   const stride = width * channels;
-  if (raw.length !== (stride + 1) * height) throw new Error("unsupported png");
+  const expected = (stride + 1) * height;
+  if (!width || !height || width > 20000 || height > 60000 || expected > 2e8) {
+    throw new Error("unsupported png");
+  }
+  // Bounded inflate: a decompression bomb throws instead of exhausting memory.
+  const raw = inflateSync(Buffer.concat(idat), { maxOutputLength: expected });
+  if (raw.length !== expected) throw new Error("unsupported png");
   const data = Buffer.alloc(stride * height);
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
@@ -256,12 +267,11 @@ export function driftRatio(a, b) {
   const n = a.width * a.height;
   for (let i = 0; i < n; i++) {
     const o = i * a.channels;
-    const d = Math.max(
-      Math.abs(a.data[o] - b.data[o]),
-      Math.abs(a.data[o + 1] - b.data[o + 1]),
-      Math.abs(a.data[o + 2] - b.data[o + 2]),
-    );
-    if (d > 25) diff++;
+    let d = 0;
+    for (let c = 0; c < a.channels; c++) {
+      d = Math.max(d, Math.abs(a.data[o + c] - b.data[o + c]));
+    }
+    if (d > 25) diff++; // all channels, alpha included
   }
   return diff / n;
 }
@@ -283,6 +293,7 @@ export function visualBaselineExempt({
       const [b, h, a] = [readBase(path), readHead(path), readAnchor(path)];
       if (!limit || !b || !h || !a) continue;
       const head = decodePng(h);
+      if (head.width !== widthOf(path)) continue; // name must match the real width
       const vsBase = driftRatio(decodePng(b), head);
       const vsAnchor = driftRatio(decodePng(a), head);
       if (vsBase <= limit && vsAnchor <= limit) exempt.add(path);
