@@ -6,7 +6,11 @@ import HorizonSea from "@/components/experience/HorizonSea.astro";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import SailReveal from "@/components/motion/SailReveal.astro";
 import { SHARED_LABELS, SITE, labelFor, type Language } from "@/data/site";
-import { HOME_ONE_LINER, HOME_PRODUCT_LINE } from "@/data/home-copy";
+import {
+  HOME_HEADLINE,
+  HOME_ONE_LINER,
+  HOME_PRODUCT_LINE,
+} from "@/data/home-copy";
 import { emptyRegistryPrimaryCta, emptyRegistrySecondaryCta } from "@/lib/act";
 import {
   lifecycleCtaAccessibleName,
@@ -24,8 +28,9 @@ import FlagshipCapture from "@/components/product/FlagshipCapture.astro";
 /**
  * Experience v6 S2 — brand + flagship hero (Owner 2026-10-01).
  *
- * The H1 is BlueSkyz's one-line promise, the existing localized
- * `SITE.proposition`. Immediately below it the flagship is presented with a
+ * The H1 is the short house line (`HOME_HEADLINE`, already authored in
+ * `pages/<lang>/index.yaml`), one or two lines at the display size, and the
+ * existing localized `SITE.proposition` is the sentence under it. Immediately below it the flagship is presented with a
  * real, labelled capture of the app (`FlagshipCapture`, from the product's
  * showcase record), its name and status chip, its registry one-line
  * description (`productCopy`) and the one primary action, which is
@@ -104,9 +109,9 @@ const flagshipLine =
 const publicContactEmail = SITE.contactEmail || SITE.supportEmail;
 const emptyPrimary = emptyRegistryPrimaryCta(publicContactEmail, lang);
 const emptySecondary = emptyRegistrySecondaryCta(publicContactEmail, lang);
-// Flagship present: the proposition is the H1 and carries the promise alone.
-// Fallback: tagline H1 plus the proposition as the one supporting sentence.
-const supportingLine = flagship ? null : proposition;
+// The proposition is the one supporting sentence under either H1: the short
+// headline when a flagship is public, the company tagline otherwise.
+const headline = HOME_HEADLINE[lang];
 ---
 
 <section
@@ -130,12 +135,12 @@ const supportingLine = flagship ? null : proposition;
         class:list={[
           "hero-headline text-[var(--brand-porcelain)] font-semibold tracking-tight",
           flagship
-            ? "hero-headline--promise max-w-[24ch] text-balance sm:max-w-[32ch] md:max-w-none"
+            ? "hero-headline--promise text-balance"
             : "mt-2 max-w-[11ch] text-4xl sm:text-5xl lg:text-7xl",
         ]}
       >
         {flagship ? (
-          proposition
+          headline
         ) : (
           <>
             <span class="block">{taglineLead}</span>
@@ -145,11 +150,9 @@ const supportingLine = flagship ? null : proposition;
           </>
         )}
       </h1>
-      {supportingLine ? (
-        <p class="hero-tagline mt-5 max-w-xl text-lg leading-relaxed text-[color-mix(in_srgb,var(--brand-porcelain)_82%,transparent)]">
-          {supportingLine}
-        </p>
-      ) : null}
+      <p class="hero-tagline mt-5 max-w-xl text-lg leading-relaxed text-[color-mix(in_srgb,var(--brand-porcelain)_82%,transparent)]">
+        {proposition}
+      </p>
       {productLine && lineFirst && lineSecond ? (
         <p
           class="hero-product-line hero-tagline mt-4 max-w-xl text-base text-[color-mix(in_srgb,var(--brand-porcelain)_82%,transparent)]"
@@ -301,6 +304,7 @@ const supportingLine = flagship ? null : proposition;
               slug={flagship.data.slug}
               screen="today"
               lang={lang}
+              framed
               priority
               lowPriority
               sizes="(min-width: 1024px) 18rem, (min-width: 768px) 17.5rem, 13.75rem"
@@ -367,6 +371,16 @@ const supportingLine = flagship ? null : proposition;
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 2rem;
+  }
+  .hero-content {
+    container: hero-copy / inline-size;
+  }
+  /* Large text on a narrow screen: a four-character Chinese word at the
+     display size is wider than the line, so there the word may break. */
+  @container hero-copy (max-width: 12rem) {
+    .hero-headline :global(.cjk-word) {
+      white-space: normal;
+    }
   }
   .hero-flagship {
     display: contents;
@@ -441,14 +455,6 @@ const supportingLine = flagship ? null : proposition;
     aspect-ratio: 780 / 1440;
     object-fit: contain;
   }
-  /* EX-15: the recorded phone screen ends mid-sentence, so the capture fades
-     out at its floor, the same intentional fade the products page gives its
-     card captures, instead of a hard clip. The fade is a mask on the image
-     (same pixels, nothing redrawn); forced-colors keeps the plain image. */
-  .hero-flagship :global(.flagship-capture__image) {
-    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
-  }
   /* The CTA is never allowed to break inside a word. Full width on phones. */
   .hero-flagship :global(.hero-flagship__cta) {
     width: 100%;
@@ -495,7 +501,7 @@ const supportingLine = flagship ? null : proposition;
       --hero-pad-b: 2.5rem;
       /* Stage height (capture slot + caption) in rem; the line sits at 44 %
          from its top, so 56 % of it lies below the line. */
-      --hero-stage-h: 27.94rem;
+      --hero-stage-h: 30.8rem;
       --hero-field-h: 22rem;
       /* Field line = 24 % above the field's bottom (global.css). */
       --hero-field-bottom: calc(
@@ -547,11 +553,18 @@ const supportingLine = flagship ? null : proposition;
         "body stage";
       /* The stage spans both rows; its extra height is shared by the two rows,
          so the promise (bottom of row 1) and the body (top of row 2) stay a
-         centred group beside the capture. */
-      grid-template-rows: auto auto;
+         centred group beside the capture. The first row's settled height is
+         reserved, so the headline does not move when it paints before the
+         phone, which comes later in the document. */
+      grid-template-rows: minmax(20.5rem, auto) auto;
       column-gap: 2.5rem;
       row-gap: 1.75rem;
       align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid[data-hero-layout="flagship"] {
+        grid-template-rows: minmax(22rem, auto) auto;
+      }
     }
     .hero-grid[data-hero-layout="flagship"] > .hero-content {
       grid-area: copy;
@@ -580,12 +593,6 @@ const supportingLine = flagship ? null : proposition;
         rotateX(var(--hero-tilt-x, 0deg));
       transform-origin: 60% 50%;
     }
-    .hero-flagship :global(.flagship-capture__image) {
-      /* The outer shadow layers sit outside the masked box, so they are gone
-         with the fade (EX-15); the specular top edge stays. */
-      box-shadow: 0 1px 0 0
-        color-mix(in srgb, var(--brand-porcelain) 30%, transparent) inset;
-    }
   }
 
   /* ---- W1 Horizon & Sail (desktop) ----------------------------------------
@@ -600,10 +607,10 @@ const supportingLine = flagship ? null : proposition;
     transform-origin: 30% 88%;
   }
   @media (min-width: 1024px) {
-    /* 18rem so the tilted capture still renders >= 280 px wide. */
+    /* 19rem so the framed, tilted capture still renders >= 280 px wide. */
     .hero-focal {
       justify-self: start;
-      width: 18rem;
+      width: 19rem;
       margin-inline-start: 6%;
     }
     .hero-stage :global(.hero-visual) {
@@ -655,10 +662,6 @@ const supportingLine = flagship ? null : proposition;
   }
 
   @media (forced-colors: active) {
-    .hero-flagship :global(.flagship-capture__image) {
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
     .hero-stage__horizon {
       display: none;
     }

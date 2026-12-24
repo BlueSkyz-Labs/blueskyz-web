@@ -88,13 +88,13 @@ test.describe("negative proof", () => {
     const home = await h1Px(page);
     await page.goto("/en/about/");
     await page.addStyleTag({
-      content: "h1.page-header__title { font-size: 3rem !important; }",
+      content: "h1.page-header__title { font-size: 4.5rem !important; }",
     });
     await settle(page);
     const inner = await h1Px(page);
-    expect(inner).toBe(48);
+    expect(inner).toBe(72);
     expect(hierarchyViolations(home, { "/en/about/": inner })).toEqual([
-      `/en/about/ H1 48px > home H1 ${home}px`,
+      `/en/about/ H1 72px > home H1 ${home}px`,
     ]);
   });
 });

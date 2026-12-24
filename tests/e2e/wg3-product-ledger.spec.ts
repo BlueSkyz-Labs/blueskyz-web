@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
  * Wave G3-A: product surfaces in the quiet-authority grammar.
  * G-04 feature list = hairline rows, no numerals (EX-07).
  * G-05 inspect links = meta voice (secondary at rest, primary on focus).
- * G-06 products index = ledger rows; the home ProductHouse keeps its cards.
+ * G-06 one product card on home, products index and About.
  * Computed styles, tap target, no horizontal overflow at 320/390, axe.
  */
 const LANGS = ["en", "vi"] as const;
@@ -205,36 +205,56 @@ for (const lang of LANGS) {
       }
     });
 
-    test(`${lang} ${theme}: products index rows are a ledger, not cards`, async ({
+    test(`${lang} ${theme}: home, products and About share one product card`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await open(page, `/${lang}/products/`, theme);
-      const cards = page.locator("[data-product-card]");
-      const count = await cards.count();
-      expect(count).toBeGreaterThan(0);
-      const hairline = await resolve(page, "var(--border-subtle)");
-      for (let i = 0; i < count; i += 1) {
-        const card = cards.nth(i);
-        await expect(card).toHaveAttribute("data-product-variant", "ledger");
-        const b = await box(card);
-        expect(b.radius).toBe("0px/0px");
-        expect(b.shadow).toBe("none");
-        expect(b.background).toBe("rgba(0, 0, 0, 0)");
-        expect(b.top).toBe("1px");
-        expect(b.topColor).toBe(hairline);
-        expect(b.other).toEqual(["0px", "0px"]);
-        const pad = await card.evaluate((el) => {
-          const cs = getComputedStyle(el);
-          return [cs.paddingLeft, cs.paddingRight];
-        });
-        expect(pad).toEqual(["0px", "0px"]);
+      const seen: Record<string, unknown>[] = [];
+      for (const [path, expected] of [
+        [`/${lang}/`, 2],
+        [`/${lang}/products/`, 3],
+        [`/${lang}/about/`, 3],
+      ] as const) {
+        await open(page, path, theme);
+        const cards = page.locator("[data-product-card].product-tile");
+        await expect(cards).toHaveCount(expected);
+        for (let i = 0; i < expected; i += 1) {
+          const card = cards.nth(i);
+          for (const part of [
+            "[data-product-thumb]",
+            "[data-product-name]",
+            "[data-product-status]",
+            "[data-product-cta]",
+          ])
+            await expect(card.locator(part), `${path} ${part}`).toHaveCount(1);
+          const b = await box(card);
+          expect(b.radius).not.toBe("0px/0px");
+          expect(b.background).toBe(
+            await resolve(page, "var(--surface-raised)"),
+          );
+          const art = await card
+            .locator("[data-product-thumb]")
+            .evaluate((el) => {
+              const r = el.getBoundingClientRect();
+              const shell = el.parentElement!.getBoundingClientRect();
+              return {
+                share: r.width / shell.width,
+                ratio: r.width / r.height,
+                height: r.height,
+              };
+            });
+          // Large art: edge to edge (less the 1px borders), 3:2 up to the
+          // height of a three-column row.
+          expect(art.share).toBeGreaterThan(0.98);
+          expect(art.ratio).toBeGreaterThan(1.45);
+          expect(art.height).toBeGreaterThan(220);
+          seen.push(b);
+        }
       }
-      const closing = await page
-        .locator(".product-ledger")
-        .evaluate((el) => getComputedStyle(el).borderBottomWidth);
-      expect(closing).toBe("1px");
-      const title = cards.first().locator("[data-product-continuity='card']");
+      for (const look of seen) expect(look).toEqual(seen[0]);
+      await page.goto(`/${lang}/products/`);
+      const title = page.locator("[data-product-continuity='card']").first();
+      await page.keyboard.press("Shift");
       await title.focus();
       expect(
         await title.evaluate((el) => {
@@ -244,17 +264,30 @@ for (const lang of LANGS) {
       ).toEqual([await resolve(page, "var(--text-primary)"), "underline"]);
     });
 
+    test(`${lang} ${theme}: a click anywhere on a tile opens the profile`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await open(page, `/${lang}/about/`, theme);
+      const art = page.locator(".product-tile [data-product-thumb]").first();
+      await art.scrollIntoViewIfNeeded();
+      const b = (await art.boundingBox())!;
+      await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+      await expect(page).toHaveURL(/\/products\/yenlume\/$/);
+    });
+
     test(`${lang} ${theme}: product routes are axe clean`, async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      for (const path of [`/${lang}/products/yenlume/`, `/${lang}/products/`]) {
+      for (const path of [
+        `/${lang}/products/yenlume/`,
+        `/${lang}/products/`,
+        `/${lang}/about/`,
+      ]) {
         await open(page, path, theme);
         await axe(page);
       }
     });
   }
-
-  // The default raised card is not rendered on any built route (the home
-  // ProductHouse is compact); the architecture guard pins it in source.
 
   for (const width of [320, 390]) {
     test(`${lang}: no horizontal overflow at ${width}px`, async ({ page }) => {

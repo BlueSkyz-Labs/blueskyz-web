@@ -9,7 +9,8 @@ sections:
     supporting: Gọn một việc, nhẹ một ngày.
   onewhouse:
     heading: Một mái nhà
-    intro: Rõ ràng từ đầu, vững vàng khi mở rộng. Sản phẩm của chúng tôi thuộc nhiều lĩnh vực khác nhau, nhưng đều bắt đầu từ cùng một cách nghĩ.
+    statement: Rõ ràng từ đầu, vững vàng khi mở rộng.
+    intro: Sản phẩm của chúng tôi thuộc nhiều lĩnh vực khác nhau, nhưng đều bắt đầu từ cùng một cách nghĩ.
     principles:
       - name: Trí tuệ
         summary: Nghĩ sâu. Giải pháp thông minh.

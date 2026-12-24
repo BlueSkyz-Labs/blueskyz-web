@@ -10,9 +10,9 @@ import test from "node:test";
  * G-05  `.story__inspect` / `.showcase__inspect` take their voice from one
  *       shared `:where()` rule on C4 tokens; the component rules keep layout
  *       only (colour, size, weight, underline live in the shared rule).
- * G-06  `ProductCard` keeps its default raised card for ProductHouse; the
- *       opt-in `ledger` variant is a hairline row used only by the four
- *       products index pages.
+ * G-06  One product card on every surface (Owner 2026-12-22): home, products
+ *       index and About all mount `ProductTile`; no surface draws its own card
+ *       and the retired ledger/row/list variants stay gone.
  *
  * Source-level scan of declaration blocks; not a computed-style proof (the
  * e2e spec wg3-product-ledger.spec.ts covers rendered values).
@@ -112,28 +112,34 @@ export function inspectProblems(css, story, showcase) {
   return out;
 }
 
-export function cardProblems(card, house, indexPages) {
+const RETIRED_CARDS =
+  /product-card--ledger|variant="ledger"|class="product-row\b|class="about-product\b/;
+
+/** `surfaces` maps a label to the source of a page or section listing products. */
+export function cardProblems(tile, surfaces) {
   const out = [];
-  if (
-    !/rounded-\[var\(--radius-card\)\] border border-\[var\(--border-hairline\)\] bg-\[var\(--surface-raised\)\]/.test(
-      card,
-    )
-  )
-    out.push("ProductCard: default raised card was removed");
-  if (!/variant\s*=\s*"card"/.test(card))
-    out.push('ProductCard: default variant is not "card"');
-  const ledger = ruleBodies(card, /^\.product-card--ledger$/).join("\n");
-  if (!ledger) out.push("ProductCard: no ledger rule");
-  if (BOX.test(ledger)) out.push("ProductCard: ledger carries a box style");
-  if (!/border-top:\s*1px solid var\(--c4-hairline\)/.test(ledger))
-    out.push("ProductCard: ledger lacks the C4 hairline top rule");
-  if (!/padding:\s*var\(--space-6\) 0/.test(ledger))
-    out.push("ProductCard: ledger padding is not --space-6 0");
-  if (/variant=/.test(house))
-    out.push("ProductHouse: must not opt into a card variant");
-  for (const [label, source] of Object.entries(indexPages)) {
-    if (!/<ProductCard[^>]*variant="ledger"/s.test(source))
-      out.push(`${label}: products index does not pass variant="ledger"`);
+  const css = tile.match(/<style>([\s\S]*)<\/style>/)?.[1] ?? "";
+  const shell = ruleBodies(css, /^\.product-tile$/).join("\n");
+  if (!/border:\s*1px solid var\(--border-subtle\)/.test(shell))
+    out.push("ProductTile: no --border-subtle edge");
+  if (!/border-radius:\s*var\(--radius-media\)/.test(shell))
+    out.push("ProductTile: radius is not the media token");
+  if (!/background:\s*var\(--surface-raised\)/.test(shell))
+    out.push("ProductTile: not on the raised surface");
+  for (const part of [
+    /data-product-thumb=/,
+    /data-product-name/,
+    /data-product-status=\{data\.publicLabel\}/,
+    /class="product-tile__line"/,
+  ])
+    if (!part.test(tile)) out.push(`ProductTile: missing ${part}`);
+  if ((tile.match(/data-product-cta=/g) ?? []).length !== 1)
+    out.push("ProductTile: must render exactly one button");
+  for (const [label, source] of Object.entries(surfaces)) {
+    if (!/<ProductTile\s+product=\{product\}/.test(source))
+      out.push(`${label}: does not mount the shared ProductTile`);
+    if (RETIRED_CARDS.test(source))
+      out.push(`${label}: draws a card of its own`);
   }
   return out;
 }
@@ -143,11 +149,14 @@ const sources = () => ({
   css: read("src/styles/c4-quiet-authority.css"),
   story: read("src/components/product/FeatureStory.astro"),
   showcase: read("src/components/product/ProductShowcase.astro"),
-  card: read("src/components/product/ProductCard.astro"),
-  house: read("src/components/product/ProductHouse.astro"),
-  index: Object.fromEntries(
-    LANGS.map((l) => [l, read(`src/pages/${l}/products/index.astro`)]),
-  ),
+  tile: read("src/components/product/ProductTile.astro"),
+  surfaces: {
+    home: read("src/components/product/ProductHouse.astro"),
+    about: read("src/components/empty-state/AboutComposition.astro"),
+    ...Object.fromEntries(
+      LANGS.map((l) => [l, read(`src/pages/${l}/products/index.astro`)]),
+    ),
+  },
 });
 
 test("WG3-04: the feature list is a hairline list with no numerals, all locales", () => {
@@ -179,9 +188,9 @@ test("WG3-05: inspect links share one C4 meta-voice rule", () => {
   assert.deepEqual(inspectProblems(s.css, s.story, s.showcase), []);
 });
 
-test("WG3-06: default card stays; ledger is opt-in and index-only", () => {
+test("WG3-06: one product card on home, products index and About", () => {
   const s = sources();
-  assert.deepEqual(cardProblems(s.card, s.house, s.index), []);
+  assert.deepEqual(cardProblems(s.tile, s.surfaces), []);
 });
 
 test("negative proof G-04: a tile with radius, shadow, background, lost hairline or a numeral FAILS", () => {
@@ -306,62 +315,48 @@ test("negative proof G-05: cobalt colour, lost 500 weight or a component re-decl
   );
 });
 
-test("negative proof G-06: a boxed ledger, a lost default card or a ProductHouse opt-in FAILS", () => {
+test("negative proof G-06: a second card design, a missing part or a second button FAILS", () => {
   const s = sources();
+  const tile = (from, to) => {
+    const broken = s.tile.replace(from, to);
+    assert.notEqual(broken, s.tile, String(from));
+    return cardProblems(broken, s.surfaces);
+  };
+  assert.ok(tile("background: var(--surface-raised);", "").length > 0);
+  assert.ok(tile("data-product-status={data.publicLabel}", "").length > 0);
   assert.ok(
-    cardProblems(
-      s.card.replace(
-        /(\.product-card--ledger \{)/,
-        "$1\n    border-radius: 1rem;\n    box-shadow: 0 1px 2px red;",
-      ),
-      s.house,
-      s.index,
-    ).length > 0,
+    tile("<article", '<a data-product-cta="x"></a><article').length > 0,
   );
-  assert.ok(
-    cardProblems(
-      s.card.replace("bg-[var(--surface-raised)]", ""),
-      s.house,
-      s.index,
-    ).length > 0,
-  );
-  assert.ok(
-    cardProblems(
-      s.card,
-      s.house.replace(
-        "<ProductCard product={hero}",
-        '<ProductCard variant="ledger" product={hero}',
-      ),
-      s.index,
-    ).length > 0,
-  );
-  assert.ok(
-    cardProblems(s.card, s.house, {
-      ...s.index,
-      vi: s.index.vi.replace('variant="ledger"', ""),
-    }).length > 0,
-  );
+  for (const label of Object.keys(s.surfaces)) {
+    const source = s.surfaces[label];
+    for (const broken of [
+      source.replace("<ProductTile", "<ProductCard"),
+      `${source}<li class="about-product">`,
+      `${source}<article class="product-row">`,
+    ])
+      assert.ok(
+        cardProblems(s.tile, { ...s.surfaces, [label]: broken }).length > 0,
+        label,
+      );
+  }
 });
 
-/** Owner 2026-10-25: the odd last ledger row spans both columns at md+. */
+/** Owner 2026-10-25: from two columns, an odd last tile spans the row. */
 export function oddRowProblems(css) {
   const block = css.match(
-    /@media \(min-width: 48rem\)\s*\{\s*\.product-ledger > :last-child:nth-child\(odd\)\s*\{([^}]*)\}/,
+    /@media \(min-width: 48rem\) and \(max-width: 63\.99rem\)\s*\{\s*:global\(\.product-tiles > :last-child:nth-child\(odd\)\)\s*\{([^}]*)\}/,
   );
   return block && /grid-column:\s*1 \/ -1/.test(block[1])
     ? []
-    : ["odd last ledger row does not span both columns"];
+    : ["odd last tile does not span the two-column row"];
 }
 
-test("G-06: an odd last ledger row spans both columns", () => {
-  assert.deepEqual(
-    oddRowProblems(read("src/styles/c4-quiet-authority.css")),
-    [],
-  );
+test("G-06: an odd last tile spans the two-column row", () => {
+  assert.deepEqual(oddRowProblems(sources().tile), []);
 });
 
 test("negative proof: removing the span rule is caught", () => {
-  const css = read("src/styles/c4-quiet-authority.css");
+  const css = sources().tile;
   const broken = css.replace("grid-column: 1 / -1;", "grid-column: auto;");
   assert.notEqual(broken, css);
   assert.equal(oddRowProblems(broken).length, 1);

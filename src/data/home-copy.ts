@@ -40,6 +40,18 @@ export const HOME_PRODUCT_LINE: Record<
 };
 
 /**
+ * The home H1. The line itself is older copy: `SITE.supporting` and the
+ * `hero.supporting` field of `pages/<lang>/index.yaml`, which a contract test
+ * keeps identical to this map.
+ */
+export const HOME_HEADLINE: Record<Language, string> = {
+  en: "One task done, one day lighter.",
+  vi: "Gọn một việc, nhẹ một ngày.",
+  zh: "办好一件事，轻松一整天。",
+  "zh-hant": "辦好一件事，輕鬆一整天。",
+};
+
+/**
  * Home one-liners under the flagship name (hero) and in the product house.
  * v12 S2 (customer-led): the YENLUME line now answers the landlord's own
  * question (which rooms have not paid, what needs doing today), reframing the

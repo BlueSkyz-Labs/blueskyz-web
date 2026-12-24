@@ -3,7 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 /**
  * Aesthetic S1 (audit 2026-10-12): contact cards are equal columns, no eyebrow
  * restates the H1, the home act rhythm has no double section padding, and the
- * light product-row border is the control border. Each guard has a negative
+ * light product-tile border is the control border. Each guard has a negative
  * proof that breaks the invariant in the DOM and shows the probe notices.
  */
 
@@ -118,7 +118,7 @@ test.describe("S1 home rhythm", () => {
   });
 });
 
-test.describe("S1 product-row border", () => {
+test.describe("S1 product-tile border", () => {
   async function borderColor(page: Page, theme: "light" | "dark") {
     await page.addInitScript((m: string) => {
       try {
@@ -130,7 +130,7 @@ test.describe("S1 product-row border", () => {
     await page.goto("/en/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     return page
-      .locator(".product-row")
+      .locator(".product-tile")
       .first()
       .evaluate((el) => getComputedStyle(el).borderTopColor);
   }
@@ -159,7 +159,7 @@ test.describe("S1 product-row border", () => {
   }) => {
     await borderColor(page, "light");
     const reverted = await page
-      .locator(".product-row")
+      .locator(".product-tile")
       .first()
       .evaluate((el: HTMLElement) => {
         el.style.borderColor = "var(--border-hairline)";

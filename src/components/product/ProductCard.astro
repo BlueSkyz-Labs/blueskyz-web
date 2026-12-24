@@ -1,5 +1,4 @@
 ---
-import { localizedCapture } from "@/lib/locale-capture";
 import type { CollectionEntry } from "astro:content";
 import { SHARED_LABELS, labelFor, type Language } from "@/data/site";
 import {
@@ -16,36 +15,14 @@ import {
   resolveLifecycleCta,
 } from "@/lib/lifecycle-cta";
 import { productTransitionStyle } from "@/lib/product-transition";
-import { SCENE_ART } from "@/components/product/product-scene-copy";
 
 interface Props {
   product: CollectionEntry<"products">;
   lang: Language;
   emphasis?: "default" | "hero";
-  /** Products index only: real capture (when one exists) or icon composition. */
-  showThumb?: boolean;
-  /** Products index cards in the first row: their thumbnails can start in the
-   *  first viewport, so they load eagerly instead of waiting for lazy-load. */
-  eager?: boolean;
-  /** First card only: its thumbnail is the LCP image, fetched at high priority. */
-  priority?: boolean;
-  /** `ledger`: a hairline row instead of a raised card (products index only).
-   *  The default card stays for ProductHouse on the home page. */
-  variant?: "card" | "ledger";
 }
 
-const {
-  product,
-  lang,
-  emphasis = "default",
-  showThumb = false,
-  eager = false,
-  priority = false,
-  variant = "card",
-} = Astro.props;
-const ledger = variant === "ledger";
-const thumbLoading = eager || priority ? "eager" : "lazy";
-const thumbFetchPriority = priority ? "high" : undefined;
+const { product, lang, emphasis = "default" } = Astro.props;
 const { data } = product;
 const profileHref = getProductProfilePath(lang, data.slug);
 const copy = productCopy(data, lang);
@@ -62,20 +39,6 @@ const cta = resolveLifecycleCta(
   },
   lang,
 );
-// Real in-repo capture per slug; any product without one gets the icon composition.
-const CAPTURES: Record<string, { src: string; width: number; height: number }> =
-  {
-    yenlume: {
-      src: "/products/yenlume/showcase/op-01-home-288.webp",
-      width: 288,
-      height: 532,
-    },
-  };
-const capture = showThumb ? CAPTURES[data.slug] : undefined;
-// Scene art per slug: the products-index thumb for a product without a real
-// capture, when scene art exists; anything else keeps the icon composition.
-const sceneArt = showThumb && !capture ? SCENE_ART[data.slug] : undefined;
-const thumbKind = capture ? "capture" : sceneArt ? "scene" : "icon";
 const showProfileLink = cta.href !== profileHref;
 const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
 // Owner 2026-10-25: native apps on the roadmap show on the card as their own
@@ -90,100 +53,40 @@ const nativeRoadmap = (
 );
 ---
 
-<!-- F6: the shell is the size container the card's thumb/body layout
-     queries (a card cannot query itself); the card fills it, so the action row
-     (mt-auto) sits on one baseline in every card of a row. -->
+<!-- F6: the card fills its shell, so the action row (mt-auto) sits on one
+     baseline in every card of a row. -->
 <div class="product-card-shell">
   <article
     data-product-card
     data-product-tier={data.featuredTier}
     class:list={[
       "product-card flex min-w-0 max-w-full flex-col",
-      ledger
-        ? "product-card--ledger"
-        : "rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--surface-raised)] p-4 sm:p-6 transition-[transform,box-shadow,border-color] duration-200 ease-[var(--motion-ease-standard)] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--brand-cobalt)_38%,var(--border-subtle))] hover:shadow-[0_18px_44px_-14px_color-mix(in_srgb,var(--brand-cobalt)_30%,transparent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none",
-      !ledger && emphasis === "hero" && "md:p-8",
+      "rounded-[var(--radius-card)] border border-[var(--border-hairline)] bg-[var(--surface-raised)] p-4 sm:p-6 transition-[transform,box-shadow,border-color] duration-200 ease-[var(--motion-ease-standard)] hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--brand-cobalt)_38%,var(--border-subtle))] hover:shadow-[0_18px_44px_-14px_color-mix(in_srgb,var(--brand-cobalt)_30%,transparent)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none",
+      emphasis === "hero" && "md:p-8",
     ]}
-    data-product-variant={variant}
   >
-    {showThumb && (
-      <div
-        class="product-thumb mb-4"
-        data-product-thumb={thumbKind}
-        aria-hidden="true"
-      >
-        {capture ? (
-          <img
-            src={localizedCapture(capture.src, lang)}
-            width={capture.width}
-            height={capture.height}
-            alt=""
-            class="product-thumb__capture"
-            loading={thumbLoading}
-            fetchpriority={thumbFetchPriority}
-            decoding="async"
-          />
-        ) : sceneArt ? (
-          <>
-            <img
-              src={`${sceneArt.mobile.day}-480.webp`}
-              width="480"
-              height="600"
-              alt=""
-              class="product-thumb__scene product-thumb__scene--light"
-              loading={thumbLoading}
-              fetchpriority={thumbFetchPriority}
-              decoding="async"
-            />
-            <img
-              src={`${sceneArt.mobile.night}-480.webp`}
-              width="480"
-              height="600"
-              alt=""
-              class="product-thumb__scene product-thumb__scene--dark"
-              loading="lazy"
-              decoding="async"
-            />
-          </>
-        ) : (
-          <img
-            src={iconHref}
-            width="112"
-            height="112"
-            alt=""
-            class="product-thumb__icon"
-            loading={thumbLoading}
-            fetchpriority={thumbFetchPriority}
-            decoding="async"
-          />
-        )}
-      </div>
-    )}
-
     <!-- Icon + Status Badge Header -->
     <header class="flex flex-wrap items-start justify-between gap-3">
-      {!showThumb && (
-        <div class="relative flex-shrink-0">
-          <!-- Squircle icon container with ambient drop-shadow -->
+      <div class="relative flex-shrink-0">
+        <!-- Squircle icon container with ambient drop-shadow -->
+        <div
+          class="size-12 sm:size-14 rounded-[1.25rem] overflow-hidden bg-[var(--surface-3)] shadow-[0_8px_24px_-6px_rgba(11,16,32,0.35)] ring-1 ring-inset ring-white/5"
+          aria-hidden="true"
+        >
+          <img
+            src={iconHref}
+            alt=""
+            class="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <!-- Subtle ambient glow matched to brand cobalt -->
           <div
-            class="size-12 sm:size-14 rounded-[1.25rem] overflow-hidden bg-[var(--surface-3)] shadow-[0_8px_24px_-6px_rgba(11,16,32,0.35)] ring-1 ring-inset ring-white/5"
+            class="absolute inset-0 bg-gradient-to-br from-[color-mix(in_srgb,var(--brand-cobalt)_18%,transparent)] to-transparent pointer-events-none"
             aria-hidden="true"
-          >
-            <img
-              src={iconHref}
-              alt=""
-              class="w-full h-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
-            <!-- Subtle ambient glow matched to brand cobalt -->
-            <div
-              class="absolute inset-0 bg-gradient-to-br from-[color-mix(in_srgb,var(--brand-cobalt)_18%,transparent)] to-transparent pointer-events-none"
-              aria-hidden="true"
-            />
-          </div>
+          />
         </div>
-      )}
+      </div>
 
       <!-- Static lifecycle status badge -->
       <span data-product-status={data.publicLabel} class="status-badge min-w-0">
@@ -276,152 +179,12 @@ const nativeRoadmap = (
 </div>
 
 <style>
-  /* F6: every card is a size container; the thumb/body split follows the
-     card's own width, not the viewport (one column by default). */
   .product-card-shell {
-    container: product-card / inline-size;
     display: flex;
     min-width: 0;
     max-width: 100%;
   }
   .product-card {
     flex: 1 1 auto;
-  }
-  /* G-06: ledger row. A hairline above, no box, no raise; the thumb/body
-     split below is unchanged. */
-  .product-card--ledger {
-    padding: var(--space-6) 0;
-    border-top: 1px solid var(--c4-hairline);
-  }
-  .product-card--ledger .product-card__title-link:hover,
-  .product-card--ledger .product-card__title-link:focus-visible {
-    color: var(--text-primary);
-    text-decoration: underline;
-  }
-  /* The thumb edge matches the row rule above it, ledger variant only. */
-  .product-card--ledger .product-thumb {
-    border-color: var(--c4-hairline);
-  }
-  .product-thumb {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    height: 12rem;
-    overflow: hidden;
-    border-radius: calc(var(--radius-card) - 2px);
-    /* LOW-1: same hairline token as the card edge, not a stronger border. */
-    border: 1px solid var(--border-hairline);
-    background:
-      radial-gradient(
-        ellipse at 50% 0%,
-        color-mix(in srgb, var(--brand-cobalt) 16%, transparent),
-        transparent 70%
-      ),
-      var(--surface-subtle);
-    box-shadow: inset 0 1px 0 var(--specular);
-    --specular: color-mix(in srgb, white 70%, transparent);
-  }
-  :global([data-theme="dark"]) .product-thumb {
-    --specular: color-mix(in srgb, white 9%, transparent);
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .product-thumb {
-      --specular: color-mix(in srgb, white 9%, transparent);
-    }
-  }
-
-  /* A real capture, framed like the showcase phones and faded at the stage
-     floor instead of being cut hard. */
-  .product-thumb__capture {
-    width: 9.5rem;
-    height: calc(100% - 1.5rem);
-    margin-top: 1.5rem;
-    object-fit: cover;
-    object-position: top;
-    border-radius: var(--radius-media) var(--radius-media) 0 0;
-    border: 1px solid var(--border-subtle);
-    border-bottom: 0;
-    box-shadow: 0 12px 32px -12px rgba(11, 16, 32, 0.4);
-    mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
-  }
-  .product-thumb__icon {
-    align-self: center;
-    width: 6rem;
-    height: 6rem;
-    border-radius: var(--radius-media);
-    box-shadow: 0 14px 36px -10px rgba(11, 16, 32, 0.4);
-    outline: 1px solid var(--border-subtle);
-  }
-  /* The dark plate is always lazy: hidden in light theme it would only
-     compete with the LCP image. Scene art fills the thumb box edge to edge (mobile crop, lower third
-     kept in frame); no icon badge over the art: the card title names the product. */
-  .product-thumb__scene {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 70%;
-  }
-  /* Theme art swap, same contract as ProductScene: exactly one scene plate
-     is displayed; display:none also removes it from the a11y tree. */
-  .product-thumb__scene--dark {
-    display: none;
-  }
-  :global([data-theme="dark"]) .product-thumb__scene--light {
-    display: none;
-  }
-  :global([data-theme="dark"]) .product-thumb__scene--dark {
-    display: block;
-  }
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .product-thumb__scene--light {
-      display: none;
-    }
-    :global(:root:not([data-theme="light"])) .product-thumb__scene--dark {
-      display: block;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .product-thumb__capture,
-    .product-thumb__icon {
-      transition: transform var(--motion-base, 320ms)
-        var(--ease-emphasized, ease);
-    }
-    .product-card:hover .product-thumb__capture,
-    .product-card:focus-within .product-thumb__capture {
-      transform: translateY(-0.5rem);
-    }
-    .product-card:hover .product-thumb__icon,
-    .product-card:focus-within .product-thumb__icon {
-      transform: translateY(-0.25rem);
-    }
-  }
-  @container product-card (min-width: 32rem) {
-    .product-card:has(> .product-thumb) {
-      display: grid;
-      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-      grid-template-rows: auto auto auto 1fr;
-      column-gap: 1.75rem;
-    }
-    .product-card > * {
-      grid-column: 2;
-    }
-    .product-card > .product-thumb {
-      grid-column: 1;
-      grid-row: 1 / -1;
-      height: auto;
-      min-height: 16rem;
-      margin-bottom: 0;
-    }
-    .product-card > .product-card__actions {
-      align-self: end;
-    }
-  }
-  @media (forced-colors: active) {
-    .product-thumb__capture {
-      mask-image: none;
-    }
   }
 </style>

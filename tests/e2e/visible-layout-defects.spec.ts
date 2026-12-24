@@ -75,12 +75,17 @@ test("About: product names keep a clear gap from their stage badge", async ({
   page,
 }) => {
   await page.goto("/vi/about/");
-  const cards = page.locator(".about-product");
+  const cards = page.locator("[data-about-product]");
   expect(await cards.count()).toBeGreaterThan(0);
+  // Clear space between the name and the badge, beside it or under it.
   const gaps = await cards.evaluateAll((elements) =>
     elements.map((element) => {
+      const name = element.querySelector("[data-product-name]");
       const badge = element.querySelector("[data-product-status]");
-      return badge ? parseFloat(getComputedStyle(badge).marginLeft) : -1;
+      if (!name || !badge) return -1;
+      const n = name.getBoundingClientRect();
+      const b = badge.getBoundingClientRect();
+      return Math.max(b.left - n.right, b.top - n.bottom);
     }),
   );
   for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(6);

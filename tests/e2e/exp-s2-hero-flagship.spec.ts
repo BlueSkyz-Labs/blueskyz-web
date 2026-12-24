@@ -3,13 +3,20 @@ import { hasPublicProducts } from "./product-helpers.ts";
 
 /**
  * Experience v6 S2 — brand + flagship hero (Owner 2026-10-01).
- * H1 = the existing localized site proposition; immediately below, the Sổ Trọ
+ * H1 = the short authored headline, one or two lines at 390 and 1440 px, with
+ * the localized site proposition as the sentence under it; then the Sổ Trọ
  * flagship with a real, labelled capture, name, status chip, registry
  * description and ONE primary action into the profile page.
  * Negative proof: the S1 build puts the registry job line in the H1 and has no
  * capture, so the H1 and capture assertions fail there.
  */
 const H1 = {
+  en: "One task done, one day lighter.",
+  vi: "Gọn một việc, nhẹ một ngày.",
+  zh: "办好一件事，轻松一整天。",
+  "zh-hant": "辦好一件事，輕鬆一整天。",
+} as const;
+const PROPOSITION = {
   en: "We build intelligent products that empower people and elevate the way work gets done.",
   vi: "Chúng tôi làm những sản phẩm thông minh, giúp mọi người làm việc nhẹ nhàng và hiệu quả hơn.",
   zh: "我们打造智能化产品，赋能个人并提升工作方式。",
@@ -26,6 +33,28 @@ for (const lang of Object.keys(H1) as (keyof typeof H1)[]) {
 
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toHaveText(H1[lang]);
+    await expect(page.locator("h1 + p")).toHaveText(PROPOSITION[lang]);
+    await expect(page.locator("h1 + p")).toBeVisible();
+    // The closing band does not repeat the headline.
+    await expect(page.locator("[data-home-close] h2")).not.toHaveText(H1[lang]);
+    for (const [width, size] of [
+      [390, 44],
+      [1440, 64],
+    ] as const) {
+      await page.setViewportSize({ width, height: 844 });
+      const h1 = await page.locator("h1").evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return {
+          size: parseFloat(cs.fontSize),
+          lines: Math.round(
+            el.getBoundingClientRect().height / parseFloat(cs.lineHeight),
+          ),
+        };
+      });
+      expect(h1.size, `H1 size at ${width}`).toBe(size);
+      expect(h1.lines, `H1 lines at ${width}`).toBeLessThanOrEqual(2);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
 
     const hero = page.locator("[data-hero-flagship]");
     await expect(hero).toHaveCount(1);

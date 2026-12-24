@@ -10,7 +10,8 @@ sections:
     supporting: 辦好一件事，輕鬆一整天。
   onewhouse:
     heading: 同一團隊
-    intro: 清晰構建。從容擴展。我們不圍繞單一品類，而是圍繞一種思維方式。
+    statement: 清晰構建。從容擴展。
+    intro: 我們不圍繞單一品類，而是圍繞一種思維方式。
     principles:
       - name: 智慧
         summary: 深度思考。智慧解決方案。

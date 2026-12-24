@@ -30,7 +30,7 @@ for (const lang of LOCALES) {
     }
 
     const sotro = cards.filter({ hasText: "YENLUME" });
-    await expect(sotro.locator(".product-card__body p")).toHaveText(
+    await expect(sotro.locator(".product-tile__line")).toHaveText(
       SOTRO_CUSTOMER_OUTCOME[lang],
     );
     // The section heading must not repeat the badge label visibly.
@@ -54,7 +54,7 @@ test("YENLUME shows its real capture, Sổ Tâm its scene art", async ({
     "data-product-thumb",
     "capture",
   );
-  await expect(sotro.locator("[data-product-thumb] img")).toHaveAttribute(
+  await expect(sotro.locator(".product-tile__capture")).toHaveAttribute(
     "src",
     /\/products\/yenlume\/showcase\/.+\.webp$/,
   );

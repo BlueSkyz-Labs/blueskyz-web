@@ -7,7 +7,7 @@ import { expect, test } from "@playwright/test";
  * Negative proof: the pre-change build renders the old VI H1, "Nâng tầm",
  * "Xác minh" and an ASCII comma, so the absence assertions fail there.
  */
-const NEW_H1 =
+const PROPOSITION =
   "Chúng tôi làm những sản phẩm thông minh, giúp mọi người làm việc nhẹ nhàng và hiệu quả hơn.";
 const OLD_H1 =
   "Chúng tôi xây dựng sản phẩm thông minh, giúp con người làm chủ và nâng tầm cách làm việc.";
@@ -18,7 +18,8 @@ test.describe("U10 VI home, tagline and verify label", () => {
   }) => {
     await page.goto("/vi/");
     const body = page.locator("body");
-    await expect(page.locator("h1")).toContainText(NEW_H1);
+    await expect(page.locator("h1")).toHaveText("Gọn một việc, nhẹ một ngày.");
+    await expect(page.locator("h1 + p")).toHaveText(PROPOSITION);
     // Copy polish 2026-11-11 (Owner asked for customer-centred editing)
     // replaces the 2026-10-15 preview sub-line; the 2026-10-12 line stays gone.
     // Copy v1 2026-11-23 (flagship Lead): the product is open, positioned as
@@ -45,9 +46,9 @@ test.describe("U10 VI home, tagline and verify label", () => {
     await expect(nav.getByRole("link", { name: "Xác minh" })).toHaveCount(0);
   });
 
-  test("VI about lede agrees with the home H1", async ({ page }) => {
+  test("VI about lede agrees with the home sentence", async ({ page }) => {
     await page.goto("/vi/about/");
-    await expect(page.locator("main")).toContainText(NEW_H1);
+    await expect(page.locator("main")).toContainText(PROPOSITION);
     await expect(page.locator("main")).not.toContainText("làm chủ");
   });
 

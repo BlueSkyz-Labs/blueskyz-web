@@ -3,8 +3,9 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { PAGE_META } from "@/data/page-meta";
 import Container from "@/components/layout/Container.astro";
 import PageHeader from "@/components/layout/PageHeader.astro";
-import ProductCard from "@/components/product/ProductCard.astro";
+import ProductTile from "@/components/product/ProductTile.astro";
 import ProofFirstEmptyState from "@/components/product/ProofFirstEmptyState.astro";
+import { productCopy } from "@/lib/product-copy";
 import { getPublicProducts } from "@/lib/products";
 
 const products = await getPublicProducts();
@@ -52,16 +53,19 @@ const emptyDescription =
           >
             {allInDevelopment ? "In development" : "Products"}
           </h2>
-          <div class="product-ledger mt-6 grid gap-x-8 md:grid-cols-2">
+          <div class="product-tiles mt-6">
             {products.map((product, index) => (
-              <ProductCard
-                product={product}
-                variant="ledger"
-                lang="en"
-                showThumb
-                eager={index < 3}
-                priority={index === 0}
-              />
+              <div class="min-w-0">
+                <ProductTile
+                  product={product}
+                  lang="en"
+                  line={productCopy(product.data, "en").shortDescription}
+                  detail
+                  sizes="(min-width: 64rem) 25rem, (min-width: 48rem) 48vw, 92vw"
+                  eager={index < 3}
+                  priority={index === 0}
+                />
+              </div>
             ))}
           </div>
           <p class="mt-10">

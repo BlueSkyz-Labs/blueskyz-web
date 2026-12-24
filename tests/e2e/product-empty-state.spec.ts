@@ -64,11 +64,12 @@ test.describe("published registry listing", () => {
           expect(cardText).not.toContain("preview");
         }
         const actionLinks = await card
-          .locator(":scope > div:last-child a")
+          .locator(".product-tile__body > a")
           .evaluateAll((links) =>
             links.map((link) => link.getAttribute("href")),
           );
-        expect(new Set(actionLinks).size).toBe(actionLinks.length);
+        // One button per card, so an action can never be doubled.
+        expect(actionLinks).toHaveLength(1);
         for (const href of actionLinks) {
           expect(href).toContain(`/${lang}/products/`);
         }

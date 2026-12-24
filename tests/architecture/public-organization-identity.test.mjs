@@ -43,8 +43,11 @@ test("Owner-confirmed operating year is visible without asserting founding date"
 test("public About products and status labels come from the public registry", () => {
   const composition = read("src/components/empty-state/AboutComposition.astro");
   assert.match(composition, /getPublicProducts\(\)/);
-  assert.match(composition, /ProductStatus/);
-  assert.match(composition, /publicLabel/);
+  // The shared tile renders the badge; About only hands it the registry entry.
+  assert.match(composition, /<ProductTile\s+product=\{product\}/);
+  const tile = read("src/components/product/ProductTile.astro");
+  assert.match(tile, /data-product-status=\{data\.publicLabel\}/);
+  assert.match(tile, /const \{ statusLabel \} = productCopy\(data, lang\)/);
   for (const locale of LOCALES) {
     assert.match(
       read(`src/pages/${locale}/about.astro`),
