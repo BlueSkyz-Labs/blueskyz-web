@@ -1,0 +1,124 @@
+{
+  "registry_version": 1,
+  "standard": "golden-engineering-change-assurance",
+  "last_reviewed": "2026-08-31",
+  "claim_boundary": "References are provenance and gap-analysis inputs. Their presence does not establish certification, conformity or complete implementation of any external standard.",
+  "sources": [
+    {
+      "id": "ISO-12207-2026",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC/IEEE 12207:2026 — Systems and software engineering — Software life cycle processes",
+      "use": ["lifecycle_processes", "iterative_incremental_tailoring"],
+      "scope_note": "Public standard metadata/summary used as alignment input; no certification claim."
+    },
+    {
+      "id": "ISO-24748-5-2017",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC/IEEE 24748-5:2017 — Systems and software engineering — Life cycle management — Part 5: Software development planning",
+      "use": ["software_development_planning", "planning_control"],
+      "scope_note": "Public standard metadata/summary used as alignment input."
+    },
+    {
+      "id": "ISO-16326-2019",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC/IEEE 16326:2019 — Systems and software engineering — Life cycle processes — Project management",
+      "use": ["project_planning", "project_control"],
+      "scope_note": "Public standard metadata/summary used as alignment input."
+    },
+    {
+      "id": "ISO-29148-2018",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC/IEEE 29148:2018 — Systems and software engineering — Life cycle processes — Requirements engineering",
+      "use": ["requirements_quality", "requirements_information_items"],
+      "scope_note": "Public standard metadata/summary used as alignment input."
+    },
+    {
+      "id": "ISO-42010-2022",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC/IEEE 42010:2022 — Software, systems and enterprise — Architecture description",
+      "use": ["architecture_description", "viewpoints_and_decisions"],
+      "scope_note": "Public standard metadata/summary used as alignment input."
+    },
+    {
+      "id": "ISO-25010-2023",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC 25010:2023 — Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model",
+      "use": ["quality_attributes", "non_functional_quality"],
+      "scope_note": "Public standard metadata/summary used as alignment input."
+    },
+    {
+      "id": "ISO-16085-2021",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC/IEEE 16085:2021 — Systems and software engineering — Life cycle processes — Risk management",
+      "use": ["risk_management", "risk_treatment"],
+      "scope_note": "Public standard metadata/summary used as alignment input."
+    },
+    {
+      "id": "ISO-29119-2-2021",
+      "kind": "industry_standard_metadata",
+      "title": "ISO/IEC/IEEE 29119-2:2021 — Software and systems engineering — Software testing — Part 2: Test processes",
+      "use": ["testing_process", "verification_lifecycle"],
+      "scope_note": "Public standard metadata/summary used as alignment input."
+    },
+    {
+      "id": "NIST-SSDF-1.1",
+      "kind": "public_security_framework",
+      "title": "NIST SP 800-218 — Secure Software Development Framework (SSDF) Version 1.1",
+      "use": ["secure_sdlc", "integrated_security_practices"]
+    },
+    {
+      "id": "OWASP-SAMM",
+      "kind": "public_security_framework",
+      "title": "OWASP Software Assurance Maturity Model (SAMM)",
+      "use": ["governance", "design", "implementation", "verification", "operations"]
+    },
+    {
+      "id": "SLSA",
+      "kind": "public_supply_chain_framework",
+      "title": "Supply-chain Levels for Software Artifacts (SLSA)",
+      "use": ["provenance", "build_integrity"]
+    },
+    {
+      "id": "DORA",
+      "kind": "industry_research",
+      "title": "DORA software-delivery research and capability guidance",
+      "use": ["small_batches", "fast_feedback", "delivery_outcomes", "documentation_quality"]
+    },
+    {
+      "id": "OPENAI-HARNESS-ENGINEERING",
+      "kind": "frontier_engineering_reference",
+      "title": "OpenAI — Harness Engineering",
+      "use": ["repo_native_durable_truth", "execution_plans", "machine_feedback", "agent_first_repository"]
+    },
+    {
+      "id": "OPENAI-SYMPHONY",
+      "kind": "frontier_engineering_reference",
+      "title": "OpenAI — Symphony orchestration reference/specification",
+      "use": ["work_orchestration", "reconciliation", "bounded_concurrency", "project_work_control"]
+    },
+    {
+      "id": "ANTHROPIC-LONG-RUNNING-HARNESSES",
+      "kind": "frontier_engineering_reference",
+      "title": "Anthropic engineering guidance on long-running agent harnesses and managed agents",
+      "use": ["persistent_state", "planner_value", "verification", "harness_cost_and_expiration"]
+    },
+    {
+      "id": "GITHUB-SPEC-KIT",
+      "kind": "agentic_engineering_reference",
+      "title": "GitHub Spec Kit / agentic specification-driven development",
+      "use": ["constitution", "spec", "plan", "tasks", "analysis", "convergence"]
+    },
+    {
+      "id": "SUPERPOWERS-PLANNING-VERIFICATION",
+      "kind": "agentic_engineering_reference",
+      "title": "Superpowers planning and verification-before-completion practices",
+      "use": ["implementation_planning", "task_sizing", "evidence_before_completion"]
+    },
+    {
+      "id": "COMPOUND-ENGINEERING",
+      "kind": "agentic_engineering_reference",
+      "title": "Compound Engineering workflow",
+      "use": ["plan_review", "compound_learning", "adaptive_ceremony"]
+    }
+  ]
+}

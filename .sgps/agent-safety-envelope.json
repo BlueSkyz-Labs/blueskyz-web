@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "sgps-default-v1",
+  "writable_scopes": [
+    "src/**",
+    "tests/**",
+    "docs/**"
+  ],
+  "protected_surfaces": [
+    ".sgps/**",
+    "AGENTS.md",
+    "SECURITY.md",
+    "GOVERNANCE.md",
+    "INVARIANTS.md",
+    "docs/product/**",
+    "docs/adr/**",
+    "docs/security/**",
+    "docs/portfolio-updates/**",
+    "core/**",
+    "decisions/**",
+    "manifest/**",
+    "schemas/**",
+    "tools/**"
+  ],
+  "secrets_denied": [
+    ".env",
+    "credentials/**",
+    "production/**",
+    "**/*secret*",
+    "**/*token*"
+  ],
+  "network": {
+    "default": "deny",
+    "allow": []
+  },
+  "connectors": {
+    "default": "deny",
+    "allow": []
+  },
+  "approval_required": [
+    "destructive-operation",
+    "governance-change",
+    "release-change",
+    "security-policy-change"
+  ],
+  "evidence": {
+    "high_risk_actions": "required",
+    "record_fields": [
+      "action",
+      "actor",
+      "timestamp",
+      "result",
+      "evidence_ref"
+    ]
+  }
+}

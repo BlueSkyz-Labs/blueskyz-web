@@ -20,3 +20,10 @@ public/site.webmanifest
 # SGPS shared runner (GP-80): copied byte-for-byte from sgps-core, never reformatted.
 scripts/sgps-pdv-run.mjs
 docs/memory/INDEX.md
+
+# SGPS v1.15.0 managed namespace (sgps.py upgrade/init writes it; verify-project
+# checks the bytes against the release hashes, so it is never reformatted).
+.agents/
+.sgps/
+!.sgps/experience-performance-friction.json
+sgps.lock.json
