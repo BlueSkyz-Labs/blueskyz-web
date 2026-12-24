@@ -186,7 +186,7 @@ test("negative proof: a decompression bomb is refused, not inflated", () => {
   const bomb = Buffer.concat([
     Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     chunk("IHDR", hdr),
-    chunk("IDAT", deflateSync(Buffer.alloc(200 * 1024 * 1024))),
+    chunk("IDAT", deflateSync(Buffer.alloc(100 * 1024 * 1024))),
     chunk("IEND", Buffer.alloc(0)),
   ]);
   assert.throws(() => decodePng(bomb), /./);

@@ -222,7 +222,13 @@ export function decodePng(buf) {
   }
   const stride = width * channels;
   const expected = (stride + 1) * height;
-  if (!width || !height || width > 20000 || height > 60000 || expected > 2e8) {
+  if (
+    !width ||
+    !height ||
+    width > 20000 ||
+    height > 60000 ||
+    expected > 64 * 1024 * 1024
+  ) {
     throw new Error("unsupported png");
   }
   // Bounded inflate: a decompression bomb throws instead of exhausting memory.
@@ -370,11 +376,9 @@ function blobAt(commit, path) {
   }
 }
 
-function anchorCommit(forkPoint) {
+function anchorCommit(rev) {
   try {
-    const { commit } = JSON.parse(
-      fileAt(forkPoint, "scripts/visual-anchor.json"),
-    );
+    const { commit } = JSON.parse(fileAt(rev, "scripts/visual-anchor.json"));
     return /^[0-9a-f]{40}$/.test(commit) ? commit : null;
   } catch {
     return null;
@@ -398,7 +402,7 @@ function main() {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
   }).trim();
-  const anchor = anchorCommit(forkPoint);
+  const anchor = anchorCommit(base); // main tip, not the older fork point
   const exempt = anchor
     ? visualBaselineExempt({
         changedFiles,
