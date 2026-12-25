@@ -317,7 +317,8 @@ async function command(app, args) {
   if (!run) throw new UsageError('Dùng: up | down | probe | monkey | drive (xem đầu tệp)')
   if (!app.roles[args.role]) throw new UsageError(`--role phải là một trong: ${Object.keys(app.roles).join(', ')}`)
   if (!(await app.isUp())) throw new UsageError('App chưa mở: node scripts/verify-app.mjs up')
-  app.shots = join(app.out, args.cmd)
+  if (args.as !== undefined && (args.as === true || !/^[\w-]+$/.test(args.as))) throw new UsageError('--as cần một tên chỉ gồm chữ, số, gạch nối, ví dụ --as thu-tien')
+  app.shots = join(app.out, args.as ? `${args.cmd}-${args.as}` : args.cmd) // a run clears its folder: testers working at the same time each give --as
   rmSync(app.shots, { recursive: true, force: true })
   mkdirSync(app.shots, { recursive: true })
   const findings = new Map()

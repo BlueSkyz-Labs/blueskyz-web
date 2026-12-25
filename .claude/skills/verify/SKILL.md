@@ -1,6 +1,7 @@
 ---
 name: verify
 description: Prove a page change on the running blueskyz-web site before committing. Builds and opens the real pages, uses them as a visitor would, tries to break them. Not the same as the merge gate (static checks and tests).
+user-invocable: true
 ---
 
 # Verify on the running site
@@ -24,9 +25,13 @@ Exit 1 means something blocks. Use the final address with its language (`/vi/abo
 ## What "verified" means
 
 1. You drove the changed journey to its real end, not just opened the page: the visitor reaches a product, a proof or a way to contact us. A change in one language was opened in all four.
-2. You tried what a hurried customer does: open from a shared link, double tap, back halfway, reload, switch language and theme in the middle, no JavaScript.
+2. You tried what a hurried customer does: open from a shared link, double tap, back halfway, reload, switch language and theme in the middle, no JavaScript, Escape or a closed sheet halfway, and the flag off when the change sits behind a flag.
 3. You ran `probe` on every screen the diff touches and `monkey` starting from one of them. All pages at once is about two minutes with one `probe` per language.
 4. You opened the screenshots and looked. The next step is on the screen, there is no dead end, and nobody needs an extra tap compared with before.
+
+## Use a workflow to find edge cases
+
+When the change touches a whole journey, money, signing or sign-in, or before a release, one pair of eyes is not enough. Use a workflow: one tester per journey with this skill, then a different agent that tries to refute every finding on another record. Read-only, under 10 agents, a mid-size model is enough. Each tester adds `--as <name>` to its commands, or the runs wipe each other's screenshots, and gives the steps, what happened and what a visitor expects. Only findings the second agent saw itself count; also list what held up and what nobody tried.
 
 How you get there is your choice. Go deeper where the change is risky, and stay short where it is not.
 
@@ -36,6 +41,10 @@ How you get there is your choice. Go deeper where the change is risky, and stay 
 - Already there: list it in the pull request under "Found while verifying"; do not hide it and do not widen the change. A false claim or a wrong fact is reported at once.
 - `http4xx`, `console` and `error-text` are warnings: read each one.
 - Pull request line: `Verified in the app: <journey, what you tried to break, result>`. If you could not run it, write `NOT VERIFIED` and why.
+
+## Say what you ran
+
+Give the commands, what they showed and the screens you looked at. If the app did not build or start, that is the result: paste the exact error, never a guess and never "should work".
 
 ## Limits
 
