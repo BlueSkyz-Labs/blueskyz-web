@@ -34,16 +34,16 @@ const MARK = "--port 4173"; // words only this process has in its command line
 const OUT = join(ROOT, "test-results", "verify-app");
 const PID = join(ROOT, "test-results", "verify-app.pid");
 
-const answers = () =>
+const status = () =>
   fetch(WEB, { signal: AbortSignal.timeout(2000) }).then(
-    (r) => r.ok,
-    () => false,
+    (r) => r.status,
+    () => 0,
   );
 const ourPid = () => {
   const pid = existsSync(PID) ? Number(readFileSync(PID, "utf8")) : 0;
   return pid && isOurs(pid, MARK) ? pid : 0;
 };
-const isUp = async () => Boolean(ourPid()) && (await answers());
+const isUp = async () => Boolean(ourPid()) && (await status()) === 200;
 
 async function down() {
   if (ourPid()) await stop(ourPid(), MARK);
@@ -51,9 +51,16 @@ async function down() {
 }
 
 async function up() {
-  if (await isUp()) return;
+  if (await isUp()) {
+    console.log(`Already open: ${WEB}, from an earlier build.`);
+    console.log(
+      "After a change run down, then up, or you check the old pages.",
+    );
+    return;
+  }
   await down();
-  if (await answers())
+  if (await status())
+    // any answer, a 404 too: the port is taken
     throw new UsageError(`${WEB} is served by another process; stop it first.`);
   for (const dir of [OUT, dirname(PID)]) mkdirSync(dir, { recursive: true });
   const log = openSync(join(OUT, "app.log"), "w");
