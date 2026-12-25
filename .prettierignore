@@ -19,6 +19,7 @@ public/site.webmanifest
 
 # SGPS shared runner (GP-80): copied byte-for-byte from sgps-core, never reformatted.
 scripts/sgps-pdv-run.mjs
+scripts/lib/app-driver.mjs
 docs/memory/INDEX.md
 
 # SGPS v1.15.0 managed namespace (sgps.py upgrade/init writes it; verify-project
