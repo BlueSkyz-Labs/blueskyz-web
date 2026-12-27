@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "profiles": {
+    "core": {"must": ["static", "unit", "integration-where-boundary", "negative-proof", "flake-policy"], "consider": ["property", "mutation"]},
+    "web": {"must": ["critical-e2e", "accessibility", "web-security"], "consider": ["playwright", "performance"]},
+    "cloudflare-worker": {"must": ["runtime-native-integration", "runtime-smoke"], "consider": ["workers-vitest", "createTestHarness"]},
+    "mobile": {"must": ["platform-integration", "mobile-security", "accessibility"], "consider": ["device-runtime"]},
+    "ai-agentic": {"must": ["eval-contract", "independent-oracle", "runtime-harness-identity"], "consider": ["repeated-trials", "grader-calibration"]},
+    "sensitive-private": {"must": ["security", "privacy", "abuse-negative-tests"], "consider": ["fuzz"]},
+    "financial": {"must": ["numerical-invariants", "property"], "consider": ["mutation", "differential"]},
+    "distributed": {"must": ["contract-or-integration", "runtime-recovery"], "consider": ["load", "fault-injection", "chaos"]},
+    "contract-service": {"must": ["boundary-compatibility"], "consider": ["consumer-driven-contract"]}
+  }
+}

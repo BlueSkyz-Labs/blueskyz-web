@@ -1,0 +1,43 @@
+{
+  "standard": "golden-testing",
+  "version": "1.1.0",
+  "document_id": "GTS-2026-08-18",
+  "status": "LOCK",
+  "canonical": "standards/testing/GOLDEN_TESTING_STANDARD.md",
+  "canonical_sha256": "4f621c83acfe140ff659cef3b56d93472943234d2b6bfe3016c470f4d4e6f3ce",
+  "source_registry": "standards/testing/SOURCE_REGISTRY.json",
+  "profiles": "standards/testing/profiles.json",
+  "schemas": {
+    "quality_contract": "standards/testing/schemas/quality-contract.schema.json",
+    "test_registry": "standards/testing/schemas/test-registry.schema.json",
+    "test_evidence": "standards/testing/schemas/test-evidence.schema.json"
+  },
+  "last_verified": "2026-08-18",
+  "apiVersion": "sgps.io/v1",
+  "kind": "Standard",
+  "metadata": {
+    "id": "sgps.standard.testing",
+    "name": "SGPS Testing Standard",
+    "aliases": ["GTS"],
+    "version": "1.1.0",
+    "documentId": "GTS-2026-08-18"
+  },
+  "spec": {
+    "domain": "testing",
+    "normativity": "normative",
+    "canonicalDocument": "standards/testing/GOLDEN_TESTING_STANDARD.md",
+    "canonicalSha256": "4f621c83acfe140ff659cef3b56d93472943234d2b6bfe3016c470f4d4e6f3ce",
+    "sourceRegistry": "standards/testing/SOURCE_REGISTRY.json",
+    "profiles": "standards/testing/profiles.json",
+    "schemas": {
+      "qualityContract": "standards/testing/schemas/quality-contract.schema.json",
+      "testRegistry": "standards/testing/schemas/test-registry.schema.json",
+      "testEvidence": "standards/testing/schemas/test-evidence.schema.json"
+    }
+  },
+  "sgpsStatus": {
+    "maturity": "stable",
+    "publication": "released",
+    "lastVerified": "2026-08-18"
+  }
+}

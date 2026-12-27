@@ -1,0 +1,43 @@
+{
+  "standard": "golden-security-review",
+  "version": "1.0.0",
+  "document_id": "GSRS-2026-08-18",
+  "status": "LOCK",
+  "canonical": "standards/security/GOLDEN_SECURITY_REVIEW_STANDARD.md",
+  "canonical_sha256": "d17d26137ef7ef104fbb1999d641dcea3a9b1c842ba5bf8fdf9beaab1effd944",
+  "source_registry": "standards/security/SOURCE_REGISTRY.json",
+  "profiles": "standards/security/profiles.json",
+  "schemas": {
+    "security_contract": "standards/security/schemas/security-contract.schema.json",
+    "security_control_registry": "standards/security/schemas/security-control-registry.schema.json",
+    "security_review_evidence": "standards/security/schemas/security-review-evidence.schema.json"
+  },
+  "last_verified": "2026-08-18",
+  "apiVersion": "sgps.io/v1",
+  "kind": "Standard",
+  "metadata": {
+    "id": "sgps.standard.security",
+    "name": "SGPS Security Standard",
+    "aliases": ["GSRS"],
+    "version": "1.0.0",
+    "documentId": "GSRS-2026-08-18"
+  },
+  "spec": {
+    "domain": "security",
+    "normativity": "normative",
+    "canonicalDocument": "standards/security/GOLDEN_SECURITY_REVIEW_STANDARD.md",
+    "canonicalSha256": "d17d26137ef7ef104fbb1999d641dcea3a9b1c842ba5bf8fdf9beaab1effd944",
+    "sourceRegistry": "standards/security/SOURCE_REGISTRY.json",
+    "profiles": "standards/security/profiles.json",
+    "schemas": {
+      "securityContract": "standards/security/schemas/security-contract.schema.json",
+      "securityControlRegistry": "standards/security/schemas/security-control-registry.schema.json",
+      "securityReviewEvidence": "standards/security/schemas/security-review-evidence.schema.json"
+    }
+  },
+  "sgpsStatus": {
+    "maturity": "stable",
+    "publication": "released",
+    "lastVerified": "2026-08-18"
+  }
+}

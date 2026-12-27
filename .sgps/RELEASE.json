@@ -1,0 +1,368 @@
+{
+  "version": "1.15.0",
+  "release_tag": "v1.15.0",
+  "date": "2026-11-10",
+  "status": "UNSIGNED_RELEASE_CANDIDATE",
+  "extraction_sources": {
+    "blackangelz/ApexAgent": "f08b85c5178391a397957cbb221347666b14764c",
+    "blackangelz/sotro": "01dfeadd75d1decbedc82d0fb4cd1183589eafa4",
+    "blackangelz/sotam": "4064c514549e9a1525fcc6223abaa77a5268c3ef"
+  },
+  "profiles": [
+    "ai-enabled",
+    "commercial-paid",
+    "commercial-paid-vn",
+    "financial",
+    "free-entry",
+    "global-ready",
+    "mobile-local-first",
+    "multi-tenant",
+    "sensitive-private",
+    "web-cloud"
+  ],
+  "decisions_through": "SGPS-DEC-2026-071",
+  "source_decisions_through": "SGPS-DEC-2026-071",
+  "verification": [
+    "python tools/sgps.py verify-repo",
+    "python tools/sgps.py self-test",
+    "python tools/sgps_verify_repo_json_test.py",
+    "python tools/sgps_release_integrity_test.py",
+    "python tools/sgps_release_integrity.py self-test",
+    "python tools/sgps_release_claim.py self-test",
+    "python tools/sgps_stop_guard.py self-test",
+    "python tools/sgps_lanes.py self-test",
+    "python tools/sgps_project_convergence_test.py",
+    "python tools/sgps_elite.py self-test",
+    "python tools/sgps_elite.py doctor",
+    "python tools/sgps_metrics.py self-test",
+    "python tools/sgps_testing.py self-test",
+    "python tools/sgps_testing.py source-gate",
+    "python tools/sgps_security.py self-test",
+    "python tools/sgps_security.py source-gate",
+    "python tools/sgps_rcr_test.py",
+    "python tools/sgps_rcr.py self-test",
+    "python tools/sgps_rcr.py source-gate",
+    "python tools/sgps_repository_health.py self-test",
+    "python tools/sgps_repository_health.py source-gate",
+    "python tools/sgps_nomenclature_test.py",
+    "python tools/sgps_release_versioning_test.py",
+    "python tools/sgps_product_compatibility_test.py",
+    "python tools/sgps_effective_context_test.py",
+    "python tools/sgps_task_context_test.py",
+    "python tools/sgps_task_context.py self-test",
+    "python tools/sgps_paid_go_live_test.py",
+    "python tools/sgps_paid_go_live.py self-test",
+    "python tools/sgps_paid_go_live.py source-gate",
+    "python tools/sgps_market_payment_profile_test.py",
+    "python tools/sgps_market_payment_profile.py self-test",
+    "python tools/sgps_market_payment_profile.py source-gate",
+    "python tools/sgps_source_state_test.py",
+    "python tools/sgps_portfolio_dashboard.py self-test",
+    "python tools/sgps_portfolio_github_sync.py self-test",
+    "python tools/sgps_experience_test.py",
+    "python tools/sgps_selftest_purity_test.py",
+    "python tools/sgps_gate_mutation_guard_test.py",
+    "python tools/sgps_experience_registry_test.py",
+    "python tools/sgps_research_evidence_test.py",
+    "python tools/sgps_work_frontier_test.py",
+    "python tools/sgps_work_frontier_discovery_test.py",
+    "python tools/sgps_work_frontier_github.py self-test",
+    "python tools/sgps_work_frontier_github_test.py",
+    "python tools/sgps_work_frontier_reconcile.py self-test",
+    "python tools/sgps_work_frontier_reconcile_test.py",
+    "python tools/sgps_work_frontier_pilot.py self-test",
+    "python tools/sgps_work_frontier_pilot_test.py",
+    "python tools/sgps_work_frontier_observation.py self-test",
+    "python tools/sgps_work_frontier_observation_test.py",
+    "python tools/sgps_authority_evidence_test.py",
+    "python tools/sgps_progress_evidence_test.py",
+    "python tools/sgps_merge_gate.py self-test",
+    "python tools/sgps_repo_bootstrap.py self-test",
+    "python tools/sgps_app_token.py self-test",
+    "python tools/sgps_lessons_test.py",
+    "python tools/sgps_lessons.py self-test",
+    "python tools/sgps_prompt_route_test.py",
+    "python tools/sgps_prompt_route.py validate",
+    "python tools/sgps_prompt_route.py self-test",
+    "python tools/sgps_prompt_route_vnext.py validate",
+    "python tools/sgps_prompt_route_vnext.py self-test",
+    "python tools/sgps_model_router_test.py",
+    "python tools/sgps_model_router.py validate",
+    "python tools/sgps_model_router.py self-test",
+    "python tools/sgps_go_trailer.py self-test",
+    "python tools/sgps_go_trailer_strict_test.py",
+    "python tools/sgps_agent_metrics.py self-test",
+    "python tools/sgps_direct_cli_guard.py self-test",
+    "python tools/sgps_direct_cli_guard.py check --project .",
+    "python tools/sgps_agents_budget_test.py",
+    "python tools/sgps_agents_budget_test.py self-test",
+    "python tools/sgps_free_worker_test.py",
+    "python tools/sgps_free_api_lane_test.py",
+    "python tools/sgps_finops_record_test.py",
+    "python tools/sgps_finops.py self-test",
+    "python tools/sgps_finops.py doctor --project .",
+    "python tools/sgps_exa_budget.py self-test",
+    "python tools/sgps_cx.py self-test",
+    "python tools/sgps_ci.py self-test",
+    "python tools/sgps_improve.py self-test",
+    "python tools/sgps_ci.py lint --project .",
+    "python tools/sgps_task_prompt_entry.py validate",
+    "python tools/sgps_task_prompt_entry.py self-test",
+    "python tools/sgps_prompt_assurance_vnext.py self-test",
+    "python tools/sgps_dev_autonomy.py self-test",
+    "python tools/sgps_experience_proof.py self-test",
+    "python tools/sgps_gate.py source",
+    "python tools/sgps_gate.py release"
+  ],
+  "standards": {
+    "ux": {
+      "version": "1.0.0",
+      "manifest": "standards/ux/manifest.json"
+    },
+    "testing": {
+      "version": "1.1.0",
+      "manifest": "standards/testing/manifest.json"
+    },
+    "security": {
+      "version": "1.0.0",
+      "manifest": "standards/security/manifest.json"
+    },
+    "experience_cjs": {
+      "version": "1.0.0",
+      "document": "standards/experience/CUSTOMER_JOURNEY_SPEED_STANDARD.md",
+      "source_registry": "standards/experience/CX_SOURCE_REGISTRY.json"
+    },
+    "app_finops": {
+      "version": "1.0.0",
+      "manifest": "standards/finops/manifest.json",
+      "document": "standards/finops/GOLDEN_APP_FINOPS_STANDARD.md"
+    },
+    "technology": {
+      "version": "1.0.0",
+      "manifest": "standards/technology/manifest.json",
+      "document": "standards/technology/GOLDEN_TECHNOLOGY_LIFECYCLE_STANDARD.md"
+    },
+    "repository_health": {
+      "version": "1.0.0",
+      "manifest": "standards/repository-health/manifest.json"
+    },
+    "engineering_change_assurance": {
+      "version": "1.0.0",
+      "manifest": "standards/assurance/manifest.json"
+    },
+    "adoption_propagation": {
+      "version": "1.1.0",
+      "manifest": "standards/adoption/manifest.json"
+    },
+    "experience": {
+      "version": "1.4.0",
+      "manifest": "standards/experience/manifest.json"
+    },
+    "research_evidence": {
+      "version": "1.0.0",
+      "manifest": "standards/research/manifest.json"
+    },
+    "risk_control_resilience": {
+      "version": "1.0.0",
+      "manifest": "standards/risk/manifest.json"
+    }
+  },
+  "source_components": {
+    "engineering_change_assurance": {
+      "version": "1.0.0",
+      "manifest": "standards/assurance/manifest.json",
+      "publication": "released",
+      "decision": "PD-2026-022",
+      "note": "Published in SGPS 1.12.0; project adoption remains explicit."
+    },
+    "adoption_propagation": {
+      "version": "1.1.0",
+      "manifest": "standards/adoption/manifest.json",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-022",
+      "base_decision": "PD-2026-023",
+      "published_baseline": {
+        "version": "1.0.0",
+        "release": "v1.12.0"
+      },
+      "note": "GAPS 1.1 first published in SGPS 1.15.0: hardens state orthogonality and strict registry truth over GAPS 1.0 (published in v1.12.0). Project adoption remains explicit.",
+      "release": "v1.15.0"
+    },
+    "canonical_nomenclature": {
+      "version": "1.0.0",
+      "manifest": "manifest/nomenclature.json",
+      "publication": "released",
+      "decision": "PD-2026-024"
+    },
+    "release_versioning_policy": {
+      "version": "1.0.0",
+      "document": "policies/RELEASE_VERSIONING_POLICY.md",
+      "publication": "released",
+      "decision": "PD-2026-025"
+    },
+    "product_compatibility": {
+      "version": "1.0.0",
+      "manifest": "policies/product-compatibility.json",
+      "document": "policies/PRODUCT_COMPATIBILITY_CONTRACT.md",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-001",
+      "note": "Published in SGPS 1.13.0; project adoption remains explicit."
+    },
+    "effective_context_resolution": {
+      "version": "1.0.0",
+      "manifest": "protocols/effective-context.json",
+      "document": "protocols/EFFECTIVE_CONTEXT_RESOLUTION_PROTOCOL.md",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-002",
+      "note": "Published in SGPS 1.13.0; project adoption remains explicit."
+    },
+    "task_context_routing": {
+      "version": "0.1.0",
+      "protocol": "protocols/task-context-routing.json",
+      "document": "protocols/TASK_CONTEXT_ROUTING_PROTOCOL.md",
+      "tool": "tools/sgps_task_context.py",
+      "test": "tools/sgps_task_context_test.py",
+      "skill": "skills/task-context-routing/SKILL.md",
+      "evals": "standards/context-routing/AGENT_EVAL_CASES.md",
+      "publication": "released",
+      "status": "candidate_promotion_decision_required",
+      "parent_decision": "SGPS-DEC-2026-002",
+      "note": "Published in SGPS 1.15.0 as a candidate. Stable-route pilot evidence is merged with canonical source-gate PASS. Ambient routing remains disabled until a separate Owner promotion decision; pilot completion is evidence, not authority or global adoption.",
+      "release": "v1.15.0"
+    },
+    "product_opportunity_admission": {
+      "version": "1.0.0",
+      "document": "decisions/SGPS-DEC-2026-003-product-opportunity-admission-substitution.md",
+      "skill": "skills/product-opportunity-review/SKILL.md",
+      "reference_index": "docs/research/PRODUCT_OPPORTUNITY_REFERENCE_INDEX.md",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-003",
+      "note": "First published in SGPS 1.15.0. Project adoption remains explicit.",
+      "release": "v1.15.0"
+    },
+    "integration_verification_truth": {
+      "version": "1.0.0",
+      "document": "decisions/SGPS-DEC-2026-005-integration-verification-truth.md",
+      "skill": "skills/integration-verification/SKILL.md",
+      "audit": "docs/audit/2026-08-31-integration-verification-truth-audit-red-team.md",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-005",
+      "note": "Provider-neutral integration verification, first published in SGPS 1.15.0. Project adoption remains explicit.",
+      "release": "v1.15.0"
+    },
+    "portfolio_experience": {
+      "version": "1.4.0",
+      "manifest": "standards/experience/manifest.json",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-012",
+      "note": "Experience 1.4 first published in SGPS 1.15.0: Brand Operationalization, Public Truth & Touchpoint Integrity, extending DEC-010 Brand Architecture / Product Attribution / Identity-IP governance. Product adoption remains explicit.",
+      "base_decision": "SGPS-DEC-2026-004",
+      "execution_foundation_decision": "SGPS-DEC-2026-006",
+      "evidence_foundation_decision": "SGPS-DEC-2026-007",
+      "integrity_decision": "SGPS-DEC-2026-008",
+      "brand_architecture_decision": "SGPS-DEC-2026-010",
+      "brand_operationalization_decision": "SGPS-DEC-2026-012",
+      "release": "v1.15.0"
+    },
+    "research_evidence": {
+      "version": "1.0.0",
+      "manifest": "standards/research/manifest.json",
+      "document": "standards/research/GOLDEN_RESEARCH_EVIDENCE_STANDARD.md",
+      "skill": "skills/research/SKILL.md",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-009",
+      "note": "GRES 1.0 first published in SGPS 1.15.0. Operationalizes E0 research convergence, contradiction/falsification, claim-evidence truth, evidence escalation and durable research handover.",
+      "release": "v1.15.0"
+    },
+    "architecture_authority": {
+      "version": "0.1.0",
+      "contract": "standards/architecture/AUTHORITY_MAP_CONTRACT.json",
+      "tool": "tools/sgps_architecture_authority.py",
+      "test": "tools/sgps_architecture_authority_test.py",
+      "decision": "SGPS-DEC-2026-013",
+      "pattern": "patterns/architecture/customer-platform-authority-separation.md",
+      "research": "docs/research/2026-09-09-architecture-authority-customer-platform-red-team.md",
+      "publication": "released",
+      "status": "candidate_dual_pilot_required",
+      "note": "Published in SGPS 1.15.0 as a candidate. AUTHORITY_MAP remains a separate candidate adapter and does not enter Architecture 1.0 core VIEW_TYPES before dual-pilot evidence.",
+      "release": "v1.15.0"
+    },
+    "risk_control_resilience": {
+      "version": "1.0.0",
+      "manifest": "standards/risk/manifest.json",
+      "document": "standards/risk/GOLDEN_RISK_CONTROL_RESILIENCE_STANDARD.md",
+      "tool": "tools/sgps_rcr.py",
+      "test": "tools/sgps_rcr_test.py",
+      "pilot": "docs/risk/SGPS_CORE_RCR_PILOT.json",
+      "publication": "released",
+      "decision": "SGPS-DEC-2026-014",
+      "status": "source_verified",
+      "note": "RCR 1.0 first published in SGPS 1.15.0 as a first-class standards domain. Exact-head RCR verification and unified source-gate evidence are complete; project adoption remains explicit.",
+      "release": "v1.15.0"
+    },
+    "decision_architecture": {
+      "version": "0.2.0",
+      "contract": "standards/decision-architecture/DECISION_ARCHITECTURE_CONTRACT.json",
+      "schema": "standards/decision-architecture/SOLUTION_DECISION_CONTRACT.schema.json",
+      "tool": "tools/sgps_decision_architecture.py",
+      "test": "tools/sgps_decision_architecture_test.py",
+      "skill": "skills/decision-architecture/SKILL.md",
+      "evals": "standards/decision-architecture/AGENT_EVAL_CASES.md",
+      "decision": "SGPS-DEC-2026-015",
+      "profile": "standards/decision-architecture/POST_DESIGN_ARCHITECTURE_CHALLENGE_PROFILE.md",
+      "portfolio_adoption_decision": "SGPS-DEC-2026-023",
+      "research": "docs/research/2026-09-12-decision-architecture-full-red-team.md",
+      "design": "docs/superpowers/specs/2026-09-12-sgps-decision-architecture-design.md",
+      "publication": "released",
+      "status": "candidate_dual_pilot_required",
+      "note": "Published in SGPS 1.15.0 as a candidate. SDC/tooling are not globally promoted before Sổ Trọ + Sổ Tâm dual-pilot evidence. The Post-Design Architecture Challenge profile (SGPS-DEC-2026-023) ships with it; profile compliance is not globally routed until dual-pilot evidence and post-pilot promotion review close per DEC-015 and DEC-023.",
+      "release": "v1.15.0"
+    },
+    "paid_go_live_assurance": {
+      "version": "0.1.0",
+      "contract": "protocols/paid-go-live-assurance.json",
+      "schema": "schemas/paid-go-live-assurance.schema.json",
+      "document": "protocols/PAID_GO_LIVE_ASSURANCE_PROTOCOL.md",
+      "tool": "tools/sgps_paid_go_live.py",
+      "test": "tools/sgps_paid_go_live_test.py",
+      "pilot_protocol": "protocols/PAID_PROVIDER_PILOT_PROTOCOL.md",
+      "decision": "SGPS-DEC-2026-016",
+      "research": "docs/research/2026-09-16-paid-billing-go-live-full-red-team.md",
+      "design": "docs/superpowers/specs/2026-09-16-sgps-paid-go-live-assurance-design.md",
+      "publication": "released",
+      "status": "candidate_multi_pilot_required",
+      "note": "Published in SGPS 1.15.0 as a candidate. Provider selection and paid-production readiness remain project-local evidence-bound truth, and pilot completion does not auto-promote this candidate or any vendor.",
+      "release": "v1.15.0"
+    },
+    "portfolio_internationalization": {
+      "version": "0.1.0",
+      "profiles": [
+        "standards/ux/profiles/multilingual-core.md",
+        "standards/ux/profiles/cjk-ready.md"
+      ],
+      "decision": "SGPS-DEC-2026-019",
+      "publication": "released",
+      "status": "portfolio_adoption_required",
+      "note": "Four-language presentation baseline and durable preference-resolution contract, first published in SGPS 1.15.0. Product runtime activation remains evidence-gated.",
+      "release": "v1.15.0"
+    },
+    "vietnam_payment_market_profile": {
+      "version": "0.2.0",
+      "profile": "profiles/commercial-paid-vn/PROFILE.md",
+      "contract": "profiles/commercial-paid-vn/provider-lane.json",
+      "tool": "tools/sgps_market_payment_profile.py",
+      "test": "tools/sgps_market_payment_profile_test.py",
+      "decision": "SGPS-DEC-2026-020",
+      "research": "docs/research/2026-09-19-vietnam-payment-final-audit.md",
+      "publication": "released",
+      "status": "candidate_project_pilot_required",
+      "note": "Published in SGPS 1.15.0 as a candidate under DEC-016, hardened by GRES FULL wallet research. Records research-backed provider pilot dispositions and wallet/processor/Product-authority separation without creating Golden vendor truth. 2C2P remains QUALIFY; Airwallex VN remains WATCH/NOT_VERIFIED; conversion uplift and exact merchant wallet enablement require project evidence.",
+      "wallet_pattern": "patterns/payment/wallet-processor-product-authority-separation.md",
+      "wallet_research_contract": "docs/research/2026-09-19-wallet-payment-research-contract.json",
+      "wallet_claim_ledger": "docs/research/2026-09-19-wallet-payment-claim-evidence-ledger.json",
+      "wallet_contradictions": "docs/research/2026-09-19-wallet-payment-contradiction-register.json",
+      "release": "v1.15.0"
+    }
+  },
+  "release_evidence_ref": "manifest/release-history.json"
+}

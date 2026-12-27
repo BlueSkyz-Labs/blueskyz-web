@@ -25,12 +25,14 @@ test("Mistral sits after Go and before the Claude API, for public and synthetic 
   assert.deepEqual(planLanes(t({ complexity: 2, data_class: "public" })), [
     "free",
     "go",
+    "kiro",
     "mistral",
     "claude_api",
     "claude_sub",
   ]);
   assert.deepEqual(planLanes(t({ complexity: 4, data_class: "synthetic" })), [
     "go",
+    "kiro",
     "mistral",
     "claude_api",
     "claude_sub",

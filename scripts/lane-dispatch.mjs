@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * Lane dispatcher: runs one task down the cheapest-first chain
- * free pool -> OpenCode Go -> Claude API -> Claude subscription.
+ * free pool -> OpenCode Go -> Kiro -> Mistral -> Claude API -> Claude subscription.
  *
  *   echo '{"id":"t1","task":"code_test","complexity":2,"prompt":"..."}' \
- *     | node scripts/lane-dispatch.mjs --thread lane-x [--max-lane free|go|claude_api] [--start N]
+ *     | node scripts/lane-dispatch.mjs --thread lane-x [--max-lane free|go|kiro|mistral|claude_api] [--start N]
  *
  * Prints JSON {id, lane, exit, output}. Exit 0 = draft produced by a cheap
  * lane; 4 = hand to the Claude subscription (the lead or its subagent);

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "standard": "golden-engineering-change-assurance",
+  "version": "1.0.0",
+  "decision": "PD-2026-022",
+  "selection_rule": "select the highest material assurance need across complexity, uncertainty, coupling, security/privacy, data, operations/release, external/business impact, provider/cost/lock-in, reversibility and legal/contractual consequence",
+  "profiles": {
+    "A0": {
+      "name": "MICRO",
+      "durable_plan_required": false,
+      "independent_review_default": false,
+      "human_gate_default": false,
+      "required": [
+        "explicit_intent",
+        "applicable_proof",
+        "preserve_higher_authority_truth"
+      ]
+    },
+    "A1": {
+      "name": "ROUTINE",
+      "durable_plan_required": false,
+      "independent_review_default": false,
+      "human_gate_default": false,
+      "required": [
+        "objective",
+        "scope",
+        "testable_acceptance",
+        "implementation_approach",
+        "verification"
+      ]
+    },
+    "A2": {
+      "name": "STANDARD",
+      "durable_plan_required": true,
+      "independent_review_default": true,
+      "human_gate_default": false,
+      "required": [
+        "context",
+        "objective",
+        "scope_and_material_non_goals",
+        "applicable_requirements",
+        "acceptance_criteria",
+        "current_state_reconnaissance",
+        "constraints_and_invariants",
+        "implementation_strategy",
+        "bounded_work_and_dependencies",
+        "verification_contract",
+        "material_risks",
+        "rollout_and_rollback_when_material"
+      ]
+    },
+    "A3": {
+      "name": "SIGNIFICANT",
+      "durable_plan_required": true,
+      "independent_review_default": true,
+      "human_gate_default": false,
+      "required": [
+        "A2",
+        "design_or_architecture_reasoning_when_applicable",
+        "adr_for_durable_architecture_decision_when_applicable",
+        "alternatives_and_tradeoffs",
+        "security_privacy_or_failure_analysis_when_applicable",
+        "migration_and_compatibility_when_applicable",
+        "rollout",
+        "rollback_or_backout",
+        "observability_when_material",
+        "risk_surface_routed_independent_assurance",
+        "system_or_runtime_verification"
+      ]
+    },
+    "A4": {
+      "name": "CRITICAL",
+      "durable_plan_required": true,
+      "independent_review_default": true,
+      "human_gate_default": true,
+      "required": [
+        "A3",
+        "explicit_failure_mode_and_risk_treatment",
+        "recovery_or_backout_proof",
+        "exact_revision_independent_verification",
+        "explicit_owner_authorization_for_protected_boundary",
+        "staged_or_limited_promotion_when_appropriate",
+        "post_promotion_observation_when_required"
+      ]
+    }
+  },
+  "work_ready": {
+    "all_profiles": [
+      "intent_sufficient",
+      "scope_bounded",
+      "acceptance_testable",
+      "material_requirements_resolved",
+      "applicable_constraints_known",
+      "risk_classified",
+      "required_planning_or_design_complete",
+      "dependencies_satisfied_or_safely_partitioned",
+      "verification_defined",
+      "authorization_valid"
+    ],
+    "A3_A4_additional": [
+      "required_architecture_assurance_passed",
+      "required_risk_treatment_accepted",
+      "required_independent_gate_ready",
+      "required_human_gate_satisfied_for_affected_action"
+    ]
+  },
+  "completion_states": [
+    "IMPLEMENTED",
+    "VERIFIED",
+    "ACCEPTED",
+    "RELEASED",
+    "OBSERVED",
+    "OUTCOME_CONFIRMED"
+  ],
+  "forbidden_shortcuts": [
+    "agent_success_implies_done",
+    "plan_complete_implies_project_complete",
+    "document_exists_implies_assurance",
+    "green_low_fidelity_subset_implies_acceptance",
+    "worker_self_expands_authority",
+    "same_assumption_multi_agent_agreement_implies_independence"
+  ],
+  "emergency_minimum": [
+    "problem",
+    "immediate_bounded_action",
+    "material_risk",
+    "verification",
+    "rollback_or_backout"
+  ]
+}
