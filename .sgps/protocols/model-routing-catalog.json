@@ -1,0 +1,860 @@
+{
+  "schema_version": "1.1.0",
+  "decision": "SGPS-DEC-2026-051",
+  "reviewed_at": "2026-11-07",
+  "review_interval_days": 14,
+  "sources": [
+    "https://opencode.ai/zen/v1/models",
+    "https://opencode.ai/zen/go/v1/models",
+    "https://opencode.ai/docs/zen/",
+    "https://opencode.ai/v2/docs/console/go/"
+  ],
+  "notes": [
+    "Model ids, prices, free periods and privacy terms are volatile provider data read on reviewed_at. Re-read the sources before relying on them; a stale catalog makes free-tier routing NOT VERIFIED.",
+    "prior_quality is an UNMEASURED prior in [0,1]. Ledger outcomes replace it as evidence accumulates.",
+    "Owner 2026-11-07: Free-tier models (tier 1) run directly on OpenCode Go (channel opencode_go) as standardized across the portfolio, with opencode_cli retained as a secondary fallback.",
+    "OpenCode Go is for coding-agent traffic (custom User-Agent, stable x-opencode-session). Do not use it as a bulk text API.",
+    "Owner 2026-11-02 & 2026-11-07: Claude Fable models are excluded from normal routing; former tiers 3 and 4 are consolidated into a single mid/escalation tier (tier 3: Claude Sonnet, Antigravity Sonnet, Claude Haiku). Unresolved tier 3 tasks escalate directly to tier 4 (Claude Opus & Argon Lead). Owner 2026-11-09 amendment: Claude Fable 5.2 is the single FINAL escalation, reachable only through the `final_escalation` block after every available tier 4 Manager model has been tried and failed; it is not a tier, not a Manager and not a verdict roster member.",
+    "Owner 2026-11-07: Antigravity native subagents (Gemini Flash Latest, Antigravity Claude Sonnet, and Argon Lead Architect) are integrated into the harness alongside OpenCode Go and Claude Ultra $200/month Workspace API.",
+    "market: a cited public benchmark (vendor claim or leaderboard) blended 50/50 with prior_quality as the starting score; ledger outcomes from portfolio operation then dominate."
+  ],
+  "tiers": {
+    "1": {
+      "name": "free",
+      "role": "grunt work, OpenCode Go free tier"
+    },
+    "2": {
+      "name": "go_and_flash",
+      "role": "grunt and parallel worker pool (prepaid OpenCode Go allowance + Antigravity Gemini Flash Latest)"
+    },
+    "3": {
+      "name": "mid_escalation",
+      "role": "unified mid/escalation tier (Claude Sonnet, Antigravity Sonnet, Claude Haiku); escalates directly to Opus/Argon on failure"
+    },
+    "4": {
+      "name": "lead_opus_argon",
+      "role": "Manager tier: top escalation, architecture lead, critical review and final decision (Owner roster Opus, Argon, Astra, Sol)"
+    }
+  },
+  "privacy_classes": {
+    "zdr": {
+      "meaning": "provider declares no training and zero retention",
+      "allowed_data": [
+        "public",
+        "synthetic",
+        "internal_non_sensitive"
+      ]
+    },
+    "no_train_retained": {
+      "meaning": "no training, retained for a period (safety)",
+      "allowed_data": [
+        "public",
+        "synthetic",
+        "internal_non_sensitive"
+      ]
+    },
+    "trains": {
+      "meaning": "free period used to collect data and improve the model",
+      "allowed_data": [
+        "public",
+        "synthetic"
+      ]
+    },
+    "unknown": {
+      "meaning": "stealth or undeclared terms",
+      "allowed_data": [
+        "public",
+        "synthetic"
+      ]
+    },
+    "approved_provider": {
+      "meaning": "portfolio-approved provider under PD-2026-004 (Anthropic)",
+      "allowed_data": [
+        "public",
+        "synthetic",
+        "internal_non_sensitive",
+        "personal"
+      ]
+    }
+  },
+  "channels": {
+    "opencode_go": {
+      "how": "OpenAI-compatible POST https://opencode.ai/zen/go/v1/chat/completions through the project's Go worker with automatic 3-key load balancer & 429 key rotation — serves both Tier 1 Free models and Tier 2 Go allowance models",
+      "env": [
+        "OPENCODE_GO_API_KEY_1",
+        "OPENCODE_GO_API_KEY_2",
+        "OPENCODE_GO_API_KEY_3"
+      ],
+      "load_balancer": {
+        "strategy": "least_used_round_robin_with_429_cooldown",
+        "cooldown_429_seconds": 900,
+        "disable_on_http": [
+          401,
+          403
+        ],
+        "auto_failover": true
+      }
+    },
+    "opencode_cli": {
+      "how": "project free-pool worker (isolated CLI account config, per-attempt timeout, ledger); never a bare opencode run",
+      "env": []
+    },
+    "antigravity_subagent": {
+      "how": "Antigravity native subagent orchestration via invoke_subagent tool (Workspace: inherit; Model: flash_lite|flash|pro|inherit) with Argon Lead",
+      "env": [
+        "ANTIGRAVITY_APP_DATA_DIR",
+        "SGPS_HARNESS_HOST"
+      ]
+    },
+    "claude_sub": {
+      "how": "subagent in the lead's Claude session (Agent tool model alias haiku|sonnet|opus); counts against the subscription",
+      "env": []
+    },
+    "claude_api": {
+      "how": "Anthropic Messages API; auto-activates when ANTHROPIC_API_KEY is set (uses portfolio default Claude Workspace ID wrkspc_01W87Ryo9B8SWcFtDmNgx9sj for Claude Ultra $200/month included API allowance) or SGPS_CLAUDE_API_MONTHLY_CAP_USD > 0",
+      "default_workspace_id": "wrkspc_01W87Ryo9B8SWcFtDmNgx9sj",
+      "workspace_header": "anthropic-workspace-id",
+      "env": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_WORKSPACE_ID",
+        "CLAUDE_WORKSPACE_ID",
+        "SGPS_CLAUDE_API_MONTHLY_CAP_USD"
+      ]
+    },
+    "mistral_api": {
+      "how": "OpenAI-compatible POST https://api.mistral.ai/v1/chat/completions through the project's free-pool worker (provider mistral); peer of opencode_go in the paid-credit tier, capped by the Owner's monthly credit; public/synthetic data only until commercial terms are verified; ids are pinned (mistral-large-latest resolves to Large 3 and medium-latest to deprecated Medium 3.5, checked via GET /v1/models 2026-11-10); deepseek/glm entries are third-party models served by Mistral, hosting region NOT VERIFIED, so they act as same-family failover for opencode_go; probe 2026-11-10 (4 code tasks x2): codestral-2508 8/8, mistral-large-4 8/8 (fallback only), deepseek-v4-1-flash 7/8, glm-5-3 7/8, small-2603 6/8; report SOTRO_FINOPS/reports/mistral-probe-2026-11-10.json",
+      "env": [
+        "MISTRAL_API_KEY"
+      ]
+    }
+  },
+  "resource_pools": {
+    "opencode_go": {
+      "endpoint": "https://opencode.ai/zen/go/v1/chat/completions",
+      "slots": [
+        "OPENCODE_GO_API_KEY_1",
+        "OPENCODE_GO_API_KEY_2",
+        "OPENCODE_GO_API_KEY_3"
+      ],
+      "fallback_env": [
+        "OPENCODE_GO_API_KEY",
+        "OPENCODE_API_KEY"
+      ],
+      "load_balancer": "least_used_round_robin_with_429_cooldown",
+      "cooldown_429_seconds": 900,
+      "disable_on_http": [
+        401,
+        403
+      ]
+    },
+    "exa_api": {
+      "endpoint": "https://api.exa.ai/search",
+      "slots": [
+        "EXA_API_KEY_1",
+        "EXA_API_KEY_2",
+        "EXA_API_KEY_3"
+      ],
+      "fallback_env": [
+        "EXA_API_KEY"
+      ],
+      "load_balancer": "least_used_round_robin_with_429_cooldown",
+      "cooldown_429_seconds": 900,
+      "disable_on_http": [
+        401,
+        402,
+        403
+      ]
+    },
+    "claude_workspace": {
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "default_workspace_id": "wrkspc_01W87Ryo9B8SWcFtDmNgx9sj",
+      "workspace_header": "anthropic-workspace-id",
+      "plan": "claude_ultra_200_workspace_api",
+      "monthly_allowance_usd": 200.0,
+      "env": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_WORKSPACE_ID",
+        "CLAUDE_WORKSPACE_ID"
+      ]
+    },
+    "mistral_api": {
+      "endpoint": "https://api.mistral.ai/v1/chat/completions",
+      "slots": [
+        "MISTRAL_API_KEY"
+      ],
+      "fallback_env": [],
+      "cooldown_429_seconds": 900,
+      "disable_on_http": [
+        401,
+        403
+      ],
+      "monthly_cap_usd": 15,
+      "cap_file": "SOTRO_FINOPS/mistral-budget.json"
+    },
+    "mistral_vibe": {
+      "endpoint": "vibe CLI programmatic mode (vibe --prompt ... --output-dir)",
+      "slots": [
+        "MISTRAL_VIBE_API_KEY"
+      ],
+      "fallback_env": [],
+      "monthly_cap_usd": 150,
+      "reset": "1st day of each calendar month",
+      "not_a_chat_pool": true,
+      "note": "Vibe Code allowance is separate from the 15 USD API/Studio allowance; key from console Code > Vibe CLI; training opt-out and plan terms NOT VERIFIED"
+    }
+  },
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-free",
+      "caps": [
+        "tools"
+      ],
+      "family": "deepseek",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.7,
+      "cost_rank": 0,
+      "limited_time": true,
+      "market": {
+        "benchmark": "DeepSWE v1.1",
+        "score": 77.0,
+        "scale": 100,
+        "kind": "vendor_claim",
+        "source": "https://api-docs.deepseek.com/news/news261017/"
+      }
+    },
+    {
+      "id": "glm-5.3-flash-free",
+      "caps": [
+        "tools",
+        "vision"
+      ],
+      "family": "glm",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.6,
+      "cost_rank": 0,
+      "limited_time": true,
+      "market": {
+        "benchmark": "DeepSWE v1.1",
+        "score": 63.4,
+        "scale": 100,
+        "kind": "vendor_claim",
+        "source": "https://z.ai/blog/glm-5.3-flash"
+      }
+    },
+    {
+      "id": "beam-free",
+      "caps": [
+        "tools",
+        "long_context"
+      ],
+      "family": "beam",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "no_train_retained",
+      "prior_quality": 0.6,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "nemotron-3.5-super-vl-free",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "family": "nemotron",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "trains",
+      "prior_quality": 0.55,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "mimo-v2.6-flash-free",
+      "caps": [
+        "tools",
+        "vision"
+      ],
+      "family": "mimo",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "trains",
+      "prior_quality": 0.55,
+      "cost_rank": 0,
+      "limited_time": true,
+      "market": {
+        "benchmark": "DeepSWE v1.1",
+        "score": 65.7,
+        "scale": 100,
+        "kind": "vendor_claim",
+        "source": "https://mimo.mi.com/docs/en-US/news/latest/v2-6"
+      }
+    },
+    {
+      "id": "big-pickle",
+      "caps": [
+        "tools"
+      ],
+      "family": "big-pickle",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "trains",
+      "prior_quality": 0.5,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "iceman-contributor-free",
+      "caps": [
+        "tools"
+      ],
+      "family": "iceman",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "unknown",
+      "prior_quality": 0.5,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "nemotron-3.5-lightning-free",
+      "caps": [
+        "tools"
+      ],
+      "family": "nemotron",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "trains",
+      "prior_quality": 0.45,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "flint-40b-free",
+      "caps": [
+        "tools"
+      ],
+      "family": "flint",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "trains",
+      "prior_quality": 0.4,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "crouton-alpha-free",
+      "caps": [
+        "tools"
+      ],
+      "family": "crouton",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "unknown",
+      "prior_quality": 0.55,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "pulse-alpha-free",
+      "caps": [
+        "tools"
+      ],
+      "family": "pulse",
+      "tier": 1,
+      "channel": "opencode_go",
+      "privacy": "unknown",
+      "prior_quality": 0.5,
+      "cost_rank": 0,
+      "limited_time": true
+    },
+    {
+      "id": "deepseek-v4.1-flash",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context",
+        "parallel_subagent"
+      ],
+      "family": "deepseek",
+      "tier": 2,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.75,
+      "cost_rank": 2,
+      "primary": true,
+      "market": {
+        "benchmark": "DeepSWE v1.1",
+        "score": 77.0,
+        "scale": 100,
+        "kind": "vendor_claim",
+        "source": "https://api-docs.deepseek.com/news/news261017/"
+      }
+    },
+    {
+      "id": "kimi-k2.7-code",
+      "caps": [
+        "tools"
+      ],
+      "family": "kimi",
+      "tier": 2,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.75,
+      "cost_rank": 5
+    },
+    {
+      "id": "gemini-flash-latest",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context",
+        "parallel_subagent"
+      ],
+      "alias": "flash",
+      "subagent_model": "flash",
+      "family": "gemini",
+      "tier": 2,
+      "channel": "antigravity_subagent",
+      "privacy": "zdr",
+      "prior_quality": 0.74,
+      "cost_rank": 1
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "family": "minimax",
+      "tier": 2,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.65,
+      "cost_rank": 2
+    },
+    {
+      "id": "glm-5.3-flash",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "family": "glm",
+      "tier": 2,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.65,
+      "cost_rank": 2,
+      "market": {
+        "benchmark": "DeepSWE v1.1",
+        "score": 63.4,
+        "scale": 100,
+        "kind": "vendor_claim",
+        "source": "https://z.ai/blog/glm-5.3-flash"
+      }
+    },
+    {
+      "id": "mimo-v2.6-flash",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "family": "mimo",
+      "tier": 2,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.6,
+      "cost_rank": 1,
+      "market": {
+        "benchmark": "DeepSWE v1.1",
+        "score": 65.7,
+        "scale": 100,
+        "kind": "vendor_claim",
+        "source": "https://mimo.mi.com/docs/en-US/news/latest/v2-6"
+      }
+    },
+    {
+      "id": "qwen3.8-flash",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "family": "qwen",
+      "tier": 2,
+      "channel": "opencode_go",
+      "privacy": "zdr",
+      "prior_quality": 0.6,
+      "cost_rank": 2
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "alias": "sonnet",
+      "family": "claude",
+      "tier": 3,
+      "channel": "claude_sub",
+      "privacy": "approved_provider",
+      "prior_quality": 0.9,
+      "cost_rank": 6
+    },
+    {
+      "id": "antigravity-claude-sonnet",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context",
+        "parallel_subagent"
+      ],
+      "alias": "antigravity-sonnet",
+      "subagent_model": "inherit",
+      "family": "claude",
+      "tier": 3,
+      "channel": "antigravity_subagent",
+      "privacy": "approved_provider",
+      "prior_quality": 0.89,
+      "cost_rank": 4
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context"
+      ],
+      "alias": "haiku",
+      "family": "claude",
+      "tier": 3,
+      "channel": "claude_sub",
+      "privacy": "approved_provider",
+      "prior_quality": 0.8,
+      "cost_rank": 3
+    },
+    {
+      "id": "claude-opus-5-5",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context",
+        "architecture_lead"
+      ],
+      "alias": "opus",
+      "role": "lead",
+      "family": "claude",
+      "tier": 4,
+      "channel": "claude_sub",
+      "privacy": "approved_provider",
+      "prior_quality": 0.96,
+      "cost_rank": 8
+    },
+    {
+      "id": "argon",
+      "caps": [
+        "tools",
+        "vision",
+        "long_context",
+        "parallel_subagent",
+        "architecture_lead"
+      ],
+      "alias": "argon-lead",
+      "role": "lead",
+      "subagent_model": "pro",
+      "family": "argon",
+      "tier": 4,
+      "channel": "antigravity_subagent",
+      "privacy": "zdr",
+      "prior_quality": 0.95,
+      "cost_rank": 7
+    },
+    {
+      "id": "astra",
+      "caps": [
+        "architecture_lead"
+      ],
+      "alias": "astra-manager",
+      "role": "lead",
+      "manager_only": true,
+      "unavailable": true,
+      "family": "astra",
+      "tier": 4,
+      "channel": "antigravity_subagent",
+      "privacy": "zdr",
+      "prior_quality": 0.95,
+      "cost_rank": 7,
+      "note": "Manager roster (Owner 2026-11-09). Access and channel NOT VERIFIED; unavailable until the Owner confirms how Astra is reached."
+    },
+    {
+      "id": "sol",
+      "caps": [
+        "architecture_lead"
+      ],
+      "alias": "sol-manager",
+      "role": "lead",
+      "manager_only": true,
+      "unavailable": true,
+      "family": "sol",
+      "tier": 4,
+      "channel": "antigravity_subagent",
+      "privacy": "zdr",
+      "prior_quality": 0.95,
+      "cost_rank": 7,
+      "note": "Manager roster (Owner 2026-11-09). Access and channel NOT VERIFIED; unavailable until the Owner confirms how Sol is reached."
+    },
+    {
+      "id": "mistral-small-2603",
+      "caps": [
+        "tools",
+        "long_context"
+      ],
+      "family": "mistral",
+      "tier": 2,
+      "channel": "mistral_api",
+      "privacy": "unknown",
+      "prior_quality": 0.55,
+      "cost_rank": 1
+    },
+    {
+      "id": "mistral-large-4",
+      "caps": [
+        "tools",
+        "long_context"
+      ],
+      "family": "mistral",
+      "tier": 2,
+      "channel": "mistral_api",
+      "privacy": "unknown",
+      "prior_quality": 0.62,
+      "cost_rank": 3
+    },
+    {
+      "id": "deepseek-v4-1-flash-1017",
+      "caps": [
+        "tools",
+        "long_context"
+      ],
+      "family": "deepseek",
+      "tier": 2,
+      "channel": "mistral_api",
+      "privacy": "unknown",
+      "prior_quality": 0.74,
+      "cost_rank": 1
+    },
+    {
+      "id": "zai-glm-5-3-flash",
+      "caps": [
+        "tools",
+        "long_context"
+      ],
+      "family": "glm",
+      "tier": 2,
+      "channel": "mistral_api",
+      "privacy": "unknown",
+      "prior_quality": 0.64,
+      "cost_rank": 1
+    },
+    {
+      "id": "zai-glm-5-3",
+      "caps": [
+        "tools",
+        "long_context"
+      ],
+      "family": "glm",
+      "tier": 2,
+      "channel": "mistral_api",
+      "privacy": "unknown",
+      "prior_quality": 0.7,
+      "cost_rank": 2
+    },
+    {
+      "id": "codestral-2508",
+      "caps": [
+        "tools",
+        "long_context"
+      ],
+      "family": "codestral",
+      "tier": 2,
+      "channel": "mistral_api",
+      "privacy": "unknown",
+      "prior_quality": 0.72,
+      "cost_rank": 1
+    }
+  ],
+  "routing": {
+    "complexity_start_tier": {
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 4
+    },
+    "risk_floor_tier": {
+      "low": 1,
+      "medium": 2,
+      "high": 3,
+      "critical": 4
+    },
+    "task_type_floor_tier": {
+      "code_draft": 1,
+      "test_write": 1,
+      "docs": 1,
+      "refactor": 1,
+      "debug": 2,
+      "data_transform": 1,
+      "research_summary": 1,
+      "review": 2,
+      "architecture": 3,
+      "security_review": 3,
+      "money_auth_change": 3,
+      "migration": 3
+    },
+    "max_attempts_per_rung": 2,
+    "rungs_per_tier": {
+      "1": 1,
+      "2": 4,
+      "3": 1,
+      "4": 1
+    },
+    "explore_rate_percent": 10,
+    "probe_lower_tier_percent": 5,
+    "probe_allowed_risk": [
+      "low",
+      "medium"
+    ],
+    "long_context_tokens": 500000,
+    "gate_allowlist": {
+      "note": "argv prefixes `record --gate-cmd` may run (SGPS-DEC-2026-051 H5, 2026-11-10 hardening). A caller-chosen command such as `true` is rejected. This is a floor, not proof: `npm test` and `node --test` bind no arguments, so the evidence_ref (command and exit code) must still be read by the reviewer. Per task type; `default` applies when a type has no entry.",
+      "default": [
+        [
+          "npm",
+          "run",
+          "verify"
+        ],
+        [
+          "npm",
+          "test"
+        ],
+        [
+          "npm",
+          "run",
+          "test"
+        ],
+        [
+          "node",
+          "--test"
+        ],
+        [
+          "npx",
+          "vitest",
+          "run"
+        ],
+        [
+          "python3",
+          "-m",
+          "unittest"
+        ],
+        [
+          "python3",
+          "-m",
+          "pytest"
+        ],
+        [
+          "python3",
+          "tools/sgps_gate.py",
+          "source"
+        ],
+        [
+          "python3",
+          "tools/sgps.py",
+          "verify-repo"
+        ]
+      ],
+      "security_review": [
+        [
+          "npm",
+          "run",
+          "verify"
+        ],
+        [
+          "python3",
+          "tools/sgps_gate.py",
+          "source"
+        ]
+      ],
+      "money_auth_change": [
+        [
+          "npm",
+          "run",
+          "verify"
+        ]
+      ],
+      "migration": [
+        [
+          "npm",
+          "run",
+          "verify"
+        ]
+      ]
+    }
+  },
+  "discovery": {
+    "free_default_channel": "opencode_go",
+    "free_privacy_default": "unknown",
+    "free_prior_quality": 0.5,
+    "free_prior_cap": 0.75,
+    "privacy_overrides": {
+      "deepseek-v4.1-flash-free": "zdr",
+      "glm-5.3-flash-free": "zdr",
+      "beam-free": "no_train_retained"
+    },
+    "note": "A newly listed free model joins tier 1 at once on opencode_go with privacy 'unknown' (public and synthetic data only) and the exploration share samples it. Widen its data access only by adding a privacy_overrides entry after reading the provider's published terms."
+  },
+  "learning": {
+    "prior_weight": 2,
+    "quarantine_min_n": 10,
+    "quarantine_below_mean": 0.5,
+    "quarantine_days": 14,
+    "lower_start_min_n": 20,
+    "lower_start_min_mean": 0.85,
+    "lower_tier_probe_min_n": 10,
+    "lower_tier_probe_min_mean": 0.8,
+    "raise_start_min_n": 10,
+    "raise_start_below_mean": 0.5,
+    "max_tier_moves_per_run": 1
+  },
+  "excluded_model_patterns": [
+    "claude-fable"
+  ],
+  "final_escalation": {
+    "model": "claude-fable-5-2",
+    "family": "claude",
+    "channel": "claude_sub",
+    "privacy": "approved_provider",
+    "requires": "every available tier-4 Manager model is in the task's tried_models or is the `after` model",
+    "verdict": "a roster Manager (Opus, Argon, Astra, Sol) still records the verdict; Fable is a worker of last resort",
+    "owner_decision": "Owner 2026-11-09",
+    "pricing_usd_per_mtok": {
+      "input": 8,
+      "output": 40,
+      "cache_read": 0.2,
+      "previous_fable_5_1": {
+        "input": 10,
+        "output": 50
+      }
+    },
+    "pricing_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verified_at": "2026-11-09",
+    "note": "Prices are volatile provider data: re-read the source before relying on them. Claude API spend stays under the monthly cap in claude-api-budget.json."
+  }
+}

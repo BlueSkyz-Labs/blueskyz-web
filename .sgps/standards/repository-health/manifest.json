@@ -1,0 +1,33 @@
+{
+  "standard": "golden-repository-health",
+  "version": "1.0.0",
+  "document_id": "GRHS-2026-08-19",
+  "status": "LOCK",
+  "canonical": "standards/repository-health/GOLDEN_REPOSITORY_HEALTH_STANDARD.md",
+  "canonical_sha256": "44a2588571aa2a4cdb876e4b83ef3a9302629eaf1b3ec9d3580e98d3ab1dece7",
+  "source_registry": "standards/repository-health/SOURCE_REGISTRY.json",
+  "agent_eval_cases": "standards/repository-health/AGENT_EVAL_CASES.md",
+  "last_verified": "2026-08-19",
+  "apiVersion": "sgps.io/v1",
+  "kind": "Standard",
+  "metadata": {
+    "id": "sgps.standard.repository-health",
+    "name": "SGPS Repository Health Standard",
+    "aliases": ["GRHS"],
+    "version": "1.0.0",
+    "documentId": "GRHS-2026-08-19"
+  },
+  "spec": {
+    "domain": "repository-health",
+    "normativity": "normative",
+    "canonicalDocument": "standards/repository-health/GOLDEN_REPOSITORY_HEALTH_STANDARD.md",
+    "canonicalSha256": "44a2588571aa2a4cdb876e4b83ef3a9302629eaf1b3ec9d3580e98d3ab1dece7",
+    "sourceRegistry": "standards/repository-health/SOURCE_REGISTRY.json",
+    "agentEvalCases": "standards/repository-health/AGENT_EVAL_CASES.md"
+  },
+  "sgpsStatus": {
+    "maturity": "stable",
+    "publication": "released",
+    "lastVerified": "2026-08-19"
+  }
+}

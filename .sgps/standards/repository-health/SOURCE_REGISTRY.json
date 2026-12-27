@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "standard": "golden-repository-health",
+  "last_verified": "2026-08-19",
+  "sources": [
+    {
+      "id": "OPENAI-HARNESS-ENGINEERING",
+      "url": "https://openai.com/index/harness-engineering/",
+      "type": "primary-production-practice",
+      "use": "Agent-first repository legibility, golden principles, recurring code/doc gardening and garbage-collection pattern.",
+      "stability": "current-practice"
+    },
+    {
+      "id": "OPENAI-SYMPHONY",
+      "url": "https://openai.com/index/open-source-codex-orchestration-symphony/",
+      "type": "primary-production-practice",
+      "use": "Multi-agent isolated workspaces, reconciliation and bounded orchestration.",
+      "stability": "current-practice"
+    },
+    {
+      "id": "OPENAI-CODEX-SAFETY",
+      "url": "https://openai.com/index/running-codex-safely/",
+      "type": "primary-safety-practice",
+      "use": "Sandbox, approval boundaries and agent-native observability for autonomous coding.",
+      "stability": "current-practice"
+    },
+    {
+      "id": "GITHUB-SPEC-KIT",
+      "url": "https://github.com/github/spec-kit",
+      "type": "primary-tooling-practice",
+      "use": "Spec-driven agentic delivery and structured progression from intent to implementation.",
+      "stability": "current-practice"
+    },
+    {
+      "id": "GOOGLE-SMALL-CHANGES",
+      "url": "https://google.github.io/eng-practices/review/developer/small-cls.html",
+      "type": "stable-engineering-practice",
+      "use": "Small focused changes, reviewability, rollback and separation of large refactors.",
+      "stability": "stable"
+    },
+    {
+      "id": "GOOGLE-CODE-HEALTH",
+      "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+      "type": "stable-engineering-practice",
+      "use": "Improve overall code health over time without requiring perfection in one change.",
+      "stability": "stable"
+    },
+    {
+      "id": "AWS-UNUSED-COMPONENTS",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sus_sus_software_a3.html",
+      "type": "stable-cloud-practice",
+      "use": "Inventory, utilization/impact assessment and controlled retirement of unused components.",
+      "stability": "stable"
+    },
+    {
+      "id": "OWASP-A03-2025",
+      "url": "https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/",
+      "type": "security-baseline",
+      "use": "Reduce unnecessary dependency/component/file attack surface and maintain component inventory.",
+      "stability": "stable-release"
+    },
+    {
+      "id": "NIST-SSDF",
+      "url": "https://csrc.nist.gov/projects/ssdf",
+      "type": "security-baseline",
+      "use": "Risk-based secure SDLC, provenance and continuous improvement framing.",
+      "stability": "stable-final-1.1"
+    }
+  ],
+  "research_note": "Emerging 2026 research on AI-authored code quality, vibe-coding security and agent navigation cost informed risk hypotheses but is not used as a hard numeric compliance baseline in GRHS 1.0."
+}

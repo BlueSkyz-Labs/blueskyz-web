@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {"id":"ISO-29119-2","url":"https://www.iso.org/standard/79428.html","last_verified":"2026-08-18","use":"test process reference"},
+    {"id":"ISO-25010-2023","url":"https://www.iso.org/standard/78176.html","last_verified":"2026-08-18","use":"product quality model"},
+    {"id":"DORA-TEST-AUTOMATION","url":"https://dora.dev/capabilities/test-automation/","last_verified":"2026-08-18","use":"continuous fast reliable testing"},
+    {"id":"GOOGLE-SMURF","url":"https://testing.googleblog.com/2024/10/smurf-beyond-test-pyramid.html","last_verified":"2026-08-18","use":"test portfolio dimensions"},
+    {"id":"OWASP-ASVS","url":"https://owasp.org/www-project-application-security-verification-standard/","last_verified":"2026-08-18","use":"web application security verification"},
+    {"id":"OWASP-MAS","url":"https://mas.owasp.org/","last_verified":"2026-08-18","use":"mobile security verification"},
+    {"id":"WCAG22","url":"https://www.w3.org/TR/WCAG22/","last_verified":"2026-08-18","use":"accessibility conformance reference"},
+    {"id":"ACT-RULES-11","url":"https://www.w3.org/TR/act-rules-format-1.1/","last_verified":"2026-08-18","use":"transparent accessibility test rules"},
+    {"id":"NIST-SSDF","url":"https://csrc.nist.gov/pubs/sp/800/218/final","last_verified":"2026-08-18","use":"secure-development verification context"},
+    {"id":"CLOUDFLARE-WORKERS-TESTING","url":"https://developers.cloudflare.com/workers/testing/","last_verified":"2026-08-18","use":"runtime-native Workers testing"},
+    {"id":"PLAYWRIGHT-BEST-PRACTICES","url":"https://playwright.dev/docs/best-practices","last_verified":"2026-08-18","use":"browser E2E isolation and resilient locators"}
+  ]
+}

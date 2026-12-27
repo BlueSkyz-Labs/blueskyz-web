@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "gsrs_version": "1.0.0",
+  "profiles": {
+    "core": {
+      "description": "Minimum security review for every adopting project.",
+      "required_families": ["architecture", "identity-access", "data-secrets-crypto", "input-output", "dependency-supply-chain", "configuration-least-privilege", "observability-incident", "resilience-recovery", "vulnerability-management"]
+    },
+    "web-api": {
+      "description": "Internet/API authorization, input/output and operational boundary.",
+      "required_families": ["identity-access", "input-output", "configuration-least-privilege", "observability-incident"]
+    },
+    "mobile": {
+      "description": "On-device storage, identity, input/output and platform configuration.",
+      "required_families": ["data-secrets-crypto", "identity-access", "input-output", "configuration-least-privilege"]
+    },
+    "cloud-edge": {
+      "description": "Cloud/edge configuration, dependencies, observability and recovery.",
+      "required_families": ["configuration-least-privilege", "dependency-supply-chain", "observability-incident", "resilience-recovery"]
+    },
+    "ai-agentic": {
+      "description": "LLM/agent/tool/connector authority and integration boundaries.",
+      "required_families": ["ai-agentic", "identity-access", "input-output", "dependency-supply-chain", "observability-incident"]
+    },
+    "sensitive-private": {
+      "description": "Sensitive/private data processing and recovery.",
+      "required_families": ["data-secrets-crypto", "identity-access", "observability-incident", "resilience-recovery"]
+    },
+    "financial-entitlement": {
+      "description": "Money, billing, entitlement or high-integrity authorization.",
+      "required_families": ["identity-access", "data-secrets-crypto", "resilience-recovery", "vulnerability-management"]
+    },
+    "multi-tenant": {
+      "description": "Tenant/object isolation and shared-resource boundaries.",
+      "required_families": ["architecture", "identity-access", "data-secrets-crypto", "input-output"]
+    },
+    "supply-chain": {
+      "description": "Dependency, build, source and release supply-chain surfaces.",
+      "required_families": ["dependency-supply-chain", "configuration-least-privilege", "vulnerability-management"]
+    },
+    "admin-privileged": {
+      "description": "Administrative and privileged capability surfaces.",
+      "required_families": ["identity-access", "configuration-least-privilege", "observability-incident"]
+    }
+  }
+}
