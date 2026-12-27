@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import {
   chmodSync,
   mkdirSync,
@@ -28,6 +28,12 @@ import {
   normalizeTask,
   planLanes,
 } from "../../scripts/lib/lane-dispatch.mjs";
+import {
+  KIRO_TASKS,
+  findKiroLane,
+  kiroArgs,
+} from "../../scripts/lib/kiro-worker.mjs";
+import { fileURLToPath } from "node:url";
 
 /**
  * Lead -> sub-lead -> worker chain: free pool -> OpenCode Go -> capped Claude
@@ -93,17 +99,24 @@ test("routing: cheapest first, personal data and complexity 5 go to the lead, se
   assert.deepEqual(planLanes(t({ complexity: 2 })), [
     "free",
     "go",
+    "kiro",
     "claude_api",
     "claude_sub",
   ]);
   assert.deepEqual(planLanes(t({ complexity: 4 })), [
     "go",
+    "kiro",
     "claude_api",
     "claude_sub",
   ]);
   assert.deepEqual(planLanes(t({ complexity: 2 }), "go"), [
     "free",
     "go",
+    "claude_sub",
+  ]);
+  assert.deepEqual(planLanes(t({ complexity: 4 }), "kiro"), [
+    "go",
+    "kiro",
     "claude_sub",
   ]);
   assert.deepEqual(planLanes(t({ complexity: 5 })), ["claude_sub"]);
@@ -119,6 +132,145 @@ test("routing: cheapest first, personal data and complexity 5 go to the lead, se
     "claude-api-worker.mjs",
   );
   assert.throws(() => laneCommand("claude_sub", t({}), "th"), /no worker/);
+  assert.deepEqual(laneCommand("kiro", t({ complexity: 3 }), "th"), [
+    "kiro-worker.mjs",
+    [
+      "--thread",
+      "th",
+      "--task",
+      "coding",
+      "--data-class",
+      "internal_non_sensitive",
+      "--complexity",
+      "3",
+    ],
+  ]);
+});
+
+test("kiroArgs maps tasks and effort, throws on unknown task", () => {
+  const base = { thread: "th", dataClass: "public", complexity: 2 };
+  assert.deepEqual(kiroArgs({ ...base, task: "code_test" }), [
+    "--thread",
+    "th",
+    "--task",
+    "test_write",
+    "--data-class",
+    "public",
+    "--effort",
+    "low",
+  ]);
+  assert.equal(
+    kiroArgs({ ...base, task: "coding", complexity: 3 })[7],
+    "medium",
+  );
+  assert.equal(KIRO_TASKS.research, "summary");
+  assert.equal(KIRO_TASKS.technical_docs, "docs");
+  assert.equal(KIRO_TASKS.code_review, "code_review");
+  assert.throws(() => kiroArgs({ ...base, task: "public_copy" }), /Kiro/);
+  assert.throws(() => kiroArgs({ ...base, task: "toString" }), /Kiro/);
+});
+
+test("findKiroLane: env root first, sibling next, non-absolute ignored", () => {
+  const present = new Set([
+    "/env/root/scripts/kiro-lane.mjs",
+    "/work/Sotro/scripts/kiro-lane.mjs",
+  ]);
+  const exists = (p) => present.has(p);
+  assert.equal(
+    findKiroLane({ SOTRO_WEB_ROOT: "/env/root" }, "/work/web", exists),
+    "/env/root/scripts/kiro-lane.mjs",
+  );
+  assert.equal(
+    findKiroLane({ SOTRO_WEB_ROOT: "/env/none" }, "/work/web", exists),
+    "/work/Sotro/scripts/kiro-lane.mjs",
+  );
+  assert.equal(
+    findKiroLane({ SOTRO_WEB_ROOT: "rel/root" }, "/other/web", (p) =>
+      p.startsWith("rel"),
+    ),
+    null,
+  );
+  assert.equal(
+    findKiroLane({}, "/other/web", () => false),
+    null,
+  );
+});
+
+test("kiro-worker CLI: exit 3 without key, fake lane output, exit 7 on lane failure", () => {
+  const script = fileURLToPath(
+    new URL("../../scripts/kiro-worker.mjs", import.meta.url),
+  );
+  const root = mkdtempSync(join(tmpdir(), "kiro-lane-"));
+  try {
+    mkdirSync(join(root, "scripts"));
+    const laneFile = join(root, "scripts", "kiro-lane.mjs");
+    writeFileSync(
+      laneFile,
+      'process.stderr.write("Drafted-by: fake\\n");\n' +
+        "console.log(JSON.stringify({ argv: process.argv.slice(2), project: process.env.SGPS_PROJECT }));\n",
+    );
+    const args = [
+      script,
+      "--thread",
+      "th",
+      "--task",
+      "coding",
+      "--data-class",
+      "internal_non_sensitive",
+    ];
+    const run = (env) =>
+      spawnSync(process.execPath, args, {
+        input: "write a function",
+        encoding: "utf8",
+        env: { PATH: process.env.PATH, SOTRO_WEB_ROOT: root, ...env },
+      });
+
+    const noKey = run({ KIRO_OWNER_CLEARED: "1" });
+    assert.equal(noKey.status, 3);
+    assert.match(noKey.stderr, /kiro: not cleared on this machine/);
+    const notCleared = run({ KIRO_API_KEY: "k-secret" });
+    assert.equal(notCleared.status, 3);
+    assert.match(notCleared.stderr, /not cleared on this machine/);
+    assert.equal(notCleared.stdout, "");
+    assert.ok(!notCleared.stderr.includes("k-secret"));
+
+    const leaked = spawnSync(process.execPath, args, {
+      input: `use ${"k-secret".repeat(3)} here`,
+      encoding: "utf8",
+      env: {
+        PATH: process.env.PATH,
+        SOTRO_WEB_ROOT: root,
+        KIRO_API_KEY: "k-secret".repeat(3),
+        KIRO_OWNER_CLEARED: "1",
+      },
+    });
+    assert.equal(leaked.status, 2);
+    assert.match(leaked.stderr, /contains the Kiro key/);
+    assert.ok(!`${leaked.stdout}${leaked.stderr}`.includes("k-secret"));
+
+    const ok = run({ KIRO_API_KEY: "k-secret", KIRO_OWNER_CLEARED: "1" });
+    assert.equal(ok.status, 0);
+    assert.match(ok.stderr, /Drafted-by: fake/);
+    assert.deepEqual(JSON.parse(ok.stdout), {
+      argv: [
+        "--thread",
+        "th",
+        "--task",
+        "code_draft",
+        "--data-class",
+        "internal_non_sensitive",
+        "--effort",
+        "low",
+      ],
+      project: "blueskyz-web",
+    });
+
+    writeFileSync(laneFile, "process.exit(1);\n");
+    const bad = run({ KIRO_API_KEY: "k-secret", KIRO_OWNER_CLEARED: "1" });
+    assert.equal(bad.status, 7);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 function run(args, input, env) {
@@ -233,7 +385,7 @@ test("chain end to end: free and Go fail, Claude API settles within caps, then c
     const route = JSON.parse(readFileSync(env.ROUTE_LOG, "utf8").trim());
     assert.deepEqual(
       route.attempts.map((a) => a.lane),
-      ["free", "go", "claude_api"],
+      ["free", "go", "kiro", "claude_api"],
     );
 
     // Sonnet for complexity 3-4, with server-side refusal fallbacks.
