@@ -10,10 +10,10 @@
  *   leave,                         labels a random walk never presses (sign out, remove this phone)
  *   bigText(page)                  how this app reaches 200% text; default: root font size
  *
- * The browser reaches nothing but the local app: no other host name resolves. What the local server itself calls is not covered.
+ * up() starts the app with cleanEnv(home), never process.env. The browser reaches nothing but the local app: no other host name resolves. What the local server itself calls is not covered.
  * }
  */
-/* global document, addEventListener -- used only inside the browser */
+/* global document, location, addEventListener -- used only inside the browser */
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -52,6 +52,16 @@ export function rng(seed) {
   }
 }
 
+/** What the started app may see of this machine. The walk presses every button, so neither a key in the environment nor a key file in the real home folder may reach it. */
+const PASS = /^(PATH|LANG|LC_\w+|TZ|TERM|DISPLAY|XAUTHORITY|TMPDIR|TEMP|TMP|SystemRoot|ComSpec|PATHEXT|JAVA_HOME|PLAYWRIGHT_BROWSERS_PATH|NODE_EXTRA_CA_CERTS)$/i
+/** Environment for the app: PASS plus a home folder emptied on every call. */
+export function cleanEnv(home) {
+  rmSync(home, { recursive: true, force: true })
+  mkdirSync(home, { recursive: true })
+  return { ...Object.fromEntries(Object.entries(process.env).filter(([name]) => PASS.test(name))), HOME: home, USERPROFILE: home, APPDATA: home, LOCALAPPDATA: home }
+}
+
+const alive = (pid) => { try { process.kill(pid, 0); return true } catch { return false } }
 const groupLives = (pid) => { try { process.kill(-pid, 0); return true } catch { return false } }
 
 /** True when the process is alive and still is the one we started (process numbers are reused). */
@@ -63,7 +73,8 @@ export function isOurs(pid, marker) {
 export async function stop(pid, marker) {
   const table = spawnSync('ps', ['-ww', '-eo', 'pgid=,command='], { encoding: 'utf8' }).stdout.split('\n')
   const group = table.filter((line) => line.trim().startsWith(`${pid} `)).join('\n')
-  if (!group.includes(marker) && !group.includes(process.cwd())) return // gone, or the number belongs to someone else now
+  if (alive(pid) && !isOurs(pid, marker)) return // the number belongs to someone else now
+  if (!group.includes(marker) && !group.includes(process.cwd())) return // gone; children left behind still name this folder
   const send = (signal) => { try { process.kill(-pid, signal) } catch { /* already gone */ } }
   send('SIGTERM')
   for (let i = 0; i < 50 && groupLives(pid); i++) await new Promise((done) => setTimeout(done, 100))
@@ -90,6 +101,11 @@ function watchPage(app, page, add) {
   page.on('console', (m) => {
     if (m.type() !== 'error' || /favicon|ResizeObserver|Failed to load resource/.test(m.text())) return
     add(CAUGHT.test(m.text()) || app.crash?.test(m.text()) ? 'crash' : 'console', m.text())
+  })
+  // Never answered at all (reset, server gone): a warning. ERR_ABORTED is the page itself leaving; other origins are blocked on purpose.
+  page.on('requestfailed', (r) => {
+    const { origin, pathname } = new URL(r.url())
+    if (origin === app.web && !/ERR_ABORTED|favicon/.test(`${r.failure()?.errorText} ${pathname}`)) add('no-answer', `${pathname}: ${r.failure()?.errorText}`)
   })
   page.on('response', (r) => {
     const { pathname } = new URL(r.url())
@@ -171,8 +187,9 @@ const rootFont = (page) => page.addInitScript(() => addEventListener('DOMContent
 
 /** A guard or a wrong role that sends the visitor elsewhere must not count as a checked screen. */
 function checkLanding(app, page, route, add) {
+  const bare = (path) => path.replace(/(.)\/+$/, '$1') // /phong/ and /phong are one screen
   const landed = new URL(page.url()).pathname
-  if (landed !== new URL(route, app.web).pathname) add('moved', `mở ra ${landed}: màn này chưa được kiểm, hãy dùng đúng địa chỉ cuối hoặc đúng --role`)
+  if (bare(landed) !== bare(new URL(route, app.web).pathname)) add('moved', `mở ra ${landed}: màn này chưa được kiểm, hãy dùng đúng địa chỉ cuối hoặc đúng --role`)
 }
 
 async function probe(app, open, args, record) {
@@ -244,8 +261,9 @@ async function walk(app, open, args, seed, record) {
         else if (roll < 0.06) { say('tải lại'); await page.reload({ timeout: 15_000 }) }
         else if (roll < 0.09) { say('lùi'); await page.goBack({ timeout: 15_000 }) }
         else {
-          const el = await within(target.evaluate((e) => ({ tag: e.tagName, type: e.type, href: e.href ?? '', label: (e.getAttribute('aria-label') || e.innerText || e.name || '').trim().slice(0, 40) })))
-          if (app.leave?.test(el.label) || (el.href && !el.href.startsWith(app.web))) continue
+          const el = await within(target.evaluate((e) => ({ tag: e.tagName, type: e.type, away: e.hasAttribute('href') && new URL(e.getAttribute('href'), document.baseURI).origin !== location.origin, names: [e.getAttribute('aria-label'), e.innerText, e.title, /^(button|submit|reset|image)$/.test(e.type) && (e.value || e.alt), e.querySelector('img[alt]')?.alt, e.querySelector('svg title')?.textContent, e.name].filter(Boolean).map((one) => one.trim()) })))
+          if (el.away || el.names.some((one) => app.leave?.test(one))) continue // every name counts, whole: a cut or icon-only label must not hide "sign out"
+          el.label = (el.names[0] ?? '').slice(0, 40)
           if (el.tag === 'SELECT') { say(`chọn "${el.label}"`); await target.selectOption({ index: Math.floor(random() * await target.locator('option').count()) }) }
           else if (el.tag === 'TEXTAREA' || (el.tag === 'INPUT' && !/checkbox|radio|button|submit|file/.test(el.type))) {
             const text = ODD_TEXT[Math.floor(random() * ODD_TEXT.length)]
@@ -255,23 +273,28 @@ async function walk(app, open, args, seed, record) {
         }
       } catch (error) { if (error instanceof Hung) throw error /* else: the element moved or is covered, normal while walking at random */ }
       await page.waitForTimeout(150)
-      if (!page.url().startsWith(app.web)) { await home(); continue } // walked back out of the app
+      if (new URL(page.url()).origin !== app.web) { await home(); continue } // walked back out of the app
       at.route = new URL(page.url()).pathname // judge the screen the press led to, not the one it left
       if (await sound('một lượt bấm')) continue
       await page.screenshot({ path: join(app.shots, `monkey-${seed}-${i}.png`), timeout: 10_000 }).catch(() => {}) // the finding matters more than its picture
       await home()
     }
     await settled(page, add, 'lượt bấm cuối') // the answer to the last press may be the one that breaks the screen
-    if (page.url().startsWith(app.web)) await sound('lượt bấm cuối')
+    if (new URL(page.url()).origin === app.web) await sound('lượt bấm cuối')
   }
 
   /** A first look that fails is taken again once everything has answered; only the second one counts. */
   async function sound(after) {
     const quiet = () => {}
-    const seen = await look(page).catch((error) => { if (error instanceof Hung) throw error; return null }) // gone again: judged below
+    let gone
+    const once = () => look(page).catch((error) => { if (error instanceof Hung) throw error; gone = error; return null }) // the page went away while being read
+    const seen = await once()
     if (seen && judge(app, seen, quiet, after)) return true
     await settle(page)
-    return judge(app, await look(page), add, after)
+    const last = await once()
+    if (last) return judge(app, last, add, after)
+    add('nav', `không đọc được màn sau khi ${after}: ${gone.message}`)
+    return false
   }
 }
 
@@ -295,7 +318,7 @@ const plain = (pattern) => pattern && new RegExp(pattern.source, pattern.flags.r
 export async function runCli(app, argv = process.argv.slice(2)) {
   try {
     if (!/^(127\.0\.0\.1|localhost)$/.test(new URL(app.web).hostname)) throw new UsageError(`Chỉ chạy trên máy này: ${app.web} có thể là dữ liệu thật, mà công cụ bấm cả nút thu tiền và nút xóa.`)
-    process.exitCode = await command({ ...app, crash: plain(app.crash), leave: plain(app.leave) }, parseArgs(argv))
+    process.exitCode = await command({ ...app, web: new URL(app.web).origin, crash: plain(app.crash), leave: plain(app.leave) }, parseArgs(argv))
   } catch (error) {
     console.error(error.message)
     process.exitCode = 2 // blocking findings return their own 1
