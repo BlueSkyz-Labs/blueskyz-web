@@ -60,10 +60,14 @@ test("SafeAction uses the shared button and an external icon, no text arrow", as
 
 async function focusStyle(page: Page, selector: string) {
   const link = page.locator(selector).first();
-  await link.focus();
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
-  await expect(link).toBeFocused();
+  // The Horizon Sea pause button is revealed by script; when that lands between
+  // the two key presses, Tab stops on it instead. Walk the keys again.
+  await expect(async () => {
+    await link.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused({ timeout: 500 });
+  }).toPass({ timeout: 10_000 });
   return link.evaluate((el) => {
     const s = getComputedStyle(el);
     const probe = document.createElement("span");
