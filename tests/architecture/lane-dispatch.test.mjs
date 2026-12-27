@@ -230,6 +230,8 @@ test("kiro-worker CLI: exit 3 without key, fake lane output, exit 7 on lane fail
     assert.match(noKey.stderr, /kiro: not cleared on this machine/);
     const notCleared = run({ KIRO_API_KEY: "k-secret" });
     assert.equal(notCleared.status, 3);
+    assert.match(notCleared.stderr, /not cleared on this machine/);
+    assert.equal(notCleared.stdout, "");
     assert.ok(!notCleared.stderr.includes("k-secret"));
 
     const leaked = spawnSync(process.execPath, args, {
@@ -243,6 +245,8 @@ test("kiro-worker CLI: exit 3 without key, fake lane output, exit 7 on lane fail
       },
     });
     assert.equal(leaked.status, 2);
+    assert.match(leaked.stderr, /contains the Kiro key/);
+    assert.ok(!`${leaked.stdout}${leaked.stderr}`.includes("k-secret"));
 
     const ok = run({ KIRO_API_KEY: "k-secret", KIRO_OWNER_CLEARED: "1" });
     assert.equal(ok.status, 0);
