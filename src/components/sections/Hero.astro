@@ -375,6 +375,12 @@ const headline = HOME_HEADLINE[lang];
   .hero-content {
     container: hero-copy / inline-size;
   }
+  /* Chinese: the nowrap words above defeat text-wrap balance, so wide screens
+     broke the line after "轻松". Six glyphs fit here and eight do not, so the
+     line always breaks at the comma. */
+  :global(:lang(zh)) .hero-headline--promise {
+    max-width: 7em;
+  }
   /* Large text on a narrow screen: a four-character Chinese word at the
      display size is wider than the line, so there the word may break. */
   @container hero-copy (max-width: 12rem) {

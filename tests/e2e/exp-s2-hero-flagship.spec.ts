@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { hasPublicProducts } from "./product-helpers.ts";
 
 /**
@@ -150,3 +150,41 @@ test("reduced motion: the hero capture is static and fully opaque", async ({
   expect(style).toEqual({ opacity: "1", animation: "none" });
   await context.close();
 });
+
+/** Text of each rendered line of the H1, by the top edge of every glyph. */
+const headlineLines = (page: Page) =>
+  page.locator("#hero-title").evaluate((h1) => {
+    const lines = new Map<number, string>();
+    const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent ?? "";
+      for (let i = 0; i < text.length; i++) {
+        const range = document.createRange();
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        if (!text[i]!.trim()) continue;
+        const top = Math.round(range.getBoundingClientRect().top);
+        lines.set(top, (lines.get(top) ?? "") + text[i]);
+      }
+    }
+    return [...lines.values()];
+  });
+
+for (const lang of ["zh", "zh-hant"] as const) {
+  test(`${lang}: the headline breaks at the comma, not inside a phrase`, async ({
+    page,
+  }) => {
+    for (const width of [390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/${lang}/`);
+      const lines = await headlineLines(page);
+      expect(lines, `${width}px`).toHaveLength(2);
+      expect(lines[0], `${width}px`).toMatch(/，$/);
+    }
+    // Negative proof: without the measure the break moves off the comma.
+    await page.addStyleTag({
+      content: "#hero-title{max-width:none!important}",
+    });
+    expect((await headlineLines(page))[0]).not.toMatch(/，$/);
+  });
+}
