@@ -178,7 +178,7 @@ test.describe("decision room", () => {
         "/zh/",
         "BlueSkyz Labs",
         "办好一件事，轻松一整天。",
-        "BlueSkyz Labs 的两款产品：给房东的收租账本 YENLUME 现已开放给所有人；私密日记 Sổ Tâm 已在网页上开放预览。",
+        "BlueSkyz Labs 的两款产品：给房东的收租账本 YENLUME 现已开放给所有人；私密日记 Sổ Tâm 已在网页上开放 Beta 版。",
       ],
       [
         "/zh/about/",
