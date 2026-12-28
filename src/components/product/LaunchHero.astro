@@ -33,12 +33,12 @@ const LIGHTS = [
   {
     id: "302",
     style:
-      "--l:66.641%;--t:40%;--w:17.031%;--h:18.194%;--ml:47%;--mt:52.697%;--mw:25.25%;--mh:9.775%;",
+      "--l:66.641%;--t:40%;--w:17.031%;--h:18.194%;--ml:47%;--mt:52.697%;--mw:25.25%;--mh:9.775%;--my:0.62;",
   },
   {
     id: "402",
     style:
-      "--l:66.641%;--t:26.597%;--w:16.797%;--h:18.403%;--ml:47%;--mt:44.719%;--mw:24.917%;--mh:9.944%;",
+      "--l:66.641%;--t:26.597%;--w:16.797%;--h:18.403%;--ml:47%;--mt:44.719%;--mw:24.917%;--mh:9.944%;--my:0.24;",
   },
 ] as const;
 ---
@@ -337,7 +337,7 @@ const LIGHTS = [
     display: grid;
     position: absolute;
     z-index: 1;
-    top: calc(var(--mt) + var(--mh) * 0.46);
+    top: calc(var(--mt) + var(--mh) * var(--my, 0.46));
     left: calc(var(--ml) + var(--mw) * 0.5);
     place-items: center;
     min-width: 3rem;
@@ -362,6 +362,12 @@ const LIGHTS = [
 
   .lh-light.is-lit + .lh-tag {
     visibility: hidden;
+  }
+
+  @media (scripting: none) {
+    .lh-tag {
+      display: none;
+    }
   }
 
   .lh > :global(.tl) {

@@ -93,7 +93,9 @@ const base = FILM[slug];
   }
 
   .lf {
-    background: var(--launch-night);
+    /* Painted edge to edge, straight on from the night hero above. */
+    border-image: linear-gradient(var(--launch-night-deep), var(--launch-night))
+      fill 0 / 0 / 0 100vw;
     color: #fff;
     padding-block: clamp(2.5rem, 5vw, 4rem);
     font-size: var(--size-4);

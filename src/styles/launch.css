@@ -92,3 +92,22 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 44rem;
 }
+
+/* The month of screens stands on the hero's night, painted edge to edge
+   (border-image adds no scroll width). */
+.launch-night-band {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(0.5rem, 2vw, 1.5rem) clamp(3rem, 6vw, 5rem);
+  border-image: linear-gradient(
+      var(--launch-night-deep),
+      var(--launch-night-raised)
+    )
+    fill 0 / 0 / 0 100vw;
+  color: var(--text-primary);
+}
+
+/* Links on the night take the lamp's colour; the dark theme's blue is too
+   faint there. */
+.launch-night-band[data-theme] {
+  --action-primary: var(--launch-gold-soft);
+}

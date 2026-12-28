@@ -128,15 +128,14 @@ const copy = LAUNCH[slug]?.[lang];
     justify-content: space-between;
     margin-top: 2.5rem;
     padding: 1.25rem 1.5rem;
-    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-panel);
-    background: var(--surface-2);
+    background: var(--launch-night);
   }
 
   .lx-end {
     min-width: 0;
     margin: 0;
-    color: var(--text-primary);
+    color: var(--launch-paper);
     font-size: var(--size-6);
     font-weight: 600;
     line-height: 1.3;
@@ -150,6 +149,8 @@ const copy = LAUNCH[slug]?.[lang];
   }
 
   .lx-action :global(a) {
+    --btn-bg: var(--launch-gold);
+    --btn-fg: var(--launch-night-deep);
     display: inline-flex;
     min-width: 0;
     max-width: 100%;

@@ -63,6 +63,7 @@ const imageSuffix =
             data-task-panel
           >
             <div class="tg-steps">
+              <h3 class="tg-task">{task.title}</h3>
               <ol class="tg-step-list">
                 {task.steps.map((step) => (
                   <li class="tg-step">{step}</li>
@@ -179,9 +180,9 @@ const imageSuffix =
   }
 
   .tg-tab[aria-selected="true"] {
-    border-color: var(--action-primary);
-    background: var(--action-fill);
-    color: var(--brand-porcelain);
+    border-color: var(--launch-gold);
+    background: var(--launch-night);
+    color: var(--launch-gold-soft);
     font-weight: 800;
   }
 
@@ -260,8 +261,8 @@ const imageSuffix =
     height: 2.5rem;
     place-items: center;
     border-radius: 50%;
-    background: var(--action-fill);
-    color: var(--brand-porcelain);
+    background: var(--launch-night);
+    color: var(--launch-gold);
     font-size: var(--size-4);
     font-weight: 800;
     line-height: 1;
@@ -274,7 +275,7 @@ const imageSuffix =
 
   .tg-shot {
     display: block;
-    width: min(100%, 15rem);
+    width: min(100%, 18rem);
     max-width: 100%;
     height: auto;
     aspect-ratio: 480 / 886;
@@ -343,6 +344,16 @@ const imageSuffix =
     }
   }
 
+  /* Without script the four tasks stand one under another, each under its own
+     name; with script the tab is the name. */
+  .tg-task {
+    margin: 0 0 0.5rem;
+    color: var(--text-primary);
+    font-size: var(--size-6);
+    line-height: 1.3;
+  }
+
+  .tg.tg--js .tg-task,
   .tg:not(.tg--js) .tg-tabs {
     display: none;
   }

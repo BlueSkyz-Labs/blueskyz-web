@@ -397,7 +397,16 @@ const launchScene = LAUNCH[data.slug]?.["en"]
         </section>
       ) : null}
 
-      {showcase ? (
+      {showcase && launchScene ? (
+        // The month keeps the night of the hero, edge to edge.
+        <div class="launch-night-band" data-theme="dark" data-launch-night>
+          <ProductShowcase
+            showcase={showcase}
+            lang="en"
+            productName={data.name}
+          />
+        </div>
+      ) : showcase ? (
         <ProductShowcase
           showcase={showcase}
           lang="en"

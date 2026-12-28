@@ -178,6 +178,7 @@ function fill(
     gap: 1rem;
     margin: 1.25rem 0 0;
     padding: 0;
+    align-items: start;
     list-style: none;
   }
 
@@ -464,20 +465,24 @@ function fill(
       display: none;
     }
 
+    /* The narrow column beside the slips: the words, then both buttons. */
     .tl-end {
       grid-row: 2;
       grid-column: 1;
-      gap: 0.75rem 1rem;
+      gap: 0.5rem 0.75rem;
       margin-top: 0.75rem;
     }
 
-    /* The hero's own button stands right above: one is enough here. */
-    .tl-end :global(.btn) {
-      display: none;
+    .tl-done {
+      flex-basis: 100%;
     }
+  }
 
-    .tl-end {
-      grid-column: 1 / -1;
+  /* Without script nothing can be pressed: show the three rooms, not the ask. */
+  @media (scripting: none) {
+    .tl-head :is(.tl-heading, .tl-lede),
+    .tl-slip > .tl-btn {
+      display: none;
     }
   }
 
