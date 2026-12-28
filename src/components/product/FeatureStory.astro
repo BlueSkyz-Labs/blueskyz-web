@@ -335,9 +335,11 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
   }
 
   /* EX-05: below 40rem the 1920px desktop sheet renders at about 350px, too
-     small to read; the chapter keeps its text and the "view large" link. */
+     small to read, and words about its left and right side mean nothing
+     without it: the big-screen chapter is for wider screens only. */
   @media (max-width: 39.999rem) {
-    .story__browser {
+    .story__browser,
+    .story__coda {
       display: none;
     }
   }

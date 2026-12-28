@@ -173,6 +173,22 @@ function fill(
     white-space: nowrap;
   }
 
+  /* Stacked: once the row is lit, the closing line and its button come before
+     the three paid slips, inside the same screen as the house. */
+  @container launch (max-width: 60rem) {
+    .tl:has(> .tl-end:not([hidden])) {
+      display: grid;
+    }
+
+    .tl:has(> .tl-end:not([hidden])) .tl-slips {
+      order: 3;
+    }
+
+    .tl:has(> .tl-end:not([hidden])) .tl-lede {
+      display: none;
+    }
+  }
+
   .tl-slips {
     display: grid;
     gap: 1rem;
@@ -346,7 +362,7 @@ function fill(
     display: none;
   }
 
-  @container launch (min-width: 737px) {
+  @container launch (min-width: 46.0625rem) {
     .tl-slips {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -368,14 +384,14 @@ function fill(
   }
 
   /* Narrow slips: the sentence takes the whole line, the stamp sits under it. */
-  @container launch (min-width: 737px) and (max-width: 1279px) {
+  @container launch (min-width: 46.0625rem) and (max-width: 79.9375rem) {
     .tl-receipt {
       padding: 0 0 3rem;
     }
   }
 
   /* On one-row slips the stamp says it; the sentence stays for screen readers. */
-  @container launch (max-width: 736px) {
+  @container launch (max-width: 46rem) {
     .tl-receipt {
       position: absolute;
       width: 1px;
@@ -439,7 +455,7 @@ function fill(
     }
   }
 
-  @container launch (min-width: 961px) {
+  @container launch (min-width: 60.0625rem) {
     .tl {
       display: grid;
       grid-template-columns: minmax(0, 25%) minmax(0, 1fr);
@@ -530,8 +546,16 @@ function fill(
     }
   }
 
+  /* Text at 200% on a phone: the whole sum stays on one line. */
+  @container launch (max-width: 15rem) {
+    .tl-sum output,
+    .tl-amount {
+      font-size: var(--size-5);
+    }
+  }
+
   /* The narrowest phones: the label and the count each keep their own line. */
-  @container launch (max-width: 359px) {
+  @container launch (max-width: 22.4rem) {
     .tl-sum {
       grid-template-columns: 1fr;
     }

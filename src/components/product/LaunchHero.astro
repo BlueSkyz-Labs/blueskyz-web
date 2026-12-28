@@ -386,7 +386,7 @@ const LIGHTS = [
     font-size: var(--size-3);
   }
 
-  @container launch (min-width: 961px) {
+  @container launch (min-width: 60.0625rem) {
     /* House, headline and the three slips in one screen where there is room. */
     .lh {
       min-height: min(
@@ -481,7 +481,7 @@ const LIGHTS = [
     }
   }
 
-  @container launch (min-width: 737px) and (max-width: 960px) {
+  @container launch (min-width: 46.0625rem) and (max-width: 60rem) {
     .lh-scene {
       margin-top: -4rem;
       aspect-ratio: 1200 / 1000;
@@ -496,7 +496,7 @@ const LIGHTS = [
   }
 
   /* The large headline only where the sky beside the house can hold it. */
-  @container launch (min-width: 1664px) {
+  @container launch (min-width: 104rem) {
     .lh-hook {
       max-width: 27rem;
       font-size: var(--size-9);
@@ -560,5 +560,10 @@ const LIGHTS = [
 
   :global(body:has(.lh) [data-journey-bar] .btn) {
     font-size: var(--size-3);
+  }
+
+  :global(body:has(.lh) [data-journey-bar] .btn--primary) {
+    --btn-bg: var(--launch-gold);
+    --btn-fg: var(--launch-night-deep);
   }
 </style>
