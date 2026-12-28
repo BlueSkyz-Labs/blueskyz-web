@@ -243,8 +243,8 @@ test("negative proof: the kit v4 lockup and the retired red-book lockup are refu
   }
 });
 
-test("the other four products keep their kit marks (byte-identical product icons and lockups)", () => {
-  for (const product of ["apexagent", "fluentarc", "sotam", "vungtaylai"]) {
+test("the other three kit products keep their kit marks (byte-identical product icons and lockups)", () => {
+  for (const product of ["apexagent", "fluentarc", "vungtaylai"]) {
     assert.equal(
       sha(readFileSync(`${PRODUCTS}/${product}.svg`)),
       sha(

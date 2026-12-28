@@ -127,7 +127,8 @@
     white-space: nowrap;
   }
 }
-/* The campaign line leads here, so the name row and lead step down a size. */
+/* The campaign line leads here, so the name row and lead step down a size.
+   The app icon is a full tile with its own corners, so it gets no second box. */
 .nb-hero .phero {
   margin-top: 1.75rem;
 }
@@ -137,8 +138,10 @@
 .nb-hero .phero__intro header > [aria-hidden] {
   width: 3.5rem;
   height: 3.5rem;
-  padding: 0.25rem;
-  border-radius: var(--radius-card);
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 .nb nav li[aria-hidden] {
   color: var(--nb-soft);
