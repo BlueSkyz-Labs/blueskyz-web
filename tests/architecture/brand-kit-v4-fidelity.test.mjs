@@ -38,7 +38,8 @@ const PAIRS = [
   ]),
   // Sổ Trọ is a recorded Owner DEVIATION (red-book app icon, 2026-10-01):
   // its product assets are guarded by sotro-redbook-icon.test.mjs instead.
-  ...["apexagent", "fluentarc", "sotam", "vungtaylai"].flatMap((product) => [
+  // Sổ Tâm is another (lotus and book, 2026-12-28): sotam-lotus-book-icon.test.mjs.
+  ...["apexagent", "fluentarc", "vungtaylai"].flatMap((product) => [
     [
       `${KIT}/03_ICONS/03_PRODUCT_ICONS/${product}.svg`,
       `public/brand/blueskyz/v4/products/${product}.svg`,

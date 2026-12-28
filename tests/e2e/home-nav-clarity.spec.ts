@@ -61,7 +61,9 @@ test("ACQ-10 negative proof: a second link to the same product in a section is d
   await page.goto("/en/");
   await page.evaluate(() => {
     const section = document.querySelector("[data-product-house]")!;
-    const row = section.querySelector("[data-product-cta]")!;
+    const row = section.querySelector(
+      "[data-product-cta][href*='/products/']",
+    )!;
     const dup = document.createElement("a");
     dup.href = row.getAttribute("href")!;
     dup.textContent = "dup";

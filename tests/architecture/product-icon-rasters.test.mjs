@@ -4,11 +4,12 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 /**
- * BK-31: the `icon.png` masters of the four non-Sổ Trọ products are the kit v4
+ * BK-31: the `icon.png` masters of these products are the kit v4
  * `03_ICONS/03_PRODUCT_ICONS/<product>_512.png` rasters (which render the same
  * drawing as the kit SVG). The pre-fix masters were the `REFERENCE_*_extracted`
- * drawings with heavy padding. Sổ Trọ is the Owner-approved red-book deviation
- * and is guarded by sotro-redbook-icon.test.mjs, so it is not covered here.
+ * drawings with heavy padding. Two Owner-approved deviations have
+ * their own guards and are not covered here: YENLUME
+ * (sotro-redbook-icon.test.mjs) and Sổ Tâm (sotam-lotus-book-icon.test.mjs).
  */
 const KIT = "brand/blueskyz-production-v4/03_ICONS/03_PRODUCT_ICONS";
 const PRODUCTS = {
@@ -17,9 +18,6 @@ const PRODUCTS = {
   },
   fluentarc: {
     old: "39c294bda7e12d01557f1ddd053fd8b4f68bc1650950f507ca2be73ab3e7772a",
-  },
-  sotam: {
-    old: "59ddc1970a43d952e0ab6c52aeb0d83133273b45e21b974ba8f2408c874568e7",
   },
   vungtaylai: {
     old: "d57d7ed7b3693d2e72b97f38f9da03865a0c25b9714ec78544879be1bd5d96fa",
@@ -51,7 +49,7 @@ test("BK-31 product masters are the kit v4 rasters, not the old artwork", () => 
 });
 
 test("negative proof: old artwork or a wrong size turns the check RED", () => {
-  const slug = "sotam";
+  const slug = "vungtaylai";
   const kit = readFileSync(`${KIT}/${slug}_512.png`);
   const current = readFileSync(`public/products/${slug}/icon.png`);
   // A master that hashes to the pre-fix artwork is rejected.

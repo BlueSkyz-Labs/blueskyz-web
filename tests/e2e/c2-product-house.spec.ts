@@ -38,7 +38,7 @@ test.describe("C2 Product House — fixture-backed hierarchy", () => {
     ).toContainText("Fixture Flagship");
     await expect(cards.filter({ hasText: "Fixture Flagship" })).toHaveCount(0);
     await expect(page.locator("#product-house-title")).toHaveText(
-      "In development",
+      "More products",
     );
 
     const grid = page.locator(".grid.gap-4");
@@ -102,7 +102,7 @@ test.describe("C2 Product House — fixture-backed hierarchy", () => {
   }) => {
     await page.goto(`${origin}/product-acts-vi/`);
     await expect(
-      page.getByRole("heading", { name: "Đang phát triển" }),
+      page.getByRole("heading", { name: "Sản phẩm khác" }),
     ).toBeVisible();
     // v8 W1 (glo-9): the roadmap-implying continuation body is gone.
     await expect(page.getByText("bước tiếp theo trung thực")).toHaveCount(0);

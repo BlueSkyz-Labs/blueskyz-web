@@ -1,9 +1,9 @@
 slug: sotam
 name: Sổ Tâm
 shortDescription: A private, local-first journal for reflections and memories.
-lifecycle: development
-availability: preview
-publicLabel: In development
+lifecycle: beta
+availability: public
+publicLabel: Beta
 jobs:
   - Write private reflections at your own pace
   - Revisit your journal entries and personal memories
@@ -16,9 +16,9 @@ platforms:
 # Native Android/iOS are planned, not supported public platforms yet.
 # appAccess independently renders their in-development status without store CTAs.
 primaryAction:
-  type: preview
-  label: Preview Sổ Tâm
-  href: https://blueskyzlabs.com/en/products/sotam/
+  type: try
+  label: Open Sổ Tâm
+  href: https://sotam.blueskyzlabs.com/
 # Owner 2026-09-28: direct sign-in link (ADR 0006 product subdomain; read back
 # 2026-09-28: HTTP 302 to the Logto OIDC sign-in). Native apps stay in development until store-listed.
 appAccess:
@@ -45,8 +45,8 @@ endorsement: A BlueSkyz Labs product
 featuredTier: featured
 displayOrder: 2
 public: true
-sourceRevision: ffb771b5f47886b581df0c1409c7f1b5ea758724
-lastReviewedAt: 2026-09-27
+sourceRevision: 1e5ca1b2c8e89ac81322c1abb08fca3d5e3b38a0
+lastReviewedAt: 2026-12-28
 # Localized copy: faithful translations of the English claims above; the
 # English record stays canonical for claim/proof binding. Native VI/ZH review
 # is an Owner feedback checkpoint (plan v5 W3.4).
@@ -60,7 +60,7 @@ i18n:
       - "Viết nhật ký trong kho cá nhân riêng tư, ưu tiên lưu trên máy"
       - "Bạn tự xuất bài viết ra máy của mình"
       - "Lưu trong kho cá nhân riêng tư, với giới hạn khôi phục được nêu rõ"
-    primaryActionLabel: "Xem trước Sổ Tâm"
+    primaryActionLabel: "Mở Sổ Tâm"
   zh:
     shortDescription: "私密、本地优先的日记，用来写下所思所想、留住回忆。"
     jobs:
@@ -70,7 +70,7 @@ i18n:
       - "在私有的个人保险库中，以本地优先的方式写日记"
       - "由你自行把日记导出并保存到本地"
       - "私有个人保险库存储，并明确说明恢复的边界"
-    primaryActionLabel: "预览 Sổ Tâm"
+    primaryActionLabel: "打开 Sổ Tâm"
   # zh-Hant copy: machine-assisted (OpenCC s2twp), pending native review.
   zh-hant:
     shortDescription: "私密、本機優先的日記，用來寫下所思所想、留住回憶。"
@@ -81,4 +81,4 @@ i18n:
       - "在私有的個人保險庫中，以本機優先的方式寫日記"
       - "由你自行將日記匯出並儲存到本機"
       - "私有個人保險庫儲存，並明確說明復原的範圍"
-    primaryActionLabel: "預覽 Sổ Tâm"
+    primaryActionLabel: "打開 Sổ Tâm"

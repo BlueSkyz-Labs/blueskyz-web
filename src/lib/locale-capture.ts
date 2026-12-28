@@ -16,7 +16,20 @@ export const LOCALIZED_BASES = [
   "mgr-04-onboarding",
 ] as const;
 
-const SHOWCASE_PREFIX = "/products/yenlume/showcase/";
+/** Sổ Tâm's screens, same rule (web Beta captures of 2026-12-28). */
+export const SOTAM_LOCALIZED_BASES = [
+  "sotam-01-write",
+  "sotam-02-closed",
+  "sotam-03-journal",
+  "sotam-04-year",
+  "sotam-05-seasons",
+  "sotam-06-book",
+] as const;
+
+const BASES_BY_PREFIX: Record<string, readonly string[]> = {
+  "/products/yenlume/showcase/": LOCALIZED_BASES,
+  "/products/sotam/showcase/": SOTAM_LOCALIZED_BASES,
+};
 const SIZE_SUFFIXES = ["-288", "-480", "-768"] as const;
 
 const LANG_SUFFIX: Record<Exclude<Language, "vi">, string> = {
@@ -27,9 +40,11 @@ const LANG_SUFFIX: Record<Exclude<Language, "vi">, string> = {
 
 export function localizedCapture(src: string, lang: Language): string {
   if (lang === "vi") return src;
-  if (!src.startsWith(SHOWCASE_PREFIX)) return src;
+  const prefix = src.slice(0, src.lastIndexOf("/") + 1);
+  const bases = BASES_BY_PREFIX[prefix];
+  if (!bases) return src;
 
-  const rest = src.slice(SHOWCASE_PREFIX.length);
+  const rest = src.slice(prefix.length);
   const dot = rest.lastIndexOf(".");
   if (dot <= 0) return src;
 
@@ -46,7 +61,7 @@ export function localizedCapture(src: string, lang: Language): string {
     }
   }
 
-  if (!(LOCALIZED_BASES as readonly string[]).includes(base)) return src;
+  if (!bases.includes(base)) return src;
 
-  return `${SHOWCASE_PREFIX}${base}${LANG_SUFFIX[lang]}${size}${ext}`;
+  return `${prefix}${base}${LANG_SUFFIX[lang]}${size}${ext}`;
 }

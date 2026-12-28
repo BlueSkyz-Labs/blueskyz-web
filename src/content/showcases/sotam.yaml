@@ -1,87 +1,64 @@
-# Sổ Tâm showcase — real screens of the running web application.
-# Captured 2026-10-25 from a local build of BlueSkyz-Labs/sotam at the revision
-# below (apps/web bundled with esbuild and served statically; no sign-in, no
-# backend, no account: the web app's local-first draft surface only) with
-# synthetic demo text typed by the capture script. Phone screens: 390x844 CSS px
-# at 2x. The product is In development: every screen is a development build,
-# not a launched app, and some screens are labelled "Xem trước" (preview) in
-# the app itself. Wording below describes only what each screen shows; no
-# export, recovery, sync or payment feature is shown as working.
-# zh / zh-hant text: machine-assisted (zh-hant via OpenCC s2twp), pending
-# native review. Copy is an Owner-approval candidate.
+# Sổ Tâm showcase: real screens of the running web application (web Beta).
+# Captured 2026-12-28 from a local build of BlueSkyz-Labs/sotam at the revision
+# below (apps/web/dist served statically: no account, no backend), one set per
+# page language. A capture script typed twelve sample lines, each on its own
+# date of 2026 with the browser clock set to that date. 390x844 CSS px at 2x.
+# Files without a language suffix are Vietnamese; -en, -zh and -zh-hant hold the
+# same screen in that language (src/lib/locale-capture.ts).
+# zh / zh-hant text: machine-assisted, pending native review.
 product: sotam
 capture:
   kind: ui-screenshot
   data: synthetic-demo
   environment: local-test-build
   sourceRepository: https://github.com/BlueSkyz-Labs/sotam
-  sourceRevision: 43b7ea3806e93fe5700117951f1380b69a72b93b
-  capturedAt: 2026-10-25
+  sourceRevision: 1e5ca1b2c8e89ac81322c1abb08fca3d5e3b38a0
+  capturedAt: 2026-12-28
 
 screens:
-  - id: welcome
-    surface: phone
-    src: /products/sotam/showcase/sotam-01-welcome.webp
-    width: 780
-    height: 1688
-    title:
-      en: "Welcome"
-      vi: "Chào mừng"
-      zh: "欢迎"
-      zh-hant: "歡迎"
-    caption:
-      en: "the first-run welcome card: the Sổ Tâm mark, a note that no account is needed and the web draft stays in this browser, unencrypted, and a start button. Development build."
-      vi: "thẻ chào mừng lần đầu: biểu tượng Sổ Tâm, ghi chú không cần tài khoản và bản viết trên Web lưu trong trình duyệt này, không mã hóa, cùng nút bắt đầu. Bản đang phát triển."
-      zh: "首次打开的欢迎卡片：Sổ Tâm 标志，注明无需账号、网页端文字保存在此浏览器中，未加密也不同步，另有开始按钮。开发版本。"
-      zh-hant: "首次開啟的歡迎卡片：Sổ Tâm 標誌，註明無需帳號、網頁端文字儲存在此瀏覽器中，未加密也不同步，另有開始按鈕。開發版本。"
-    alt:
-      en: "Sổ Tâm phone screen with a welcome card headed “Giữ điều có ý nghĩa.”, a language menu at the top and a green “Bắt đầu” button."
-      vi: "Màn hình Sổ Tâm trên điện thoại với thẻ chào mừng đề “Giữ điều có ý nghĩa.”, menu ngôn ngữ phía trên và nút xanh “Bắt đầu”."
-      zh: "Sổ Tâm 手机页面，欢迎卡片标题为“Giữ điều có ý nghĩa.”，顶部有语言菜单和绿色“Bắt đầu”按钮。"
-      zh-hant: "Sổ Tâm 手機頁面，歡迎卡片標題為「Giữ điều có ý nghĩa.」，頂部有語言選單和綠色「Bắt đầu」按鈕。"
   - id: write
     surface: phone
-    src: /products/sotam/showcase/sotam-02-write.webp
+    src: /products/sotam/showcase/sotam-01-write.webp
     width: 780
     height: 1688
     title:
-      en: "Today"
-      vi: "Hôm nay"
-      zh: "今天"
-      zh-hant: "今天"
+      en: "Write"
+      vi: "Viết"
+      zh: "书写"
+      zh-hant: "書寫"
     caption:
-      en: "the Today page with a sample entry typed into the writing area, a “saved on this device” marker and a word count. Development build."
-      vi: "trang Hôm nay với một bài mẫu được gõ vào khung viết, nhãn “đã lưu trên thiết bị” và số từ. Bản đang phát triển."
-      zh: "“今天”页面，书写区中输入了一篇示例条目，并有“已保存在设备上”标记和字数统计。开发版本。"
-      zh-hant: "「今天」頁面，書寫區中輸入了一篇示例條目，並有「已儲存在裝置上」標記和字數統計。開發版本。"
+      en: "a page for 28 December with a few sample lines, a “saved on this device” note and the button that closes the page."
+      vi: "trang ngày 28 tháng 12 với vài dòng mẫu, nhãn “đã lưu trên thiết bị” và nút khép trang."
+      zh: "12月28日的一页，写着几行示例文字，有“已保存在设备上”提示和合上这一页的按钮。"
+      zh-hant: "12月28日的一頁，寫著幾行範例文字，有「已儲存在裝置上」提示和合上這一頁的按鈕。"
     alt:
-      en: "Sổ Tâm phone screen “Chủ Nhật, 25 tháng 10” with the sample entry “Nhật ký mẫu” in the writing area and “Đã lưu trên thiết bị”."
-      vi: "Màn hình Sổ Tâm trên điện thoại “Chủ Nhật, 25 tháng 10” với bài mẫu “Nhật ký mẫu” trong khung viết và nhãn “Đã lưu trên thiết bị”."
-      zh: "Sổ Tâm 手机页面“Chủ Nhật, 25 tháng 10”，书写区含示例条目“Nhật ký mẫu”和“Đã lưu trên thiết bị”标记。"
-      zh-hant: "Sổ Tâm 手機頁面「Chủ Nhật, 25 tháng 10」，書寫區含示例條目「Nhật ký mẫu」和「Đã lưu trên thiết bị」標記。"
-  - id: mood-touchpoints
+      en: "Sổ Tâm phone screen: the date, a short sample entry on plain paper, and a green button to close the page."
+      vi: "Màn hình Sổ Tâm trên điện thoại: ngày tháng, một đoạn viết mẫu trên nền giấy trơn và nút xanh Khép trang."
+      zh: "Sổ Tâm 手机页面：日期、素纸上的一小段示例文字，以及合上页面的绿色按钮。"
+      zh-hant: "Sổ Tâm 手機頁面：日期、素紙上的一小段範例文字，以及合上頁面的綠色按鈕。"
+  - id: closed
     surface: phone
-    src: /products/sotam/showcase/sotam-03-mood-touchpoints.webp
+    src: /products/sotam/showcase/sotam-02-closed.webp
     width: 780
     height: 1688
     title:
-      en: "Mood and touchpoints"
-      vi: "Tâm trạng và điểm chạm"
-      zh: "心情与触点"
-      zh-hant: "心情與觸點"
+      en: "Close the page"
+      vi: "Khép trang"
+      zh: "合上一页"
+      zh-hant: "合上一頁"
     caption:
-      en: "the optional mood row, shown as plain words with one selected, and the touchpoint words, each with a small ink mark and one selected. Development build."
-      vi: "hàng tâm trạng tùy chọn, hiển thị bằng chữ với một lựa chọn đang chọn, cùng các từ điểm chạm, mỗi từ kèm dấu mực nhỏ và một từ đang chọn. Bản đang phát triển."
-      zh: "可选的心情一行，以文字呈现并选中其一，以及各带一枚小墨印的触点词，其中一个已选中。开发版本。"
-      zh-hant: "可選的心情一行，以文字呈現並選中其一，以及各帶一枚小墨印的觸點詞，其中一個已選中。開發版本。"
+      en: "the same page after closing: a painting for the season, the sample lines and a red date seal."
+      vi: "chính trang ấy sau khi khép: bức tranh của tiết trời, mấy dòng mẫu và con dấu đỏ ghi ngày."
+      zh: "合上之后的同一页：一幅节气画、示例文字和红色的日期印章。"
+      zh-hant: "合上之後的同一頁：一幅節氣畫、範例文字和紅色的日期印章。"
     alt:
-      en: "Sổ Tâm phone screen with mood words (“Nhẹ lòng” selected) and touchpoint words (“Tri ân” selected) under the writing controls."
-      vi: "Màn hình Sổ Tâm trên điện thoại với các từ tâm trạng (“Nhẹ lòng” được chọn) và điểm chạm (“Tri ân” được chọn) dưới phần điều khiển viết."
-      zh: "Sổ Tâm 手机页面，书写控件下方有心情词（已选“Nhẹ lòng”）和触点词（已选“Tri ân”）。"
-      zh-hant: "Sổ Tâm 手機頁面，書寫控制項下方有心情詞（已選「Nhẹ lòng」）和觸點詞（已選「Tri ân」）。"
+      en: "Sổ Tâm phone screen: a card with a painting of a bowl by a window, sample text and a red seal reading 28 12."
+      vi: "Màn hình Sổ Tâm trên điện thoại: tấm thẻ có tranh bát chè bên cửa sổ, đoạn viết mẫu và con dấu đỏ 28 12."
+      zh: "Sổ Tâm 手机页面：卡片上有窗边汤碗的画、示例文字和红色日期印章。"
+      zh-hant: "Sổ Tâm 手機頁面：卡片上有窗邊湯碗的畫、範例文字和紅色日期印章。"
   - id: journal
     surface: phone
-    src: /products/sotam/showcase/sotam-04-journal.webp
+    src: /products/sotam/showcase/sotam-03-journal.webp
     width: 780
     height: 1688
     title:
@@ -90,52 +67,72 @@ screens:
       zh: "记录"
       zh-hant: "記錄"
     caption:
-      en: "the Journal tab labelled preview, with a row for the unfinished local draft and a link to continue it. Development build."
-      vi: "tab Ghi chép gắn nhãn xem trước, có một dòng cho bản nháp cục bộ đang viết dở và liên kết để tiếp tục. Bản đang phát triển."
-      zh: "标有“预览”的记录页，有一行显示未写完的本地草稿及继续的链接。开发版本。"
-      zh-hant: "標有「預覽」的記錄頁，有一行顯示未寫完的本機草稿及繼續的連結。開發版本。"
+      en: "sample pages listed by month, each with a small painting, and a search field above them."
+      vi: "các trang mẫu xếp theo tháng, mỗi trang kèm một bức tranh nhỏ, phía trên có ô tìm kiếm."
+      zh: "示例页面按月份排列，每页配一幅小画，上方有搜索框。"
+      zh-hant: "範例頁面按月份排列，每頁配一幅小畫，上方有搜尋框。"
     alt:
-      en: "Sổ Tâm phone screen “Ghi chép” with a row “đang viết dở” showing the start of the sample entry and a “tiếp →” link."
-      vi: "Màn hình “Ghi chép” của Sổ Tâm trên điện thoại với dòng “đang viết dở” hiện phần đầu bài mẫu và liên kết “tiếp →”."
-      zh: "Sổ Tâm 手机“Ghi chép”页面，“đang viết dở”一行显示示例条目开头，并有“tiếp →”链接。"
-      zh-hant: "Sổ Tâm 手機「Ghi chép」頁面，「đang viết dở」一行顯示示例條目開頭，並有「tiếp →」連結。"
-  - id: memories
+      en: "Sổ Tâm phone screen: a list of sample pages from December back to August, with a small picture beside each."
+      vi: "Màn hình Ghi chép của Sổ Tâm trên điện thoại: các trang mẫu từ tháng 12 lùi về tháng 8, bên cạnh mỗi trang có tranh nhỏ."
+      zh: "Sổ Tâm 手机记录页面：从12月往前排列的示例页面，每页旁边有一幅小画。"
+      zh-hant: "Sổ Tâm 手機記錄頁面：從12月往前排列的範例頁面，每頁旁邊有一幅小畫。"
+  - id: year
     surface: phone
-    src: /products/sotam/showcase/sotam-05-memories.webp
+    src: /products/sotam/showcase/sotam-04-year.webp
     width: 780
     height: 1688
     title:
-      en: "Memories"
-      vi: "Ký ức"
-      zh: "记忆"
-      zh-hant: "記憶"
+      en: "The year painting"
+      vi: "Tranh năm"
+      zh: "一年之画"
+      zh-hant: "一年之畫"
     caption:
-      en: "the Memories tab empty state: a brush-stroke circle and a line saying finished pages will be kept in the Journal on this device, with a link to write one. Development build."
-      vi: "trạng thái trống của tab Ký ức: vòng tròn nét cọ và dòng ghi các trang hoàn tất sẽ được giữ trong Ghi chép trên thiết bị này, kèm liên kết viết một trang. Bản đang phát triển."
-      zh: "“记忆”页的空状态：一个笔触圆环，并注明完成的页面将保存在此设备的记录中，附写一页的链接。开发版本。"
-      zh-hant: "「記憶」頁的空狀態：一個筆觸圓環，並註明完成的頁面將儲存在此裝置的記錄中，附寫一頁的連結。開發版本。"
+      en: "the 2026 painting with twelve sample pages kept: most of it is still ink, with colour where a page was closed."
+      vi: "tranh năm 2026 với mười hai trang mẫu đã giữ: phần lớn còn là nét mực, chỗ nào có trang khép thì lên màu."
+      zh: "保留了十二页示例的2026年之画：大部分仍是墨线，合上过页面的地方有了颜色。"
+      zh-hant: "保留了十二頁範例的2026年之畫：大部分仍是墨線，合上過頁面的地方有了顏色。"
     alt:
-      en: "Sổ Tâm phone screen “Ký ức” with a grey brush-stroke circle, a short sentence and a “Viết một trang” link."
-      vi: "Màn hình “Ký ức” của Sổ Tâm trên điện thoại với vòng tròn nét cọ màu xám, một câu ngắn và liên kết “Viết một trang”."
-      zh: "Sổ Tâm 手机“Ký ức”页面，含灰色笔触圆环、一句短文和“Viết một trang”链接。"
-      zh-hant: "Sổ Tâm 手機「Ký ức」頁面，含灰色筆觸圓環、一句短文和「Viết một trang」連結。"
-  - id: settings
+      en: "Sổ Tâm phone screen: an ink drawing of a kitchen window with strokes of green and yellow, and a sample page below."
+      vi: "Màn hình Tranh năm của Sổ Tâm trên điện thoại: nét mực vẽ ô cửa bếp với vài nhát màu xanh, vàng, bên dưới là một trang mẫu."
+      zh: "Sổ Tâm 手机页面：厨房窗户的墨线画上有几笔绿色和黄色，下方是一页示例。"
+      zh-hant: "Sổ Tâm 手機頁面：廚房窗戶的墨線畫上有幾筆綠色和黃色，下方是一頁範例。"
+  - id: seasons
     surface: phone
-    src: /products/sotam/showcase/sotam-06-settings.webp
+    src: /products/sotam/showcase/sotam-05-seasons.webp
     width: 780
     height: 1688
     title:
-      en: "Settings"
-      vi: "Cài đặt"
-      zh: "设置"
-      zh-hant: "設定"
+      en: "The round of the year"
+      vi: "Vòng một năm"
+      zh: "一年一圈"
+      zh-hant: "一年一圈"
     caption:
-      en: "the top of Settings: the language menu, a note that appearance follows the device, and the mindful-bell sound toggle. Development build."
-      vi: "đầu trang Cài đặt: menu ngôn ngữ, ghi chú giao diện theo thiết bị và nút bật tắt tiếng chuông chánh niệm. Bản đang phát triển."
-      zh: "设置页顶部：语言菜单、外观跟随设备的说明，以及正念钟声开关。开发版本。"
-      zh-hant: "設定頁頂部：語言選單、外觀跟隨裝置的說明，以及正念鐘聲開關。開發版本。"
+      en: "a ring of 24 small paintings, one for each solar term, stopped at Winter Solstice with one sample page."
+      vi: "vòng tròn 24 bức tranh nhỏ cho 24 tiết khí, đang dừng ở tiết Đông Chí với một trang mẫu."
+      zh: "24幅小画围成一圈，对应二十四节气，停在冬至，并显示一页示例。"
+      zh-hant: "24幅小畫圍成一圈，對應二十四節氣，停在冬至，並顯示一頁範例。"
     alt:
-      en: "Sổ Tâm phone screen “Cài đặt” with a language menu set to VI, an appearance note and a “Tiếng chuông chánh niệm: Đang bật” button."
-      vi: "Màn hình “Cài đặt” của Sổ Tâm trên điện thoại với menu ngôn ngữ VI, ghi chú giao diện và nút “Tiếng chuông chánh niệm: Đang bật”."
-      zh: "Sổ Tâm 手机“Cài đặt”页面，语言菜单为 VI，含外观说明和“Tiếng chuông chánh niệm: Đang bật”按钮。"
-      zh-hant: "Sổ Tâm 手機「Cài đặt」頁面，語言選單為 VI，含外觀說明和「Tiếng chuông chánh niệm: Đang bật」按鈕。"
+      en: "Sổ Tâm phone screen: small round paintings in a circle, the top one marked in red, with its solar term in the middle."
+      vi: "Màn hình Sổ Tâm trên điện thoại: các bức tranh tròn nhỏ xếp thành vòng, bức trên cùng viền đỏ, tên tiết khí ở giữa."
+      zh: "Sổ Tâm 手机页面：圆形小画排成一圈，最上方一幅有红色边框，中间是节气名称。"
+      zh-hant: "Sổ Tâm 手機頁面：圓形小畫排成一圈，最上方一幅有紅色邊框，中間是節氣名稱。"
+  - id: book
+    surface: phone
+    src: /products/sotam/showcase/sotam-06-book.webp
+    width: 780
+    height: 1688
+    title:
+      en: "The year’s book"
+      vi: "Đóng cuốn cả năm"
+      zh: "一年成册"
+      zh-hant: "一年成冊"
+    caption:
+      en: "the first leaf of a 2026 book made from twelve sample pages, with controls to turn the leaves."
+      vi: "tờ đầu của cuốn 2026 gom từ mười hai trang mẫu, có nút lật từng tờ."
+      zh: "由十二页示例汇成的2026年册子首页，带有翻页按钮。"
+      zh-hant: "由十二頁範例匯成的2026年冊子首頁，帶有翻頁按鈕。"
+    alt:
+      en: "Sổ Tâm phone screen: a framed title leaf with a persimmon branch painting, a red seal and the year 2026."
+      vi: "Màn hình Sổ Tâm trên điện thoại: tờ bìa có khung với tranh cành hồng, con dấu đỏ và năm 2026."
+      zh: "Sổ Tâm 手机页面：带边框的扉页，有柿枝画、红色印章和年份2026。"
+      zh-hant: "Sổ Tâm 手機頁面：帶邊框的扉頁，有柿枝畫、紅色印章和年份2026。"

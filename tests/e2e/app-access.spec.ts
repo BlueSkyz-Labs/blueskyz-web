@@ -17,10 +17,11 @@ const IN_DEVELOPMENT: Record<string, string> = {
   en: "In development",
   vi: "Đang phát triển",
 };
-// Owner 2026-11-23: YENLUME's web app is open to everyone; Sổ Tâm is not.
+// Owner 2026-11-23: YENLUME's web app is open to everyone.
+// Since 2026-12-28 the record says the same of Sổ Tâm's web app (beta).
 const WEB_LINE: Record<string, [string, string]> = {
   yenlume: ["open", "Web: đã mở cho mọi người"],
-  sotam: ["in-development", "Web: đang phát triển"],
+  sotam: ["open", "Web: đã mở cho mọi người"],
 };
 
 test.describe("app access", () => {

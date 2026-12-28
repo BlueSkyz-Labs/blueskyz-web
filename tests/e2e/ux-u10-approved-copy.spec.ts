@@ -25,7 +25,7 @@ test.describe("U10 VI home, tagline and verify label", () => {
     // a rent ledger for people with homes to rent. The product name comes from
     // the registry, so it is matched, not pinned.
     await expect(body).toContainText(
-      /Đã mở: \S.*, cuốn sổ thu tiền cho người có nhà cho thuê\. Đang phát triển: Sổ Tâm, cuốn nhật ký của riêng bạn\./,
+      /Đã mở: \S.*, cuốn sổ thu tiền cho người có nhà cho thuê, và Sổ Tâm, cuốn nhật ký của riêng bạn\./,
     );
     await expect(body).not.toContainText(
       "Đang mở bản xem trước: Sổ Trọ, sổ tay giúp chủ trọ quản lý phòng.",
@@ -79,7 +79,7 @@ const CONTACT = {
 for (const lang of Object.keys(CONTACT) as (keyof typeof CONTACT)[]) {
   for (const [slug, text, state] of [
     ["yenlume", CONTACT[lang], "web-preview"],
-    ["sotam", CONTACT[lang], "closed"],
+    ["sotam", CONTACT[lang], "web-preview"],
   ] as const) {
     test(`/${lang}/products/${slug}/ shows its ${state} note linking to Contact`, async ({
       page,
