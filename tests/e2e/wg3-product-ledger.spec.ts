@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
  * Wave G3-A: product surfaces in the quiet-authority grammar.
@@ -25,6 +25,18 @@ async function open(page: Page, path: string, theme: (typeof THEMES)[number]) {
     content:
       "*,*::before,*::after{content-visibility:visible!important;transition:none!important}",
   });
+}
+
+/** Resolve a colour expression where `target` sits, so a themed band counts. */
+function resolveAt(target: Locator, expression: string) {
+  return target.evaluate((el, value) => {
+    const probe = document.createElement("span");
+    probe.style.color = value;
+    el.parentElement!.append(probe);
+    const resolved = getComputedStyle(probe).color;
+    probe.remove();
+    return resolved;
+  }, expression);
 }
 
 /** Resolve a colour token (or any colour expression) to its computed rgb. */
@@ -148,8 +160,6 @@ for (const lang of LANGS) {
           .querySelectorAll<HTMLDetailsElement>("details.showcase__more")
           .forEach((d) => (d.open = true)),
       );
-      const secondary = await resolve(page, "var(--text-secondary)");
-      const primary = await resolve(page, "var(--text-primary)");
       for (const cls of ["story__inspect", "showcase__inspect"]) {
         const links = page.locator(`a.${cls}[data-capture-inspect]`);
         const count = await links.count();
@@ -165,6 +175,11 @@ for (const lang of LANGS) {
         );
         expect(index, `${cls} has a reachable link`).toBeGreaterThanOrEqual(0);
         const link = links.nth(index);
+        // The screens stand on a night band in both themes: read the tokens
+        // in the link's own scope, not at the page root.
+        const secondary = await resolveAt(link, "var(--text-secondary)");
+        const primary = await resolveAt(link, "var(--text-primary)");
+        expect(secondary).not.toBe(primary);
         await link.scrollIntoViewIfNeeded();
         const rest = await link.evaluate((el) => {
           const cs = getComputedStyle(el);
