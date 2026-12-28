@@ -156,6 +156,18 @@ the response usage. Ledgers in `/mnt/project-files/BLUESKYZ_WEB_FINOPS/`:
 `claude-api-calls.jsonl` (cost, tokens, no prompt or output) and
 `route-log.jsonl` (lanes tried per task).
 
+## Kiro lane
+
+Order: free pool -> OpenCode Go -> Kiro -> Mistral -> Claude API -> Claude subscription. Kiro runs on the prepaid plan, so it is tried before any paid API when free and Go produce nothing.
+
+It needs all three of:
+
+- `KIRO_API_KEY` in the environment
+- `KIRO_OWNER_CLEARED=1` (Owner clearance for this machine)
+- a Sotro checkout with `scripts/kiro-lane.mjs`, found via `SOTRO_WEB_ROOT`, `../Sotro` or `/home/user/Sotro`
+
+`node scripts/kiro-worker.mjs` exits 3 when the lane is not available here (missing key, not cleared, or no checkout) and 7 when Kiro did not answer. The dispatcher moves on to the next lane in both cases. The Drafted-by trailer id is printed on stderr.
+
 ## Status
 
 `SOURCE_REUSED`. Measured 2026-11-05 6:55 AM GMT+7 in this cloud environment
