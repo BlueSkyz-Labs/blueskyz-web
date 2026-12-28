@@ -21,6 +21,9 @@ import TryLedger from "@/components/product/TryLedger.astro";
 import LaunchFilm from "@/components/product/LaunchFilm.astro";
 import LaunchFacts from "@/components/product/LaunchFacts.astro";
 import FeedbackSheet from "@/components/product/FeedbackSheet.astro";
+// By URL, not as a side effect: every product shares this template, and only
+// the notebook page may pay for the notebook's styles.
+import notebookStyles from "@/styles/notebook.css?url";
 import NotebookHero from "@/components/product/NotebookHero.astro";
 import NotebookTry from "@/components/product/NotebookTry.astro";
 import NotebookYear from "@/components/product/NotebookYear.astro";
@@ -170,6 +173,9 @@ const launchScene = LAUNCH[data.slug]?.["zh"]
   ogImageAltText={productOgImageAlt(data.name, "zh")}
   scene="product"
 >
+  {notebook ? (
+    <link slot="head" rel="preload" as="style" href={notebookStyles} />
+  ) : null}
   <script
     type="application/ld+json"
     set:html={safeJsonLd(productStructuredData)}
@@ -180,6 +186,9 @@ const launchScene = LAUNCH[data.slug]?.["zh"]
       set:html={safeJsonLd(breadcrumbStructuredData)}
     ></script>
   ) : null}
+  {/* Here, not in the head: Astro puts its own stylesheets last in the head,
+      and the notebook has to come after them to win. */}
+  {notebook ? <link rel="stylesheet" href={notebookStyles} /> : null}
   <article class:list={["py-12 sm:py-16", notebook && "nb"]}>
     <Container>
       <nav
