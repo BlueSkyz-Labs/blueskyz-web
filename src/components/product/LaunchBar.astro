@@ -24,6 +24,11 @@ const { name, href, label } = Astro.props;
 </div>
 
 <style>
+  /* The bar floats over the page: a focused control scrolls clear of it. */
+  :global(html:has(.lb:not([hidden]))) {
+    scroll-padding-bottom: 7rem;
+  }
+
   .lb {
     display: flex;
     position: fixed;

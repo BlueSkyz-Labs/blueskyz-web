@@ -108,6 +108,8 @@ for (const posture of POSTURES) {
           const crossing = [
             ...document.querySelectorAll<HTMLElement>(importantSelector),
           ]
+            // A decorative backdrop may run under the fold; content may not.
+            .filter((element) => !element.closest('[aria-hidden="true"]'))
             .filter((element) => {
               const style = getComputedStyle(element);
               if (style.display === "none" || style.visibility === "hidden") {

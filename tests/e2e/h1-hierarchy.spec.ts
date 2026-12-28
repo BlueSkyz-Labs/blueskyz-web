@@ -14,10 +14,14 @@ const settle = (page: Page) =>
     );
   });
 
-const h1Px = (page: Page) =>
-  page.evaluate(() =>
-    parseFloat(getComputedStyle(document.querySelector("h1")!).fontSize),
+const fontPx = (page: Page, selector: string) =>
+  page.evaluate(
+    (sel) =>
+      parseFloat(getComputedStyle(document.querySelector(sel)!).fontSize),
+    selector,
   );
+
+const h1Px = (page: Page) => fontPx(page, "h1");
 
 /** Returns one message per inner H1 that outranks the home H1. */
 export function hierarchyViolations(
@@ -33,9 +37,11 @@ const INNER = [
   "/en/about/",
   "/vi/about/",
   "/zh/about/",
-  "/en/products/yenlume/",
-  "/vi/products/yenlume/",
+  "/en/products/sotam/",
+  "/vi/products/sotam/",
 ] as const;
+
+const LAUNCH = ["/en/products/yenlume/", "/vi/products/yenlume/"] as const;
 
 const WIDTHS = [
   { width: 390, inner: 32 },
@@ -66,8 +72,27 @@ for (const { width, inner } of WIDTHS) {
       }
     });
 
+    test("launch promise outranks product H1 and H1 stays below the /en/ home H1", async ({
+      page,
+    }) => {
+      const h1Sizes: Record<string, number> = {};
+      for (const path of LAUNCH) {
+        await page.goto(path);
+        await settle(page);
+        const h1 = await h1Px(page);
+        const promise = await fontPx(page, "[data-launch-hook]");
+        expect(h1, `${path} launch H1 size`).toBe(24);
+        expect(promise, `${path} launch promise font size`).toBeGreaterThan(h1);
+        h1Sizes[path] = h1;
+      }
+      await page.goto("/en/");
+      await settle(page);
+      const home = await h1Px(page);
+      expect(hierarchyViolations(home, h1Sizes), "/en/ home H1").toEqual([]);
+    });
+
     test("no horizontal overflow on inner pages", async ({ page }) => {
-      for (const path of INNER) {
+      for (const path of [...INNER, ...LAUNCH]) {
         await page.goto(path);
         await settle(page);
         const over = await page.evaluate(

@@ -444,6 +444,12 @@ function fill(
       grid-template-columns: minmax(0, 25%) minmax(0, 1fr);
       column-gap: 2.5rem;
       align-items: end;
+      /* Its empty corner lies over the house: room 201 stays clickable. */
+      pointer-events: none;
+    }
+
+    .tl > * {
+      pointer-events: auto;
     }
 
     .tl-slips {
