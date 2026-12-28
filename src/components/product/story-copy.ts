@@ -83,6 +83,15 @@ export const NEUTRAL_STORY_COPY = {
   { title: (name: string) => string; lead: string; desktop: string }
 >;
 
+/** Lead for a story whose screens come from the product's open web Beta. */
+export const BETA_STORY_LEAD = {
+  en: "One junction, one question, then the signs and the yard. These are the screens you will see when you open the app.",
+  vi: "Một ngã tư, một câu hỏi, rồi đến biển báo và sân tập. Mở app ra là bạn gặp đúng những màn hình này.",
+  zh: "一个路口，一道题，然后是标志和场地。打开应用，你看到的就是这些界面。",
+  "zh-hant":
+    "一個路口，一道題，然後是標誌和場地。打開應用，你看到的就是這些畫面。",
+} as const satisfies Record<Language, string>;
+
 /** Sổ Trọ is the one product whose screens tell a landlord's month. */
 export const isLandlordStory = (product: string) => product === "yenlume";
 

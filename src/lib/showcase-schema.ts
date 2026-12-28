@@ -94,7 +94,8 @@ export const showcaseSchema = z
     capture: z.object({
       kind: z.literal("ui-screenshot"),
       data: z.literal("synthetic-demo"),
-      environment: z.literal("local-test-build"),
+      /** `public-beta`: taken from the product's own open web address. */
+      environment: z.enum(["local-test-build", "public-beta"]),
       sourceRepository: z.url().refine(isHttpsUrl, "https URL required"),
       sourceRevision: z.string().regex(/^[0-9a-f]{40}$/),
       capturedAt: z.coerce.date(),

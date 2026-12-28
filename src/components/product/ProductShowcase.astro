@@ -5,6 +5,7 @@ import ShowcaseGroup from "@/components/product/ShowcaseGroup.astro";
 import FeatureStory from "@/components/product/FeatureStory.astro";
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 import {
+  BETA_STORY_LEAD,
   STORY_COPY,
   isLandlordStory,
   storyFrame,
@@ -175,6 +176,22 @@ const OPEN_COPY = {
     disclosure: `應用的真實畫面，於 ${capturedOn} 在測試版本上擷取。僅使用範例資料：沒有真實使用者或個人資料。`,
   },
 } as const satisfies Record<Language, Record<string, string>>;
+// Taken from the open web Beta itself, not from a test build.
+const BETA_COPY = {
+  en: {
+    disclosure: `Real app screens, captured ${capturedOn} from the open web Beta. Sample answers only: no real users or personal data.`,
+  },
+  vi: {
+    disclosure: `Màn hình thật của ứng dụng, chụp ngày ${capturedOn} từ bản Beta đang mở trên web. Chỉ dùng câu trả lời mẫu: không có người dùng hay dữ liệu cá nhân thật.`,
+  },
+  zh: {
+    disclosure: `应用的真实界面，于 ${capturedOn} 从已开放的网页 Beta 版截取。仅使用示例作答：没有真实用户或个人数据。`,
+  },
+  "zh-hant": {
+    disclosure: `應用的真實畫面，於 ${capturedOn} 從已開放的網頁 Beta 版擷取。僅使用範例作答：沒有真實使用者或個人資料。`,
+  },
+} as const satisfies Record<Language, Record<string, string>>;
+const fromBeta = showcase.capture.environment === "public-beta";
 const renamed =
   productData?.availability === "public" && isLandlordStory(showcase.product);
 
@@ -184,6 +201,7 @@ const t = isLandlordStory(showcase.product)
       ...COPY[lang],
       ...NEUTRAL_COPY[lang],
       ...(productData?.availability === "public" ? OPEN_COPY[lang] : {}),
+      ...(fromBeta ? BETA_COPY[lang] : {}),
     };
 const frame = storyFrame(lang, showcase.product);
 const heading = story ? frame.title(productName) : t.heading;
@@ -219,7 +237,7 @@ const defaultTrack = wanted
     </h2>
     {story ? (
       <p class="showcase__lead mt-4 max-w-3xl" data-story-lead>
-        {frame.lead}
+        {fromBeta ? BETA_STORY_LEAD[lang] : frame.lead}
       </p>
     ) : null}
     <p

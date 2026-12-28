@@ -6,6 +6,8 @@ title: "Vững Tay Lái, bản demo: ôn lý thuyết lái xe hạng B, hiểu r
 seoTitle: "Vững Tay Lái, bản demo: ôn lý thuyết lái xe hạng B"
 description: "Bản demo đang hoàn thiện: Vững Tay Lái cho người học lái xe hạng B luyện câu hỏi, ghi mức tự tin và xem lời giải thích kèm nguồn pháp lý."
 datePublished: "2026-10-25"
+dateModified: "2026-12-28"
+updateNote: "Vững Tay Lái nay đã mở bản Beta trên web. Bài này kể về bản demo tháng 10, nên màn hình và phạm vi trong bài đã cũ."
 author: tony-nguyen
 aiAssisted: true
 sources:

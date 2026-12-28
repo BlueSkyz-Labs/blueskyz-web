@@ -315,6 +315,28 @@ export const PRODUCT_META: Record<string, Record<Language, PageMeta>> = {
         "打開本子，為今天寫一行，再合上這一頁。Sổ Tâm 是一本私密日記，無需帳號，現已在網頁上開放 Beta 版。",
     },
   },
+  vungtaylai: {
+    vi: {
+      title: "Vững Tay Lái: ôn thi bằng lái xe",
+      description:
+        "Cứ sai ở đây, vững ngoài kia. 600 câu lý thuyết, 388 biển báo, đề thi thử 15 hạng bằng và tập lái 3D. Đang mở bản Beta trên web, không cần tài khoản.",
+    },
+    en: {
+      title: "Vững Tay Lái: Vietnam driving licence",
+      description:
+        "Get it wrong here, get it right out there. 600 theory questions, 388 road signs, mock exams and 3D driving. Open in Beta on the web, no account needed.",
+    },
+    zh: {
+      title: "Vững Tay Lái：备考越南驾照",
+      description:
+        "在这里，尽管出错；上了路，稳稳当当。600 道理论题、388 个交通标志、15 种驾照类别的模拟考试和 3D 驾驶练习。网页 Beta 版已开放，无需账号。",
+    },
+    "zh-hant": {
+      title: "Vững Tay Lái：備考越南駕照",
+      description:
+        "在這裡，儘管出錯；上了路，穩穩當當。600 道理論題、388 個交通標誌、15 種駕照類別的模擬考試和 3D 駕駛練習。網頁 Beta 版已開放，無需帳號。",
+    },
+  },
 };
 
 /** YENLUME getting-started guide, keyed by registry slug then locale. */

@@ -37,7 +37,8 @@ test.beforeEach(async ({ page }) => {
 for (const [slug, art1] of [
   // Sổ Tâm's first picture is the chosen book cover (2026-12-28).
   ["sotam", ".nb-cover img"],
-  ["vungtaylai", ".phero__art img"],
+  // Vững Tay Lái's first picture is the drawn junction (2026-12-28).
+  ["vungtaylai", ".st-stage img"],
 ] as const) {
   test(`${slug} hero capture is eager and high priority`, async ({ page }) => {
     await page.goto(`/en/products/${slug}/`);

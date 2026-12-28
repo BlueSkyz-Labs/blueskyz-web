@@ -477,11 +477,11 @@ export const SHOWCASE_ACTS: ShowcaseAct[] = [
       "zh-hant": "從第一道題到考試那天。",
     },
     intro: {
-      vi: "Vững Tay Lái dành cho người đang ôn lý thuyết lái xe hạng B. Nội dung do ứng dụng tự biên soạn, có ghi nguồn. Đây không phải ứng dụng của cơ quan nhà nước.",
-      en: "Vững Tay Lái is for people studying class-B driving theory. The app writes its own learning content and names its sources. It is not a government app.",
-      zh: "Vững Tay Lái 为正在复习 B 类驾驶理论的人而做。学习内容由应用自行编写，并注明来源。它不是政府机关的应用。",
+      vi: "Vững Tay Lái dành cho người đang học lái và ôn thi bằng lái xe. Bản Beta đã mở trên web, không cần tài khoản. Nội dung do ứng dụng tự biên soạn, có ghi nguồn. Đây không phải ứng dụng của cơ quan nhà nước.",
+      en: "Vững Tay Lái is for people learning to drive and studying for the Vietnamese licence. The web Beta is open, with no account needed. The app writes its own learning content and names its sources. It is not a government app.",
+      zh: "Vững Tay Lái 为正在学车、备考越南驾照的人而做。网页 Beta 版已开放，无需账号。学习内容由应用自行编写，并注明来源。它不是政府机关的应用。",
       "zh-hant":
-        "Vững Tay Lái 為正在複習 B 類駕駛理論的人而做。學習內容由應用自行編寫，並註明來源。它不是政府機關的應用。",
+        "Vững Tay Lái 為正在學車、備考越南駕照的人而做。網頁 Beta 版已開放，無需帳號。學習內容由應用自行編寫，並註明來源。它不是政府機關的應用。",
     },
     screens: [
       {

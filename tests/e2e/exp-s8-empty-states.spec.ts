@@ -141,11 +141,11 @@ for (const lang of LOCALES) {
       await expect(products).toHaveCount(3);
       // Public launch 2026-11-23: YENLUME is available. Sổ Tâm is in
       // beta on the web since 2026-12-28.
-      // Owner 2026-10-24 adds Vững Tay Lái, In development.
+      // Vững Tay Lái joins it in beta (Owner 2026-12-28).
       for (const [status, count] of [
         ["Available", 1],
-        ["Beta", 1],
-        ["In development", 1],
+        ["Beta", 2],
+        ["In development", 0],
       ] as const)
         await expect(
           page.locator(

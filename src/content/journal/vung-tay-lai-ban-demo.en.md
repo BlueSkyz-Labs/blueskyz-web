@@ -6,6 +6,8 @@ title: "Vững Tay Lái demo: learn the class-B driving theory by understanding 
 seoTitle: "Vững Tay Lái demo: class-B driving theory"
 description: "A demo still being finished: Vững Tay Lái lets class-B learner drivers practise questions, record how sure they are and read explanations with legal sources."
 datePublished: "2026-10-25"
+dateModified: "2026-12-28"
+updateNote: "Vững Tay Lái is now open as a web Beta. This post describes the October demo, so its screens and scope are out of date."
 author: tony-nguyen
 aiAssisted: true
 sources:

@@ -7,16 +7,12 @@ const SIGN_IN: Record<string, string> = {
   sotam: "https://sotam.blueskyzlabs.com/auth/login",
 };
 const HIDDEN = ["apexagent", "fluentarc"];
-// Owner 2026-10-24 publishes Vững Tay Lái at In development. Its Product Truth
-// keeps public launch BLOCKED, so the page links nowhere into the running app.
+// Owner 2026-12-28: Vững Tay Lái is an open web Beta without accounts, so its
+// page opens the app and never offers a sign-in.
 // Owner 2026-10-25: its Android and iOS apps are on the roadmap, so appAccess
 // lists them as "in development" only: never available, never linked.
-const NO_APP_ACCESS = "vungtaylai";
+const NO_ACCOUNT = "vungtaylai";
 const APP_HOST = "vungtaylai.blueskyzlabs.com";
-const IN_DEVELOPMENT: Record<string, string> = {
-  en: "In development",
-  vi: "Đang phát triển",
-};
 // Owner 2026-11-23: YENLUME's web app is open to everyone.
 // Since 2026-12-28 the record says the same of Sổ Tâm's web app (beta).
 const WEB_LINE: Record<string, [string, string]> = {
@@ -80,11 +76,14 @@ test.describe("app access", () => {
   }
 
   for (const lang of ["en", "vi"]) {
-    test(`${lang}/${NO_APP_ACCESS}: In development, no store badge, no sign-in or app link`, async ({
+    test(`${lang}/${NO_ACCOUNT}: open web Beta, no store badge, no sign-in`, async ({
       page,
     }) => {
-      await page.goto(`/${lang}/products/${NO_APP_ACCESS}/`);
-      await expect(page.locator("main")).toContainText(IN_DEVELOPMENT[lang]!);
+      await page.goto(`/${lang}/products/${NO_ACCOUNT}/`);
+      await expect(page.locator("main")).toContainText("Beta");
+      await expect(
+        page.locator("[data-app-access] [data-web-state]"),
+      ).toHaveAttribute("data-web-state", "open");
       await expect(page.locator("[data-app-signin]")).toHaveCount(0);
       await expect(page.locator("[data-mobile-app]")).toHaveCount(0);
       await expect(
@@ -100,7 +99,15 @@ test.describe("app access", () => {
           'a[href*="play.google.com"], a[href*="apps.apple.com"], a[href*="itunes.apple.com"]',
         ),
       ).toHaveCount(0);
-      await expect(page.locator(`a[href*="${APP_HOST}"]`)).toHaveCount(0);
+      await expect(page.locator("[data-primary-action]")).toHaveAttribute(
+        "href",
+        `https://${APP_HOST}/`,
+      );
+      await expect(
+        page.locator(
+          `a[href*="${APP_HOST}/login"], a[href*="${APP_HOST}/auth"]`,
+        ),
+      ).toHaveCount(0);
     });
   }
 

@@ -1,0 +1,38 @@
+---
+import type { Language } from "@/data/site";
+import { STREET } from "./street-copy";
+
+/** What a learner should know before starting, including what is not promised. */
+interface Props {
+  slug: string;
+  lang: Language;
+  appHref: string;
+}
+const { slug, lang, appHref } = Astro.props;
+const entry = STREET[slug]?.[lang];
+---
+
+{entry ? (
+  <section class="st-facts" aria-labelledby="st-facts-title" data-street-facts>
+    <h2 class="st-title type-d2" id="st-facts-title">
+      {entry.facts.title}
+    </h2>
+    <dl class="st-list">
+      {entry.facts.items.map((item) => (
+        <div>
+          <dt>{item.title}</dt>
+          <dd>{item.body}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="st-end">
+      <p class="st-end__line hero-headline">{entry.facts.end}</p>
+      <a class="st-btn" href={appHref} rel="noopener noreferrer">
+        {entry.hero.open}
+      </a>
+      <a class="st-link" href={`${appHref}gop-y`} rel="noopener noreferrer">
+        {entry.facts.feedback}
+      </a>
+    </div>
+  </section>
+) : null}

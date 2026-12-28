@@ -38,11 +38,11 @@
     },
     "vungtaylai": {
       "repository": "BlueSkyz-Labs/VungTayLai",
-      "verifiedAt": "2026-10-24",
+      "verifiedAt": "2026-12-28",
       "defaultBranch": "main",
-      "sourceRevision": "69e43e0d0339a8b741f8eb21b82c92a2a6ed2c32",
-      "checkedDefaultHead": "c35e7e5785ce022e8f3f64b920056949d28c3015",
-      "relationship": "ANCESTOR_OF_DEFAULT_HEAD"
+      "sourceRevision": "16ea3bff70514977e372fd6d2c23b275d11c5b05",
+      "checkedDefaultHead": "16ea3bff70514977e372fd6d2c23b275d11c5b05",
+      "relationship": "EXACT_DEFAULT_HEAD"
     }
   }
 }
