@@ -73,3 +73,41 @@ for (const { width, height } of desktops) {
     expect(await shared()).toBe(0);
   });
 }
+
+for (const lang of ["en", "zh"]) {
+  test(`${lang} 1440x900: shorter words still leave window 201 clear`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/${lang}/products/yenlume/`);
+    const lit = page.locator('[data-light="201"]');
+    const slip = page.locator('[data-room="201"]');
+    expect(
+      overlap((await lit.boundingBox())!, (await slip.boundingBox())!),
+    ).toBe(0);
+  });
+}
+
+test("vi 1024x768: after a room is paid the next button stays on screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto("/vi/products/yenlume/");
+  const slip = page.locator('[data-room="201"]');
+  await slip.locator("[data-act]").click();
+  await slip.locator("[data-yes]").click();
+  await expect(page.locator('[data-room="302"] [data-act]')).toBeInViewport({
+    ratio: 1,
+  });
+});
+
+test("en 390x844: the slip buttons hold their words", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en/products/yenlume/");
+  const clipped = await page
+    .locator(".tl-slip [data-act]")
+    .evaluateAll(
+      (els) => els.filter((el) => el.scrollWidth > el.clientWidth).length,
+    );
+  expect(clipped).toBe(0);
+});
