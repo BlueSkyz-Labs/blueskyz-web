@@ -14,8 +14,10 @@ import { SHARED_LABELS, labelFor } from "@/data/site";
 interface Props {
   /** Route segment rendered as the bar's one primary action (audit A-01). */
   primary?: string | undefined;
+  /** A page's own closing action, placed first (the product's Try link). */
+  lead?: { href: string; label: string } | null | undefined;
 }
-const { primary } = Astro.props;
+const { primary, lead } = Astro.props;
 const pathname = Astro.url.pathname;
 const lang = getLanguageFromPath(pathname);
 const actions = getJourneyActions(pathname, lang);
@@ -43,6 +45,13 @@ const renderedActions =
     <Container class="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
       <p class="eyebrow">{navLabel}</p>
       <ul class="flex flex-wrap gap-3">
+        {lead ? (
+          <li>
+            <ButtonLink variant="primary" icon="external" href={lead.href}>
+              {lead.label}
+            </ButtonLink>
+          </li>
+        ) : null}
         {renderedActions.map((action) => (
           <li
             data-step-key={routeKeyFromPath(action.href)}

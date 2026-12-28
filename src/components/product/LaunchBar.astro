@@ -1,0 +1,135 @@
+---
+import ButtonLink from "@/components/ui/ButtonLink.astro";
+
+/**
+ * The launch page's one action, kept near once the hero's own button has left
+ * the screen. It steps aside while the next-steps band, which carries the same
+ * action, is in view. Without script the hero and the band still offer it.
+ */
+interface Props {
+  name: string;
+  href: string;
+  label: string;
+}
+const { name, href, label } = Astro.props;
+---
+
+<div class="lb" data-launch-bar hidden>
+  <div class="lb-in">
+    <p class="lb-name" aria-hidden="true">
+      {name}
+    </p>
+    <ButtonLink href={href} variant="primary" icon="external">
+      {label}
+    </ButtonLink>
+  </div>
+</div>
+
+<style>
+  /* The bar floats over the page: a focused control scrolls clear of it. */
+  :global(html:has(.lb:not([hidden]))) {
+    scroll-padding-bottom: 7rem;
+  }
+
+  .lb {
+    position: fixed;
+    z-index: 30;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .lb-in {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.4rem 0.4rem 0.4rem 1.5rem;
+    border-radius: var(--radius-pill);
+    background: var(--launch-night);
+    color: var(--launch-paper);
+    box-shadow: 0 1rem 2.5rem -1rem color-mix(in srgb, black 75%, transparent);
+  }
+
+  .lb[hidden] {
+    display: none;
+  }
+
+  .lb-name {
+    margin: 0;
+    font-size: var(--size-4);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .lb :global(.btn) {
+    --btn-bg: var(--launch-gold);
+    --btn-fg: var(--launch-night-deep);
+    min-height: 3.5rem;
+    font-size: var(--size-4);
+  }
+
+  /* Wide: only the button, so it covers as little of the page as it can. */
+  @media (min-width: 46.01rem) {
+    .lb-in {
+      padding: 0.4rem;
+    }
+
+    .lb-name {
+      display: none;
+    }
+  }
+
+  /* Phones: a full-width bar under the thumb. */
+  @media (max-width: 46rem) {
+    .lb {
+      left: max(1rem, env(safe-area-inset-left));
+      container: bar / inline-size;
+    }
+
+    .lb-in {
+      justify-content: space-between;
+    }
+  }
+
+  /* At 200% text on a phone the bar would cover the page it serves; the hero
+     and the last band keep the same button. */
+  @container bar (max-width: 15rem) {
+    .lb-in {
+      display: none;
+    }
+  }
+
+  @media (horizontal-viewport-segments: 2) {
+    .lb {
+      right: calc(100vw - env(viewport-segment-right 0 0) + 1rem);
+    }
+  }
+
+  /* The three rooms' buttons and the film's controls sit in the same corner. */
+  :global(html[data-corner-busy] .back-to-top-nav) {
+    display: none;
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-launch-bar]");
+  const marks = document.querySelectorAll(
+    "main [data-primary-action], .lx-action, .lf-player, .tl-slips, .tl-end, [data-launch-ask], [data-journey-bar]",
+  );
+  if (bar && marks.length > 0) {
+    const seen = new Set<Element>();
+    const watch = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) seen.add(entry.target);
+        else seen.delete(entry.target);
+      }
+      document.documentElement.toggleAttribute(
+        "data-corner-busy",
+        [...seen].some((mark) => mark.matches(".tl-slips, .lf-player")),
+      );
+      const cta = document.querySelector("main [data-primary-action]");
+      const passed = !cta || cta.getBoundingClientRect().bottom < 0;
+      bar.hidden = seen.size > 0 || !passed;
+    });
+    for (const mark of marks) watch.observe(mark);
+  }
+</script>

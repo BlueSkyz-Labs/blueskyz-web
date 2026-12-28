@@ -40,20 +40,25 @@ for (const lang of LANGS) {
     }
   });
 
-  test(`${lang}: the feedback form refuses an empty note and never posts anywhere`, async ({
+  test(`${lang}: each feedback window opens the app page with that job picked`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/products/yenlume/`);
-    const form = page.locator("[data-feedback-form]");
-    await form.scrollIntoViewIfNeeded();
-    await expect(form).not.toHaveAttribute("action", /.+/);
-    // The form script is a deferred module: wait until its handlers are on.
-    await expect(
-      page.locator("[data-feedback][data-feedback-ready]"),
-    ).toHaveCount(1);
-    await form.locator("[data-feedback-send]").click();
-    await expect(page.locator("[data-feedback-error]")).toBeVisible();
-    await form.locator("[data-feedback-message]").fill("x");
-    await expect(page.locator("[data-feedback-error]")).toBeHidden();
+    const primary = await page
+      .locator("main [data-primary-action]")
+      .getAttribute("href");
+    const hrefs = await page
+      .locator("[data-launch-ask] a")
+      .evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).href));
+    const origin = new URL(primary ?? "").origin;
+    // The codes are the first question of the app page (Sotro
+    // `src/shared/house-feedback.ts`); an unknown code opens an empty form.
+    expect(hrefs).toEqual(
+      ["COLLECT", "METER", "CHASE", "TENANTS", "PAPERS", "OTHER"].map(
+        (code) => `${origin}/gop-y?viec=${code}`,
+      ),
+    );
+    // This site collects nothing itself.
+    await expect(page.locator("main form")).toHaveCount(0);
   });
 }

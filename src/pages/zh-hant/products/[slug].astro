@@ -17,11 +17,10 @@ import ProductSides from "@/components/product/ProductSides.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
 import ProductScene from "@/components/product/ProductScene.astro";
 import LaunchHero from "@/components/product/LaunchHero.astro";
-import { launchPreloads } from "@/components/product/launch-preload";
-import TryLedger from "@/components/product/TryLedger.astro";
 import LaunchFilm from "@/components/product/LaunchFilm.astro";
 import LaunchFacts from "@/components/product/LaunchFacts.astro";
-import FeedbackSheet from "@/components/product/FeedbackSheet.astro";
+import LaunchBar from "@/components/product/LaunchBar.astro";
+import LaunchAsk from "@/components/product/LaunchAsk.astro";
 // By URL, not as a side effect: every product shares this template, and only
 // the notebook page may pay for the notebook's styles.
 import notebookStyles from "@/styles/notebook.css?url";
@@ -91,8 +90,9 @@ const copy = productCopy(data, "zh-hant");
 const page = productPageCopy(data, "zh-hant");
 const showcase = (await getShowcase(data.slug))?.data ?? null;
 const notebook = NOTEBOOK[data.slug]?.[lang];
-// The notebook hero shows the book itself, so it takes no phone poster.
-const heroShot = notebook ? null : heroScreen(showcase);
+// The launch stage and the notebook hero show the product itself, so
+// neither takes a phone poster.
+const heroShot = LAUNCH[data.slug] || notebook ? null : heroScreen(showcase);
 
 // This page already *is* the recorded status surface, so the mapper only adds
 // an action when it yields an eligible first-party Try destination and the
@@ -164,8 +164,8 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
 ---
 
 <BaseLayout
-  preloadImages={launchPreloads(data.slug)}
   journeyPrimary={awaitingScreens ? "contact" : undefined}
+  journeyLead={launchScene ? openApp : undefined}
   lastUpdated
   title={meta.title}
   description={meta.description}
@@ -191,7 +191,12 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
   {/* Here, not in the head: Astro puts its own stylesheets last in the head,
       and the notebook has to come after them to win. */}
   {notebook ? <link rel="stylesheet" href={notebookStyles} /> : null}
-  <article class:list={["py-12 sm:py-16", notebook && "nb"]}>
+  <article
+    class:list={[
+      launchScene ? "pt-2 pb-16" : "py-12 sm:py-16",
+      notebook && "nb",
+    ]}
+  >
     <Container>
       <nav
         aria-label="Breadcrumb"
@@ -220,6 +225,8 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
           slug={data.slug}
           lang="zh-hant"
           hook={launchScene?.hook ?? ""}
+          appHref={openApp?.href}
+          appLabel={openApp?.label}
         >
           <ProductHero art={heroShot} lang="zh-hant">
             <Fragment slot="intro">
@@ -282,26 +289,31 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
                   {PAGE_LABELS.seeScreens[lang]}
                 </ButtonLink>
               ) : null}
-              {launchScene || notebook ? (
+              {notebook ? (
                 <ButtonLink
                   href="#try"
                   variant="secondary"
                   icon="none"
                   data-launch-try
                 >
-                  {LAUNCH[data.slug]?.["zh-hant"]?.hero.tryHere ??
-                    notebook?.hero.tryHere}
+                  {notebook.hero.tryHere}
                 </ButtonLink>
               ) : null}
-              <ProductContactAction
-                appAccess={data.appAccess}
-                lang="zh-hant"
-                webPreview={webPreviewOpen(data)}
-              />
+              {/* The launch page keeps one action on the stage; contact follows
+               the questions below. */}
+              {launchScene ? null : (
+                <ProductContactAction
+                  appAccess={data.appAccess}
+                  lang="zh-hant"
+                  webPreview={webPreviewOpen(data)}
+                />
+              )}
               {notebook ? <p class="nb-note">{notebook.hero.note}</p> : null}
             </Fragment>
             <Fragment slot="status">
-              <ProductSides showcase={showcase} lang="zh-hant" />
+              {launchScene ? null : (
+                <ProductSides showcase={showcase} lang="zh-hant" />
+              )}
               <AppAccess
                 appAccess={data.appAccess}
                 lang="zh-hant"
@@ -319,7 +331,9 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
                   {appLanguage}
                 </p>
               ) : null}
-              <ProductLadder lifecycle={data.lifecycle} lang="zh-hant" />
+              {launchScene ? null : (
+                <ProductLadder lifecycle={data.lifecycle} lang="zh-hant" />
+              )}
             </Fragment>
           </ProductHero>
         </LaunchHero>
@@ -341,13 +355,13 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
 
       {launchScene ? (
         <>
-          <TryLedger
+          <LaunchFilm slug={data.slug} lang="zh-hant" />
+          <LaunchFacts
             slug={data.slug}
             lang="zh-hant"
             appHref={openApp?.href}
             appLabel={openApp?.label}
           />
-          <LaunchFilm slug={data.slug} lang="zh-hant" />
         </>
       ) : notebook ? (
         <>
@@ -360,7 +374,7 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
         <ProductScene slug={data.slug} lang={lang} />
       )}
 
-      {page.whatItDoes.length > 0 ? (
+      {page.whatItDoes.length > 0 && !launchScene ? (
         <section class="profile-jobs mt-14" aria-labelledby="profile-jobs">
           <h2
             id="profile-jobs"
@@ -378,7 +392,16 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
         </section>
       ) : null}
 
-      {showcase ? (
+      {showcase && launchScene ? (
+        // The month keeps the night of the hero, edge to edge.
+        <div class="launch-night-band" data-theme="dark" data-launch-night>
+          <ProductShowcase
+            showcase={showcase}
+            lang="zh-hant"
+            productName={data.name}
+          />
+        </div>
+      ) : showcase ? (
         <ProductShowcase
           showcase={showcase}
           lang="zh-hant"
@@ -409,18 +432,22 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
             guideHref={`/zh-hant/products/${data.slug}/guide/`}
           />
           <ProductFaq slug={data.slug} lang="zh-hant" />
-          <LaunchFacts
-            slug={data.slug}
-            lang="zh-hant"
-            appHref={openApp?.href}
-            appLabel={openApp?.label}
-          />
-          {SITE.contactEmail ? (
-            <FeedbackSheet
-              name={data.name}
+          <div class="launch-contact">
+            <ProductContactAction
+              appAccess={data.appAccess}
               lang="zh-hant"
-              email={SITE.contactEmail}
+              webPreview={webPreviewOpen(data)}
             />
+          </div>
+          {openApp ? (
+            <>
+              <LaunchAsk lang="zh-hant" origin={new URL(openApp.href).origin} />
+              <LaunchBar
+                name={data.name}
+                href={openApp.href}
+                label={openApp.label}
+              />
+            </>
           ) : null}
         </>
       ) : null}

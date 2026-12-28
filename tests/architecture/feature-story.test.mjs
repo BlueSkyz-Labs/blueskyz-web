@@ -64,14 +64,14 @@ test("the Sổ Trọ story resolves only from its own registry records", () => {
   const resolved = resolveFeatureStory(story, screens, facts);
   assert.deepEqual(
     resolved.chapters.map((chapter) => chapter.screen.id),
-    ["today", "utilities", "collect", "rooms", "candlelight"],
+    ["today", "utilities", "collect"],
   );
   // Facts relate a chapter's task to a registered job or capability; only
-  // the three chapters whose task is a registered entry carry one (Preview
+  // chapters whose task is a registered entry carry one (Preview
   // 2026-10-15: meter readings are job 3, rent collection is capability 1).
   assert.deepEqual(
     resolved.chapters.map((chapter) => chapter.fact),
-    [facts.jobs[0], facts.jobs[2], facts.jobs[1], null, null],
+    [facts.jobs[0], facts.jobs[2], facts.jobs[1]],
   );
   assert.equal(resolved.coda?.id, "owner-collect");
 });

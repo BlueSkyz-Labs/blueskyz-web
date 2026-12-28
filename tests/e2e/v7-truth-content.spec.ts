@@ -261,15 +261,21 @@ test("negative proof: an ISO date in the visible text would fail the date guard"
 });
 
 test("product pages state the current stage only", async ({ page }) => {
+  // The launch page says "live" in its status line, not in a stage row.
   for (const lang of LOCALES) {
-    await page.goto(`/${lang}/products/yenlume/`);
-    const stage = page.locator("[data-product-ladder]");
-    await expect(stage).toHaveCount(1);
-    await expect(stage.locator("li, details, ol")).toHaveCount(0);
-    const text = await page.locator("main").innerText();
-    expect(text).not.toMatch(
-      /Next in the ladder|Giai đoạn kế tiếp|下一阶段|下一階段|All stages|Tất cả giai đoạn|全部阶段|全部階段/,
-    );
+    for (const [slug, expectedLadderCount] of [
+      ["sotam", 1],
+      ["yenlume", 0],
+    ] as const) {
+      await page.goto(`/${lang}/products/${slug}/`);
+      const stage = page.locator("[data-product-ladder]");
+      await expect(stage).toHaveCount(expectedLadderCount);
+      await expect(stage.locator("li, details, ol")).toHaveCount(0);
+      const text = await page.locator("main").innerText();
+      expect(text).not.toMatch(
+        /Next in the ladder|Giai đoạn kế tiếp|下一阶段|下一階段|All stages|Tất cả giai đoạn|全部阶段|全部階段/,
+      );
+    }
   }
 });
 
@@ -308,16 +314,24 @@ for (const lang of LOCALES) {
     // origin; it is the only link to it.
     // Launch page (2026-12-21, pending Owner approval on the PR): later
     // sections repeat that one action; no link opens any other app address.
-    const appLinks = await page
+    // The six answer windows (2026-12-28) open the feedback form only.
+    const links = await page
       .locator('main a[href^="https://yenlume.blueskyzlabs.com"]')
-      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+      .evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+    const answers = links.filter((href) => href.includes("/gop-y"));
+    expect(answers).toHaveLength(6);
+    for (const href of answers)
+      expect(href).toMatch(
+        /^https:\/\/yenlume\.blueskyzlabs\.com\/gop-y\?viec=[A-Z]+$/,
+      );
+    const appLinks = links.filter((href) => !href.includes("/gop-y"));
     expect(appLinks.length).toBeGreaterThanOrEqual(1);
     expect(new Set(appLinks)).toEqual(
-      new Set(["https://yenlume.blueskyzlabs.com/"]),
+      new Set(["https://yenlume.blueskyzlabs.com/dung-thu"]),
     );
     await expect(page.locator("[data-primary-action]")).toHaveAttribute(
       "href",
-      "https://yenlume.blueskyzlabs.com/",
+      "https://yenlume.blueskyzlabs.com/dung-thu",
     );
   });
 

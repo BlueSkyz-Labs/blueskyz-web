@@ -1,0 +1,138 @@
+---
+import type { Language } from "@/data/site";
+import { ASK } from "@/components/product/launch-ask-copy";
+
+/**
+ * The feedback door of the YENLUME page (Owner 2026-12-28): six dark windows,
+ * one per monthly job. Picking one opens the app's own feedback page with that
+ * window already lit, so the first of its three questions is answered here.
+ * This site stores and sends nothing.
+ */
+interface Props {
+  lang: Language;
+  /** The app's public origin, from `openApp`. */
+  origin: string;
+}
+const { lang, origin } = Astro.props;
+const copy = ASK[lang];
+const href = (code: string) => `${origin}/gop-y?viec=${code}`;
+---
+
+<div class="la-frame">
+  <section class="la" aria-labelledby="launch-ask-title" data-launch-ask>
+    <div class="la-words">
+      <h2 id="launch-ask-title" class="type-d2">
+        {copy.title}
+      </h2>
+      <p>{copy.lede}</p>
+    </div>
+    <ul class="la-windows">
+      {copy.jobs.map(([code, label]) => (
+        <li>
+          <a href={href(code)} rel="noopener">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</div>
+
+<style>
+  .la-frame {
+    margin-block: 4rem;
+    container: ask / inline-size;
+  }
+  .la {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem 1.25rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(
+      var(--launch-sky-high),
+      var(--launch-sky) 70%,
+      color-mix(in srgb, var(--launch-sky) 80%, var(--brand-cobalt))
+    );
+    color: var(--brand-porcelain);
+  }
+  .la-words p {
+    max-width: 30rem;
+    margin-top: 0.75rem;
+    color: color-mix(in srgb, var(--brand-porcelain) 84%, transparent);
+    font-size: var(--size-4);
+  }
+  .la-windows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .la-windows a {
+    display: flex;
+    align-items: flex-end;
+    min-height: 7rem;
+    height: 100%;
+    padding: 0.875rem;
+    border: 2px solid
+      color-mix(in srgb, var(--brand-porcelain) 34%, transparent);
+    /* A dark casement: one mullion, and the street light on the upper glass. */
+    background:
+      linear-gradient(
+        90deg,
+        transparent calc(50% - 1px),
+        color-mix(in srgb, var(--brand-porcelain) 12%, transparent) 0
+          calc(50% + 1px),
+        transparent 0
+      ),
+      linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--launch-sky) 70%, transparent),
+        transparent 55%
+      ),
+      color-mix(in srgb, var(--launch-sky-high) 78%, black);
+    color: var(--brand-porcelain);
+    font-size: var(--size-4);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+      background-color var(--motion-quick) var(--ease-standard),
+      color var(--motion-quick) var(--ease-standard);
+  }
+  .la-windows a:hover,
+  .la-windows a:focus-visible {
+    border-color: var(--launch-lamp);
+    background: var(--launch-lamp);
+    color: var(--launch-sky-high);
+    box-shadow: 0 0 2.5rem
+      color-mix(in srgb, var(--launch-lamp) 45%, transparent);
+  }
+  .la-windows a:focus-visible {
+    outline: 3px solid var(--brand-porcelain);
+    outline-offset: 3px;
+  }
+  @container ask (min-width: 37.5rem) {
+    .la {
+      padding: 3rem;
+    }
+    .la-windows {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+  @container ask (min-width: 56.25rem) {
+    .la {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: center;
+      padding: 4rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .la-windows a {
+      transition: none;
+    }
+  }
+</style>

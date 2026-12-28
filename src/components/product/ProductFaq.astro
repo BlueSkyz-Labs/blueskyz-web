@@ -23,28 +23,28 @@ const copy = FAQ[slug]?.[lang];
       <h2 class="pf-heading type-d2" id={`pf-heading-${slug}`}>
         {copy.heading}
       </h2>
-      <dl class="pf-list">
-        {copy.items.map((item) => (
-          <div class="pf-item">
-            <dt class="pf-q">{item.q}</dt>
-            <dd class="pf-a">{item.a}</dd>
-          </div>
+      <div class="pf-list">
+        {copy.items.map((item, index) => (
+          <details class="pf-item" open={index === 0}>
+            <summary class="pf-q">{item.q}</summary>
+            <p class="pf-a">{item.a}</p>
+          </details>
         ))}
-      </dl>
+      </div>
     </div>
   </section>
 ) : null}
 
 <style>
   .pf {
+    container: faq / inline-size;
     background: var(--surface-1);
     color: var(--text-primary);
   }
 
   .pf-wrap {
-    width: min(100%, 72rem);
-    margin-inline: auto;
-    padding: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+    width: 100%;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
     overflow-wrap: anywhere;
   }
 
@@ -70,22 +70,69 @@ const copy = FAQ[slug]?.[lang];
   }
 
   .pf-item {
-    padding: 1.1rem 0;
     border-top: 1px solid var(--border-subtle);
   }
 
   .pf-q {
-    margin: 0;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4rem;
+    padding-block: 0.75rem;
+    cursor: pointer;
+    list-style: none;
     color: var(--text-primary);
     font-size: var(--size-5);
     font-weight: 700;
     line-height: 1.35;
   }
 
+  .pf-q::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus that turns into a minus: the state is a shape, not only a colour. */
+  .pf-q::after {
+    content: "";
+    flex: 0 0 1.1rem;
+    height: 1.1rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  }
+
+  .pf-item[open] .pf-q::after {
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px
+      no-repeat;
+  }
+
+  .pf-q:focus-visible {
+    outline: 3px solid var(--focus-ring, currentColor);
+    outline-offset: 3px;
+  }
+
   .pf-a {
-    margin: 0.4rem 0 0;
+    margin: 0;
+    padding-bottom: 1.25rem;
     color: var(--text-secondary);
     font-size: var(--size-5);
     line-height: 1.5;
+  }
+
+  /* Wide: the title keeps the left column, the answers fill the right one. */
+  @container faq (min-width: 900px) {
+    .pf-wrap {
+      display: grid;
+      grid-template: auto 1fr / minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: 3rem;
+    }
+
+    .pf-list {
+      grid-row: 1 / 3;
+      grid-column: 2;
+      max-width: 44rem;
+      margin: 0;
+    }
   }
 </style>

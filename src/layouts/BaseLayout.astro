@@ -60,6 +60,8 @@ interface Props {
   extraJsonLd?: Record<string, unknown>[];
   /** Route segment of the one journey-bar action shown as primary. */
   journeyPrimary?: string | undefined;
+  /** The page's own closing action, first in the journey bar. */
+  journeyLead?: { href: string; label: string } | null | undefined;
   /** Syndication feed advertised in `<head>` (journal index and posts). */
   feed?: FeedLink;
   /** Languages whose version of this page is indexable. hreflang lists only
@@ -85,6 +87,7 @@ const {
   lensBoundaries = true,
   scene = DEFAULT_SCENE,
   journeyPrimary,
+  journeyLead,
   lastUpdated = false,
   extraJsonLd = [],
   feed,
@@ -334,7 +337,7 @@ const robotsContent =
           boundaries={lensBoundaries}
         />
       ) : null}
-      <JourneyBar primary={journeyPrimary} />
+      <JourneyBar primary={journeyPrimary} lead={journeyLead} />
     </main>
     <BackToTop lang={currentLang} />
     <Footer lastUpdated={lastUpdatedLine} />

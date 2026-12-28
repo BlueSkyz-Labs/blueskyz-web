@@ -2,202 +2,582 @@
 import "@/styles/launch.css";
 import type { Language } from "@/data/site";
 import { LAUNCH } from "@/components/product/launch-copy";
-import { SCENE_ART } from "@/components/product/product-scene-copy";
+import TryLedger from "@/components/product/TryLedger.astro";
 
 interface Props {
   slug: string;
   lang: Language;
   hook: string;
+  appHref?: string | undefined;
+  appLabel?: string | undefined;
 }
+
+const { slug, lang, hook, appHref, appLabel } = Astro.props;
+const copy = LAUNCH[slug]?.[lang];
 
 function splitHook(value: string): { before: string; after: string } {
-  const asciiComma = value.indexOf(",");
-  const fullWidthComma = value.indexOf("，");
-  let commaIndex = -1;
-
-  if (asciiComma >= 0 && fullWidthComma >= 0) {
-    commaIndex = Math.min(asciiComma, fullWidthComma);
-  } else if (asciiComma >= 0) {
-    commaIndex = asciiComma;
-  } else {
-    commaIndex = fullWidthComma;
-  }
-
-  if (commaIndex < 0) {
-    return { before: value, after: "" };
-  }
-
-  return {
-    before: value.slice(0, commaIndex + 1),
-    after: value.slice(commaIndex + 1).trimStart(),
-  };
+  const match = value.match(/^([^,，]*[,，])(.*)$/s);
+  return match
+    ? { before: match[1] ?? "", after: match[2] ?? "" }
+    : { before: value, after: "" };
 }
 
-const { slug, lang, hook } = Astro.props;
-const copy = LAUNCH[slug]?.[lang];
-const art = SCENE_ART[slug];
-const hookParts = splitHook(hook);
-// The plate is a backdrop, not content: the same art is shown and described
-// in the try-it section below. It follows the site theme like ProductScene
-// (day in light, lit night in dark) and never changes a colour token, so the
-// hero's own text keeps the page's contrast pairs.
-const plate = art
-  ? [
-      `--lh-day:url(${art.day}-1200.webp)`,
-      `--lh-night:url(${art.night.lit}-1200.webp)`,
-    ].join(";")
-  : undefined;
+const { before, after } = splitHook(hook);
+
+const LIGHTS = [
+  {
+    id: "201",
+    style:
+      "--l:48.438%;--t:52.083%;--w:20.117%;--h:18.819%;--ml:18.75%;--mt:59.719%;--mw:29.917%;--mh:10.337%;",
+  },
+  {
+    id: "302",
+    style:
+      "--l:66.641%;--t:40%;--w:17.031%;--h:18.194%;--ml:47%;--mt:52.697%;--mw:25.25%;--mh:9.775%;--my:0.62;",
+  },
+  {
+    id: "402",
+    style:
+      "--l:66.641%;--t:26.597%;--w:16.797%;--h:18.403%;--ml:47%;--mt:44.719%;--mw:24.917%;--mh:9.944%;--my:0.24;",
+  },
+] as const;
 ---
 
-{copy && art && hook ? (
-  <div class="lh" data-launch-hero style={plate}>
-    <div class="lh-plate" aria-hidden="true" />
-    <p class="lh-hook hero-headline" data-launch-hook data-launch-section>
-      {hookParts.before}
-      {hookParts.after && <em>{hookParts.after}</em>}
-    </p>
-    <slot />
-    <ul class="lh-chips" data-launch-section>
-      {copy.hero.chips.map((chip) => (
-        <li>{chip}</li>
-      ))}
-    </ul>
-    <p class="lh-note" data-launch-section>
-      {copy.hero.note}
-    </p>
+{copy && slug === "yenlume" && hook ? (
+  <div class="lh-frame">
+    <div class="lh" data-launch-hero data-stage>
+      <div class="lh-scene">
+        <div class="lh-box">
+          <picture>
+            <source
+              type="image/avif"
+              media="(max-width: 60rem), (horizontal-viewport-segments: 2)"
+              srcset="/products/yenlume/stage/house-m-780.avif 780w, /products/yenlume/stage/house-m-1170.avif 1170w"
+              sizes="100vw"
+              width="780"
+              height="1157"
+            />
+            <source
+              media="(max-width: 60rem), (horizontal-viewport-segments: 2)"
+              srcset="/products/yenlume/stage/house-m-780.webp 780w, /products/yenlume/stage/house-m-1170.webp 1170w"
+              sizes="100vw"
+              width="780"
+              height="1157"
+            />
+            <img
+              src="/products/yenlume/stage/house-1920.webp"
+              srcset="/products/yenlume/stage/house-1280.webp 1280w, /products/yenlume/stage/house-1920.webp 1920w, /products/yenlume/stage/house-2560.webp 2560w"
+              sizes="100vw"
+              width="1920"
+              height="1080"
+              alt=""
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          {LIGHTS.map((light) => (
+            <>
+              <span class="lh-dark" style={light.style} aria-hidden="true" />
+              <picture
+                class="lh-light"
+                data-light={light.id}
+                style={light.style}
+              >
+                <source
+                  media="(max-width: 60rem), (horizontal-viewport-segments: 2)"
+                  srcset={`/products/yenlume/stage/house-m-${light.id}-780.webp`}
+                />
+                <img
+                  src={`/products/yenlume/stage/house-${light.id}-1280.webp`}
+                  alt=""
+                  decoding="async"
+                  loading="lazy"
+                />
+              </picture>
+              <button
+                type="button"
+                class="lh-tag"
+                style={light.style}
+                data-light-tag={light.id}
+                aria-label={copy.try.room.replace("{id}", light.id)}
+              >
+                {light.id}
+              </button>
+            </>
+          ))}
+        </div>
+      </div>
+
+      <div class="lh-copy">
+        <p class="lh-hook hero-headline" data-launch-hook data-launch-section>
+          {before}
+          {after && <em>{after}</em>}
+        </p>
+        <slot />
+      </div>
+
+      <TryLedger
+        slug={slug}
+        lang={lang}
+        appHref={appHref}
+        appLabel={appLabel}
+      />
+      <p class="lh-note" data-launch-section>
+        {copy.hero.note}
+      </p>
+    </div>
   </div>
 ) : (
   <slot />
 )}
 
 <style>
-  .lh {
-    --lh-art: var(--lh-day);
-    --lh-accent: var(--launch-ochre-deep);
-    position: relative;
-    isolation: isolate;
-    padding-block: 1.25rem 2.5rem;
+  /* The stage measures itself, not the window: on a phone with two screens the
+     page keeps to the first one, and so does this layout. */
+  .lh-frame {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    container: launch / inline-size;
   }
 
-  :global([data-theme="dark"]) .lh {
-    --lh-art: var(--lh-night);
-    --lh-accent: var(--launch-gold);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme="light"])) .lh {
-      --lh-art: var(--lh-night);
-      --lh-accent: var(--launch-gold);
+  @media (horizontal-viewport-segments: 2) {
+    .lh-frame {
+      width: auto;
+      margin-inline: calc(var(--site-gutter) * -1);
     }
   }
 
-  .lh-plate {
-    position: absolute;
-    z-index: -1;
-    inset-block: 0;
-    left: calc(50% - 50vw);
-    width: 100vw;
-    background: var(--lh-art) 100% 40% / auto 100% no-repeat;
-    pointer-events: none;
+  .lh {
+    --lh-inline: calc(
+      max(0px, (100cqw - var(--site-max)) / 2) + var(--site-gutter)
+    );
+    --text-primary: var(--launch-paper);
+    --text-secondary: var(--launch-on-night);
+    --text-muted: var(--launch-on-night-muted);
+    --border-subtle: color-mix(in srgb, var(--launch-paper) 34%, transparent);
+    --border-hairline: color-mix(in srgb, var(--launch-paper) 24%, transparent);
+    --surface-primary: var(--launch-night-deep);
+    --surface-subtle: color-mix(in srgb, var(--launch-paper) 12%, transparent);
+    --action-primary: var(--launch-gold-soft);
+    --focus-ring: var(--launch-gold-soft);
+    display: flex;
+    position: relative;
+    isolation: isolate;
+    flex-direction: column;
+    overflow: clip;
+    background: linear-gradient(
+      180deg,
+      var(--launch-sky-high) 0,
+      var(--launch-sky) 34rem,
+      var(--launch-night-deep) 70rem
+    );
+    color: var(--launch-paper);
+    color-scheme: dark;
   }
 
-  .lh-plate::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(
-        90deg,
-        var(--surface-primary) 0%,
-        var(--surface-primary) 30%,
-        color-mix(in srgb, var(--surface-primary) 84%, transparent) 52%,
-        color-mix(in srgb, var(--surface-primary) 18%, transparent) 78%,
-        transparent 100%
-      ),
-      linear-gradient(
-        0deg,
-        var(--surface-primary) 0%,
-        transparent 22%,
-        transparent 84%,
-        var(--surface-primary) 100%
-      );
+  /* The hero is one column of loose parts here, so they can be ordered around
+     the house: name, headline, one line, action, then the house on phones. */
+  .lh-copy,
+  .lh-copy :global(:is(.phero, .phero__copy, .phero__intro)) {
+    display: contents;
+  }
+
+  .lh-copy :global(:is(.phero__intro > *, .phero__actions, .phero__status)),
+  .lh-hook {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: 35rem;
+    margin: 0 var(--lh-inline);
+  }
+
+  .lh-copy :global(.phero__intro > header) {
+    order: 1;
+    gap: 0.9rem;
+    padding-top: 1.25rem;
+  }
+
+  .lh-copy :global(.phero__intro > header > div:first-child) {
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0;
+    border-radius: var(--radius-card);
+    box-shadow: none;
+  }
+
+  .lh-copy :global(.profile-title) {
+    font-size: var(--size-6);
+  }
+
+  .lh-copy :global(.phero__intro > .horizon-rule) {
+    display: none;
   }
 
   .lh-hook {
-    max-width: 12em;
-    margin: 0 0 1.25rem;
-    font-size: var(--c4-type-display);
-    line-height: 1.04;
+    order: 2;
+    margin-top: 1.1rem;
+    color: var(--launch-paper);
+    font-size: var(--size-8);
+    line-height: 1.1;
+    overflow-wrap: break-word;
     text-wrap: balance;
-    overflow-wrap: anywhere;
-    color: var(--text-primary);
   }
 
   .lh-hook em {
     display: block;
+    color: var(--launch-gold);
     font-style: normal;
-    color: var(--lh-accent);
   }
 
-  .lh-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
-    padding: 0;
-    margin: 1.5rem 0 0;
-    list-style: none;
-    color: var(--text-secondary);
-  }
-
-  .lh-chips li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    min-height: 3rem;
-    padding: 0.25rem 0.8rem;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-panel);
-    background: var(--surface-raised);
+  .lh-copy :global(.phero__intro > p) {
+    order: 3;
+    margin-top: 1.1rem;
     font-size: var(--size-4);
-    line-height: 1.35;
   }
 
-  .lh-chips li::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background: var(--lh-accent);
+  .lh-copy :global(.phero__actions) {
+    order: 4;
+    margin-top: 1.5rem;
+  }
+
+  .lh :global(.btn) {
+    min-height: 4rem;
+    padding-inline: 1.75rem;
+    font-size: var(--size-4);
+  }
+
+  .lh :global(.btn--primary) {
+    --btn-bg: var(--launch-gold);
+    --btn-fg: var(--launch-night-deep);
+    --btn-shadow: 0 0 0 #0000;
+  }
+
+  .lh :global(.btn--primary:hover) {
+    --btn-bg: var(--launch-gold-soft);
+  }
+
+  .lh-copy :global(.phero__status.phero__status) {
+    order: 8;
+    max-width: 60rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .lh-copy :global(.phero__status.phero__status > *) {
+    margin-top: 0.35rem;
+    padding-top: 0;
+    border-top: 0;
+    color: var(--launch-on-night-muted);
+    font-size: var(--size-3);
+  }
+
+  .lh-scene {
+    position: relative;
+    order: 5;
+    width: 100%;
+    margin-top: -1.5rem;
+    overflow: hidden;
+    aspect-ratio: 1200 / 1130;
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0,
+      black 26%,
+      black 74%,
+      transparent 100%
+    );
+    scroll-margin-top: 4rem;
+  }
+
+  .lh-box {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    aspect-ratio: 1200 / 1780;
+  }
+
+  .lh-box > picture:first-child {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lh-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .lh-light {
+    position: absolute;
+    top: var(--mt);
+    left: var(--ml);
+    width: var(--mw);
+    height: var(--mh);
+    opacity: 0;
+    mix-blend-mode: plus-lighter;
+  }
+
+  /* The three rooms still owing sit in real darkness, so a lit one shows. */
+  .lh-dark {
+    position: absolute;
+    top: calc(var(--mt) + var(--mh) * 0.2);
+    left: calc(var(--ml) + var(--mw) * 0.08);
+    width: calc(var(--mw) * 0.84);
+    height: calc(var(--mh) * 0.56);
+    background: color-mix(in srgb, var(--launch-night-deep) 72%, transparent);
+    filter: blur(0.4rem);
+    transition: opacity 500ms ease-out;
+  }
+
+  .lh-dark:has(+ .lh-light.is-lit) {
+    opacity: 0;
+  }
+
+  .lh-light.is-lit {
+    opacity: 1;
+    animation: lh-flicker 700ms linear both;
+  }
+
+  /* Room numbers on the dark windows, as in the app; gone once lit. */
+  .lh-tag {
+    display: grid;
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--mt) + var(--mh) * var(--my, 0.46));
+    left: calc(var(--ml) + var(--mw) * 0.5);
+    place-items: center;
+    min-width: 3rem;
+    min-height: 2.75rem;
+    padding: 0.1rem 0.5rem;
+    border: 1.5px solid var(--launch-gold-soft);
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--launch-night-deep) 82%, transparent);
+    color: var(--launch-paper);
+    font: inherit;
+    font-size: var(--size-3);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    translate: -50% -50%;
+  }
+
+  .lh-tag:focus-visible {
+    outline: 3px solid var(--launch-gold-soft);
+    outline-offset: 3px;
+  }
+
+  .lh-light.is-lit + .lh-tag {
+    visibility: hidden;
+  }
+
+  @media (scripting: none) {
+    .lh-tag {
+      display: none;
+    }
+  }
+
+  .lh > :global(.tl) {
+    position: relative;
+    z-index: 1;
+    order: 6;
+    margin-top: -4.5rem;
   }
 
   .lh-note {
-    margin: 1rem 0 0;
-    font-size: var(--size-4);
-    line-height: 1.45;
-    color: var(--text-muted);
+    order: 9;
+    max-width: 60rem;
+    margin: 0.35rem var(--lh-inline) 0;
+    padding-bottom: 2.25rem;
+    color: var(--launch-on-night-muted);
+    font-size: var(--size-3);
   }
 
-  /* Phones: no picture behind the words. The backdrop would be the largest
-     paint on a slow connection, and the same art is the first thing in the
-     try-it section just below. A warm lamp glow keeps the mood. */
-  @media (max-width: 46rem) {
+  @container launch (min-width: 60.0625rem) {
+    /* House, headline and the three slips in one screen where there is room. */
     .lh {
-      padding-block: 0.5rem 2rem;
+      /* The second term keeps the slips under window 201 at every width. */
+      min-height: max(
+        min(calc(max(100cqw, 74rem) * 0.66), max(50rem, calc(100svh - 7.5rem))),
+        calc(max(100cqw, 74rem) * 0.335 + 23.5rem)
+      );
+      background: var(--launch-night-deep);
     }
 
-    .lh-plate {
-      inset-block: 0 auto;
-      height: 22rem;
-      background: radial-gradient(
-        60% 40% at 92% 42%,
-        color-mix(in srgb, var(--launch-lamp) 24%, transparent),
-        transparent 100%
+    .lh-scene {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: max(100cqw, 74rem);
+      margin: 0;
+      aspect-ratio: 16 / 9;
+      mask-image: none;
+      /* Lifted, so room 201 stands clear above the three slips. */
+      translate: -50% -10.6%;
+    }
+
+    .lh-scene::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--launch-night-deep) 74%, transparent) 0,
+        color-mix(in srgb, var(--launch-night-deep) 46%, transparent) 30%,
+        transparent 46%
+      );
+      content: "";
+      pointer-events: none;
+    }
+
+    .lh-scene::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        transparent 74%,
+        var(--launch-night-deep) 100%
       );
     }
 
-    .lh-plate::after {
-      content: none;
+    .lh-box {
+      inset: 0;
+      aspect-ratio: auto;
     }
+
+    .lh-dark {
+      top: calc(var(--t) + var(--h) * 0.24);
+      left: calc(var(--l) + var(--w) * 0.09);
+      width: calc(var(--w) * 0.8);
+      height: calc(var(--h) * 0.48);
+    }
+
+    .lh-light {
+      top: var(--t);
+      left: var(--l);
+      width: var(--w);
+      height: var(--h);
+    }
+
+    .lh-tag {
+      z-index: 2;
+      top: calc(var(--t) + var(--h) * 0.46);
+      left: calc(var(--l) + var(--w) * 0.5);
+      min-width: 4rem;
+      min-height: 3rem;
+      font-size: var(--size-4);
+    }
+
+    .lh-copy :global(.phero__intro > header) {
+      padding-top: clamp(1.75rem, 3.4vw, 3.5rem);
+    }
+
+    .lh-hook {
+      margin-top: clamp(1.25rem, 2.4vw, 2.5rem);
+      font-size: var(--size-8);
+    }
+
+    .lh-copy :global(.phero__intro > p) {
+      max-width: min(27rem, 34cqw);
+    }
+
+    .lh > :global(.tl) {
+      margin-top: auto;
+      padding-top: 2.5rem;
+    }
+  }
+
+  @container launch (min-width: 46.0625rem) and (max-width: 60rem) {
+    .lh-scene {
+      margin-top: -4rem;
+      aspect-ratio: 1200 / 1000;
+      mask-image: linear-gradient(
+        180deg,
+        transparent 0,
+        black 14%,
+        black 78%,
+        transparent 100%
+      );
+    }
+  }
+
+  /* The large headline only where the sky beside the house can hold it. */
+  @container launch (min-width: 104rem) {
+    .lh-hook {
+      max-width: 27rem;
+      font-size: var(--size-9);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lh-light.is-lit {
+      animation: none;
+    }
+
+    .lh-dark {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .lh-scene::before,
+    .lh-scene::after {
+      display: none;
+    }
+  }
+
+  /* Smallest phones: the one action stays on the first screen, the sentence
+     follows it. */
+  @media (max-width: 22.5rem) and (max-height: 42rem) {
+    .lh-copy :global(.phero__intro > p) {
+      order: 5;
+    }
+
+    /* The sentence stands there now: the slips no longer climb over it. */
+    .lh > :global(.tl) {
+      margin-top: 0;
+    }
+
+    /* The lit house and the closing line share the screen. */
+    .lh:global(.is-done) .lh-copy :global(.phero__intro > p) {
+      display: none;
+    }
+  }
+
+  /* The whole launch page reads at arm's length: labels from 14 px, links from
+     16 px. Scoped to the page that carries this stage. */
+  :global(
+    article:has(.lh)
+      :is(.status-badge, .eyebrow, .story__kicker, .showcase__label)
+  ) {
+    font-size: var(--size-2);
+  }
+
+  :global(
+    article:has(.lh)
+      :is(
+        .story__inspect,
+        .showcase__inspect,
+        .btn--secondary,
+        .showcase__more > summary
+      )
+  ) {
+    font-size: var(--size-3);
+  }
+
+  :global(body:has(.lh) [data-journey-bar] .eyebrow) {
+    font-size: var(--size-2);
+  }
+
+  :global(body:has(.lh) [data-journey-bar] .btn) {
+    font-size: var(--size-3);
+  }
+
+  :global(body:has(.lh) [data-journey-bar] .btn--primary) {
+    --btn-bg: var(--launch-gold);
+    --btn-fg: var(--launch-night-deep);
   }
 </style>

@@ -4,6 +4,8 @@
 :root {
   --launch-night: #101a2e;
   --launch-night-deep: #0d1526;
+  --launch-sky-high: #0c1a3a;
+  --launch-sky: #1a3a70;
   --launch-night-raised: #15203a;
   --launch-gold: #e9b85c;
   --launch-lamp: #f4bb58;
@@ -25,9 +27,33 @@
 }
 
 @keyframes tl-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+
   to {
     opacity: 0.92;
-    transform: rotate(-14deg) scale(1);
+    transform: none;
+  }
+}
+
+/* A tube light catching: two short blinks, then steady. */
+@keyframes lh-flicker {
+  0%,
+  22%,
+  48% {
+    opacity: 0;
+  }
+
+  10%,
+  34% {
+    opacity: 0.85;
+  }
+
+  60%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -51,13 +77,37 @@
   }
 }
 
+/* The way to a person, right after the questions it did not answer. */
+.launch-contact {
+  margin-top: -1rem;
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
 /* The lower launch sections are long and far below the first screen: the
    browser lays them out when they come near (same technique as the product
    showcase). The size hint keeps the scrollbar steady before that. */
 .lf,
 .tg,
-.lx,
-.fb-panel {
+.lx {
   content-visibility: auto;
   contain-intrinsic-size: auto 44rem;
+}
+
+/* The month of screens stands on the hero's night, painted edge to edge
+   (border-image adds no scroll width). */
+.launch-night-band {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(0.5rem, 2vw, 1.5rem) clamp(3rem, 6vw, 5rem);
+  border-image: linear-gradient(
+      var(--launch-night-deep),
+      var(--launch-night-raised)
+    )
+    fill 0 / 0 / 0 100vw;
+  color: var(--text-primary);
+}
+
+/* Links on the night take the lamp's colour; the dark theme's blue is too
+   faint there. */
+.launch-night-band[data-theme] {
+  --action-primary: var(--launch-gold-soft);
 }

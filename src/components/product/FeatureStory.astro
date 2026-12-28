@@ -315,7 +315,6 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
   }
   .story__browser {
     margin: 0;
-    max-width: 64rem;
     overflow: hidden;
     border-radius: var(--radius-card);
     border: 1px solid var(--border-subtle);
@@ -336,9 +335,11 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
   }
 
   /* EX-05: below 40rem the 1920px desktop sheet renders at about 350px, too
-     small to read; the chapter keeps its text and the "view large" link. */
+     small to read, and words about its left and right side mean nothing
+     without it: the big-screen chapter is for wider screens only. */
   @media (max-width: 39.999rem) {
-    .story__browser {
+    .story__browser,
+    .story__coda {
       display: none;
     }
   }
@@ -350,13 +351,13 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
       gap: 2.5rem;
     }
     .story__chapter {
-      grid-template-columns: minmax(0, 30rem) 14rem;
+      grid-template-columns: minmax(0, 28rem) 18rem;
       justify-content: center;
       align-items: center;
       column-gap: clamp(2.5rem, 6vw, 5rem);
     }
     .story__screen {
-      width: 14rem;
+      width: 18rem;
       justify-self: center;
     }
     .story__title {
@@ -416,6 +417,9 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
         min-height: 51svh;
         view-timeline-name: var(--story-tl);
         view-timeline-axis: block;
+        /* Measure the whole viewport: `auto` would subtract the page's
+           scroll-padding and leave the stage empty between two chapters. */
+        view-timeline-inset: 0px;
       }
       .story__frame,
       .story__screen {

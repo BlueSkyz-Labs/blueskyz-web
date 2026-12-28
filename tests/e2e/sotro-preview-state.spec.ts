@@ -69,12 +69,13 @@ for (const lang of LANGS) {
     // origin has the primary action's exact destination and there is still
     // one primary action.
     await expect(page.locator("main [data-primary-action]")).toHaveCount(1);
+    // The feedback windows open /gop-y on the same origin; they are not sign-up.
     const appLinks = await page
-      .locator('main a[href*="yenlume.blueskyzlabs.com"]')
+      .locator('main a[href*="yenlume.blueskyzlabs.com"]:not([href*="/gop-y"])')
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(appLinks.length).toBeGreaterThanOrEqual(1);
     expect(new Set(appLinks)).toEqual(
-      new Set(["https://yenlume.blueskyzlabs.com/"]),
+      new Set(["https://yenlume.blueskyzlabs.com/dung-thu"]),
     );
     await expect(page.locator("[data-app-signin]")).toHaveCount(0);
 

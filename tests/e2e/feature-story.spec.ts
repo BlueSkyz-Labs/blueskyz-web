@@ -12,10 +12,10 @@ import { expect, test, type Page } from "@playwright/test";
  * - No horizontal overflow; axe (WCAG 2.2 AA) clean in light and dark.
  * The pure predicates are proven to fail on a broken input first.
  */
-const CHAPTERS = ["today", "utilities", "collect", "rooms", "candlelight"];
+const CHAPTERS = ["today", "utilities", "collect"];
 const HEADINGS: Record<string, string[]> = {
-  en: ["Today", "Meter readings", "Collect rent", "Rooms", "Warm night colors"],
-  vi: ["Hôm nay", "Điện nước", "Thu tiền", "Phòng", "Màu ấm ban đêm"],
+  en: ["Today", "Meter readings", "Collect rent"],
+  vi: ["Hôm nay", "Điện nước", "Thu tiền"],
 };
 
 /** Stage samples: opacities of the stacked screens at successive scroll steps. */
@@ -99,7 +99,7 @@ for (const lang of ["en", "vi"]) {
     }
     await expect(page.locator("[data-story-coda] h3")).toHaveCount(1);
     // Facts come from the record: Today, Meter readings and Collect rent
-    // carry one; Rooms and Warm night colors none.
+    // carry one; Rooms and Dark screen at night none.
     await expect(page.locator("[data-story-fact]")).toHaveCount(3);
   });
 }

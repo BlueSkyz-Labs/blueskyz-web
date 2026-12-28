@@ -6,6 +6,8 @@ import { expect, test, type Page } from "@playwright/test";
  * only when it carries a product image (the hero entry card), and then it
  * uses the card radius. Standalone action-colour text links are underlined
  * at rest (one link tier); hover-only underlines are gone.
+ * The answer windows of the YENLUME question (.la-windows) are choices drawn as
+ * windows of the house, not actions, so they keep square corners.
  */
 const PAGES = [
   "/",
@@ -61,7 +63,9 @@ async function collect(page: Page) {
       ),
     ]
       .filter((a) => a.getClientRects().length > 0)
-      .filter((a) => !a.closest("[data-atlas], nav[aria-label] ol"))
+      .filter(
+        (a) => !a.closest("[data-atlas], nav[aria-label] ol, .la-windows"),
+      )
       .map((a) => {
         const s = getComputedStyle(a);
         const boxed =

@@ -9,9 +9,10 @@ import { expect, test } from "@playwright/test";
  * (`[data-one-house-editorial]`) at the widths the plan names.
  * Experience v6 S1 retargeted the measured surface to the flagship act's grid
  * (`[data-flagship-theatre] > div`) because the One House band left the home.
+ * The night backdrop beside it is decoration (aria-hidden), so it is left out.
  */
 const ROUTES = ["/en/", "/vi/"] as const;
-const SECTION = "[data-flagship-theatre] > div";
+const SECTION = "[data-flagship-theatre] > div:not([aria-hidden])";
 
 const trackCount = (el: Element): number =>
   getComputedStyle(el)

@@ -257,25 +257,6 @@ test.describe("back to top", () => {
     await page.evaluate(() => scrollBy(0, -100));
     await expect(page.locator("a[data-back-to-top]")).toBeVisible();
   });
-  test("never covers the floating feedback link", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 700 });
-    await page.goto("/en/products/yenlume/");
-    await page.evaluate(() =>
-      scrollTo(0, document.documentElement.scrollHeight * 0.6),
-    );
-    await page.waitForTimeout(400);
-    await page.evaluate(() => scrollBy(0, -100));
-    const button = page.locator("a[data-back-to-top]");
-    await expect(button).toBeVisible();
-    await expect(page.locator("[data-feedback-open]")).toBeVisible();
-    await expect
-      .poll(async () => {
-        const a = await button.boundingBox();
-        const b = await page.locator("[data-feedback-open]").boundingBox();
-        return !!a && !!b && a.y + a.height <= b.y;
-      })
-      .toBe(true);
-  });
   test("works without script as a plain link", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
@@ -283,10 +264,8 @@ test.describe("back to top", () => {
     await expect(page.locator("a[data-back-to-top]")).toBeVisible();
     await context.close();
   });
-  test("stays in the corner on a phone where the feedback link is not shown", async ({
-    page,
-  }) => {
-    await page.goto("/en/products/yenlume/");
+  test("stays in the corner on a phone", async ({ page }) => {
+    await page.goto("/en/security/");
     await page.evaluate(() =>
       scrollTo(0, document.documentElement.scrollHeight * 0.6),
     );
@@ -297,5 +276,24 @@ test.describe("back to top", () => {
     await expect
       .poll(async () => (await button.boundingBox())?.y ?? 0)
       .toBeGreaterThan(844 - 120);
+  });
+  test("never covers the launch page action bar", async ({ page }) => {
+    await page.goto("/en/products/yenlume/");
+    await page.evaluate(() =>
+      scrollTo(0, document.documentElement.scrollHeight * 0.6),
+    );
+    await page.waitForTimeout(400);
+    await page.evaluate(() => scrollBy(0, -100));
+    const button = page.locator("a[data-back-to-top]");
+    const bar = page.locator("[data-launch-bar]");
+    await expect(button).toBeVisible();
+    await expect(bar).toBeVisible();
+    await expect
+      .poll(async () => {
+        const a = await button.boundingBox();
+        const b = await bar.boundingBox();
+        return !!a && !!b && a.y + a.height <= b.y + 1;
+      })
+      .toBe(true);
   });
 });

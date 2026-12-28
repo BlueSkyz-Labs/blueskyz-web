@@ -13,6 +13,9 @@
 # tests/architecture/redirects-asset-safety.test.mjs.
 # (Workers Static Assets honors this file; builds also emit meta-refresh
 # stubs as a fallback for hosts that do not read _redirects.)
+# Short address printed on the YENLUME film end card (one hop).
+/yenlume/ /vi/products/yenlume/ 301
+/yenlume /vi/products/yenlume/ 301
 /products/yenlume/ /vi/products/yenlume/ 301
 /products/yenlume /vi/products/yenlume/ 301
 /products/sotam/ /en/products/sotam/ 301

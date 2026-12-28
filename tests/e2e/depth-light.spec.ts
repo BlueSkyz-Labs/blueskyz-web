@@ -6,7 +6,9 @@
 // plain static composition.
 import { expect, test, type Page } from "@playwright/test";
 
-const PROFILE = "/en/products/yenlume/";
+// A profile whose hero carries a leaning capture. The YENLUME launch page opens
+// on its night house instead (2026-12-28), which never leans.
+const PROFILE = "/en/products/vungtaylai/";
 
 const pose = (page: Page) =>
   page.locator(".phero__art").evaluate((node) => ({

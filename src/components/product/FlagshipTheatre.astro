@@ -117,6 +117,10 @@ const showProfileCta = cta.href !== profileHref;
 // the 768px derivative at its own size: the home image budget has no room for
 // the full-size file.
 const stage = compact && hasCapture;
+// "Nhà sáng đèn" (Owner 2026-12-28): the home act stands in front of the same
+// lit house as the YENLUME page. 3D artwork, decorative; the console capture
+// in front of it stays the labelled real screen.
+const night = stage && data.slug === "yenlume";
 const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
 
 /**
@@ -132,10 +136,30 @@ const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
     // Calm-chrome round (2026-10-04): acts are separated by space, not rules.
     "c2-flagship-theatre c2-product-house section-y",
     stage && "c2-flagship-theatre--stage",
+    night && "c2-flagship-theatre--night",
   ]}
   aria-labelledby="flagship-theatre-title"
   data-flagship-theatre
 >
+  {night ? (
+    <div class="c2-flagship-theatre__night" aria-hidden="true">
+      <picture>
+        <source
+          media="(min-width: 1024px)"
+          srcset="/products/yenlume/stage/house-1280.webp 1280w, /products/yenlume/stage/house-1920.webp 1920w"
+          sizes="76rem"
+        />
+        <img
+          src="/products/yenlume/stage/house-m-640.webp"
+          alt=""
+          width="640"
+          height="950"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+  ) : null}
   <div
     class:list={[
       "grid gap-10 lg:items-center",
@@ -662,6 +686,134 @@ const ctaIsExternal = cta.external || /^https?:\/\//i.test(cta.href);
   }
   @media (forced-colors: active) {
     .c2-flagship-theatre--stage .c2-flagship-theatre__backlight::after {
+      display: none;
+    }
+  }
+
+  /* ---- Night house (Owner 2026-12-28): the act is a lit street at dusk. The
+     copy sits on the sky, the console stands on the wet road in front. ---- */
+  .c2-flagship-theatre--night {
+    position: relative;
+    isolation: isolate;
+    margin-block: 5rem;
+    padding: 1.75rem 1.25rem 0;
+  }
+  .c2-flagship-theatre__night {
+    position: absolute;
+    inset: 0 0 6rem;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--brand-ink);
+  }
+  .c2-flagship-theatre__night img {
+    position: absolute;
+    inset: auto 0 9rem;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 14%,
+      #000 46%,
+      #000 78%,
+      transparent
+    );
+  }
+  .c2-flagship-theatre--night .c2-flagship-theatre__eyebrow,
+  .c2-flagship-theatre--night .c2-flagship-theatre__proof-text {
+    color: color-mix(in srgb, var(--brand-porcelain) 84%, transparent);
+  }
+  .c2-flagship-theatre--night .c2-flagship-theatre__title-link,
+  .c2-flagship-theatre--night .c2-flagship-theatre__title-arrow,
+  .c2-flagship-theatre--night .c2-flagship-theatre__lead {
+    color: var(--brand-porcelain);
+  }
+  .c2-flagship-theatre--night .c2-flagship-theatre__lead {
+    max-width: 22rem;
+    font-size: var(--size-6);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .c2-flagship-theatre--night .c2-flagship-theatre__proof-icon {
+    border-color: color-mix(in srgb, var(--brand-porcelain) 26%, transparent);
+    background: color-mix(in srgb, var(--brand-ink) 60%, transparent);
+    color: var(--brand-porcelain);
+  }
+  .c2-flagship-theatre--night .c2-flagship-theatre__backlight {
+    margin-top: 15rem;
+    padding: 0;
+    overflow: visible;
+  }
+  .c2-flagship-theatre--night .c2-flagship-theatre__backlight::before,
+  .c2-flagship-theatre--night .c2-flagship-theatre__backlight::after {
+    display: none;
+  }
+  @media (max-width: 1023px) {
+    .c2-flagship-theatre--night .c2-flagship-theatre__capture-stage {
+      width: fit-content;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .c2-flagship-theatre--night {
+      padding: 2.5rem 2.5rem 0;
+    }
+    .c2-flagship-theatre__night img {
+      bottom: -4rem;
+      mask-image: linear-gradient(to bottom, transparent 30%, #000 52%);
+    }
+    .c2-flagship-theatre--night .c2-flagship-theatre__backlight {
+      margin-top: 20rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .c2-flagship-theatre--night {
+      margin-block: 2.5rem;
+      padding: 2.75rem 4rem 0;
+    }
+    .c2-flagship-theatre__night {
+      inset: 0 0 13rem;
+    }
+    .c2-flagship-theatre__night img {
+      inset: 0 -12% 0 auto;
+      width: 114%;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+      object-position: 100% 60%;
+      mask-image: none;
+    }
+    .c2-flagship-theatre__night::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--brand-ink) 82%, transparent) 12%,
+        color-mix(in srgb, var(--brand-ink) 52%, transparent) 36%,
+        transparent 50%
+      );
+    }
+    .c2-flagship-theatre--night .c2-flagship-theatre__stage-grid {
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    }
+    .c2-flagship-theatre--night
+      .c2-flagship-theatre__copy
+      > .c2-flagship-theatre__proof {
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: 1.5rem;
+    }
+    .c2-flagship-theatre--night .c2-flagship-theatre__backlight {
+      margin-top: 6rem;
+    }
+    .c2-flagship-theatre--night .c2-flagship-theatre__capture-stage {
+      border-bottom: 1px solid color-mix(in srgb, white 16%, transparent);
+      border-radius: var(--radius-media);
+      padding-bottom: 0.625rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .c2-flagship-theatre__night {
       display: none;
     }
   }
