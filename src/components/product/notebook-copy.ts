@@ -151,13 +151,13 @@ const vi: NotebookCopy = {
     alt: "Bức tranh dài vẽ một năm trong nhà Việt: ấm nước trên bếp than, cành đào, chiếc ô vàng, chum nước mưa, chiếc võng, quạt và dưa hấu, chú mèo ngủ trên tường, nải chuối và cốm, chùm hồng, dây phơi áo, ô cửa bếp sáng đèn.",
     sample: {
       label: "Xem sổ mẫu đã viết cả năm",
-      note: "Gia đình trong sổ mẫu là nhân vật hư cấu.",
+      note: "Gia đình trong sổ mẫu là hư cấu.",
       href: "https://sotam.blueskyzlabs.com/demo/?lang=vi",
     },
   },
   craft: {
-    heading: "Năm bìa sổ mượn vẻ từ nghề xưa.",
-    lede: "Sổ có mười bìa, đây là năm bìa lấy cảm hứng từ nghề thủ công Việt Nam. Bạn đổi bìa lúc nào cũng được, các trang đã viết vẫn giữ nguyên.",
+    heading: "Nghề xưa trên bìa sổ.",
+    lede: "Sổ có mười bìa. Năm bìa dưới đây lấy cảm hứng từ nghề thủ công Việt Nam. Bạn đổi bìa lúc nào cũng được, các trang đã viết vẫn giữ nguyên.",
     from: {
       dong: "Trống đồng Đông\u00a0Sơn",
       diep: "Tranh Đông\u00a0Hồ",
@@ -192,7 +192,7 @@ const vi: NotebookCopy = {
       },
       {
         title: "Chữ nằm lại trong trình duyệt.",
-        body: "Xóa dữ liệu trình duyệt là mất các trang đã viết. Riêng Safari có thể tự xóa nếu bạn không mở sổ trong bảy ngày. Thỉnh thoảng, bạn nên tải một bản sao lưu có mật khẩu về máy.",
+        body: "Xóa dữ liệu trình duyệt là mất các trang đã viết. Safari, và các trình duyệt khác trên iPhone, iPad, có thể tự xóa nếu bảy ngày bạn không mở sổ. Thỉnh thoảng, bạn nên tải một bản sao lưu có mật khẩu về máy.",
       },
       {
         title: "Không điểm, không chuỗi ngày.",
@@ -255,14 +255,14 @@ const en: NotebookCopy = {
     lede: "The whole year is one long painting, already drawn in ink. The days you write turn to colour. The days you skip stay as ink. Nobody reminds you and nobody counts.",
     alt: "A long painting of a year in a Vietnamese home: a kettle on a charcoal stove, peach blossom, a yellow umbrella, a rainwater jar, a hammock, a fan and watermelon, a cat asleep on a wall, bananas and young rice, persimmons, a washing line, a lit kitchen window.",
     sample: {
-      label: "See a book with a whole year in it",
+      label: "See a sample book with a whole year in it",
       note: "The family in the sample book is fictional.",
       href: "https://sotam.blueskyzlabs.com/demo/?lang=en",
     },
   },
   craft: {
-    heading: "Five covers inspired by old crafts.",
-    lede: "There are ten covers in all. These five look to crafts from Vietnam. Change the cover whenever you like; the pages you have written stay the same.",
+    heading: "Old crafts on the covers.",
+    lede: "There are ten covers in all. These five are inspired by traditional Vietnamese crafts. Change the cover whenever you like; the pages you have written stay the same.",
     from: {
       dong: "Đông\u00a0Sơn drums",
       diep: "Đông\u00a0Hồ prints",
@@ -283,7 +283,7 @@ const en: NotebookCopy = {
         body: "It has a cover, a ribbon and a seal with the date. At the end of the year the pages come together as one book.",
       },
       {
-        title: "You live far from home.",
+        title: "Home is Vietnam, and you live far away.",
         body: "A kettle on a charcoal stove, peach blossom, persimmons, a lit kitchen window. The paintings follow a year in a Vietnamese home.",
       },
     ],
@@ -297,7 +297,7 @@ const en: NotebookCopy = {
       },
       {
         title: "Your words stay in the browser.",
-        body: "Clearing browser data deletes your pages. Safari may also delete them if you do not open the book for seven days. Now and then, download a backup locked with a password.",
+        body: "Clearing browser data deletes your pages. Safari, and any browser on an iPhone or iPad, may also delete them if you do not open the book for seven days. Now and then, download a backup locked with a password.",
       },
       {
         title: "No scores, no streaks.",
@@ -310,8 +310,8 @@ const en: NotebookCopy = {
     ],
     end: "What would you keep from today?",
     letter: {
-      ask: "If something gets in your way, write and tell us.",
-      label: "Send us a letter",
+      ask: "If something gets in your way, please tell us.",
+      label: "Write to us",
       href: "https://sotam.blueskyzlabs.com/feedback/?lang=en",
     },
   },
@@ -385,10 +385,10 @@ const zh: NotebookCopy = {
       },
       {
         title: "仍然喜欢纸质本子。",
-        body: "有封面、有丝带，也有盖着日期的印章。到了年底，这些页面会合成一本。",
+        body: "有封面、有丝带，还有一枚刻着日期的印章。到了年底，这些页面会合成一本。",
       },
       {
-        title: "住在离家很远的地方。",
+        title: "家在越南，人在远方。",
         body: "炭炉上的水壶、桃枝、柿子、亮着灯的厨房窗户。画里是越南人家的一年。",
       },
     ],
@@ -402,7 +402,7 @@ const zh: NotebookCopy = {
       },
       {
         title: "文字留在浏览器里。",
-        body: "清除浏览器数据，页面也会消失。若七天没有打开本子，Safari 也可能自动删除页面。有值得留下的内容，请下载一份带密码的备份。",
+        body: "清除浏览器数据，页面也会消失。若七天没有打开本子，Safari 以及 iPhone、iPad 上的其他浏览器也可能自动删除页面。有值得留下的内容，请下载一份带密码的备份。",
       },
       {
         title: "不打分，不计天数。",
@@ -490,10 +490,10 @@ const zhHant: NotebookCopy = {
       },
       {
         title: "仍然喜歡紙本筆記本。",
-        body: "有封面、有絲帶，也有蓋著日期的印章。到了年底，這些頁面會合成一本。",
+        body: "有封面、有絲帶，還有一枚刻著日期的印章。到了年底，這些頁面會合成一本。",
       },
       {
-        title: "住在離家很遠的地方。",
+        title: "家在越南，人在遠方。",
         body: "炭爐上的水壺、桃枝、柿子、亮著燈的廚房窗戶。畫裡是越南人家的一年。",
       },
     ],
@@ -507,7 +507,7 @@ const zhHant: NotebookCopy = {
       },
       {
         title: "文字留在瀏覽器裡。",
-        body: "清除瀏覽器資料，頁面也會消失。若七天沒有打開本子，Safari 也可能自動刪除頁面。有值得留下的內容，請下載一份有密碼的備份。",
+        body: "清除瀏覽器資料，頁面也會消失。若七天沒有打開本子，Safari 以及 iPhone、iPad 上的其他瀏覽器也可能自動刪除頁面。有值得留下的內容，請下載一份有密碼的備份。",
       },
       {
         title: "不打分，不計天數。",

@@ -21,19 +21,19 @@ infographic:
 draft: false
 ---
 
-Sổ Tâm is open in Beta on the web. Go to [sotam.blueskyzlabs.com](https://sotam.blueskyzlabs.com/), open the book and write. There is no account to make and nothing to install. Below is what the book does today, where your pages are kept and what is still being built.
+Sổ Tâm is open in Beta on the web. Go to [sotam.blueskyzlabs.com](https://sotam.blueskyzlabs.com/), open the book and write. There is no account to make and nothing to install. Not ready to write yet? Look through [a sample book with a whole year in it](https://sotam.blueskyzlabs.com/demo/?lang=en) first; the family in it is fictional.
 
 ## One line is a page
 
 Some days nothing much happens. It is windy, and your mother calls to ask if you have eaten. You can write just that. The book sets no word count, keeps no streak and sends no reminders.
 
-When you are done, choose **Close the page**. The page gains a painting of the season and a seal with the date. Close one on 28 December and the painting is for the Winter Solstice term.
+When you are done, choose **Close the page**. The page gains a painting of the season and a seal with the date. Today, 28 December, the Moss book shows its Winter Solstice painting.
 
 ## The year is one painting
 
 Inside the book is a long painting of a year in a Vietnamese home. It starts as ink lines. Each day you close a page, that part turns to colour. The days you skip stay as ink.
 
-On the same day next year, the book brings the old page back to you. You can also write a letter to yourself and choose the day it opens. At the end of the year the pages come together as one book, to read or to print.
+On this day next year, you may meet the old page again. You can also write a letter to yourself and choose the day it opens. At the end of the year the pages come together as one book, to read or to print.
 
 ## Ten covers
 
@@ -43,15 +43,15 @@ There are ten covers to choose from. Five are inspired by crafts from Vietnam: �
 
 In the browser you are using. That means two things to remember:
 
-- Clearing browser data deletes your pages. Safari may also delete them if you do not open the book for seven days.
+- Clearing browser data deletes your pages. Safari, and any browser on an iPhone or iPad, may also delete them if you do not open the book for seven days.
 - Now and then, download a backup locked with a password.
 
 The book does not grade your mood, and what you write is never used for ads.
 
 ## Where it stands
 
-- The web version is a Beta, open to everyone, on a phone or a computer, in six languages.
+- The web version is a Beta: open to everyone and ready to use, still being finished. It has six languages and works on a phone or a computer.
 - The Android and iOS apps are still in development and are not in the app stores.
 - The screens in the picture above use sample data, not anyone's real journal.
 
-Not ready to write yet? Look through [a book with a whole year in it](https://sotam.blueskyzlabs.com/demo/?lang=en); the family in it is fictional. If something gets in your way, [send us a letter](https://sotam.blueskyzlabs.com/feedback/?lang=en). Larger screens and the full introduction are on the [Sổ Tâm page](/en/products/sotam/).
+If something gets in your way, [write to us](https://sotam.blueskyzlabs.com/feedback/?lang=en). Larger screens and the full introduction are on the [Sổ Tâm page](/en/products/sotam/).

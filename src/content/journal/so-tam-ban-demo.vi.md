@@ -7,7 +7,7 @@ seoTitle: "Sổ Tâm, bản demo: cuốn nhật ký riêng tư"
 description: "Bản demo, đang trong giai đoạn hoàn thiện: Sổ Tâm là cuốn nhật ký riêng tư để viết, nhìn lại và lưu giữ điều có ý nghĩa. Tình huống minh họa."
 datePublished: "2026-10-25"
 dateModified: "2026-12-28"
-updateNote: "Cập nhật 28/12/2026: bản web nay đã mở Beta. Bài này kể về bản demo tháng 10."
+updateNote: "Bản web nay đã mở Beta. Bài này kể về bản demo tháng 10."
 author: tony-nguyen
 aiAssisted: true
 sources:

@@ -7,7 +7,7 @@ seoTitle: "Sổ Tâm demo: a private journal"
 description: "A demo, still being finished: Sổ Tâm is a private journal for writing, looking back and keeping what matters. An illustrative scenario."
 datePublished: "2026-10-25"
 dateModified: "2026-12-28"
-updateNote: "Updated 28 December 2026: the web version is now open in Beta. This post is about the October demo."
+updateNote: "The web version is now open in Beta. This post is about the October demo."
 author: tony-nguyen
 aiAssisted: true
 sources:

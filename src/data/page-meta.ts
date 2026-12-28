@@ -63,7 +63,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "Sản phẩm: YENLUME và Sổ Tâm",
       description:
-        "YENLUME và Sổ Tâm giúp bạn việc gì: sổ thu tiền cho người có nhà cho thuê, đã mở cho mọi người, và nhật ký riêng tư, đang mở bản Beta.",
+        "YENLUME và Sổ Tâm giúp bạn việc gì: sổ thu tiền cho người có nhà cho thuê, đã mở cho mọi người, và nhật ký riêng tư, đang mở bản Beta trên web.",
     },
     verify: {
       title: "Kiểm chứng: tự đối chiếu điều chúng tôi nói",

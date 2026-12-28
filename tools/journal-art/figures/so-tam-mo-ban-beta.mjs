@@ -35,17 +35,20 @@ const T = {
     deck: "Viết một dòng, khép trang lại.",
     points: [
       ["Viết một dòng", "Không cần tài khoản, không đếm chuỗi ngày."],
-      ["Khép trang", "Trang có thêm tranh theo tiết trời và con dấu ghi ngày."],
+      [
+        "Khép trang",
+        "Trang có thêm tranh theo tiết trong năm và con dấu ghi ngày.",
+      ],
       [
         "Cả năm lên màu",
         "Mỗi ngày khép trang, bức tranh năm thêm một chỗ có màu.",
       ],
       [
         "Gặp lại trang cũ",
-        "Đúng ngày này năm sau, hoặc khi các trang gom thành một cuốn.",
+        "Có thể vào ngày này năm sau, hoặc khi các trang gom thành một cuốn.",
       ],
     ],
-    statusHead: "Hiện trạng",
+    statusHead: "Đến hôm nay",
     status: [
       [
         "Web",
@@ -72,7 +75,7 @@ const T = {
       ],
       [
         "Meet it again",
-        "On the same day next year, or when the pages come together as one book.",
+        "Perhaps on this day next year, or when the pages come together as one book.",
       ],
     ],
     statusHead: "Where it stands",
