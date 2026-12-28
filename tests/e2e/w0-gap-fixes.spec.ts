@@ -150,7 +150,7 @@ for (const lang of ["zh", "zh-hant"] as const) {
 
 /**
  * W0 review B2: the visible status badges ("in development", and since the
- * 2026-10-15 Preview also "preview") on zh/zh-hant Products must read as one
+ * 2026-10-15 Preview also "preview", and since 2026-12-28 "beta") on zh/zh-hant Products must read as one
  * line. (The section h2 with the same words is `sr-only`,
  * a 1px clipped box that is never painted, so it is excluded.)
  */
@@ -170,7 +170,10 @@ for (const lang of ["zh", "zh-hant"] as const) {
           );
           for (let n = walker.nextNode(); n; n = walker.nextNode()) {
             const node = n as Text;
-            if (!/^\s*(开发中|開發中|预览|預覽)\s*$/.test(node.data)) continue;
+            if (
+              !/^\s*(开发中|開發中|预览|預覽|测试版|測試版)\s*$/.test(node.data)
+            )
+              continue;
             const el = node.parentElement!;
             if (el.getBoundingClientRect().width <= 1) continue; // sr-only
             const range = document.createRange();

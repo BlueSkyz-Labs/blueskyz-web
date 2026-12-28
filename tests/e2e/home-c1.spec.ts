@@ -41,8 +41,7 @@ test("homepage keeps the C2 act landmarks", async ({ page }) => {
   // The product act is present and honest:
   await expect(
     page.getByRole("heading", {
-      name: hasPublicProducts ? "In development" : "Featured products",
-      // Exact: a product row heading ("Sổ Tâm In development") also contains it.
+      name: hasPublicProducts ? "More products" : "Featured products",
       exact: true,
     }),
   ).toBeVisible();

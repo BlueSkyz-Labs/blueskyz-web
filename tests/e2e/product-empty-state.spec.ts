@@ -71,7 +71,12 @@ test.describe("published registry listing", () => {
         // One button per card, so an action can never be doubled.
         expect(actionLinks).toHaveLength(1);
         for (const href of actionLinks) {
-          expect(href).toContain(`/${lang}/products/`);
+          // An open product's card leads to its own app; the rest stay here.
+          expect(href).toMatch(
+            new RegExp(
+              `^(/${lang}/products/|https://sotam\\.blueskyzlabs\\.com/$)`,
+            ),
+          );
         }
       }
     }

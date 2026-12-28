@@ -68,7 +68,7 @@ test("YENLUME shows its real capture, Sổ Tâm its scene art", async ({
   await expect(sotro.locator("[data-product-cta]")).toContainText(
     "See YENLUME",
   );
-  await expect(sotam.locator("[data-product-cta]")).toContainText("See Sổ Tâm");
+  await expect(sotam.locator("[data-product-cta]")).toContainText("Try");
 });
 
 test("lede is the short deck line and nothing overflows at 390px", async ({

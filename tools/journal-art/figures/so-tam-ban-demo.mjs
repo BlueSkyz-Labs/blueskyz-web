@@ -1,7 +1,8 @@
 /**
  * Art for "so-tam-ban-demo". The lead image composes real Sổ Tâm
  * screenshots (captured 2026-10-25 from a development build with sample answers);
- * the infographic restates the post body.
+ * the infographic restates the post body. The captures live beside this tool:
+ * the product page has shown newer ones since 2026-12-28.
  */
 import { readFileSync } from "node:fs";
 import { COBALT, HATCH_DEFS, INK, TINT, page } from "../art-base.mjs";
@@ -9,10 +10,7 @@ import { stampHtml } from "../stamp.mjs";
 
 const POST = "so-tam-ban-demo";
 const YEAR = 2026;
-const SHOTS = new URL(
-  "../../../public/products/sotam/showcase/",
-  import.meta.url,
-).href;
+const SHOTS = new URL("../shots/so-tam-ban-demo/", import.meta.url).href;
 const MARK = readFileSync(
   new URL(
     "../../../public/brand/blueskyz/v4/products/sotam.svg",

@@ -287,6 +287,7 @@ const robotsContent =
         set:html={safeJsonLd(data)}
       ></script>
     ))}
+    <slot name="head" />
   </head>
   <body id="top" class="flex min-h-screen flex-col" data-scene={scene}>
     <a class="skip-link" href="#main-content">
