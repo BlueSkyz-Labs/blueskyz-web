@@ -6,6 +6,8 @@ title: "Sổ Tâm demo: a private page to write on, at your own pace"
 seoTitle: "Sổ Tâm demo: a private journal"
 description: "A demo, still being finished: Sổ Tâm is a private journal for writing, looking back and keeping what matters. An illustrative scenario."
 datePublished: "2026-10-25"
+dateModified: "2026-12-28"
+updateNote: "Updated 28 December 2026: the web version is now open in Beta. This post is about the October demo."
 author: tony-nguyen
 aiAssisted: true
 sources:
@@ -20,6 +22,8 @@ infographic:
   alt: "Summary infographic: Sổ Tâm in four steps (start without an account, write a page, name a feeling if you want, look back) and where it stands: a web demo stored in the browser, unencrypted; Android and iOS in development."
 draft: false
 ---
+
+_This post is about the October demo. The web version is now open in Beta: read [the new post](/en/journal/so-tam-mo-ban-beta/)._
 
 Sổ Tâm, a BlueSkyz Labs product, is a private journal for the days you want to write a few lines for yourself: a place to write down your thoughts, look back and keep what matters, with no pace to keep up with and nothing you have to do. It is a demo, still being finished. Below are real screens of the development build, captured on 25 October 2026.
 

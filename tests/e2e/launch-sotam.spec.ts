@@ -25,6 +25,37 @@ for (const lang of LANGS) {
   });
 }
 
+for (const [lang, app] of [
+  ["en", "en"],
+  ["vi", "vi"],
+  ["zh", "zh-Hans"],
+  ["zh-hant", "zh-Hant"],
+] as const) {
+  test(`${lang}: the sample year and the letter open in the reader's language`, async ({
+    page,
+  }) => {
+    await page.goto(url(lang));
+    const origin = "https://sotam.blueskyzlabs.com";
+    await expect(
+      page.locator(`article a[href="${origin}/demo/?lang=${app}"]`),
+    ).toBeVisible();
+    await expect(
+      page.locator(`article a[href="${origin}/feedback/?lang=${app}"]`),
+    ).toBeVisible();
+    // Five craft covers, each with its own picture and the craft it follows.
+    const covers = page.locator(".nb-craft img");
+    await expect(covers).toHaveCount(5);
+    for (const cover of await covers.all()) {
+      await cover.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          cover.evaluate((img) => (img as HTMLImageElement).naturalWidth),
+        )
+        .toBeGreaterThan(0);
+    }
+  });
+}
+
 test("another book is one key away and only the chosen cover shows", async ({
   page,
 }) => {

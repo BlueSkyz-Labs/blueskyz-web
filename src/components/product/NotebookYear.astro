@@ -33,6 +33,17 @@ const strip = (kind: "ink" | "colour") => ({
           {copy.heading}
         </h2>
         <p class="nb-lede">{copy.lede}</p>
+        <p class="nb-sample">
+          <a
+            class="nb-link"
+            href={copy.sample.href}
+            rel="noopener noreferrer"
+            data-notebook-sample
+          >
+            {copy.sample.label}
+          </a>
+          <span>{copy.sample.note}</span>
+        </p>
       </header>
       <div
         class="nb-window"

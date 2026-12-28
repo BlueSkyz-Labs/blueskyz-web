@@ -172,6 +172,8 @@ const STAGE = {
     zh: /预览/,
     "zh-hant": /預覽/,
   },
+  // A Beta open to everyone says "Beta", the word its page carries.
+  beta: { en: /\bBeta\b/, vi: /bản Beta/, zh: /Beta/, "zh-hant": /Beta/ },
   // A product open to everyone: the home description says so, and a product's
   // own description never keeps the older "preview" wording.
   open: {
@@ -182,7 +184,7 @@ const STAGE = {
   },
 };
 
-/** "open" for an active public product, "preview" for an open preview, else "development". */
+/** "open" for an active public product, "beta" for a public beta, "preview" for an open preview, else "development". */
 function registryStage(slug) {
   const record = readFileSync(`src/content/products/${slug}.yaml`, "utf8");
   const lifecycle = /^lifecycle:\s*(\S+)/m.exec(record)?.[1];
@@ -192,6 +194,7 @@ function registryStage(slug) {
     availability === "public"
   )
     return "open";
+  if (lifecycle === "beta" && availability === "public") return "beta";
   const preview =
     ["beta", "active", "maintenance"].includes(lifecycle) &&
     ["preview", "public"].includes(availability);
@@ -236,6 +239,12 @@ test("negative proof: a description without its product's stage is rejected", ()
       stages,
     ),
     ["yenlume"],
+  );
+  assert.deepEqual(
+    missingStage({ sotam: "Sổ Tâm is open in preview." }, "en", {
+      sotam: "beta",
+    }),
+    ["sotam"],
   );
   assert.deepEqual(
     missingStage(

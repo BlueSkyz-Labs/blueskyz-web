@@ -195,200 +195,102 @@
     "template": "tools/journal-art/figures/so-tam-ban-demo.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.en-1200.webp": {
-    "sha256": "e6a952ef5ccaccf2be7aeda19c569c8cbd24b2d60d555ffcf71caefb8270eb83",
+  "/images/journal/so-tam-mo-ban-beta/hero.en-1200.webp": {
+    "sha256": "d0e63c2703423db2ff3347e57a81179e30aeb02f4350691a4c3964c5bd264bed",
     "width": 1200,
     "height": 675,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.en-800.webp": {
-    "sha256": "d5362502a58bed3eece9a7c82a7bdb12f66bb015e16adad648d13261f4abbfea",
+  "/images/journal/so-tam-mo-ban-beta/hero.en-800.webp": {
+    "sha256": "aa6544a55ef9d1d939ef2e40b71c78ccdd67bd6558be0ce0c9c52f0c3f9fa8a7",
     "width": 800,
     "height": 450,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.en.og.jpg": {
-    "sha256": "180ce3551bfa840acd72edf26d19aefd24f8e525f3bbe9ebf5990fd225a26cf9",
+  "/images/journal/so-tam-mo-ban-beta/hero.en.og.jpg": {
+    "sha256": "1ac1af4c7ce05f341b4f6f47c7ad4fdc99d7d3de2061e12243ccd1e0d82acb4f",
     "width": 1200,
     "height": 675,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.en.webp": {
-    "sha256": "63cd1dce92a8d203fb9f9d79dc6d78bc683f80b4339227d1afbfde8b35a67cb2",
+  "/images/journal/so-tam-mo-ban-beta/hero.en.webp": {
+    "sha256": "5de7bc3c99ce460275fc8e01074c62cab696f2e51e3eb4116c67c9da6917e793",
     "width": 2400,
     "height": 1350,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.vi-1200.webp": {
-    "sha256": "ddab03cb766c78826f6e51953e09b5720c4815945c4c62b9cbfe5ca5fda3671d",
+  "/images/journal/so-tam-mo-ban-beta/hero.vi-1200.webp": {
+    "sha256": "70f41933379febe71ef2d9356c751951b0348a29073da5ac1ca0234b4cc80d2e",
     "width": 1200,
     "height": 675,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.vi-800.webp": {
-    "sha256": "bd10fc44e37458583b6b03462aac8f3988bc35b1990aab93a660a7ca72799bc3",
+  "/images/journal/so-tam-mo-ban-beta/hero.vi-800.webp": {
+    "sha256": "3f5729272f6a2e52ef305da526074085dbc572855c469e711f3fbfdcae6d68b7",
     "width": 800,
     "height": 450,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.vi.og.jpg": {
-    "sha256": "80398383491b444bdbb7a3098fe27b7ba0934a73ff23285d21aecb00ff0e9b0e",
+  "/images/journal/so-tam-mo-ban-beta/hero.vi.og.jpg": {
+    "sha256": "dbbe029bf8fdc86fac8b692cb1d194af66b48c727e2cbc770fba610f02a6b8eb",
     "width": 1200,
     "height": 675,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/hero.vi.webp": {
-    "sha256": "e305b91773ad0f9639fe10e55fe8880a7e748edda8f7f8d272f73d1d1a203e87",
+  "/images/journal/so-tam-mo-ban-beta/hero.vi.webp": {
+    "sha256": "b5b3f8e6664b4fd527a0ae63725fa45e4fb7a345cc3fd35efc9e56aa52f56b1a",
     "width": 2400,
     "height": 1350,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/infographic.en-1200.webp": {
-    "sha256": "8d5af6aeca1c431a298c853c85a13fbccc275741446cd22041045ad8e58c32d1",
+  "/images/journal/so-tam-mo-ban-beta/infographic.en-1200.webp": {
+    "sha256": "0763368f598ba29e93487d28284ef42796f163819f04b41527010e7d5f7c1dde",
     "width": 1200,
     "height": 1260,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/infographic.en-800.webp": {
-    "sha256": "08e4ea2c6ac63e9ff48d5783e192c17e8cad41786fe0b8af6333489c03be12b5",
+  "/images/journal/so-tam-mo-ban-beta/infographic.en-800.webp": {
+    "sha256": "b512aa00d1a152f1c3b5c5dd19020345df253b2207b6b2bb3c1ebb5257604ee7",
     "width": 800,
     "height": 840,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/infographic.en.webp": {
-    "sha256": "49d33f44ba4b3325a09e6bf46c77fbc6aca86ac11a397d49e03e0a268afee539",
+  "/images/journal/so-tam-mo-ban-beta/infographic.en.webp": {
+    "sha256": "c914d855fe5f83d9cd188af095d20bfe9893e98b04ad8ede0b0224cdc1de3381",
     "width": 2400,
     "height": 2520,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/infographic.vi-1200.webp": {
-    "sha256": "dd3bfe826fce33345e1c19fd3d338938329e3ac5f4b163da010c1c068f81e175",
+  "/images/journal/so-tam-mo-ban-beta/infographic.vi-1200.webp": {
+    "sha256": "10a5c9343c75febe35099e3be5bddd1c3930aed1fd8da3e43073dab37849e9fd",
     "width": 1200,
     "height": 1260,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/infographic.vi-800.webp": {
-    "sha256": "7efc84986257b0f1ee471db0c62b37123681647d1960de484b0f19732b95f67a",
+  "/images/journal/so-tam-mo-ban-beta/infographic.vi-800.webp": {
+    "sha256": "427e869c8e8f4b305c6c518c72ea8cd2ec36cada520d7be8164f552b5c211e52",
     "width": 800,
     "height": 840,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
-  "/images/journal/yenlume-ngay-dau-thang/infographic.vi.webp": {
-    "sha256": "d29b10fbafa6dd9878b5768d646f507fa46efc176db6afe2508585b4ca14fb38",
+  "/images/journal/so-tam-mo-ban-beta/infographic.vi.webp": {
+    "sha256": "893c5201df738d44ecd01b0a40e7297d54a268f2d18ba896a4287be799c3b15f",
     "width": 2400,
     "height": 2520,
-    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.en-1200.webp": {
-    "sha256": "f50336b078a80c08164b5465672ba797d2bc81b332ac66740bad82e1f6caba0f",
-    "width": 1200,
-    "height": 675,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.en-800.webp": {
-    "sha256": "8219e743774f55b55d74952d34e3d5a2503c47f786704dd1ff7b57cd1d3e71f0",
-    "width": 800,
-    "height": 450,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.en.og.jpg": {
-    "sha256": "5d61d1f7561fa8f107ad6fbe555a57e0ff128256f34a660797c23f984b0aa7a4",
-    "width": 1200,
-    "height": 675,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.en.webp": {
-    "sha256": "a36dba2ef5032ef0c7ef5de105bb1baa8601aea488cbbc695f123434f53c8952",
-    "width": 2400,
-    "height": 1350,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.vi-1200.webp": {
-    "sha256": "f1178d552e83b69496e387c9e251d92f5f92c8a6ef216e00653315c109cc79d4",
-    "width": 1200,
-    "height": 675,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.vi-800.webp": {
-    "sha256": "7e604b0eae6ed040a30102a3956970082c0033aeb1625e811094347fe746ad36",
-    "width": 800,
-    "height": 450,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.vi.og.jpg": {
-    "sha256": "e4a0c66dfbc744593dd4e4da2fa44118ce25593083c0f1eb79827b1717cedf48",
-    "width": 1200,
-    "height": 675,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/hero.vi.webp": {
-    "sha256": "8c2f3b093774e56196eeba561560395b4905c22375b3286f234d7155008f8f67",
-    "width": 2400,
-    "height": 1350,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/infographic.en-1200.webp": {
-    "sha256": "d1ba35d33ea10bdefb7fe5e6eddbcee7cc0a11e35ea33f1a32cbc4f00b2d29f8",
-    "width": 1200,
-    "height": 1260,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/infographic.en-800.webp": {
-    "sha256": "4520b18ef9c4f1c39530af53da4e3ea679ecfe3d095bb83d3cbd50ba8b97f7ba",
-    "width": 800,
-    "height": 840,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/infographic.en.webp": {
-    "sha256": "d11ec533151f5bba69bc3c966a744df65828b70c0224c67b4f11ca4809e2e314",
-    "width": 2400,
-    "height": 2520,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/infographic.vi-1200.webp": {
-    "sha256": "9687c84780d5e7a8f316398821e4b5af69a55a6a49cf76dd2749d6d021ec5f9f",
-    "width": 1200,
-    "height": 1260,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/infographic.vi-800.webp": {
-    "sha256": "fad751ee222d0b963259621db4cd08a2606bbded2a2cc0e52142a8ceef106264",
-    "width": 800,
-    "height": 840,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
-    "rightsHolder": "BlueSkyz Labs"
-  },
-  "/images/journal/yenlume-xem-truoc/infographic.vi.webp": {
-    "sha256": "b41de88fa019c4d77d957d11db051330193c138e6ea6e89772006e801a2efda9",
-    "width": 2400,
-    "height": 2520,
-    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "template": "tools/journal-art/figures/so-tam-mo-ban-beta.mjs",
     "rightsHolder": "BlueSkyz Labs"
   },
   "/images/journal/thue-cho-thue-tro-2026/hero.en-1200.webp": {
@@ -683,6 +585,202 @@
     "width": 2400,
     "height": 2080,
     "template": "tools/journal-art/figures/yenlume-posts.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.en-1200.webp": {
+    "sha256": "e6a952ef5ccaccf2be7aeda19c569c8cbd24b2d60d555ffcf71caefb8270eb83",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.en-800.webp": {
+    "sha256": "d5362502a58bed3eece9a7c82a7bdb12f66bb015e16adad648d13261f4abbfea",
+    "width": 800,
+    "height": 450,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.en.og.jpg": {
+    "sha256": "180ce3551bfa840acd72edf26d19aefd24f8e525f3bbe9ebf5990fd225a26cf9",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.en.webp": {
+    "sha256": "63cd1dce92a8d203fb9f9d79dc6d78bc683f80b4339227d1afbfde8b35a67cb2",
+    "width": 2400,
+    "height": 1350,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.vi-1200.webp": {
+    "sha256": "ddab03cb766c78826f6e51953e09b5720c4815945c4c62b9cbfe5ca5fda3671d",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.vi-800.webp": {
+    "sha256": "bd10fc44e37458583b6b03462aac8f3988bc35b1990aab93a660a7ca72799bc3",
+    "width": 800,
+    "height": 450,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.vi.og.jpg": {
+    "sha256": "80398383491b444bdbb7a3098fe27b7ba0934a73ff23285d21aecb00ff0e9b0e",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/hero.vi.webp": {
+    "sha256": "e305b91773ad0f9639fe10e55fe8880a7e748edda8f7f8d272f73d1d1a203e87",
+    "width": 2400,
+    "height": 1350,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/infographic.en-1200.webp": {
+    "sha256": "8d5af6aeca1c431a298c853c85a13fbccc275741446cd22041045ad8e58c32d1",
+    "width": 1200,
+    "height": 1260,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/infographic.en-800.webp": {
+    "sha256": "08e4ea2c6ac63e9ff48d5783e192c17e8cad41786fe0b8af6333489c03be12b5",
+    "width": 800,
+    "height": 840,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/infographic.en.webp": {
+    "sha256": "49d33f44ba4b3325a09e6bf46c77fbc6aca86ac11a397d49e03e0a268afee539",
+    "width": 2400,
+    "height": 2520,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/infographic.vi-1200.webp": {
+    "sha256": "dd3bfe826fce33345e1c19fd3d338938329e3ac5f4b163da010c1c068f81e175",
+    "width": 1200,
+    "height": 1260,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/infographic.vi-800.webp": {
+    "sha256": "7efc84986257b0f1ee471db0c62b37123681647d1960de484b0f19732b95f67a",
+    "width": 800,
+    "height": 840,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-ngay-dau-thang/infographic.vi.webp": {
+    "sha256": "d29b10fbafa6dd9878b5768d646f507fa46efc176db6afe2508585b4ca14fb38",
+    "width": 2400,
+    "height": 2520,
+    "template": "tools/journal-art/figures/yenlume-ngay-dau-thang.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.en-1200.webp": {
+    "sha256": "f50336b078a80c08164b5465672ba797d2bc81b332ac66740bad82e1f6caba0f",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.en-800.webp": {
+    "sha256": "8219e743774f55b55d74952d34e3d5a2503c47f786704dd1ff7b57cd1d3e71f0",
+    "width": 800,
+    "height": 450,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.en.og.jpg": {
+    "sha256": "5d61d1f7561fa8f107ad6fbe555a57e0ff128256f34a660797c23f984b0aa7a4",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.en.webp": {
+    "sha256": "a36dba2ef5032ef0c7ef5de105bb1baa8601aea488cbbc695f123434f53c8952",
+    "width": 2400,
+    "height": 1350,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.vi-1200.webp": {
+    "sha256": "f1178d552e83b69496e387c9e251d92f5f92c8a6ef216e00653315c109cc79d4",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.vi-800.webp": {
+    "sha256": "7e604b0eae6ed040a30102a3956970082c0033aeb1625e811094347fe746ad36",
+    "width": 800,
+    "height": 450,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.vi.og.jpg": {
+    "sha256": "e4a0c66dfbc744593dd4e4da2fa44118ce25593083c0f1eb79827b1717cedf48",
+    "width": 1200,
+    "height": 675,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/hero.vi.webp": {
+    "sha256": "8c2f3b093774e56196eeba561560395b4905c22375b3286f234d7155008f8f67",
+    "width": 2400,
+    "height": 1350,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/infographic.en-1200.webp": {
+    "sha256": "d1ba35d33ea10bdefb7fe5e6eddbcee7cc0a11e35ea33f1a32cbc4f00b2d29f8",
+    "width": 1200,
+    "height": 1260,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/infographic.en-800.webp": {
+    "sha256": "4520b18ef9c4f1c39530af53da4e3ea679ecfe3d095bb83d3cbd50ba8b97f7ba",
+    "width": 800,
+    "height": 840,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/infographic.en.webp": {
+    "sha256": "d11ec533151f5bba69bc3c966a744df65828b70c0224c67b4f11ca4809e2e314",
+    "width": 2400,
+    "height": 2520,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/infographic.vi-1200.webp": {
+    "sha256": "9687c84780d5e7a8f316398821e4b5af69a55a6a49cf76dd2749d6d021ec5f9f",
+    "width": 1200,
+    "height": 1260,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/infographic.vi-800.webp": {
+    "sha256": "fad751ee222d0b963259621db4cd08a2606bbded2a2cc0e52142a8ceef106264",
+    "width": 800,
+    "height": 840,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
+    "rightsHolder": "BlueSkyz Labs"
+  },
+  "/images/journal/yenlume-xem-truoc/infographic.vi.webp": {
+    "sha256": "b41de88fa019c4d77d957d11db051330193c138e6ea6e89772006e801a2efda9",
+    "width": 2400,
+    "height": 2520,
+    "template": "tools/journal-art/figures/yenlume-xem-truoc.mjs",
     "rightsHolder": "BlueSkyz Labs"
   }
 }

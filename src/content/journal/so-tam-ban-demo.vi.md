@@ -6,6 +6,8 @@ title: "Sổ Tâm, bản demo: một trang viết riêng, theo nhịp của bạ
 seoTitle: "Sổ Tâm, bản demo: cuốn nhật ký riêng tư"
 description: "Bản demo, đang trong giai đoạn hoàn thiện: Sổ Tâm là cuốn nhật ký riêng tư để viết, nhìn lại và lưu giữ điều có ý nghĩa. Tình huống minh họa."
 datePublished: "2026-10-25"
+dateModified: "2026-12-28"
+updateNote: "Cập nhật 28/12/2026: bản web nay đã mở Beta. Bài này kể về bản demo tháng 10."
 author: tony-nguyen
 aiAssisted: true
 sources:
@@ -20,6 +22,8 @@ infographic:
   alt: "Infographic tóm tắt: Sổ Tâm qua bốn bước (bắt đầu không cần tài khoản, viết một trang, gọi tên cảm xúc nếu muốn, nhìn lại) và hiện trạng: bản demo trên web lưu trong trình duyệt, không mã hóa; Android và iOS đang phát triển."
 draft: false
 ---
+
+_Bài này kể về bản demo tháng 10. Bản web nay đã mở Beta: đọc [bài mới](/vi/journal/so-tam-mo-ban-beta/)._
 
 Sổ Tâm, một sản phẩm của BlueSkyz Labs, là cuốn nhật ký riêng tư cho những ngày bạn muốn viết vài dòng cho riêng mình: nơi viết ra suy nghĩ, nhìn lại và giữ những điều có ý nghĩa, không có nhịp độ nào phải theo, không có điều gì bạn phải làm. Đây là bản demo, đang trong giai đoạn hoàn thiện. Dưới đây là các màn hình thật của bản đang phát triển, chụp ngày 25/10/2026.
 
