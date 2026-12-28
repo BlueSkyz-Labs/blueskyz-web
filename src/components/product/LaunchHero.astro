@@ -389,9 +389,10 @@ const LIGHTS = [
   @container launch (min-width: 60.0625rem) {
     /* House, headline and the three slips in one screen where there is room. */
     .lh {
-      min-height: min(
-        calc(max(100cqw, 74rem) * 0.66),
-        max(50rem, calc(100svh - 7.5rem))
+      /* The second term keeps the slips under window 201 at every width. */
+      min-height: max(
+        min(calc(max(100cqw, 74rem) * 0.66), max(50rem, calc(100svh - 7.5rem))),
+        calc(max(100cqw, 74rem) * 0.335 + 23.5rem)
       );
       background: var(--launch-night-deep);
     }
@@ -530,6 +531,11 @@ const LIGHTS = [
     /* The sentence stands there now: the slips no longer climb over it. */
     .lh > :global(.tl) {
       margin-top: 0;
+    }
+
+    /* The lit house and the closing line share the screen. */
+    .lh:global(.is-done) .lh-copy :global(.phero__intro > p) {
+      display: none;
     }
   }
 

@@ -176,16 +176,22 @@ function fill(
   /* Stacked: once the row is lit, the closing line and its button come before
      the three paid slips, inside the same screen as the house. */
   @container launch (max-width: 60rem) {
-    .tl:has(> .tl-end:not([hidden])) {
+    :global(.is-done) .tl {
       display: grid;
     }
 
-    .tl:has(> .tl-end:not([hidden])) .tl-slips {
+    :global(.is-done) .tl .tl-slips {
       order: 3;
     }
 
-    .tl:has(> .tl-end:not([hidden])) .tl-lede {
+    :global(.is-done) .tl .tl-lede {
       display: none;
+    }
+
+    /* The new order must be in place before the page scrolls to it. */
+    .tl-slips,
+    .tl-end {
+      transition: none;
     }
   }
 
@@ -447,11 +453,12 @@ function fill(
 
     .tl-end {
       order: 1;
+      scroll-margin-bottom: 1.25rem;
     }
 
     .tl-slip > .tl-btn {
       padding-inline: 0.5rem;
-      white-space: nowrap;
+      line-height: 1.2;
     }
   }
 
@@ -509,7 +516,7 @@ function fill(
     }
 
     .tl-confirm .tl-btn {
-      padding-inline: 0.5rem;
+      padding-inline: 0.25rem;
       line-height: 1.2;
     }
 
@@ -689,17 +696,18 @@ function fill(
             stage?.classList.add("is-done");
           }
 
-          if (root.clientWidth <= 960) {
-            scene?.scrollIntoView({
-              block: "start",
-              behavior: reduceMotion() ? "auto" : "smooth",
-            });
-          }
-
           closeUnpaidConfirms();
           const next = slips.find(
             (item) => !item.classList.contains("is-paid"),
           );
+          // Stacked, the house is off screen: show the window that just lit,
+          // or the closing line under the lit house. Side by side, stay put.
+          if (scene && getComputedStyle(scene).position !== "absolute") {
+            (next ? scene : end)?.scrollIntoView({
+              block: next ? "start" : "end",
+              behavior: reduceMotion() ? "auto" : "smooth",
+            });
+          }
           if (next) {
             next
               .querySelector<HTMLButtonElement>("[data-act]")
