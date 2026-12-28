@@ -10,7 +10,7 @@ author: tony-nguyen
 aiAssisted: true
 sources:
   - https://blueskyzlabs.com/en/products/sotam/
-ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/823
+ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/824
 hero:
   src: /images/journal/so-tam-mo-ban-beta/hero.en.webp
   alt: "A green leather book with a painting of a persimmon branch, beside three Sổ Tâm phone screens: a page being written, the closed page and the year painting."

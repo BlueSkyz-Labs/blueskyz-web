@@ -192,7 +192,7 @@ const vi: NotebookCopy = {
       },
       {
         title: "Chữ nằm lại trong trình duyệt.",
-        body: "Xóa dữ liệu trình duyệt là mất các trang đã viết. Safari, và các trình duyệt khác trên iPhone, iPad, có thể tự xóa nếu bảy ngày bạn không mở sổ. Thỉnh thoảng, bạn nên tải một bản sao lưu có mật khẩu về máy.",
+        body: "Xóa dữ liệu trình duyệt là mất các trang đã viết. Safari, và các trình duyệt khác trên iPhone, iPad, có thể tự xóa nếu bạn không mở sổ trong bảy ngày. Thỉnh thoảng, bạn nên tải một bản sao lưu có mật khẩu về máy.",
       },
       {
         title: "Không điểm, không chuỗi ngày.",
@@ -385,7 +385,7 @@ const zh: NotebookCopy = {
       },
       {
         title: "仍然喜欢纸质本子。",
-        body: "有封面、有丝带，还有一枚刻着日期的印章。到了年底，这些页面会合成一本。",
+        body: "有封面、有丝带，还有一枚刻着日期的印章。到了年底，这些页面会汇集成一本。",
       },
       {
         title: "家在越南，人在远方。",
@@ -490,7 +490,7 @@ const zhHant: NotebookCopy = {
       },
       {
         title: "仍然喜歡紙本筆記本。",
-        body: "有封面、有絲帶，還有一枚刻著日期的印章。到了年底，這些頁面會合成一本。",
+        body: "有封面、有絲帶，還有一枚刻著日期的印章。到了年底，這些頁面會彙集成一本。",
       },
       {
         title: "家在越南，人在遠方。",

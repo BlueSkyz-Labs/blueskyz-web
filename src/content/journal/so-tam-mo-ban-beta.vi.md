@@ -10,7 +10,7 @@ author: tony-nguyen
 aiAssisted: true
 sources:
   - https://blueskyzlabs.com/vi/products/sotam/
-ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/823
+ownerApproval: https://github.com/BlueSkyz-Labs/blueskyz-web/pull/824
 hero:
   src: /images/journal/so-tam-mo-ban-beta/hero.vi.webp
   alt: "Cuốn sổ bìa da xanh có tranh cành hồng, bên cạnh là ba màn hình điện thoại của Sổ Tâm: trang đang viết, trang đã khép và bức tranh năm."
@@ -43,7 +43,7 @@ Bạn chọn được mười bìa. Năm bìa lấy cảm hứng từ nghề th�
 
 Trong chính trình duyệt bạn đang dùng. Vì thế có hai điều nên nhớ:
 
-- Xóa dữ liệu trình duyệt là mất các trang đã viết. Safari, và các trình duyệt khác trên iPhone, iPad, có thể tự xóa nếu bảy ngày bạn không mở sổ.
+- Xóa dữ liệu trình duyệt là mất các trang đã viết. Safari, và các trình duyệt khác trên iPhone, iPad, có thể tự xóa nếu bạn không mở sổ trong bảy ngày.
 - Thỉnh thoảng, bạn nên tải một bản sao lưu có mật khẩu về máy.
 
 Sổ không chấm điểm tâm trạng và không dùng điều bạn viết để quảng cáo.
