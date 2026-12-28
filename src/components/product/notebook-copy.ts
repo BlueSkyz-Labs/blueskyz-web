@@ -129,12 +129,12 @@ const vi: NotebookCopy = {
     ),
   },
   year: {
-    heading: "Mỗi trang bạn khép là một nhát màu.",
+    heading: "Khép một trang, bức tranh năm thêm một nét màu.",
     lede: "Cả năm là một bức tranh dài đã vẽ sẵn bằng mực. Ngày nào bạn viết, chỗ ấy lên màu. Ngày nào bỏ trống thì vẫn là tranh mực, không ai nhắc, không ai đếm.",
     alt: "Bức tranh dài vẽ một năm trong nhà Việt: ấm nước trên bếp than, cành đào, chiếc ô vàng, chum nước mưa, chiếc võng, quạt và dưa hấu, chú mèo ngủ trên tường, nải chuối và cốm, chùm hồng, dây phơi áo, ô cửa bếp sáng đèn.",
   },
   facts: {
-    heading: "Bốn điều nói trước.",
+    heading: "Bốn điều nên biết trước khi viết.",
     items: [
       {
         title: "Mở ra là viết.",
@@ -142,11 +142,11 @@ const vi: NotebookCopy = {
       },
       {
         title: "Chữ nằm lại trong trình duyệt.",
-        body: "Xóa dữ liệu trình duyệt là mất trang. Có trang đáng giữ, bạn nên tải một bản sao lưu có mật khẩu về máy.",
+        body: "Xóa dữ liệu trình duyệt là mất các trang đã viết. Riêng Safari có thể tự xóa nếu bạn không mở sổ trong bảy ngày. Thỉnh thoảng, bạn nên tải một bản sao lưu có mật khẩu về máy.",
       },
       {
         title: "Không điểm, không chuỗi ngày.",
-        body: "Bỏ vài hôm rồi quay lại cũng được. Sổ không chấm tâm trạng và không quảng cáo dựa trên điều bạn viết.",
+        body: "Bỏ vài hôm rồi quay lại cũng được. Sổ không chấm điểm tâm trạng và không dùng điều bạn viết để quảng cáo.",
       },
       {
         title: "Đây là bản Beta.",
@@ -196,12 +196,12 @@ const en: NotebookCopy = {
     ),
   },
   year: {
-    heading: "Every page you close is a stroke of colour.",
+    heading: "Close a page, and the year gains a stroke of colour.",
     lede: "The whole year is one long painting, already drawn in ink. The days you write turn to colour. The days you skip stay as ink. Nobody reminds you and nobody counts.",
     alt: "A long painting of a year in a Vietnamese home: a kettle on a charcoal stove, peach blossom, a yellow umbrella, a rainwater jar, a hammock, a fan and watermelon, a cat asleep on a wall, bananas and young rice, persimmons, a washing line, a lit kitchen window.",
   },
   facts: {
-    heading: "Four things, plainly.",
+    heading: "Four things to know before you write.",
     items: [
       {
         title: "Open it and write.",
@@ -209,7 +209,7 @@ const en: NotebookCopy = {
       },
       {
         title: "Your words stay in the browser.",
-        body: "Clearing browser data clears your pages. When a page is worth keeping, download a backup locked with a password.",
+        body: "Clearing browser data deletes your pages. Safari may also delete them if you do not open the book for seven days. Now and then, download a backup locked with a password.",
       },
       {
         title: "No scores, no streaks.",
@@ -276,7 +276,7 @@ const zh: NotebookCopy = {
       },
       {
         title: "文字留在浏览器里。",
-        body: "清除浏览器数据，页面也会消失。有值得留下的内容，请下载一份带密码的备份。",
+        body: "清除浏览器数据，页面也会消失。若七天没有打开本子，Safari 也可能自动删除页面。有值得留下的内容，请下载一份带密码的备份。",
       },
       {
         title: "不打分，不计天数。",
@@ -343,7 +343,7 @@ const zhHant: NotebookCopy = {
       },
       {
         title: "文字留在瀏覽器裡。",
-        body: "清除瀏覽器資料，頁面也會消失。有值得留下的內容，請下載一份有密碼的備份。",
+        body: "清除瀏覽器資料，頁面也會消失。若七天沒有打開本子，Safari 也可能自動刪除頁面。有值得留下的內容，請下載一份有密碼的備份。",
       },
       {
         title: "不打分，不計天數。",

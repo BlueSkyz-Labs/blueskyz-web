@@ -73,10 +73,10 @@ const DECK: Record<
   sotam: {
     en: {
       oneLiner:
-        "A private journal shaped like a real book. Write a line, close the page, and meet it again another year.",
+        "A private journal that opens like a real book. Write a line, close the page, and meet it again next year.",
       whatItDoes: [
         "Write one line or many, at your own pace",
-        "Close a page and get its season painting and date seal",
+        "Close a page and it gains a painting of the season and a date seal",
         "Meet a page again on the same day a year later",
         "Write a letter to yourself and choose the day it opens",
         "Bind the whole year into one book to read or print",
@@ -84,10 +84,10 @@ const DECK: Record<
     },
     vi: {
       oneLiner:
-        "Cuốn nhật ký riêng tư mang hình hài một cuốn sổ thật. Viết một dòng, khép trang, rồi năm sau gặp lại.",
+        "Cuốn nhật ký riêng tư, mở ra như một cuốn sổ thật. Viết một dòng, khép trang, năm sau gặp lại.",
       whatItDoes: [
         "Viết một dòng hay thật nhiều, theo nhịp của bạn",
-        "Khép trang để nhận bức tranh của tiết trời và con dấu ghi ngày",
+        "Khép trang, trang có thêm tranh theo tiết trời và con dấu ghi ngày",
         "Đúng ngày này năm sau, gặp lại trang cũ",
         "Viết thư cho chính mình và chọn ngày mở",
         "Gom cả năm thành một cuốn để đọc hoặc in ra",
