@@ -459,6 +459,44 @@ function fill(
       margin-top: 0;
     }
 
+    /* One height in every state, so a paid slip never climbs over the window
+       it has just lit. The question names the room and the sum itself; the
+       stamp says the receipt, whose sentence stays for screen readers. */
+    .tl-heading {
+      min-height: 2lh;
+    }
+
+    .tl-slip {
+      min-height: 12.5rem;
+      justify-content: space-between;
+    }
+
+    .tl-slip:has(> .tl-confirm:not([hidden])) .tl-info,
+    .tl-receipt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .tl-confirm {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      flex-grow: 1 !important;
+      align-content: space-between;
+    }
+
+    .tl-confirm p {
+      grid-column: 1 / -1;
+    }
+
+    .tl-confirm .tl-btn {
+      padding-inline: 0.5rem;
+      line-height: 1.2;
+    }
+
     /* All three paid: the ending takes the explaining line's place, so it is
        on screen the moment the last window lights. */
     :global(.is-done) .tl-lede {

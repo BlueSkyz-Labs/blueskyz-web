@@ -404,7 +404,8 @@ const LIGHTS = [
       margin: 0;
       aspect-ratio: 16 / 9;
       mask-image: none;
-      translate: -50%;
+      /* Lifted, so room 201 stands clear above the three slips. */
+      translate: -50% -10.6%;
     }
 
     .lh-scene::before {
@@ -524,6 +525,11 @@ const LIGHTS = [
   @media (max-width: 22.5rem) and (max-height: 42rem) {
     .lh-copy :global(.phero__intro > p) {
       order: 5;
+    }
+
+    /* The sentence stands there now: the slips no longer climb over it. */
+    .lh > :global(.tl) {
+      margin-top: 0;
     }
   }
 
