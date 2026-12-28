@@ -28,6 +28,7 @@ import notebookStyles from "@/styles/notebook.css?url";
 import NotebookHero from "@/components/product/NotebookHero.astro";
 import NotebookTry from "@/components/product/NotebookTry.astro";
 import NotebookYear from "@/components/product/NotebookYear.astro";
+import NotebookCraft from "@/components/product/NotebookCraft.astro";
 import NotebookFacts from "@/components/product/NotebookFacts.astro";
 import { NOTEBOOK } from "@/components/product/notebook-copy";
 import TaskGuide from "@/components/product/TaskGuide.astro";
@@ -355,6 +356,7 @@ const launchScene = LAUNCH[data.slug]?.["vi"]
         <>
           <NotebookTry slug={data.slug} lang={lang} appHref={cta.href} />
           <NotebookYear slug={data.slug} lang={lang} />
+          <NotebookCraft slug={data.slug} lang={lang} />
           <LaunchFilm slug={data.slug} lang={lang} />
         </>
       ) : (

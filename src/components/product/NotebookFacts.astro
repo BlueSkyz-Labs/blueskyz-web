@@ -2,7 +2,8 @@
 import type { Language } from "@/data/site";
 import { NOTEBOOK } from "./notebook-copy";
 
-/** What a visitor should know before writing, including what can go wrong. */
+/** Who the book suits, and what to know before writing, including what can go
+    wrong. */
 interface Props {
   slug: string;
   lang: Language;
@@ -18,7 +19,18 @@ const entry = NOTEBOOK[slug]?.[lang];
     aria-labelledby="nb-facts-title"
     data-notebook-facts
   >
-    <h2 class="nb-title type-d2" id="nb-facts-title">
+    <h2 class="nb-title type-d2" id="nb-for-title">
+      {entry.forWhom.heading}
+    </h2>
+    <dl class="nb-list nb-list--three" data-notebook-for>
+      {entry.forWhom.items.map((item) => (
+        <div>
+          <dt>{item.title}</dt>
+          <dd>{item.body}</dd>
+        </div>
+      ))}
+    </dl>
+    <h2 class="nb-title nb-title--next type-d2" id="nb-facts-title">
       {entry.facts.heading}
     </h2>
     <dl class="nb-list">
@@ -34,6 +46,17 @@ const entry = NOTEBOOK[slug]?.[lang];
       <a class="nb-btn" href={appHref} rel="noopener noreferrer">
         {entry.hero.open}
       </a>
+      <p class="nb-letter">
+        {entry.facts.letter.ask}{" "}
+        <a
+          class="nb-link"
+          href={entry.facts.letter.href}
+          rel="noopener noreferrer"
+          data-notebook-letter
+        >
+          {entry.facts.letter.label}
+        </a>
+      </p>
     </div>
   </section>
 ) : null}

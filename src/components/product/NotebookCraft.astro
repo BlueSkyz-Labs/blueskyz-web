@@ -1,0 +1,41 @@
+---
+import type { Language } from "@/data/site";
+import { CRAFT_BOOKS, NOTEBOOK, NOTEBOOK_ART } from "./notebook-copy";
+
+/** The five covers drawn after Vietnamese crafts, on one shelf. */
+interface Props {
+  slug: string;
+  lang: Language;
+}
+const { slug, lang } = Astro.props;
+const entry = NOTEBOOK[slug]?.[lang];
+---
+
+{entry ? (
+  <section
+    class="nb-craft"
+    aria-labelledby="nb-craft-title"
+    data-notebook-craft
+  >
+    <h2 class="nb-title type-d2" id="nb-craft-title">
+      {entry.craft.heading}
+    </h2>
+    <p class="nb-lede">{entry.craft.lede}</p>
+    <ul class="nb-row">
+      {CRAFT_BOOKS.map((book) => (
+        <li>
+          <img
+            src={`${NOTEBOOK_ART}/book-${book}-540.webp`}
+            alt=""
+            width="540"
+            height="660"
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="nb-row__name hero-headline">{entry.hero.names[book]}</p>
+          <p class="nb-row__from">{entry.craft.from[book]}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+) : null}
