@@ -1,5 +1,6 @@
 ---
 import { localizedCapture } from "@/lib/locale-capture";
+import PhoneFrame from "@/components/product/PhoneFrame.astro";
 import Dateline from "@/components/shared/Dateline.astro";
 import type { Language } from "@/lib/i18n";
 import { getShowcase } from "@/lib/showcases";
@@ -44,6 +45,8 @@ interface Props {
    * small slot; nothing is redrawn and the alt/provenance stay the record's.
    */
   crop?: { x: number; y: number; width: number; height: number } | undefined;
+  /** Show a phone capture inside the shared phone frame. */
+  framed?: boolean;
   /** The product is public under a new name; the capture still shows the old one. */
   renamed?: boolean;
   class?: string;
@@ -59,6 +62,7 @@ const {
   sizes,
   smallSrc,
   crop,
+  framed = false,
   renamed = false,
   class: className = "",
 } = Astro.props;
@@ -101,6 +105,14 @@ const LABEL_RENAMED: Record<Language, string> = {
   zh: "应用真实界面 · 示例数据",
   "zh-hant": "應用真實畫面 · 範例資料",
 };
+// One markup for the image, two wrappers: the shared phone frame, or a plain box.
+const Frame = (framed ? PhoneFrame : "div") as "div";
+const frameProps: Record<string, string | undefined> = framed
+  ? { tone: slug }
+  : {
+      class: crop ? "flagship-capture__crop" : "flagship-capture__frame",
+      style: cropStyle,
+    };
 const label = (renamed ? LABEL_RENAMED : LABEL)[lang];
 ---
 
@@ -112,10 +124,7 @@ const label = (renamed ? LABEL_RENAMED : LABEL)[lang];
   data-capture-date={capturedOn}
   data-capture-crop={crop ? "" : undefined}
 >
-  <div
-    class:list={[crop ? "flagship-capture__crop" : "flagship-capture__frame"]}
-    style={cropStyle}
-  >
+  <Frame {...frameProps}>
     <img
       class="flagship-capture__image"
       src={localizedCapture(item.src, lang)}
@@ -137,7 +146,7 @@ const label = (renamed ? LABEL_RENAMED : LABEL)[lang];
       data-capture-src={localizedCapture(item.src, lang)}
       data-lcp-candidate={priority ? "" : undefined}
     />
-  </div>
+  </Frame>
   {showLabel ? (
     <figcaption class="flagship-capture__label">
       {label}
@@ -162,6 +171,10 @@ const label = (renamed ? LABEL_RENAMED : LABEL)[lang];
       color-mix(in srgb, var(--brand-porcelain) 22%, transparent);
     background: var(--brand-ink);
     opacity: 1;
+  }
+  .flagship-capture :global(.phone) .flagship-capture__image {
+    border: 0;
+    border-radius: 0;
   }
   /* Without a crop the wrapper is layout-neutral. */
   .flagship-capture__frame {

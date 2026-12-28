@@ -1,5 +1,6 @@
 ---
 import "@/styles/showcase-story.css";
+import PhoneFrame from "@/components/product/PhoneFrame.astro";
 import BlueSkyzIcon from "@/components/icon/BlueSkyzIcon.astro";
 import {
   desktopSmallSrc,
@@ -122,9 +123,9 @@ const captureDate = (date: string | Date) => dateFormat.format(new Date(date));
 /** One opening screen per story for the hero. */
 const fan = acts.map((act) => ({ slug: act.slug, screen: act.screens[0]! }));
 
-/** Status-strip tone class, matched to the capture's top edge (see CSS). */
-const toneClass = (slug: string, tone: string) =>
-  `sc-tone--${tone === "candlelight" ? "yenlume-night" : slug}`;
+/** Status-strip tone, matched to the capture's top edge (phone-frame.css). */
+const phoneTone = (slug: string, tone: string) =>
+  tone === "candlelight" ? "yenlume-night" : slug;
 /**
  * Whole-frame width / height: capture plus status strip and bezels, and for
  * YENLUME the strip that keeps its tab labels clear of the round corners.
@@ -148,26 +149,17 @@ const frameRatio = (slug: string, width: number, height: number) =>
       <div class="sc-fan" data-fan aria-hidden="true">
         {fan.map(({ slug, screen }, index) => (
           <div class="sc-fan__phone" style={`--slot:${index - 1}`}>
-            <div class="sc-device">
-              <div class:list={["sc-phone", toneClass(slug, screen.tone)]}>
-                <div class="sc-phone__screen">
-                  <div class="sc-phone__status">
-                    <span class="sc-phone__signal" />
-                    <span class="sc-phone__island" />
-                    <span class="sc-phone__batt" />
-                  </div>
-                  <img
-                    src={screen.small}
-                    alt=""
-                    width="480"
-                    height={Math.round((screen.height * 480) / screen.width)}
-                    loading="eager"
-                    decoding="async"
-                    fetchpriority="low"
-                  />
-                </div>
-              </div>
-            </div>
+            <PhoneFrame tone={phoneTone(slug, screen.tone)}>
+              <img
+                src={screen.small}
+                alt=""
+                width="480"
+                height={Math.round((screen.height * 480) / screen.width)}
+                loading="eager"
+                decoding="async"
+                fetchpriority="low"
+              />
+            </PhoneFrame>
           </div>
         ))}
       </div>
@@ -278,29 +270,18 @@ const frameRatio = (slug: string, width: number, height: number) =>
                 data-state={index === 0 ? "active" : "next"}
                 style={`--ratio:${frameRatio(act.slug, screen.width, screen.height)}`}
               >
-                <div class="sc-device">
-                  <div
-                    class:list={["sc-phone", toneClass(act.slug, screen.tone)]}
-                  >
-                    <div class="sc-phone__screen">
-                      <div class="sc-phone__status" aria-hidden="true">
-                        <span class="sc-phone__signal" />
-                        <span class="sc-phone__island" />
-                        <span class="sc-phone__batt" />
-                      </div>
-                      <img
-                        src={screen.src}
-                        srcset={`${screen.small} 480w, ${screen.src} ${screen.width}w`}
-                        sizes="(min-width: 64rem) 20rem, 72vw"
-                        alt={screen.alt}
-                        width={screen.width}
-                        height={screen.height}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
-                </div>
+                <PhoneFrame tone={phoneTone(act.slug, screen.tone)}>
+                  <img
+                    src={screen.src}
+                    srcset={`${screen.small} 480w, ${screen.src} ${screen.width}w`}
+                    sizes="(min-width: 64rem) 20rem, 72vw"
+                    alt={screen.alt}
+                    width={screen.width}
+                    height={screen.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </PhoneFrame>
               </figure>
             </div>
           ))}

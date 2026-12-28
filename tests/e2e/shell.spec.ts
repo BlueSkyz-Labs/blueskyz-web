@@ -26,7 +26,10 @@ test("shell exposes skip link and product-led nav", async ({ page }) => {
   await expect(
     primary.getByRole("link", { name: "About BlueSkyz" }),
   ).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "One task done, one day lighter.",
+  );
+  await expect(page.locator("h1 + p")).toContainText(
     "We build intelligent products that empower people",
   );
   await expect(page.getByRole("contentinfo")).toContainText(

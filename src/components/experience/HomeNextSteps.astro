@@ -9,8 +9,9 @@ import { getEntry } from "astro:content";
  * Home close (Owner 2026-11-10): the page ends on a statement, not a strip.
  *
  * The statement is copy already authored for the home in
- * `pages/<lang>/index.yaml`: the hero's supporting line as the heading and the
- * house intro under it; nothing is written here. (The "One house" heading
+ * `pages/<lang>/index.yaml`: the house statement as the heading and the house
+ * intro under it; nothing is written here. The hero's own line is the H1 and is
+ * not repeated here. (The "One house" heading
  * itself stays off the home, as decided in Experience v6.) The artwork is the
  * brand sail drawn inline (the three paths of the mark, copied unchanged as
  * in SailReveal), so the band adds no image request to the home's byte
@@ -26,8 +27,7 @@ interface Props {
   lang: Language;
 }
 interface HomeSections {
-  hero?: { supporting?: unknown };
-  onewhouse?: { intro?: unknown };
+  onewhouse?: { statement?: unknown; intro?: unknown };
 }
 const { lang } = Astro.props;
 const navLabel = labelFor(SHARED_LABELS.nextSteps, lang);
@@ -35,9 +35,9 @@ const actions = getHomeCloseActions(lang);
 
 const home = await getEntry("pages", `${lang}-index`);
 const sections = home?.data.sections as HomeSections | undefined;
-const supporting = sections?.hero?.supporting;
+const houseStatement = sections?.onewhouse?.statement;
 const houseIntro = sections?.onewhouse?.intro;
-const heading = typeof supporting === "string" ? supporting : null;
+const heading = typeof houseStatement === "string" ? houseStatement : null;
 const intro = typeof houseIntro === "string" ? houseIntro : null;
 const statement = heading && intro ? { heading, intro } : null;
 ---
@@ -176,7 +176,7 @@ const statement = heading && intro ? { heading, intro } : null;
     position: relative;
     display: grid;
     align-items: center;
-    min-height: 26rem;
+    min-height: 24rem;
   }
   .home-close__copy {
     max-width: 36rem;

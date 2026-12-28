@@ -91,7 +91,7 @@ test.describe("text zoom reflow at 320px", () => {
     await page.goto("/zh/about/");
     const broken = await overflow(
       page,
-      ".about-label__text{display:contents!important}",
+      ".about-label{display:flex!important;gap:.75rem!important}",
     );
     expect(broken).toBeGreaterThan(1);
   });
@@ -110,7 +110,10 @@ test.describe("Chinese About labels at normal size", () => {
   }) => {
     await page.goto("/zh/about/");
     expect(
-      await wordGap(page, ".about-label__text{display:contents!important}"),
+      await wordGap(
+        page,
+        ".about-label{display:flex!important;gap:.75rem!important}",
+      ),
     ).toBeGreaterThan(4);
   });
 });

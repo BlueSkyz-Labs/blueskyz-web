@@ -9,7 +9,8 @@ sections:
     supporting: 办好一件事，轻松一整天。
   onewhouse:
     heading: 同一团队
-    intro: 清晰构建。从容扩展。我们不围绕单一品类，而是围绕一种思维方式。
+    statement: 清晰构建。从容扩展。
+    intro: 我们不围绕单一品类，而是围绕一种思维方式。
     principles:
       - name: 智能
         summary: 深度思考。智能解决方案。

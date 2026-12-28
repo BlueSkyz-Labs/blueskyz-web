@@ -41,6 +41,7 @@ test("lifecycle CTA verbs are authored once in src/lib/lifecycle-cta.ts", () => 
 
   const surfaces = [
     ["ProductCard", "src/components/product/ProductCard.astro"],
+    ["ProductTile", "src/components/product/ProductTile.astro"],
     ["FlagshipTheatre", "src/components/product/FlagshipTheatre.astro"],
     ...["en", "vi", "zh", "zh-hant"].map((lang) => [
       `${lang} profile`,

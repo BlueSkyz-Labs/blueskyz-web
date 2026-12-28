@@ -14,7 +14,7 @@ const ROOT = "/en/";
 const CRITICAL = [
   {
     selector: "#hero-title",
-    text: /We build intelligent products|Intelligence|Trí tuệ/i,
+    text: /One task done, one day lighter|Gọn một việc, nhẹ một ngày/i,
   },
   { selector: "[data-hero-primary]", text: /./ },
 ];

@@ -9,8 +9,11 @@ test("homepage explains BlueSkyz and rejects old positioning", async ({
   // below it, the brand tagline once in the footer, one primary action plus one quiet link in the hero.
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     hasPublicProducts
-      ? /We build intelligent products/i
+      ? /One task done, one day lighter\./i
       : /Technology for\s*everyday life\./i,
+  );
+  await expect(page.locator("h1 + p")).toContainText(
+    /We build intelligent products/i,
   );
   await expect(page.getByRole("contentinfo")).toContainText(
     /Technology for\s*everyday life\./i,

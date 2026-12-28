@@ -1,0 +1,149 @@
+/* The one phone drawing on the site (src/components/product/PhoneFrame.astro):
+   a slim metal-edged phone drawn in CSS around a real capture. Every size is
+   in cqi, so the frame scales with its own width. It names no device maker. */
+.phone-device {
+  container-type: inline-size;
+  width: 100%;
+  /* Drawing geometry, not UI radii: corners follow the frame's width. */
+  --phone-r: 15.6cqi;
+  --phone-r-screen: 13.9cqi;
+  --phone-r-key: 0.7cqi;
+}
+.phone {
+  position: relative;
+  padding: 1.7cqi;
+  border-radius: var(--phone-r);
+  background: linear-gradient(
+    140deg,
+    #8a8f9a 0%,
+    #3a3d46 14%,
+    #14151a 46%,
+    #2c2f37 78%,
+    #777c87 100%
+  );
+  box-shadow:
+    inset 0 0 0 0.22cqi rgba(255, 255, 255, 0.34),
+    0 30px 60px -28px rgba(0, 0, 0, 0.75),
+    0 60px 120px -50px var(--phone-halo, rgba(37, 100, 255, 0.55));
+}
+/* Side keys. */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 0.9cqi;
+  background: linear-gradient(90deg, #2a2c33, #6b707b);
+}
+.phone::before {
+  left: -0.6cqi;
+  top: 27cqi;
+  height: 9cqi;
+  border-radius: var(--phone-r-key);
+  box-shadow: 0 12.5cqi 0 #4a4d57;
+}
+.phone::after {
+  right: -0.6cqi;
+  top: 38cqi;
+  height: 15cqi;
+  border-radius: var(--phone-r-key);
+  background: linear-gradient(270deg, #2a2c33, #6b707b);
+}
+.phone__screen {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--phone-r-screen);
+  background: var(--status, #fff);
+  box-shadow: 0 0 0 0.95cqi #05060a;
+}
+.phone__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0) 24%
+  );
+  pointer-events: none;
+}
+.phone__status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 11cqi;
+  padding: 1.4cqi 8.4cqi 0;
+  background: var(--status, #fff);
+  color: var(--status-ink, #111);
+}
+.phone__island {
+  position: absolute;
+  left: 50%;
+  top: 2.7cqi;
+  width: 27cqi;
+  height: 7.6cqi;
+  margin-left: -13.5cqi;
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(
+      circle at 82% 50%,
+      #232b4a 0 0.9cqi,
+      #0b0d14 1cqi 1.5cqi,
+      transparent 1.6cqi
+    ),
+    #05060a;
+}
+.phone__signal {
+  width: 5cqi;
+  height: 3.1cqi;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0.9cqi 35% no-repeat,
+    linear-gradient(currentColor, currentColor) 1.35cqi 100% / 0.9cqi 56%
+      no-repeat,
+    linear-gradient(currentColor, currentColor) 2.7cqi 100% / 0.9cqi 78%
+      no-repeat,
+    linear-gradient(currentColor, currentColor) 4.05cqi 100% / 0.9cqi 100%
+      no-repeat;
+  opacity: 0.85;
+}
+.phone__batt {
+  width: 6.4cqi;
+  height: 3.1cqi;
+  border: 0.3cqi solid currentColor;
+  border-radius: var(--phone-r-key);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0.45cqi
+    center / 3.9cqi 1.6cqi;
+  opacity: 0.85;
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--crop, auto);
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Status-strip ground and ink, matched to the top edge of each capture. */
+.phone--yenlume {
+  --status: #f7f3eb;
+  --status-ink: #1c1410;
+}
+.phone--yenlume-night {
+  --status: #0a0d15;
+  --status-ink: #f3e6d6;
+}
+/* YENLUME's tab labels run to the capture's bottom corners. The strip below
+   them, in the capture's own colour, stops the round corners cutting them. */
+:is(.phone--yenlume, .phone--yenlume-night) .phone__screen {
+  padding-bottom: 6cqi;
+}
+.phone--sotam {
+  --status: #e3e2dc;
+  --status-ink: #1d1c19;
+}
+.phone--vungtaylai {
+  --status: #faf7ef;
+  --status-ink: #12302f;
+}

@@ -20,7 +20,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
       await expect(h1).toBeVisible();
       // Experience v6 S1: registry-backed promise, one primary + one quiet link.
       await expect(h1).toContainText(
-        /We build intelligent products|Intelligence/i,
+        /One task done, one day lighter\.|Intelligence/i,
       );
 
       // v8 W2: the one primary action sits in the flagship caption; the orphan
@@ -73,7 +73,7 @@ test("the hero carries the same content with motion enabled", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/en/");
   await expect(page.locator("#hero-title")).toContainText(
-    /We build intelligent products|Intelligence/i,
+    /One task done, one day lighter\.|Intelligence/i,
   );
   await expect(
     page.locator("[data-hero-flagship] [data-hero-primary], .hero-actions a"),

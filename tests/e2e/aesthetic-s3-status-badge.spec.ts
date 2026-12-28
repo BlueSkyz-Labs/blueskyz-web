@@ -293,40 +293,47 @@ test.describe("S3 contrast guard", () => {
 });
 
 test.describe("S3 product thumbnail edge", () => {
+  // One edge per card: the art is flush with the tile's own border and draws
+  // no second line of its own.
   const edges = (page: Page) =>
     page.evaluate(() => {
-      const thumb = document.querySelector(".product-thumb")!;
-      // G3 G-06: the index card is a hairline row whose visible rule is the
-      // card's own border-top (--c4-hairline); the thumbnail edge is pinned to
-      // that rendered rule, not to a token probe, so drift is caught.
-      const row = thumb.closest(".product-card--ledger")!;
+      const thumb = document.querySelector("[data-product-thumb]")!;
+      const card = thumb.closest("[data-product-card]")!;
+      const t = thumb.getBoundingClientRect();
+      const c = card.getBoundingClientRect();
       return {
-        thumb: getComputedStyle(thumb).borderTopColor,
-        card: getComputedStyle(row).borderTopColor,
+        border: getComputedStyle(thumb).borderTopWidth,
+        cardBorder: getComputedStyle(card).borderTopWidth,
+        gaps: [t.left - c.left, t.top - c.top, c.right - t.right].map(
+          Math.round,
+        ),
       };
     });
 
   for (const theme of THEMES)
-    test(`/en/products/ ${theme}: thumbnail border is the card's own hairline`, async ({
+    test(`/en/products/ ${theme}: the art sits flush inside the card's one border`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await open(page, "en", "products/", theme);
-      const { thumb, card } = await edges(page);
-      expect(thumb).toBe(card);
+      expect(await edges(page)).toEqual({
+        border: "0px",
+        cardBorder: "1px",
+        gaps: [1, 1, 1],
+      });
     });
 
-  test("negative proof: a thumb edge off the visible ledger rule is detected", async ({
+  test("negative proof: a second edge or an inset thumb is detected", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "en", "products/", "light");
-    await page.evaluate(() => {
-      (
-        document.querySelector(".product-thumb") as HTMLElement
-      ).style.borderColor = "var(--border-hairline)";
+    await page.addStyleTag({
+      content:
+        ".product-tile__art{border:1px solid red!important;margin:8px!important}",
     });
-    const { thumb, card } = await edges(page);
-    expect(thumb).not.toBe(card);
+    const { border, gaps } = await edges(page);
+    expect(border).toBe("1px");
+    expect(gaps).not.toEqual([1, 1, 1]);
   });
 });

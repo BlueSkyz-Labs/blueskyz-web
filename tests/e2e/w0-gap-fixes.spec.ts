@@ -114,26 +114,23 @@ async function h1Lines(page: import("@playwright/test").Page) {
   });
 }
 
-const PRODUCT_WORD = { zh: "产品", "zh-hant": "產品" } as const;
+// The home H1 (2026-12-23) no longer holds 产品, so the guard follows its
+// longest word; any split between its characters fails.
+const H1_WORD = { zh: "一整天", "zh-hant": "一整天" } as const;
 
 for (const lang of ["zh", "zh-hant"] as const) {
   for (const width of [390, 360]) {
-    test(`G4 ${lang} @${width}: H1 keeps the word ${PRODUCT_WORD[lang]} on one line and never overflows`, async ({
+    test(`G4 ${lang} @${width}: H1 keeps the word ${H1_WORD[lang]} on one line and never overflows`, async ({
       browser,
     }) => {
       const { context, page } = await phone(browser, 844, width, "en-US");
       try {
         await page.goto(`/${lang}/`);
         const lines = await h1Lines(page);
-        const word = PRODUCT_WORD[lang];
+        const word = H1_WORD[lang];
         expect(lines.join("")).toContain(word);
-        // A split word means one line ends with its first char and the next
-        // line starts with its second char.
-        for (let i = 0; i + 1 < lines.length; i++) {
-          expect(
-            lines[i]!.endsWith(word[0]!) && lines[i + 1]!.startsWith(word[1]!),
-          ).toBe(false);
-        }
+        // A split word is on no single line whole.
+        expect(lines.some((line) => line.includes(word))).toBe(true);
         // Reflow safety (WCAG 1.4.10): no horizontal scroll.
         const sw = await page.evaluate(
           () => document.documentElement.scrollWidth,

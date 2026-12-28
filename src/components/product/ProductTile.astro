@@ -1,0 +1,419 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { SCENE_ART } from "@/components/product/product-scene-copy";
+import {
+  AVAILABILITY,
+  webPreviewOpen,
+} from "@/components/product/product-page-copy";
+import { SHARED_LABELS, labelFor, type Language } from "@/data/site";
+import {
+  lifecycleCtaAccessibleName,
+  resolveLifecycleCta,
+} from "@/lib/lifecycle-cta";
+import { localizedCapture } from "@/lib/locale-capture";
+import { platformLabel, productCopy } from "@/lib/product-copy";
+import {
+  getProductIconThumbPath,
+  getProductProfilePath,
+} from "@/lib/product-routes";
+import { productTransitionStyle } from "@/lib/product-transition";
+
+/**
+ * The one product card of the site: home, products index and About.
+ * Large scene art, name, stage badge, one sentence, one button. Record-backed
+ * only: the sentence comes from the caller's existing copy source, the badge
+ * from `publicLabel`, the button from the lifecycle mapper.
+ *
+ * Owner 2026-10-20 (ACQ-10): one primary link per product per section, so the
+ * name is plain text while the button leads to the same profile. The whole
+ * tile is the button's click target. The products index (`detail`) keeps the
+ * name as the link that carries the cross-page name transition, and the
+ * platform chips.
+ */
+interface Props {
+  product: CollectionEntry<"products">;
+  lang: Language;
+  /** The one sentence under the name. */
+  line: string;
+  /** Products index: name link with continuity, platform chips, real capture. */
+  detail?: boolean;
+  /** Rendered `sizes` of the art; depends on the caller's grid. */
+  sizes: string;
+  eager?: boolean;
+  /** First tile only: its art is the LCP image. */
+  priority?: boolean;
+}
+
+const {
+  product,
+  lang,
+  line,
+  detail = false,
+  sizes,
+  eager = false,
+  priority = false,
+} = Astro.props;
+const { data } = product;
+const { slug, name } = data;
+const profileHref = getProductProfilePath(lang, slug);
+const { statusLabel } = productCopy(data, lang);
+const cta = resolveLifecycleCta(
+  {
+    slug,
+    lifecycle: data.lifecycle,
+    availability: data.availability,
+    primaryActionHref: data.primaryAction.href,
+    productName: name,
+  },
+  lang,
+);
+const sameTarget = cta.href === profileHref;
+const nameIsLink = detail || !sameTarget;
+const art = SCENE_ART[slug];
+// Real in-repo capture per slug, laid over the scene on the products index.
+const CAPTURES: Record<string, { src: string; width: number; height: number }> =
+  {
+    yenlume: {
+      src: "/products/yenlume/showcase/op-01-home-288.webp",
+      width: 288,
+      height: 532,
+    },
+  };
+const capture = detail ? CAPTURES[slug] : undefined;
+const thumbKind = capture ? "capture" : art ? "scene" : "icon";
+const loading = eager || priority ? "eager" : "lazy";
+const fetchpriority = priority ? "high" : undefined;
+const srcset = (base: string) =>
+  `${base}-768.webp 768w, ${base}-1200.webp 1200w`;
+// Owner 2026-10-25: native apps on the roadmap show as their own "in
+// development" chips, never as supported platforms and never linked.
+const nativeRoadmap = (
+  [
+    ["ios", "iOS"],
+    ["android", "Android"],
+  ] as const
+).flatMap(([key, label]) =>
+  data.appAccess?.[key]?.state === "in-development" ? [label] : [],
+);
+---
+
+<article
+  class="product-tile"
+  data-product-card
+  data-product-tier={data.featuredTier}
+>
+  <div
+    class="product-tile__art"
+    data-product-thumb={thumbKind}
+    aria-hidden="true"
+  >
+    {art ? (
+      <>
+        <img
+          src={`${art.day}-768.webp`}
+          srcset={srcset(art.day)}
+          sizes={sizes}
+          width="768"
+          height="432"
+          alt=""
+          class="product-tile__scene product-tile__scene--light"
+          loading={loading}
+          fetchpriority={fetchpriority}
+          decoding="async"
+        />
+        {/* Always lazy: hidden in light, it would only compete with the LCP. */}
+        <img
+          src={`${art.night.lit}-768.webp`}
+          srcset={srcset(art.night.lit)}
+          sizes={sizes}
+          width="768"
+          height="432"
+          alt=""
+          class="product-tile__scene product-tile__scene--dark"
+          loading="lazy"
+          decoding="async"
+        />
+      </>
+    ) : (
+      <img
+        src={getProductIconThumbPath(slug)}
+        width="112"
+        height="112"
+        alt=""
+        class="product-tile__icon"
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding="async"
+      />
+    )}
+    {capture && (
+      <img
+        src={localizedCapture(capture.src, lang)}
+        width={capture.width}
+        height={capture.height}
+        alt=""
+        class="product-tile__capture"
+        loading={loading}
+        decoding="async"
+      />
+    )}
+  </div>
+  <div class="product-tile__body">
+    <div class="product-tile__head">
+      <h3 class="product-tile__name">
+        {nameIsLink ? (
+          <a
+            href={profileHref}
+            class="product-tile__name-link"
+            data-product-name
+            data-product-continuity={detail ? "card" : undefined}
+            style={detail ? productTransitionStyle("card", slug) : undefined}
+          >
+            {name}
+          </a>
+        ) : (
+          <span data-product-name>{name}</span>
+        )}
+      </h3>
+      <span data-product-status={data.publicLabel} class="status-badge">
+        {statusLabel}
+      </span>
+    </div>
+    <p class="product-tile__line">{line}</p>
+    {detail && (
+      <div
+        class="product-tile__chips"
+        role="group"
+        aria-label={labelFor(SHARED_LABELS.platforms, lang)}
+      >
+        {data.platforms?.map((platform: string) => (
+          <span class="product-tile__chip">
+            {platformLabel(platform, lang)}
+            {platform === "web" && !webPreviewOpen(data)
+              ? ` · ${AVAILABILITY.inDevelopment[lang]}`
+              : ""}
+          </span>
+        ))}
+        {nativeRoadmap.map((label) => (
+          <span
+            class="product-tile__chip product-tile__chip--planned"
+            data-mobile-state="in-development"
+          >
+            {label} · {AVAILABILITY.inDevelopment[lang]}
+          </span>
+        ))}
+      </div>
+    )}
+    <a
+      href={cta.href}
+      rel={cta.external ? "noopener noreferrer" : undefined}
+      data-product-cta={cta.verb}
+      aria-label={lifecycleCtaAccessibleName(cta.label, name)}
+      class:list={[
+        "btn-secondary product-tile__cta",
+        sameTarget && "product-tile__cta--cover",
+      ]}
+    >
+      {cta.label}
+    </a>
+  </div>
+</article>
+
+<style>
+  .product-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-media);
+    background: var(--surface-raised);
+  }
+  .product-tile__art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 2;
+    /* The art height of a three-column row; wider tiles crop, not grow. */
+    max-height: 15.75rem;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface-subtle);
+  }
+  .product-tile__scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The scenes keep their subject on the right. */
+    object-position: 85% 50%;
+  }
+  .product-tile__scene--dark {
+    display: none;
+  }
+  .product-tile__icon {
+    border-radius: var(--radius-media);
+  }
+  /* The real app screen stands in the calm left part of the scene and runs
+     off the bottom edge, like the phones on the profile page. */
+  .product-tile__capture {
+    position: absolute;
+    left: 9%;
+    top: 14%;
+    width: 36%;
+    height: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0.75rem 2rem -0.75rem
+      color-mix(in srgb, var(--brand-ink) 45%, transparent);
+  }
+  .product-tile__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-6);
+  }
+  .product-tile__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    max-width: 100%;
+  }
+  .product-tile__name {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--size-5);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+    color: var(--text-primary);
+  }
+  .product-tile__name-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .product-tile__name-link:hover,
+  .product-tile__name-link:focus-visible {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .product-tile__line {
+    margin: 0;
+    font-size: var(--size-3);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    color: var(--text-secondary);
+  }
+  .product-tile__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .product-tile__chip {
+    max-width: 100%;
+    min-width: 0;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    font-size: var(--size-1);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    color: var(--text-secondary);
+  }
+  .product-tile__chip--planned {
+    border-style: dashed;
+  }
+  /* On the last line of every tile, so the buttons of a row share a baseline. */
+  .product-tile__cta {
+    margin-top: auto;
+  }
+  .product-tile__cta--cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  /* Three to a row from lg. Between md and lg an odd last tile takes the whole
+     row (Owner 2026-10-25: no empty cell beside it), art beside the text. */
+  :global(.product-tiles) {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    :global(.product-tiles) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    :global(.product-tiles > :last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+    }
+    :global(.product-tiles > :last-child:nth-child(odd)) .product-tile {
+      flex-direction: row;
+    }
+    :global(.product-tiles > :last-child:nth-child(odd)) .product-tile__art {
+      flex: 0 0 50%;
+    }
+  }
+  @media (min-width: 64rem) {
+    :global(.product-tiles) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* Dark keeps the quieter hairline (LOW-5: only light was near-invisible). */
+  :global([data-theme="dark"]) .product-tile {
+    border-color: var(--border-hairline);
+  }
+  :global([data-theme="dark"]) .product-tile__scene--light {
+    display: none;
+  }
+  :global([data-theme="dark"]) .product-tile__scene--dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .product-tile {
+      border-color: var(--border-hairline);
+    }
+    :global(:root:not([data-theme="light"])) .product-tile__scene--light {
+      display: none;
+    }
+    :global(:root:not([data-theme="light"])) .product-tile__scene--dark {
+      display: block;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .product-tile {
+      transition: border-color var(--motion-quick, 180ms)
+        var(--ease-standard, ease);
+    }
+    .product-tile:hover {
+      border-color: color-mix(
+        in srgb,
+        var(--brand-cobalt) 45%,
+        var(--border-subtle)
+      );
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .product-tile__scene {
+      transition: scale var(--motion-base, 320ms) var(--ease-emphasized, ease);
+    }
+    .product-tile:hover .product-tile__scene {
+      scale: 1.025;
+    }
+  }
+</style>

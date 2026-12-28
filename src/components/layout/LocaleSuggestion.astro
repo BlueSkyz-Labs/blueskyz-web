@@ -36,8 +36,9 @@
     box-sizing: border-box;
     width: 100%;
     /* F7: text and actions sit on the site grid (same max width and gutter
-       as the header and sections) while the strip stays full width. */
-    padding-block: 0.5rem;
+       as the header and sections) while the strip stays full width.
+       The 44px targets give it its height; no padding on top of them. */
+    padding-block: 0;
     padding-inline: max(
       var(--site-gutter, 1rem),
       calc((100% - var(--site-max, 78.5rem)) / 2 + var(--site-gutter, 1rem))
@@ -76,6 +77,17 @@
     margin: 0;
     font-size: var(--size-2);
     font-weight: 500;
+  }
+
+  /* One line on phones: the link already says which language it opens, and the
+     region keeps the question as its accessible name. */
+  @media (max-width: 29.99rem) {
+    .locale-suggestion__text {
+      display: none;
+    }
+    .locale-suggestion__actions {
+      margin-inline-start: -0.75rem;
+    }
   }
 
   .locale-suggestion__actions {

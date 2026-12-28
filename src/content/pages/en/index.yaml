@@ -9,7 +9,8 @@ sections:
     supporting: One task done, one day lighter.
   onewhouse:
     heading: One house
-    intro: Build with clarity. Scale with confidence. Our products cover different parts of life, and each one starts from the same way of thinking.
+    statement: Build with clarity. Scale with confidence.
+    intro: Our products cover different parts of life, and each one starts from the same way of thinking.
     principles:
       - name: Intelligence
         summary: Deep thinking. Smart solutions.
