@@ -37,7 +37,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME và Sổ Tâm đã mở",
       description:
-        "YENLUME, sổ thu tiền cho người có nhà cho thuê, đã mở cho mọi người. Sổ Tâm, cuốn nhật ký riêng tư, đang mở bản xem trước trên web.",
+        "YENLUME, sổ thu tiền cho người có nhà cho thuê, đã mở cho mọi người. Sổ Tâm, cuốn nhật ký riêng tư, đang mở bản Beta trên web.",
     },
     about: {
       title: "Về BlueSkyz",
@@ -63,7 +63,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "Sản phẩm: YENLUME và Sổ Tâm",
       description:
-        "YENLUME và Sổ Tâm giúp bạn việc gì: sổ thu tiền cho người có nhà cho thuê, đã mở cho mọi người, và nhật ký riêng tư, đang mở bản xem trước.",
+        "YENLUME và Sổ Tâm giúp bạn việc gì: sổ thu tiền cho người có nhà cho thuê, đã mở cho mọi người, và nhật ký riêng tư, đang mở bản Beta trên web.",
     },
     verify: {
       title: "Kiểm chứng: tự đối chiếu điều chúng tôi nói",
@@ -95,7 +95,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME and Sổ Tâm are open",
       description:
-        "YENLUME, a rent ledger for landlords, is open to everyone. Sổ Tâm, a private journal, is open in preview on the web, no account needed.",
+        "YENLUME, a rent ledger for landlords, is open to everyone. Sổ Tâm, a private journal, is open in Beta on the web, no account needed.",
     },
     about: {
       title: "About us",
@@ -121,7 +121,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "Products: YENLUME and Sổ Tâm",
       description:
-        "What YENLUME and Sổ Tâm do for you: a rent ledger for landlords, open to everyone, and a private journal, open in preview.",
+        "What YENLUME and Sổ Tâm do for you: a rent ledger for landlords, open to everyone, and a private journal, open in Beta on the web.",
     },
     verify: {
       title: "Verify our claims: trust routes and evidence",
@@ -154,7 +154,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME 与 Sổ Tâm 已开放",
       description:
-        "BlueSkyz Labs 的两款产品：给房东的收租账本 YENLUME 现已开放给所有人；私密日记 Sổ Tâm 已在网页上开放预览。",
+        "BlueSkyz Labs 的两款产品：给房东的收租账本 YENLUME 现已开放给所有人；私密日记 Sổ Tâm 已在网页上开放 Beta 版。",
     },
     about: {
       title: "关于我们",
@@ -180,7 +180,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "产品：YENLUME 与 Sổ Tâm 已开放",
       description:
-        "看看 YENLUME 与 Sổ Tâm 能为你做什么：给房东的收租账本，现已开放使用；以及私密日记 Sổ Tâm，已在网页上开放预览。",
+        "看看 YENLUME 与 Sổ Tâm 能为你做什么：给房东的收租账本，现已开放使用；以及私密日记 Sổ Tâm，已在网页上开放 Beta 版。",
     },
     verify: {
       title: "核验我们的声明：信任通道与证据",
@@ -213,7 +213,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     home: {
       title: "BlueSkyz Labs | YENLUME 與 Sổ Tâm 已開放",
       description:
-        "BlueSkyz Labs 的兩款產品：給房東的收租帳本 YENLUME 現已開放給所有人；私密日記 Sổ Tâm 已在網頁上開放預覽。",
+        "BlueSkyz Labs 的兩款產品：給房東的收租帳本 YENLUME 現已開放給所有人；私密日記 Sổ Tâm 已在網頁上開放 Beta 版。",
     },
     about: {
       title: "關於我們",
@@ -239,7 +239,7 @@ export const PAGE_META: Record<Language, Record<StaticPageKey, PageMeta>> = {
     products: {
       title: "產品：YENLUME 與 Sổ Tâm 已開放",
       description:
-        "看看 YENLUME 與 Sổ Tâm 能為你做什麼：給房東的收租帳本，現已開放使用；以及私密日記 Sổ Tâm，已在網頁上開放預覽。",
+        "看看 YENLUME 與 Sổ Tâm 能為你做什麼：給房東的收租帳本，現已開放使用；以及私密日記 Sổ Tâm，已在網頁上開放 Beta 版。",
     },
     verify: {
       title: "核驗我們的聲明：信任通道與證據",
@@ -297,22 +297,22 @@ export const PRODUCT_META: Record<string, Record<Language, PageMeta>> = {
     vi: {
       title: "Sổ Tâm – nhật ký riêng tư",
       description:
-        "Mở cuốn sổ, viết một dòng cho hôm nay rồi khép trang. Sổ Tâm là nhật ký riêng tư, không cần tài khoản, đang mở bản xem trước trên web.",
+        "Mở cuốn sổ, viết một dòng cho hôm nay rồi khép trang. Sổ Tâm là nhật ký riêng tư, không cần tài khoản, đang mở bản Beta trên web.",
     },
     en: {
       title: "Sổ Tâm: a private, local-first journal",
       description:
-        "Open the book, write one line for today and close the page. Sổ Tâm is a private journal with no account needed, open in preview on the web.",
+        "Open the book, write one line for today and close the page. Sổ Tâm is a private journal with no account needed, open in Beta on the web.",
     },
     zh: {
       title: "Sổ Tâm：本地优先的私密日记",
       description:
-        "打开本子，为今天写一行，再合上这一页。Sổ Tâm 是一本私密日记，无需账号，现已在网页上开放预览。",
+        "打开本子，为今天写一行，再合上这一页。Sổ Tâm 是一本私密日记，无需账号，现已在网页上开放 Beta 版。",
     },
     "zh-hant": {
       title: "Sổ Tâm：本機優先的私密日記",
       description:
-        "打開本子，為今天寫一行，再合上這一頁。Sổ Tâm 是一本私密日記，無需帳號，現已在網頁上開放預覽。",
+        "打開本子，為今天寫一行，再合上這一頁。Sổ Tâm 是一本私密日記，無需帳號，現已在網頁上開放 Beta 版。",
     },
   },
 };
