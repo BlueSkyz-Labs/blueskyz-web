@@ -116,6 +116,50 @@ const DECK: Record<
       ],
     },
   },
+  vungtaylai: {
+    en: {
+      oneLiner:
+        "Learn to drive and study for the Vietnamese licence in a place where a mistake hurts no one.",
+      whatItDoes: [
+        "The 600 theory questions, including the 60 critical ones",
+        "Mock exams for all 15 licence classes, A1 to DE",
+        "“Who goes first?”: send the cars wrong and watch them meet",
+        "A 3D car for class B: the yard, the road test and rain at night",
+        "Send friends the same 10 questions and compare scores",
+      ],
+    },
+    vi: {
+      oneLiner:
+        "Học lái và ôn thi bằng lái ở một nơi mà lỡ sai cũng không ai bị sao.",
+      whatItDoes: [
+        "Đủ 600 câu lý thuyết, trong đó có 60 câu điểm liệt",
+        "Đề thi thử cho cả 15 hạng bằng, từ A1 đến DE",
+        "“Ai đi trước?”: cho xe đi sai thứ tự là thấy hai xe va nhau",
+        "Tập lái 3D hạng B: sân sa hình, đường trường, trời mưa ban đêm",
+        "Gửi bạn bè đúng 10 câu bạn vừa làm rồi so điểm",
+      ],
+    },
+    zh: {
+      oneLiner: "在一个犯了错也不会有人受伤的地方，学开车、备考越南驾照。",
+      whatItDoes: [
+        "全部 600 道理论题，包括 60 道关键题",
+        "A1 到 DE 共 15 种驾照类别的模拟考试",
+        "“谁先走？”：顺序放错，就会看到两车相撞",
+        "B 类 3D 驾驶：考试场地、实际道路和雨夜",
+        "把同样的 10 道题发给朋友，比比分数",
+      ],
+    },
+    "zh-hant": {
+      oneLiner: "在一個犯了錯也不會有人受傷的地方，學開車、備考越南駕照。",
+      whatItDoes: [
+        "全部 600 道理論題，包括 60 道關鍵題",
+        "A1 到 DE 共 15 種駕照類別的模擬考試",
+        "「誰先走？」：順序放錯，就會看到兩車相撞",
+        "B 類 3D 駕駛：考試場地、實際道路和雨夜",
+        "把同樣的 10 道題傳給朋友，比比分數",
+      ],
+    },
+  },
 };
 
 /** At most five plain statements, so the page never turns back into a data sheet. */

@@ -1,0 +1,208 @@
+---
+import type { Language } from "@/data/site";
+import { STREET, STREET_ART } from "./street-copy";
+import tracks from "./street-tracks.json";
+
+/**
+ * The first screen of the Vững Tay Lái page: the slogan, a drawn junction the
+ * visitor can play, and the page's own hero slots. Pick the car that goes
+ * first; the wrong one ends in a crash, with the reason. The drawing and the
+ * paths come from the app's own scene code (tools/vtl-street). Two plain
+ * buttons do everything a tap on a car does. Without JavaScript the junction
+ * stands still and the answer sits in a native fold-out.
+ */
+interface Props {
+  slug: string;
+  lang: Language;
+  appHref: string;
+}
+const { slug, lang, appHref } = Astro.props;
+const entry = STREET[slug]?.[lang];
+const copy = entry?.play;
+const [width, height] = tracks.frame;
+const box = `0 0 ${width} ${height}`;
+const [blue, blueX, blueY, red, redX, redY] = tracks.wrong[0] as [
+  string,
+  number,
+  number,
+  string,
+  number,
+  number,
+];
+const [tagX, tagY] = tracks.tag as [number, number];
+const [hitX, hitY] = tracks.hit as [number, number];
+const [blueWay, blueArrow, redWay, redArrow] = tracks.paths;
+const tagWidth = copy ? 26 + [...copy.you].length * 13 : 0;
+const THEMES = ["day", "night"] as const;
+---
+
+{entry && copy ? (
+  <div class="st-hero" data-street-hero data-state="ask">
+    <p class="st-hook hero-headline" data-launch-hook>
+      {entry.hero.hook[0]} <em>{entry.hero.hook[1]}</em>
+    </p>
+    <div class="st-stage" role="img" aria-label={copy.scene}>
+      <div class="st-frame">
+        {THEMES.map((theme) => (
+          <img
+            class={`st-layer st-${theme}`}
+            src={`${STREET_ART}/street-${theme}.svg`}
+            alt=""
+            width={width}
+            height={height}
+            loading={theme === "day" ? "eager" : "lazy"}
+            fetchpriority="high"
+            decoding="async"
+          />
+        ))}
+        <svg class="st-layer st-ways" viewBox={box} aria-hidden="true">
+          <path d={blueWay} />
+          <path d={redWay} />
+          <path class="st-arrow" d={blueArrow} />
+          <path class="st-arrow" d={redArrow} />
+        </svg>
+        {THEMES.map((theme) => (
+          <svg
+            class={`st-layer st-cars st-${theme}`}
+            viewBox={box}
+            aria-hidden="true"
+            data-street-cars
+          >
+            <g data-cars>
+              <g data-car="blue" transform={`translate(${blueX} ${blueY})`}>
+                <use href={`${STREET_ART}/cars-${theme}.svg#${blue}`} />
+              </g>
+              <g data-car="red" transform={`translate(${redX} ${redY})`}>
+                <use href={`${STREET_ART}/cars-${theme}.svg#${red}`} />
+                <g class="st-tag" transform={`translate(${tagX} ${tagY})`}>
+                  <rect
+                    x={-tagWidth / 2}
+                    y="-17"
+                    width={tagWidth}
+                    height="34"
+                    rx="17"
+                  />
+                  <path d="M-7 15h14L0 25z" />
+                  <text y="7" font-size="22">
+                    {copy.you}
+                  </text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        ))}
+        {THEMES.map((theme) => (
+          <img
+            class={`st-layer st-front st-${theme}`}
+            src={`${STREET_ART}/front-${theme}.svg`}
+            alt=""
+            width={width}
+            height={height}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
+        <svg class="st-layer st-crash" viewBox={box} aria-hidden="true">
+          <g transform={`translate(${hitX} ${hitY - 20})`}>
+            <path
+              class="st-flash"
+              d="M0-62 14-30 44-44 32-13 62 0 32 13 44 44 14 30 0 62-14 30-44 44-32 13-62 0-32-13-44-44-14-30z"
+            />
+            <path
+              class="st-spark"
+              d="M0-32 7-15 22-22 16-7 32 0 16 7 22 22 7 15 0 32-7 15-22 22-16 7-32 0-16-7-22-22-7-15z"
+            />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="st-play" role="group" aria-labelledby="st-ask" data-street-play>
+      <p class="st-ask" id="st-ask">
+        {copy.ask}
+      </p>
+      <div data-when="ask">
+        <p class="st-say">{copy.hint}</p>
+        <div class="st-choices">
+          <button type="button" class="st-choice" data-pick="blue">
+            <span class="st-dot st-dot--blue" aria-hidden="true"></span>
+            <span>
+              <strong>{copy.other}</strong> <small>{copy.otherWay}</small>
+            </span>
+          </button>
+          <button type="button" class="st-choice" data-pick="red">
+            <span class="st-dot st-dot--red" aria-hidden="true"></span>
+            <span>
+              <strong>{copy.own}</strong> <small>{copy.ownWay}</small>
+            </span>
+          </button>
+        </div>
+        <noscript>
+          <details class="st-answer">
+            <summary>{copy.showRight}</summary>
+            <p class="st-say">
+              {copy.rightWhy} {copy.law}.
+            </p>
+          </details>
+        </noscript>
+      </div>
+      <p
+        class="st-say"
+        data-when="driving"
+        role="status"
+        data-street-status
+      ></p>
+      <div data-when="wrong">
+        <p class="st-result st-result--wrong" tabindex="-1">
+          {copy.wrong}
+        </p>
+        <p class="st-say">{copy.wrongWhy}</p>
+        <div class="st-row">
+          <button type="button" class="st-btn" data-show-right>
+            {copy.showRight}
+          </button>
+          <button type="button" class="st-btn st-btn--quiet" data-retry>
+            {copy.retry}
+          </button>
+        </div>
+      </div>
+      <div data-when="right after">
+        <p class="st-result" tabindex="-1">
+          <span data-when="right">{copy.right}</span>
+          <span data-when="after">{copy.rightAfter}</span>
+        </p>
+        <p class="st-say">{copy.rightWhy}</p>
+        <p class="st-law">{copy.law}</p>
+        <div class="st-row">
+          <a
+            class="st-btn"
+            href={`${appHref}ai-di-truoc`}
+            rel="noopener noreferrer"
+          >
+            {copy.another}
+          </a>
+          <button type="button" class="st-btn st-btn--quiet" data-retry>
+            {copy.retry}
+          </button>
+        </div>
+      </div>
+      <template data-street-driving>{copy.driving}</template>
+    </div>
+
+    <div class="st-hero__copy">
+      <slot />
+    </div>
+  </div>
+) : (
+  <slot />
+)}
+
+<script>
+  import { mountStreet } from "./street-play";
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-street-hero]",
+  )) {
+    mountStreet(root);
+  }
+</script>

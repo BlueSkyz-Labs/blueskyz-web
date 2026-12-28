@@ -7,11 +7,11 @@ test.use({ viewport: { width: 1280, height: 800 } });
 // Preview 2026-10-15: the status line names each product's own state from the
 // registry, so an open product is never called "in development".
 const STATUS: Record<string, RegExp> = {
-  en: /^YENLUME: open to everyone; Sổ Tâm: open to everyone; Vững Tay Lái: in development; Android and iOS: no store release\.$/,
-  vi: /^YENLUME: đã mở cho mọi người; Sổ Tâm: đã mở cho mọi người; Vững Tay Lái: đang phát triển; Android và iOS: chưa có bản trên cửa hàng ứng dụng\.$/,
-  zh: /^YENLUME：已开放使用；Sổ Tâm：已开放使用；Vững Tay Lái：开发中；Android 与 iOS：尚未上架应用商店\.$/,
+  en: /^YENLUME: open to everyone; Sổ Tâm: open to everyone; Vững Tay Lái: open to everyone; Android and iOS: no store release\.$/,
+  vi: /^YENLUME: đã mở cho mọi người; Sổ Tâm: đã mở cho mọi người; Vững Tay Lái: đã mở cho mọi người; Android và iOS: chưa có bản trên cửa hàng ứng dụng\.$/,
+  zh: /^YENLUME：已开放使用；Sổ Tâm：已开放使用；Vững Tay Lái：已开放使用；Android 与 iOS：尚未上架应用商店\.$/,
   "zh-hant":
-    /^YENLUME：已開放使用；Sổ Tâm：已開放使用；Vững Tay Lái：開發中；Android 與 iOS：尚未上架應用程式商店\.$/,
+    /^YENLUME：已開放使用；Sổ Tâm：已開放使用；Vững Tay Lái：已開放使用；Android 與 iOS：尚未上架應用程式商店\.$/,
 };
 
 async function search(

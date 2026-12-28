@@ -1,12 +1,8 @@
 /**
- * Owner 2026-10-24 publishes the Vững Tay Lái listing at the In-development
- * state. Product Truth V0 has no accounts and public launch is BLOCKED, so
- * this record must carry no sign-in, store URL, releaseGate or
- * applicationCategory, and its lifecycle may not advance past
- * prototype/preview here. Runtime reachability of the product host is not a
- * capability or launch claim. Owner 2026-10-25: Android and iOS apps are on
- * the development roadmap, so the only appAccess allowed is exactly those two
- * apps in development.
+ * Owner 2026-12-28 publishes Vững Tay Lái as a Beta: the web app is open, free
+ * during the Beta and has no account. So the record links to the app exactly
+ * once, carries no sign-in or store URL, keeps Android and iOS in development
+ * (Owner 2026-10-25) and never promises a pass.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,167 +14,143 @@ const record = readFileSync(
   "utf8",
 );
 
-const top = (text, key) =>
-  new RegExp(`^${key}:\\s*(.*?)\\s*$`, "m").exec(text)?.[1];
-
+const APP = "https://vungtaylai.blueskyzlabs.com/";
+const LANGS = ["vi", "zh", "zh-hant"];
+const EXPECTED = {
+  public: "true",
+  featuredTier: "featured",
+  lifecycle: "beta",
+  availability: "public",
+  publicLabel: "Beta",
+};
 const ROADMAP_ONLY =
   "appAccess:\n  android:\n    state: in-development\n  ios:\n    state: in-development\n";
 
+const top = (text, key) =>
+  new RegExp(`^${key}:\\s*(.*?)\\s*$`, "m").exec(text)?.[1];
+
+function items(text, indent, key) {
+  const pad = " ".repeat(indent);
+  const block = new RegExp(`^${pad}${key}:\\n((?:${pad}  - .*\\n)+)`, "m").exec(
+    text,
+  )?.[1];
+  return block ? block.trim().split("\n").length : 0;
+}
+
 export function listingViolations(text) {
   const out = [];
-  if (top(text, "public") !== "true") out.push("public must be true");
-  if (top(text, "featuredTier") !== "featured")
-    out.push("featuredTier must be featured");
-  if (top(text, "lifecycle") !== "prototype")
-    out.push("lifecycle must stay prototype");
-  if (top(text, "availability") !== "preview")
-    out.push("availability must stay preview");
-  if (top(text, "publicLabel") !== "In development")
-    out.push("publicLabel must be In development");
+  for (const [key, value] of Object.entries(EXPECTED))
+    if (top(text, key) !== value) out.push(`${key} must be ${value}`);
+
   const access = /^appAccess:\n((?: {2,}.*\n)*)/m.exec(text)?.[0];
-  if (access !== undefined && access !== ROADMAP_ONLY)
+  if (access !== ROADMAP_ONLY)
     out.push("appAccess may only list Android and iOS in development");
+  if (/^platforms:\n((?: {2}- .*\n)+)/m.exec(text)?.[1] !== "  - web\n")
+    out.push("platforms must be web only");
   for (const key of ["releaseGate", "applicationCategory"])
     if (new RegExp(`^${key}:`, "m").test(text))
       out.push(`${key} must be absent`);
   if (/signInUrl:|storeUrl:/.test(text)) out.push("no sign-in or store URL");
-  for (const host of [
-    "vungtaylai.blueskyzlabs.com",
-    "play.google.com",
-    "apps.apple.com",
-    "itunes.apple.com",
-  ])
-    if (text.includes(host)) out.push(`no app or store host: ${host}`);
+  for (const host of ["play.google.com", "apps.apple.com", "itunes.apple.com"])
+    if (text.includes(host)) out.push(`no store host: ${host}`);
+
+  if (!text.includes(`primaryAction:\n  type: try\n`))
+    out.push("primaryAction must be try");
+  const hosts = text.match(/vungtaylai\.blueskyzlabs\.com/g) ?? [];
+  if (hosts.length !== 1 || !text.includes(`\n  href: ${APP}\n`))
+    out.push("the app address appears once, as the primary action");
+
   if (!/^sourceRevision:\s*[0-9a-f]{40}\s*$/m.test(text))
     out.push("sourceRevision must be a 40-hex SHA");
+  if (/Development target|Mục tiêu phát triển|开发目标|開發目標/.test(text))
+    out.push("a Beta record lists what exists, not development targets");
+  if (/guaranteed pass|pass rate|bảo đảm đậu|bao đậu|tỷ lệ đậu/i.test(text))
+    out.push("no promise of a pass");
+
+  for (const lang of LANGS) {
+    const block = new RegExp(`^ {2}${lang}:\\n((?: {4,}.*\\n)+)`, "m").exec(
+      text,
+    )?.[1];
+    for (const key of ["jobs", "capabilities"]) {
+      const english = items(text, 0, key);
+      if (!english || items(block ?? "", 4, key) !== english)
+        out.push(`${lang} ${key} must mirror the English count`);
+    }
+  }
   return out;
 }
 
-test("the record is published honestly at In development", () => {
+test("the record is published honestly as a Beta", () => {
   assert.deepEqual(listingViolations(record), []);
-  assert.match(record, /^primaryAction:\n {2}type: preview$/m);
-  assert.match(
-    record,
-    /^ {2}href: https:\/\/blueskyzlabs\.com\/en\/products\/vungtaylai\/$/m,
-  );
 });
 
-function items(text, indent, key) {
-  const block = new RegExp(
-    `^${" ".repeat(indent)}${key}:\\n((?:${" ".repeat(indent)}  - .*\\n)+)`,
-    "m",
-  ).exec(text)?.[1];
-  return block ? block.trim().split("\n").length : 0;
-}
-
-test("localized strings mirror the English counts", () => {
-  const jobs = items(record, 0, "jobs");
-  const caps = items(record, 0, "capabilities");
-  assert.ok(jobs > 0 && caps > 0);
-  for (const lang of ["vi", "zh", "zh-hant"]) {
-    const block = new RegExp(`^ {2}${lang}:\\n((?: {4,}.*\\n)+)`, "m").exec(
-      record,
-    )?.[1];
-    if (!block) {
-      assert.equal(lang, "zh-hant", `${lang} i18n block missing`);
-      continue;
-    }
-    const jobsN = items(`  ${lang}:\n${block}`, 4, "jobs");
-    const capsN = items(`  ${lang}:\n${block}`, 4, "capabilities");
-    assert.equal(jobsN, jobs, `${lang} jobs`);
-    assert.equal(capsN, caps, `${lang} capabilities`);
-  }
-  const prefixes = {
-    vi: "Mục tiêu phát triển:",
-    zh: "开发目标：",
-    "zh-hant": "開發目標：",
-  };
-  for (const [lang, prefix] of Object.entries(prefixes)) {
-    const block = new RegExp(`^ {2}${lang}:\\n((?: {4,}.*\\n)+)`, "m").exec(
-      record,
-    )?.[1];
-    if (!block) continue;
-    const caps = new RegExp(`^ {4}capabilities:\\n((?: {6}- .*\\n)+)`, "m")
-      .exec(block)?.[1]
-      .trim()
-      .split("\n");
-    assert.ok(caps?.length, `${lang} capabilities present`);
-    for (const line of caps)
-      assert.ok(
-        line.replace(/^\s*- "?/, "").startsWith(prefix),
-        `${lang} capability must start with ${prefix}: ${line}`,
-      );
-  }
-  assert.equal(
-    (record.match(/^ {2}- "Development target:/gm) ?? []).length,
-    caps,
-    "English capabilities keep the Development target prefix",
-  );
-});
-
-test("negative proof: adding a signInUrl is rejected", () => {
-  const bad = record.replace(
+const native = "appAccess may only list Android and iOS in development";
+const address = "the app address appears once, as the primary action";
+for (const [name, from, to, expected] of [
+  [
+    "a lifecycle past beta",
+    "lifecycle: beta",
+    "lifecycle: active",
+    ["lifecycle must be beta"],
+  ],
+  [
+    "a sign-in link",
     "appAccess:\n",
-    "appAccess:\n  signInUrl: https://vungtaylai.blueskyzlabs.com/login\n",
-  );
-  assert.notEqual(bad, record);
-  const v = listingViolations(bad);
-  assert.ok(
-    v.includes("appAccess may only list Android and iOS in development"),
-    v.join("; "),
-  );
-  assert.ok(v.includes("no sign-in or store URL"), v.join("; "));
-});
-
-test("negative proof: a native app marked available is rejected", () => {
-  const bad = record.replace(
+    "appAccess:\n  signInUrl: https://example.com/login\n",
+    [native, "no sign-in or store URL"],
+  ],
+  [
+    "a native app marked available",
     "  ios:\n    state: in-development\n",
     "  ios:\n    state: available\n",
-  );
-  assert.notEqual(bad, record);
-  assert.deepEqual(listingViolations(bad), [
-    "appAccess may only list Android and iOS in development",
-  ]);
-});
-
-test("negative proof: active lifecycle without a releaseGate is rejected", () => {
-  const bad = record.replace("lifecycle: prototype", "lifecycle: active");
-  assert.notEqual(bad, record);
-  const v = listingViolations(bad);
-  assert.ok(v.includes("lifecycle must stay prototype"), v.join("; "));
-  assert.ok(!/^releaseGate:/m.test(bad));
-});
-
-test("negative proof: moving publicUrl to the app host is rejected", () => {
-  const bad = record.replace(
+    [native],
+  ],
+  [
+    "a native platform",
+    "platforms:\n  - web\n",
+    "platforms:\n  - web\n  - ios\n",
+    ["platforms must be web only"],
+  ],
+  [
+    "publicUrl moved to the app",
     /^( {2}publicUrl: ).*$/m,
-    "$1https://vungtaylai.blueskyzlabs.com/",
-  );
-  assert.notEqual(bad, record);
-  const v = listingViolations(bad);
-  assert.ok(
-    v.includes("no app or store host: vungtaylai.blueskyzlabs.com"),
-    v.join("; "),
-  );
-  console.log(`NEGATIVE PROOF FAIL: ${v.join("; ")}`);
-});
-
-test("negative proof: a store host anywhere is rejected", () => {
-  for (const host of [
-    "play.google.com",
-    "apps.apple.com",
-    "itunes.apple.com",
-  ]) {
-    const v = listingViolations(`${record}\n# https://${host}/x\n`);
-    assert.ok(v.includes(`no app or store host: ${host}`), v.join("; "));
-  }
-});
-
-test("negative proof: dropping the VI capability prefix is detected", () => {
-  const bad = record.replace("Mục tiêu phát triển: bài học", "Bài học");
-  assert.notEqual(bad, record);
-  const viBlock = /^ {2}vi:\n((?: {4,}.*\n)+)/m.exec(bad)[1];
-  const first = /^ {4}capabilities:\n {6}- "?(.*)$/m.exec(viBlock)[1];
-  assert.ok(!first.startsWith("Mục tiêu phát triển:"), first);
-  console.log(`NEGATIVE PROOF FAIL: VI capability lacks prefix: ${first}`);
-});
+    `$1${APP}`,
+    [address],
+  ],
+  [
+    "a preview action",
+    "  type: try\n",
+    "  type: preview\n",
+    ["primaryAction must be try"],
+  ],
+  [
+    "a development target",
+    /^capabilities:\n {2}- /m,
+    "$&Development target: ",
+    ["a Beta record lists what exists, not development targets"],
+  ],
+  [
+    "a promise of a pass",
+    /^jobs:\n {2}- /m,
+    "$&Guaranteed pass, ",
+    ["no promise of a pass"],
+  ],
+  [
+    "a missing translation",
+    /^( {4}capabilities:\n) {6}- .*\n/m,
+    "$1",
+    ["vi capabilities must mirror the English count"],
+  ],
+  [
+    "a store address",
+    /$/,
+    "# https://play.google.com/x\n",
+    ["no store host: play.google.com"],
+  ],
+]) {
+  test(`negative proof: ${name} is rejected`, () => {
+    const bad = record.replace(from, to);
+    assert.notEqual(bad, record);
+    assert.deepEqual(listingViolations(bad), expected);
+  });
+}

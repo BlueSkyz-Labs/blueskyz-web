@@ -1,0 +1,112 @@
+---
+import type { Language } from "@/data/site";
+import { STREET, STREET_ART } from "./street-copy";
+
+/**
+ * After the junction: the driver's seat with the three places to practise, and
+ * the wall of 388 signs. Both pictures are the app's own renders. Every link
+ * opens the app at that place.
+ */
+interface Props {
+  slug: string;
+  lang: Language;
+  appHref: string;
+}
+const { slug, lang, appHref } = Astro.props;
+const entry = STREET[slug]?.[lang];
+---
+
+{entry ? (
+  <>
+    <section class="st-seat" aria-labelledby="st-seat-title" data-street-seat>
+      <header class="st-head">
+        <h2 class="st-title type-d2" id="st-seat-title">
+          {entry.seat.title}
+        </h2>
+        <p class="st-lede">{entry.seat.lede}</p>
+      </header>
+      <img
+        class="st-view"
+        src={`${STREET_ART}/seat.webp`}
+        srcset={`${STREET_ART}/seat-800.webp 800w, ${STREET_ART}/seat.webp 1600w`}
+        sizes="(min-width: 80rem) 76rem, 100vw"
+        alt={entry.seat.alt}
+        width="1600"
+        height="900"
+        loading="lazy"
+        decoding="async"
+      />
+      <ul class="st-places">
+        {entry.seat.places.map((place) => (
+          <li>
+            <a
+              href={`${appHref}lai-3d?vao=${place.key}`}
+              rel="noopener noreferrer"
+            >
+              <img
+                src={`${STREET_ART}/${place.key}.webp`}
+                alt=""
+                width="800"
+                height="450"
+                loading="lazy"
+                decoding="async"
+              />
+              <strong>{place.name}</strong>
+              <span>{place.what}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="st-note">{entry.seat.note}</p>
+    </section>
+
+    <section
+      class="st-signs"
+      aria-labelledby="st-signs-title"
+      data-street-signs
+    >
+      <div class="st-wall">
+        <picture>
+          <source
+            media="(max-width: 47.99rem)"
+            srcset={`${STREET_ART}/signs-phone.webp`}
+            width="960"
+            height="832"
+          />
+          <img
+            src={`${STREET_ART}/signs.webp`}
+            alt={entry.signs.alt}
+            width="1920"
+            height="832"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <div class="st-signs__text">
+        <h2 class="st-title type-d2" id="st-signs-title">
+          {entry.signs.title}
+        </h2>
+        <div>
+          <p class="st-lede">{entry.signs.lede}</p>
+          <div class="st-row">
+            <a
+              class="st-btn"
+              href={`${appHref}bien-bao`}
+              rel="noopener noreferrer"
+            >
+              {entry.signs.look}
+            </a>
+            <a
+              class="st-btn st-btn--quiet"
+              href={`${appHref}thi`}
+              rel="noopener noreferrer"
+            >
+              {entry.signs.exam}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </>
+) : null}

@@ -1,24 +1,24 @@
 slug: vungtaylai
 name: Vững Tay Lái
-shortDescription: "Practice for Vietnam's class-B driving theory test, with sourced lessons and feedback on mistakes."
-lifecycle: prototype
-availability: preview
-publicLabel: In development
+shortDescription: "Study for the Vietnamese driving licence on the web: 600 theory questions, 388 road signs, mock exams and 3D driving practice."
+lifecycle: beta
+availability: public
+publicLabel: Beta
 audience:
   - individual
 jobs:
-  - Prepare for Vietnam class-B driving knowledge with clear source context
-  - Practice questions, identify misconceptions, and revisit difficult concepts
+  - Study the theory questions and road signs for the Vietnamese driving licence
+  - Find out what you got wrong, and go back to it
 capabilities:
-  - "Development target: source-aware lessons and class-B practice modes"
-  - "Development target: confidence-first answers and misconception feedback"
-  - "Development target: offline-ready learning progress and revision"
+  - 600 theory questions, 388 road signs and mock exams for 15 licence classes
+  - Junction puzzles where the wrong order shows the two vehicles running into each other
+  - 3D driving practice for class B, on streets built from real maps
 platforms:
   - web
 primaryAction:
-  type: preview
-  label: Preview Vững Tay Lái
-  href: https://blueskyzlabs.com/en/products/vungtaylai/
+  type: try
+  label: Open Vững Tay Lái
+  href: https://vungtaylai.blueskyzlabs.com/
 proof:
   media:
     kind: identity-art
@@ -26,8 +26,8 @@ proof:
     alt: Vững Tay Lái by BlueSkyz Labs — brand identity
     width: 1800
     height: 504
-    # OG-3: the art reads "AI Driving Coach"; Product Truth V0 has no remote
-    # runtime AI dependency, so the profile page does not show it.
+    # OG-3: the art reads "AI Driving Coach"; the product runs no remote AI,
+    # so the profile page does not show it.
     taglineHold: true
   repositoryUrl: https://github.com/BlueSkyz-Labs/VungTayLai
   publicUrl: https://blueskyzlabs.com/en/products/vungtaylai/
@@ -43,47 +43,45 @@ appAccess:
 featuredTier: featured
 displayOrder: 3
 public: true
-# Owner 2026-10-24 publishes this listing at the In-development state. The
-# product's Product Truth V0 has no accounts and public launch is BLOCKED, so
-# there is no sign-in link and no link into the running app. Owner 2026-10-25:
-# Android and iOS apps are on the development roadmap; they render as "in
-# development" with no store link.
-# sourceRevision is VungTayLai main at 2026-10-24 06:36 UTC (69e43e0); the
-# default head has since moved.
-sourceRevision: 69e43e0d0339a8b741f8eb21b82c92a2a6ed2c32
-lastReviewedAt: 2026-10-24
+# Owner 2026-12-28: the project is in Beta. The web app is open and free during
+# the Beta, with no account, so there is no sign-in link to give. Android and
+# iOS stay on the roadmap (Owner 2026-10-25) and carry no store link.
+# Every number above is on the product's public claims register at
+# sourceRevision, which is VungTayLai main on 2026-12-28.
+sourceRevision: 16ea3bff70514977e372fd6d2c23b275d11c5b05
+lastReviewedAt: 2026-12-28
 # Localized copy: faithful translations of the English claims above; the
 # English record stays canonical for claim/proof binding. Native VI/ZH review
 # is an Owner feedback checkpoint (plan v5 W3.4).
 i18n:
   vi:
-    shortDescription: "Ôn thi lý thuyết lái xe hạng B, với bài học có dẫn nguồn và phần luyện đề chỉ ra chỗ bạn sai."
+    shortDescription: "Ôn thi bằng lái xe ngay trên web: 600 câu lý thuyết, 388 biển báo, đề thi thử và tập lái 3D."
     jobs:
-      - "Chuẩn bị kiến thức lái xe hạng B tại Việt Nam với nguồn tham chiếu rõ ràng"
-      - "Luyện câu hỏi, nhận ra hiểu lầm và ôn lại các khái niệm khó"
+      - "Ôn câu hỏi lý thuyết và biển báo để thi bằng lái xe"
+      - "Biết mình sai ở đâu và ôn lại đúng chỗ đó"
     capabilities:
-      - "Mục tiêu phát triển: bài học có dẫn nguồn và các chế độ luyện tập hạng B"
-      - "Mục tiêu phát triển: câu trả lời ưu tiên độ tự tin và phản hồi về hiểu lầm"
-      - "Mục tiêu phát triển: tiến độ học và ôn tập sẵn sàng khi không có mạng"
-    primaryActionLabel: "Xem trước Vững Tay Lái"
+      - "600 câu lý thuyết, 388 biển báo và đề thi thử cho 15 hạng bằng"
+      - "Câu đố ngã tư: cho đi sai thứ tự là thấy hai xe va nhau"
+      - "Tập lái 3D hạng B trên đường phố dựng theo bản đồ thật"
+    primaryActionLabel: "Mở Vững Tay Lái"
   zh:
-    shortDescription: "备考越南 B 类驾照理论考试：课程注明出处，练习指出你的错误。"
+    shortDescription: "在网页上备考越南驾照：600 道理论题、388 个交通标志、模拟考试和 3D 驾驶练习。"
     jobs:
-      - "在清晰的来源背景下准备越南 B 类驾驶知识"
-      - "练习题目、识别误解并复习难点概念"
+      - "为越南驾照考试复习理论题和交通标志"
+      - "知道自己错在哪里，并回头再练"
     capabilities:
-      - "开发目标：附来源的课程与 B 类练习模式"
-      - "开发目标：以信心为先的作答与误解反馈"
-      - "开发目标：支持离线的学习进度与复习"
-    primaryActionLabel: "预览 Vững Tay Lái"
+      - "600 道理论题、388 个交通标志，以及 15 种驾照类别的模拟考试"
+      - "路口小测验：顺序放错，就会看到两辆车相撞"
+      - "B 类 3D 驾驶练习，街道依照真实地图搭建"
+    primaryActionLabel: "打开 Vững Tay Lái"
   # zh-Hant copy: machine-assisted (OpenCC s2twp), pending native review.
   zh-hant:
-    shortDescription: "備考越南 B 類駕照理論考試：課程註明出處，練習指出你的錯誤。"
+    shortDescription: "在網頁上備考越南駕照：600 道理論題、388 個交通標誌、模擬考試和 3D 駕駛練習。"
     jobs:
-      - "在清晰的來源背景下準備越南 B 類駕駛知識"
-      - "練習題目、辨識誤解並複習難點概念"
+      - "為越南駕照考試複習理論題和交通標誌"
+      - "知道自己錯在哪裡，並回頭再練"
     capabilities:
-      - "開發目標：附來源的課程與 B 類練習模式"
-      - "開發目標：以信心為先的作答與誤解回饋"
-      - "開發目標：支援離線的學習進度與複習"
-    primaryActionLabel: "預覽 Vững Tay Lái"
+      - "600 道理論題、388 個交通標誌，以及 15 種駕照類別的模擬考試"
+      - "路口小測驗：順序放錯，就會看到兩輛車相撞"
+      - "B 類 3D 駕駛練習，街道依照真實地圖搭建"
+    primaryActionLabel: "打開 Vững Tay Lái"

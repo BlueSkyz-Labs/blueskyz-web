@@ -1,158 +1,176 @@
-# Vững Tay Lái showcase — real screens of the running application.
-# Captured 2026-10-25 from a local build of BlueSkyz-Labs/VungTayLai at the
-# revision below, in a fresh guest session (no account exists in V0) with
-# synthetic demo answers. Phone screens: 390x844 CSS px at 2x. The product is
-# In development: every screen is a development build, not a launched app, and
-# the road-sign and question content shown does not imply government
-# affiliation. Wording below describes only what each screen shows.
-# zh / zh-hant text: machine-assisted (zh-hant via OpenCC s2twp), pending
-# native review. Copy is an Owner-approval candidate.
+# Vững Tay Lái showcase: real screens of the open web Beta.
+# Captured 2026-12-28 from https://vungtaylai.blueskyzlabs.com, whose
+# release-identity.json named the build at the revision below, in a fresh
+# browser with no account and one sample answer. Phone screens: 390x844 CSS px
+# at 2x. The road-sign and question content shown implies no tie to any agency.
+# Wording below describes only what each screen shows.
+# zh / zh-hant text: machine-assisted, pending native review. Copy is an
+# Owner-approval candidate.
 product: vungtaylai
 capture:
   kind: ui-screenshot
   data: synthetic-demo
-  environment: local-test-build
+  environment: public-beta
   sourceRepository: https://github.com/BlueSkyz-Labs/VungTayLai
-  sourceRevision: 337b7a00036217903fe39cac9d38903c2582b27f
-  capturedAt: 2026-10-25
+  sourceRevision: 27cd81bfff4a819268a2880ece6b805a7dd07560
+  capturedAt: 2026-12-28
 
 screens:
-  - id: today
+  - id: order
     surface: phone
-    src: /products/vungtaylai/showcase/vtl-01-today.webp
+    src: /products/vungtaylai/showcase/beta-01-order.webp
     width: 780
     height: 1688
     title:
-      en: "Today"
-      vi: "Hôm nay"
-      zh: "今天"
-      zh-hant: "今天"
+      en: "Who goes first?"
+      vi: "Ai đi trước?"
+      zh: "谁先走？"
+      zh-hant: "誰先走？"
     caption:
-      en: "one task for the learner's chosen stage, with shortcuts to mock exam, road signs and practical driving. Development build."
-      vi: "một việc cho giai đoạn người học đã chọn, kèm lối tắt đến thi thử, biển báo và sa hình. Bản đang phát triển."
-      zh: "针对学员所选阶段的一项任务，并附模拟考试、交通标志和实操的快捷入口。开发版本。"
-      zh-hant: "針對學員所選階段的一項任務，並附模擬考試、交通標誌和實操的快捷入口。開發版本。"
+      en: "send the vehicles through the junction in your own order. Get it wrong and they run into each other, then you can watch the right way."
+      vi: "cho xe qua ngã tư theo thứ tự bạn nghĩ. Sai thì hai xe va nhau, rồi bạn xem lại cách đi đúng."
+      zh: "按你想的顺序让车辆通过路口。顺序错了，两车相撞，然后可以看正确走法。"
+      zh-hant: "依你想的順序讓車輛通過路口。順序錯了，兩車相撞，然後可以看正確走法。"
     alt:
-      en: "Vững Tay Lái phone screen “Việc hôm nay” with a stage progress line, a “Học một chủ đề chính thức mới” card and Thi thử, Biển báo, Sa hình shortcuts."
-      vi: "Màn hình “Việc hôm nay” của Vững Tay Lái trên điện thoại với thanh giai đoạn, thẻ “Học một chủ đề chính thức mới” và lối tắt Thi thử, Biển báo, Sa hình."
-      zh: "Vững Tay Lái 手机“Việc hôm nay”页面，含阶段进度线、“Học một chủ đề chính thức mới”卡片及 Thi thử、Biển báo、Sa hình 入口。"
-      zh-hant: "Vững Tay Lái 手機「Việc hôm nay」頁面，含階段進度線、「Học một chủ đề chính thức mới」卡片及 Thi thử、Biển báo、Sa hình 入口。"
-  - id: journey
-    surface: phone
-    src: /products/vungtaylai/showcase/vtl-05-journey.webp
-    width: 780
-    height: 1688
-    title:
-      en: "Journey"
-      vi: "Hành trình"
-      zh: "旅程"
-      zh-hant: "旅程"
-    caption:
-      en: "the learner's path drawn as stages, with the current stage marked and finished ones checked. Stored on the device; no account."
-      vi: "lộ trình của người học vẽ thành các giai đoạn, giai đoạn hiện tại được đánh dấu, giai đoạn đã qua có dấu tích. Lưu trên máy, không cần tài khoản."
-      zh: "学员路径以阶段呈现，当前阶段有标记，已完成阶段打勾。数据存于设备，无需账号。"
-      zh-hant: "學員路徑以階段呈現，目前階段有標記，已完成階段打勾。資料存於裝置，無需帳號。"
-    alt:
-      en: "Vững Tay Lái phone screen “Hành trình” with the chip “Bạn đang ở: Học & luyện tập” and a stage path with finished stages checked."
-      vi: "Màn hình “Hành trình” của Vững Tay Lái trên điện thoại với nhãn “Bạn đang ở: Học & luyện tập” và đường các giai đoạn, giai đoạn đã qua có dấu tích."
-      zh: "Vững Tay Lái 手机“Hành trình”页面，含“Bạn đang ở: Học & luyện tập”标签和阶段路径，已完成阶段打勾。"
-      zh-hant: "Vững Tay Lái 手機「Hành trình」頁面，含「Bạn đang ở: Học & luyện tập」標籤和階段路徑，已完成階段打勾。"
+      en: "Vững Tay Lái phone screen: a lorry and your car collide at a junction, with “Hai xe va nhau” and the button “Xem cách đi đúng”."
+      vi: "Màn hình điện thoại Vững Tay Lái: xe tải và xe của bạn va nhau ở ngã tư, có dòng “Hai xe va nhau” và nút “Xem cách đi đúng”."
+      zh: "Vững Tay Lái 手机页面：货车和你的车在路口相撞，显示“Hai xe va nhau”和按钮“Xem cách đi đúng”。"
+      zh-hant: "Vững Tay Lái 手機頁面：貨車和你的車在路口相撞，顯示「Hai xe va nhau」和按鈕「Xem cách đi đúng」。"
   - id: question
     surface: phone
-    src: /products/vungtaylai/showcase/vtl-02-question.webp
+    src: /products/vungtaylai/showcase/beta-02-question.webp
     width: 780
     height: 1688
     title:
-      en: "A practice question"
-      vi: "Một câu luyện tập"
-      zh: "一道练习题"
-      zh-hant: "一道練習題"
+      en: "Critical questions stand out"
+      vi: "Câu điểm liệt, nhìn là biết"
+      zh: "关键题，一眼认出"
+      zh-hant: "關鍵題，一眼認出"
     caption:
-      en: "a situation question with lettered answers, tagged when it is a critical question. Nothing is revealed yet."
-      vi: "một câu tình huống với các đáp án có chữ cái, có nhãn khi là câu điểm liệt. Chưa hiện đáp án đúng."
-      zh: "带字母选项的情境题，若为关键题则带标签。此时尚未揭晓答案。"
-      zh-hant: "帶字母選項的情境題，若為關鍵題則帶標籤。此時尚未揭曉答案。"
+      en: "miss one of these in the real theory test and you fail, so they carry their own yellow label."
+      vi: "thi thật mà sai câu này là trượt, nên câu điểm liệt có nhãn vàng riêng để bạn đọc chậm lại."
+      zh: "真正考试时答错这类题就不及格，所以它们带有单独的黄色标签，提醒你慢点读。"
+      zh-hant: "真正考試時答錯這類題就不及格，所以它們帶有單獨的黃色標籤，提醒你慢點讀。"
     alt:
-      en: "Vững Tay Lái phone screen “Luyện tập” showing a “Câu điểm liệt” question about alcohol and driving home, with three answers A, B and C."
-      vi: "Màn hình “Luyện tập” của Vững Tay Lái trên điện thoại hiện câu điểm liệt về đồ uống có cồn và đi về nhà, với ba đáp án A, B, C."
-      zh: "Vững Tay Lái 手机“Luyện tập”页面，显示一道关于饮酒后回家的“Câu điểm liệt”题，含 A、B、C 三个选项。"
-      zh-hant: "Vững Tay Lái 手機「Luyện tập」頁面，顯示一道關於飲酒後回家的「Câu điểm liệt」題，含 A、B、C 三個選項。"
+      en: "Vững Tay Lái phone screen: a “Câu điểm liệt” question about drinking and getting home, above answers A, B and C."
+      vi: "Màn hình điện thoại Vững Tay Lái: câu điểm liệt về đồ uống có cồn và đi về nhà, bên dưới là ba đáp án A, B, C."
+      zh: "Vững Tay Lái 手机页面：一道关于饮酒后回家的“Câu điểm liệt”题，下方是 A、B、C 三个选项。"
+      zh-hant: "Vững Tay Lái 手機頁面：一道關於飲酒後回家的「Câu điểm liệt」題，下方是 A、B、C 三個選項。"
   - id: confidence
     surface: phone
-    src: /products/vungtaylai/showcase/vtl-03-confidence.webp
+    src: /products/vungtaylai/showcase/beta-03-confidence.webp
     width: 780
     height: 1688
     title:
-      en: "Confidence first"
-      vi: "Tự tin trước"
-      zh: "先选信心"
-      zh-hant: "先選信心"
+      en: "Sure, or just guessing?"
+      vi: "Chắc, hay đoán?"
+      zh: "有把握，还是在猜？"
+      zh-hant: "有把握，還是在猜？"
     caption:
-      en: "after choosing an answer, the learner records how sure they are. The correct answer is still hidden."
-      vi: "sau khi chọn đáp án, người học ghi lại mức tự tin của mình. Đáp án đúng vẫn chưa hiện."
-      zh: "选好答案后，学员先记录自己的把握程度。正确答案仍未显示。"
-      zh-hant: "選好答案後，學員先記錄自己的把握程度。正確答案仍未顯示。"
+      en: "before the answer appears, the app asks whether you are sure. A lucky guess is still something to go back to."
+      vi: "trước khi hiện đáp án, app hỏi bạn có chắc không. Đoán trúng thì vẫn nên ôn lại."
+      zh: "公布答案之前，应用会先问你有没有把握。蒙对的题，也值得再看一遍。"
+      zh-hant: "公布答案之前，應用會先問你有沒有把握。矇對的題，也值得再看一遍。"
     alt:
-      en: "Vững Tay Lái phone screen with answer A marked “Đã chọn” and a “Mức tự tin của bạn?” panel offering four levels, “Tạm chắc” recorded."
-      vi: "Màn hình Vững Tay Lái trên điện thoại với đáp án A “Đã chọn” và khung “Mức tự tin của bạn?” có bốn mức, đã ghi “Tạm chắc”."
-      zh: "Vững Tay Lái 手机页面，答案 A 标为“Đã chọn”，“Mức tự tin của bạn?”面板提供四个等级，已记录“Tạm chắc”。"
-      zh-hant: "Vững Tay Lái 手機頁面，答案 A 標為「Đã chọn」，「Mức tự tin của bạn?」面板提供四個等級，已記錄「Tạm chắc」。"
+      en: "Vững Tay Lái phone screen: answer C is chosen and “Bạn chắc câu này chưa?” offers “Chưa chắc” and “Chắc chắn”."
+      vi: "Màn hình điện thoại Vững Tay Lái: đã chọn đáp án C, bên dưới hỏi “Bạn chắc câu này chưa?” với hai nút “Chưa chắc” và “Chắc chắn”."
+      zh: "Vững Tay Lái 手机页面：已选 C，下方询问“Bạn chắc câu này chưa?”，按钮为“Chưa chắc”和“Chắc chắn”。"
+      zh-hant: "Vững Tay Lái 手機頁面：已選 C，下方詢問「Bạn chắc câu này chưa?」，按鈕為「Chưa chắc」和「Chắc chắn」。"
   - id: feedback
     surface: phone
-    src: /products/vungtaylai/showcase/vtl-04-feedback.webp
+    src: /products/vungtaylai/showcase/beta-04-feedback.webp
     width: 780
     height: 1688
     title:
-      en: "Feedback"
-      vi: "Phản hồi"
-      zh: "反馈"
-      zh-hant: "回饋"
+      en: "Wrong? Here is why"
+      vi: "Sai thì biết vì sao"
+      zh: "答错了，告诉你为什么"
+      zh-hant: "答錯了，告訴你為什麼"
     caption:
-      en: "the result, a short explanation labelled as written by Vững Tay Lái rather than the legal text, and a note tied to the confidence recorded."
-      vi: "kết quả, lời giải thích ngắn ghi rõ do Vững Tay Lái biên soạn chứ không phải nguyên văn luật, và lời nhắn gắn với mức tự tin đã ghi."
-      zh: "显示结果、一段注明由 Vững Tay Lái 编写而非法律原文的简短解释，以及与所记录信心相关的提示。"
-      zh-hant: "顯示結果、一段註明由 Vững Tay Lái 編寫而非法律原文的簡短解釋，以及與所記錄信心相關的提示。"
+      en: "your answer and the right one side by side, a short note written by the app, and the sources it rests on."
+      vi: "đáp án của bạn nằm cạnh đáp án đúng, kèm vài dòng giải thích do app biên soạn và nguồn tham chiếu."
+      zh: "你的答案和正确答案放在一起，附上应用编写的简短说明和参考来源。"
+      zh-hant: "你的答案和正確答案放在一起，附上應用編寫的簡短說明和參考來源。"
     alt:
-      en: "Vững Tay Lái phone screen with a “Chưa đúng” result, a “Hiểu nhanh” explanation, a “Nguồn tham chiếu” fold-out and “Chưa chắc và cần ôn lại”."
-      vi: "Màn hình Vững Tay Lái trên điện thoại với kết quả “Chưa đúng”, phần giải thích “Hiểu nhanh”, mục mở “Nguồn tham chiếu” và “Chưa chắc và cần ôn lại”."
-      zh: "Vững Tay Lái 手机页面，显示“Chưa đúng”结果、“Hiểu nhanh”解释、可展开的“Nguồn tham chiếu”以及“Chưa chắc và cần ôn lại”。"
-      zh-hant: "Vững Tay Lái 手機頁面，顯示「Chưa đúng」結果、「Hiểu nhanh」解釋、可展開的「Nguồn tham chiếu」以及「Chưa chắc và cần ôn lại」。"
+      en: "Vững Tay Lái phone screen: the result “Chưa đúng”, right answer B above the chosen answer C, and the start of “Hiểu nhanh”."
+      vi: "Màn hình điện thoại Vững Tay Lái: kết quả “Chưa đúng”, đáp án đúng B nằm trên đáp án C đã chọn, và phần “Hiểu nhanh”."
+      zh: "Vững Tay Lái 手机页面：结果“Chưa đúng”，正确答案 B 在所选答案 C 上方，下面是“Hiểu nhanh”。"
+      zh-hant: "Vững Tay Lái 手機頁面：結果「Chưa đúng」，正確答案 B 在所選答案 C 上方，下面是「Hiểu nhanh」。"
+  - id: signs
+    surface: phone
+    src: /products/vungtaylai/showcase/beta-05-signs.webp
+    width: 780
+    height: 1688
+    title:
+      en: "Every sign, one place"
+      vi: "Biển nào cũng tra được"
+      zh: "每个标志都查得到"
+      zh-hant: "每個標誌都查得到"
+    caption:
+      en: "search by code or by name, or put the signs people mix up side by side."
+      vi: "gõ mã hoặc tên biển để tìm, hoặc đặt những biển dễ nhầm cạnh nhau mà so."
+      zh: "按编号或名称搜索，也可以把容易混淆的标志放在一起比较。"
+      zh-hant: "依編號或名稱搜尋，也可以把容易混淆的標誌放在一起比較。"
+    alt:
+      en: "Vững Tay Lái phone screen “Biển báo đường bộ hiện hành” with a search box, six sign groups and “So sánh biển dễ nhầm”."
+      vi: "Màn hình “Biển báo đường bộ hiện hành” của Vững Tay Lái: ô tìm kiếm, sáu nhóm biển và mục “So sánh biển dễ nhầm”."
+      zh: "Vững Tay Lái 手机“Biển báo đường bộ hiện hành”页面：搜索框、六类标志和“So sánh biển dễ nhầm”。"
+      zh-hant: "Vững Tay Lái 手機「Biển báo đường bộ hiện hành」頁面：搜尋框、六類標誌和「So sánh biển dễ nhầm」。"
+  - id: yard
+    surface: phone
+    src: /products/vungtaylai/showcase/beta-06-yard.webp
+    width: 780
+    height: 1688
+    title:
+      en: "The yard, before the yard"
+      vi: "Thuộc sân trước khi ra sân"
+      zh: "上场之前，先熟悉场地"
+      zh-hant: "上場之前，先熟悉場地"
+    caption:
+      en: "the 11 class-B yard exercises on one map, each with its steps and the usual mistakes."
+      vi: "11 bài sa hình hạng B nằm trên một bản đồ, mỗi bài có từng bước và lỗi thường gặp."
+      zh: "B 类场地考试的 11 个项目画在一张地图上，每项都有步骤和常见错误。"
+      zh-hant: "B 類場地考試的 11 個項目畫在一張地圖上，每項都有步驟和常見錯誤。"
+    alt:
+      en: "Vững Tay Lái phone screen “Sa hình”: a map of the driving yard with stops numbered 1 to 11 and the card “Bài 1 / 11, Xuất phát”."
+      vi: "Màn hình “Sa hình” của Vững Tay Lái: bản đồ sân tập với các điểm đánh số 1 đến 11 và thẻ “Bài 1 / 11, Xuất phát”."
+      zh: "Vững Tay Lái 手机“Sa hình”页面：标有 1 至 11 号点的场地地图，以及“Bài 1 / 11, Xuất phát”卡片。"
+      zh-hant: "Vững Tay Lái 手機「Sa hình」頁面：標有 1 至 11 號點的場地地圖，以及「Bài 1 / 11, Xuất phát」卡片。"
   - id: sources
     surface: phone
-    src: /products/vungtaylai/showcase/vtl-06-source.webp
+    src: /products/vungtaylai/showcase/beta-07-sources.webp
     width: 780
     height: 1688
     title:
-      en: "Sources"
-      vi: "Nguồn"
-      zh: "来源"
-      zh-hant: "來源"
+      en: "Where it comes from"
+      vi: "Nội dung lấy từ đâu"
+      zh: "内容从哪里来"
+      zh-hant: "內容從哪裡來"
     caption:
-      en: "legal sources listed apart from the app's own study content, each with its effective dates and the date it was last checked. Not an official app."
-      vi: "nguồn pháp lý tách biệt với nội dung học của ứng dụng, mỗi nguồn có ngày hiệu lực và ngày kiểm tra gần nhất. Không phải ứng dụng chính thức."
-      zh: "法律来源与应用自编学习内容分开列出，每项含生效日期和最近核查日期。并非官方应用。"
-      zh-hant: "法律來源與應用自編學習內容分開列出，每項含生效日期和最近核查日期。並非官方應用。"
+      en: "legal texts are listed apart from what the app writes, each with a link to the official copy."
+      vi: "văn bản pháp luật để riêng khỏi phần app biên soạn, mỗi nguồn có liên kết mở bản chính thức."
+      zh: "法律文件与应用自编内容分开列出，每个来源都有指向官方版本的链接。"
+      zh-hant: "法律文件與應用自編內容分開列出，每個來源都有指向官方版本的連結。"
     alt:
-      en: "Vững Tay Lái phone screen “Nguồn chính thống” listing a regulation with its authority, effective dates and a “Kiểm tra nguồn” date."
-      vi: "Màn hình “Nguồn chính thống” của Vững Tay Lái trên điện thoại liệt kê một văn bản quy định kèm cơ quan, ngày hiệu lực và ngày “Kiểm tra nguồn”."
-      zh: "Vững Tay Lái 手机“Nguồn chính thống”页面，列出一项法规及其发布机关、生效日期和“Kiểm tra nguồn”日期。"
-      zh-hant: "Vững Tay Lái 手機「Nguồn chính thống」頁面，列出一項法規及其發布機關、生效日期和「Kiểm tra nguồn」日期。"
+      en: "Vững Tay Lái phone screen “Nguồn chính thống”: 23 sources grouped by the body that issued them."
+      vi: "Màn hình “Nguồn chính thống” của Vững Tay Lái: 23 nguồn, xếp theo cơ quan ban hành."
+      zh: "Vững Tay Lái 手机“Nguồn chính thống”页面：23 个来源，按发布机关分组。"
+      zh-hant: "Vững Tay Lái 手機「Nguồn chính thống」頁面：23 個來源，依發布機關分組。"
 
-# Feature story: a learner's first practice question told with the screens
-# above. `fact` binds the registered job or capability
-# (src/content/products/vungtaylai.yaml, 1-based) the chapter's task relates
-# to, at its "Development target" framing. It is not a claim that the screen
-# is shipped. Journey binds none: no registered entry is its task.
+# Feature story: one junction, one question, then the signs and the yard.
+# `fact` binds the registered job or capability
+# (src/content/products/vungtaylai.yaml, 1-based) the chapter's task relates to.
 story:
   chapters:
-    - screen: today
-      fact: job-1
-    - screen: journey
-    - screen: question
+    - screen: order
       fact: job-2
-    - screen: confidence
-      fact: capability-2
-    - screen: feedback
-      fact: capability-2
-    - screen: sources
+    - screen: question
       fact: capability-1
+    - screen: confidence
+      fact: job-2
+    - screen: feedback
+      fact: job-2
+    - screen: signs
+      fact: capability-1
+    - screen: yard
+      fact: capability-3

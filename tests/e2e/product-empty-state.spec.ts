@@ -73,7 +73,7 @@ test.describe("published registry listing", () => {
           // An open product's card leads to its own app; the rest stay here.
           expect(href).toMatch(
             new RegExp(
-              `^(/${lang}/products/|https://sotam\\.blueskyzlabs\\.com/$)`,
+              `^(/${lang}/products/|https://(sotam|vungtaylai)\\.blueskyzlabs\\.com/$)`,
             ),
           );
         }
