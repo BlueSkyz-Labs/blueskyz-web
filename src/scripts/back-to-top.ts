@@ -53,16 +53,15 @@ export function initBackToTop(): void {
   }
 
   // Clear whatever is already parked in the bottom corner: a fixed journey
-  // bar, or the floating feedback link while it is on screen.
+  // bar or the launch page's action while it is on screen.
   function syncLift(): void {
     let lift = 0;
     for (const el of document.querySelectorAll<HTMLElement>(
-      "[data-journey-bar], [data-feedback-open]",
+      "[data-journey-bar], [data-launch-bar]",
     )) {
-      if (el.classList.contains("fb-is-hidden")) continue;
       if (window.getComputedStyle(el).position !== "fixed") continue;
       const { top, height } = el.getBoundingClientRect();
-      if (height === 0) continue; // display:none (the feedback link on phones)
+      if (height === 0) continue; // display:none
       lift = Math.max(lift, Math.ceil(window.innerHeight - top) - 12);
     }
     lift = Math.max(0, lift);
@@ -162,14 +161,6 @@ export function initBackToTop(): void {
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("focusin", onFocusIn, true);
   window.addEventListener("resize", schedulePaint, { passive: true });
-  // The feedback link can fade in after scrolling has stopped.
-  document.addEventListener("transitionend", (event) => {
-    if (
-      event.target instanceof Element &&
-      event.target.matches("[data-feedback-open]")
-    )
-      schedulePaint();
-  });
   if (motionQuery && typeof motionQuery.addEventListener === "function") {
     motionQuery.addEventListener("change", schedulePaint);
   }

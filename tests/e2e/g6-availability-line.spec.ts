@@ -177,6 +177,8 @@ for (const lang of LANGS) {
       expect(await contactViolations(page, lang, CONTACT[lang])).toEqual([]);
     });
 
+    // The launch page (yenlume) is open to everyone and shows no stage row.
+    if (slug === "yenlume") continue;
     for (const scheme of ["light", "dark"] as const) {
       test(`/${lang}/products/${slug}/ stage row is muted, small and AA (${scheme})`, async ({
         page,
@@ -265,7 +267,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
   });
 
   test("a full-size, non-muted stage row is caught", async ({ page }) => {
-    await page.goto("/vi/products/yenlume/");
+    await page.goto("/vi/products/sotam/");
     expect(await stageViolations(page)).toEqual([]);
     await page.addStyleTag({
       content:
@@ -278,7 +280,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
 
   test("a stage row below AA contrast is caught", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/vi/products/yenlume/");
+    await page.goto("/vi/products/sotam/");
     await page.addStyleTag({
       content:
         ".product-ladder__summary,.product-ladder__summary strong{color:#cbd5e1!important}",

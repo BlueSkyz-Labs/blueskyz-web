@@ -65,18 +65,18 @@ export const HOME_ONE_LINER: Record<
 };
 
 /**
- * v12 S2: one outcome line that opens the home flagship act, before the two
- * proof points. It restates the registry's second job (`jobs[1]`: dependable
- * room, tenant, meter and monthly charge records) as what the landlord gets.
+ * The line that opens the home flagship act, before the two proof points. It
+ * is the YENLUME hook (Owner 2026-12-28), the same words as the product page
+ * scene (`product-scene-copy.ts`), because the act now stands in front of the
+ * same lit house. The hero above already says what the product does.
  * zh and zh-hant are NOT VERIFIED (native review pending).
  */
 export const HOME_FLAGSHIP_LEAD: Record<string, Localized | undefined> = {
   yenlume: {
-    en: "Rooms, tenants, meter readings and monthly charges in one place. No paper notebook, no spreadsheet.",
-    vi: "Phòng, người thuê, số điện nước và tiền từng tháng, gom về một chỗ. Không cần sổ giấy, không cần bảng tính.",
-    zh: "房间、租客、水电表读数和每月费用，集中在一处。不用纸本，也不用表格。",
-    "zh-hant":
-      "房間、房客、水電表度數和每月費用，集中在一處。不用紙本，也不用試算表。",
+    en: "One room paid up, one window lit.",
+    vi: "Một phòng thu đủ, một ô cửa sáng đèn.",
+    zh: "房租收齐一间，亮起一扇窗。",
+    "zh-hant": "房租收齊一間，亮起一扇窗。",
   },
 };
 

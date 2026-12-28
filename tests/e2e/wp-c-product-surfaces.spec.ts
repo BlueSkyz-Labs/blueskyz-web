@@ -49,14 +49,15 @@ test("product card actions share one baseline at 1440", async ({ page }) => {
     expect(sameBaseline(row), JSON.stringify(cells)).toBe(true);
 });
 
-test("the profile H1 outranks the showcase H2 at 1440", async ({ page }) => {
+test("the launch hook outranks the showcase H2 at 1440", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en/products/yenlume/");
   const size = (selector: string) =>
     page
       .locator(selector)
       .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-  expect(await size("h1[data-product-profile-title]")).toBeGreaterThan(
+  // The launch page sets the name small beside the icon; the hook leads.
+  expect(await size("[data-launch-hook]")).toBeGreaterThan(
     await size("#profile-showcase"),
   );
 });

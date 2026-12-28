@@ -93,8 +93,10 @@ test.describe("S1 home rhythm", () => {
   }) => {
     await page.goto("/en/");
     const total = await page.evaluate(() => {
-      const f = document.querySelector("[data-flagship-theatre]")!;
+      const f = document.querySelector<HTMLElement>("[data-flagship-theatre]")!;
       const h = document.querySelector<HTMLElement>("[data-product-house]")!;
+      // The night stage ends flush on phones, so the seam is broken on both sides.
+      f.style.paddingBottom = "var(--section-y)";
       h.style.paddingTop = "var(--section-y)";
       return (
         parseFloat(getComputedStyle(f).paddingBottom) +

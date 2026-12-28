@@ -33,94 +33,73 @@ async function open(page: Page, lang: string, width: number, height = 900) {
     content:
       ".showcase,.showcase__phone{content-visibility:visible!important}*,*::before,*::after{transition:none!important}",
   });
-  // Settle the poster first so geometry and the negative proofs are stable.
+  // Settle the house first so geometry and the negative proofs are stable.
   await page.waitForFunction(() => {
-    const img = document.querySelector<HTMLImageElement>(".phero__art img");
+    const img = document.querySelector<HTMLImageElement>(
+      ".lh-box > picture > img",
+    );
     return !img || (img.complete && img.naturalWidth > 0);
   });
 }
 
-/** Hero geometry: copy column, poster, status block (empty violations = pass). */
-const heroViolations = (page: Page, wide: boolean) =>
-  page.evaluate((wide) => {
+/** Launch hero: the night house, the hook, one action in the first screen
+    (empty violations = pass). It replaced the poster hero on 2026-12-28. */
+const heroViolations = (page: Page) =>
+  page.evaluate(() => {
     const out: string[] = [];
-    const rect = (s: string) =>
-      document.querySelector(s)?.getBoundingClientRect() ?? null;
-    const copy = rect(".phero__copy");
-    const stage = rect("[data-hero-art-stage]");
-    const art = rect(".phero__art");
-    const status = rect("[data-product-status-block]");
-    const img = document.querySelector<HTMLImageElement>(
-      ".phero__art img",
-    ) as HTMLImageElement | null;
-    if (!copy || !stage || !art || !status || !img)
-      return ["hero part missing"];
-    if (img.getAttribute("alt") !== "") out.push("poster is not decorative");
-    const first = document.querySelector<HTMLImageElement>(
-      "[data-story-chapter] img",
+    const house = document.querySelector<HTMLImageElement>(
+      ".lh-box > picture > img",
     );
-    if (!first || first.getAttribute("src") !== img.getAttribute("src"))
-      out.push("poster is not the first story capture");
-    if (art.width < 240) out.push(`poster ${art.width}px is not legible`);
-    if (wide) {
-      if (art.left < copy.right) out.push("poster overlaps the copy column");
-      if (art.height > innerHeight * 0.75)
-        out.push("poster is taller than 75vh");
-    } else {
-      if (art.top < status.bottom) out.push("poster is not after the status");
-      if (art.height > innerHeight * 0.6 + 1)
-        out.push(`poster ${art.height}px exceeds 60vh`);
-    }
-    const mask = getComputedStyle(
-      document.querySelector(".phero__art")!,
-    ).maskImage;
-    if (!/linear-gradient/.test(mask)) out.push("no bottom fade");
-    // The status block holds exactly the three rows.
-    const block = document.querySelector("[data-product-status-block]")!;
-    for (const sel of [
-      "[data-product-sides]",
-      "[data-app-access]",
-      "[data-product-ladder]",
-    ])
-      if (block.querySelectorAll(sel).length !== 1)
-        out.push(`status block lacks ${sel}`);
+    const hook = document.querySelector<HTMLElement>("[data-launch-hook]");
+    const action = document.querySelector<HTMLElement>(
+      "[data-launch-hero] [data-primary-action]",
+    );
+    if (!house || !hook || !action) return ["hero part missing"];
+    if (house.getAttribute("alt") !== "") out.push("house is not decorative");
+    if (house.getBoundingClientRect().width < 240)
+      out.push("house is not legible");
+    const size = (el: Element) => parseFloat(getComputedStyle(el).fontSize);
+    const largest = Math.max(
+      ...[...document.querySelectorAll("main h2")].map(size),
+    );
+    if (size(hook) < largest) out.push("a section heading outranks the hook");
+    if (action.getBoundingClientRect().bottom > innerHeight)
+      out.push("action below the first screen");
     if (document.querySelectorAll("main p[data-app-access]").length !== 1)
       out.push("availability line count");
-    // Nothing in the hero overlaps anything else in the copy column.
     const items = [
       ...document.querySelectorAll(
-        ".phero__intro > *, .phero__actions > *, .phero__status",
+        ".lh-hook, .phero__intro > *, .phero__actions, .phero__status",
       ),
-    ].map((el) => el.getBoundingClientRect());
-    for (let i = 0; i < items.length; i++)
-      for (let j = i + 1; j < items.length; j++) {
-        const a = items[i]!;
-        const b = items[j]!;
+    ]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0 && r.height > 0);
+    items.forEach((a, i) =>
+      items.slice(i + 1).forEach((b) => {
         if (
-          a.width > 0 &&
-          b.width > 0 &&
           a.left < b.right - 1 &&
           b.left < a.right - 1 &&
           a.top < b.bottom - 1 &&
           b.top < a.bottom - 1
         )
-          out.push(`hero items ${i}/${j} overlap`);
-      }
+          out.push("hero items overlap");
+      }),
+    );
     return out;
-  }, wide);
+  });
 
 for (const lang of LANGS) {
-  test(`${lang} 1440: the hero is one poster beside the copy`, async ({
+  test(`${lang} 1440: the hero is the night house with one action in view`, async ({
     page,
   }) => {
     await open(page, lang, 1440);
-    expect(await heroViolations(page, true)).toEqual([]);
+    expect(await heroViolations(page)).toEqual([]);
   });
-  test(`${lang} 390: the poster follows the status block, capped at 60vh`, async ({
+  test(`${lang} 390: the same hero parts fit the first phone screen`, async ({
     page,
   }) => {
     await open(page, lang, 390, 844);
-    expect(await heroViolations(page, false)).toEqual([]);
+    expect(await heroViolations(page)).toEqual([]);
   });
   test(`${lang} 390: stacked phones are centred and the desktop sheet is not drawn tiny, its link stays`, async ({
     page,
@@ -142,7 +121,7 @@ for (const lang of LANGS) {
         ),
       };
     });
-    expect(r.centres).toHaveLength(5);
+    expect(r.centres).toHaveLength(3);
     for (const c of r.centres) expect(c).toBeLessThanOrEqual(2);
     expect(r.sheet).toBe("none");
     expect(r.link).toBe(true);
@@ -164,16 +143,20 @@ for (const lang of LANGS) {
     });
     expect(off).toBeLessThanOrEqual(24);
   });
-  test(`${lang}: Features cards have no numerals`, async ({ page }) => {
+  test(`${lang}: the four facts have no numerals, and no second feature list`, async ({
+    page,
+  }) => {
     await open(page, lang, 1440);
     const r = await page.evaluate(() => ({
-      tiles: document.querySelectorAll("[data-what-it-does] > li").length,
+      tiles: document.querySelectorAll("[data-launch-facts] h3").length,
+      list: document.querySelectorAll("[data-what-it-does]").length,
       index: document.querySelectorAll(".profile-does__index").length,
-      lead: [...document.querySelectorAll("[data-what-it-does] > li")].filter(
+      lead: [...document.querySelectorAll("[data-launch-facts] h3")].filter(
         (li) => /^\s*0\d\b/.test(li.textContent ?? ""),
       ).length,
     }));
-    expect(r.tiles).toBe(5);
+    expect(r.tiles).toBe(4);
+    expect(r.list).toBe(0);
     expect(r.index).toBe(0);
     expect(r.lead).toBe(0);
   });
@@ -227,40 +210,21 @@ for (const lang of LANGS) {
   });
 }
 
-test("negative proof: a hero without the poster, a tiny poster or a missing fade is caught", async ({
+test("negative proof: a small hook, a buried action, an overlap and a missing house are caught", async ({
   page,
 }) => {
   await open(page, "vi", 1440);
-  expect(await heroViolations(page, true)).toEqual([]);
+  expect(await heroViolations(page)).toEqual([]);
   await page.addStyleTag({
     content:
-      ".phero__art{width:120px!important;mask-image:none!important;-webkit-mask-image:none!important}",
+      ".lh-hook{font-size:1rem!important;transform:translateY(3rem)!important}.phero__actions{margin-top:120vh!important}",
   });
-  const v = await heroViolations(page, true);
-  expect(v.some((m) => m.includes("not legible"))).toBe(true);
-  expect(v).toContain("no bottom fade");
-  await page.evaluate(() =>
-    document.querySelector("[data-hero-art-stage]")!.remove(),
-  );
-  expect(await heroViolations(page, true)).toEqual(["hero part missing"]);
-});
-
-test("negative proof: a poster that is not the first story capture, or overlaps the copy, is caught", async ({
-  page,
-}) => {
-  await open(page, "en", 1440);
-  await page.evaluate(() => {
-    document
-      .querySelector(".phero__art img")!
-      .setAttribute("src", "/products/yenlume/showcase/op-00-pair.webp");
-    document.querySelector(".phero__art img")!.removeAttribute("srcset");
-    document
-      .querySelector<HTMLElement>("[data-hero-art-stage]")!
-      .style.setProperty("margin-left", "-40rem");
-  });
-  const v = await heroViolations(page, true);
-  expect(v).toContain("poster is not the first story capture");
-  expect(v).toContain("poster overlaps the copy column");
+  const v = await heroViolations(page);
+  expect(v).toContain("a section heading outranks the hook");
+  expect(v).toContain("action below the first screen");
+  expect(v).toContain("hero items overlap");
+  await page.evaluate(() => document.querySelector(".lh-box")!.remove());
+  expect(await heroViolations(page)).toEqual(["hero part missing"]);
 });
 
 test("negative proof: a phone left on the text edge, a drawn tiny sheet and a duplicate link name are caught", async ({

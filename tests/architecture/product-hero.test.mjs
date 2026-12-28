@@ -64,10 +64,10 @@ test("every locale page renders the hero poster layout with the contact action",
 
 test("negative proof: a page without the hero layout or the contact action is detected", () => {
   assert.equal(
-    rendersHero(page("en").replace("<ProductContactAction", "<X")),
+    rendersHero(page("en").replaceAll("<ProductContactAction", "<X")),
     false,
   );
-  assert.equal(rendersHero(page("en").replace('slot="status"', "")), false);
+  assert.equal(rendersHero(page("en").replaceAll('slot="status"', "")), false);
 });
 
 test("the hero poster is decorative and lazy-sized", () => {

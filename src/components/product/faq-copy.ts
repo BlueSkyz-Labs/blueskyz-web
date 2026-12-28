@@ -41,8 +41,8 @@ const vi: FaqCopy = {
       a: "Có. Trên web bạn tạo ảnh phiếu thu để gửi qua Zalo.",
     },
     {
-      q: "Ba Mẹ lớn tuổi không nhớ mật khẩu thì sao?",
-      a: "Con ghép điện thoại cho Ba Mẹ một lần, Ba Mẹ không cần nhớ mật khẩu.",
+      q: "Cha mẹ lớn tuổi không nhớ mật khẩu thì sao?",
+      a: "Con ghép điện thoại cho cha mẹ một lần, cha mẹ không cần nhớ mật khẩu.",
     },
     {
       q: "Số căn cước của người thuê có bị lộ không?",

@@ -39,17 +39,6 @@ function resolve(page: Page, expression: string) {
   }, expression);
 }
 
-function resolveSize(page: Page, expression: string) {
-  return page.evaluate((value) => {
-    const probe = document.createElement("span");
-    probe.style.fontSize = value;
-    document.body.append(probe);
-    const resolved = getComputedStyle(probe).fontSize;
-    probe.remove();
-    return resolved;
-  }, expression);
-}
-
 type Box = {
   radius: string;
   shadow: string;
@@ -97,7 +86,7 @@ for (const lang of LANGS) {
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-      await open(page, `/${lang}/products/yenlume/`, theme);
+      await open(page, `/${lang}/products/sotam/`, theme);
       const tiles = page.locator("[data-what-it-does] > li");
       const count = await tiles.count();
       expect(count).toBeGreaterThan(0);
@@ -148,7 +137,7 @@ for (const lang of LANGS) {
       }
     });
 
-    test(`${lang} ${theme}: inspect links are meta voice, 44px tall, primary on focus`, async ({
+    test(`${lang} ${theme}: inspect links are 16px, 44px tall, primary on focus`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
@@ -191,7 +180,7 @@ for (const lang of LANGS) {
         expect(rest.weight).toBe("500");
         expect(rest.line).toContain("underline");
         expect(rest.height).toBeGreaterThanOrEqual(44);
-        expect(rest.size).toBe(await resolveSize(page, "var(--c4-type-meta)"));
+        expect(rest.size).toBe("16px");
         // Keyboard modality first, so the scripted focus matches :focus-visible.
         await page.keyboard.press("Shift");
         await link.focus();

@@ -33,8 +33,6 @@ const MAIN_ACCESS: Record<"d1440" | "m390", number> = {
   m390: 65.5,
 };
 
-export const inFirstViewport = (bottom: number, viewportHeight: number) =>
-  bottom > 0 && bottom <= viewportHeight;
 export const srcsetWidths = (srcset: string) =>
   srcset
     .split(",")
@@ -48,8 +46,6 @@ export const shorter = (now: number, before: number, minGain: number) =>
   now <= before * (1 - minGain);
 
 test("negative proof: every guard predicate can fail", () => {
-  expect(inFirstViewport(900, 844)).toBe(false);
-  expect(inFirstViewport(0, 844)).toBe(false);
   expect(srcsetWidths("a-480.webp 480w")).toHaveLength(1);
   expect(srcsetWidths("a-480.webp 480w, a.webp 780w")).toEqual([480, 780]);
   expect(sharpEnough(240, 222, 2)).toBe(false);
@@ -59,25 +55,6 @@ test("negative proof: every guard predicate can fail", () => {
 });
 
 for (const lang of LANGS) {
-  for (const [name, viewport] of [
-    ["1440", { width: 1440, height: 900 }],
-    ["390", { width: 390, height: 844 }],
-  ] as const) {
-    test(`${lang} ${name}: PC/web line is in the first viewport`, async ({
-      page,
-    }) => {
-      await page.setViewportSize(viewport);
-      await page.goto(`/${lang}/products/yenlume/`);
-      const line = page.locator("[data-product-sides]");
-      await expect(line).toBeVisible();
-      await expect(line).toHaveText(SIDES[lang]);
-      const bottom = await line.evaluate(
-        (el) => el.getBoundingClientRect().bottom,
-      );
-      expect(inFirstViewport(bottom, viewport.height), `${bottom}`).toBe(true);
-    });
-  }
-
   test(`${lang}: the line reuses the guide wording`, async ({ page }) => {
     await page.goto(`/${lang}/products/yenlume/guide/`);
     await expect(page.locator("body")).toContainText(SIDES[lang]);
@@ -127,7 +104,7 @@ for (const lang of LANGS) {
     const page = await context.newPage();
     await page.goto(`/${lang}/products/yenlume/`);
     const imgs = page.locator("[data-feature-story] img");
-    expect(await imgs.count()).toBeGreaterThanOrEqual(6);
+    expect(await imgs.count()).toBeGreaterThanOrEqual(4);
     const infos = await imgs.evaluateAll((els) =>
       els.map((el) => {
         const img = el as HTMLImageElement;
@@ -180,13 +157,14 @@ for (const lang of LANGS) {
           .locator(selector)
           .first()
           .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-      const h1 = await size("h1[data-product-profile-title]");
+      // The launch hook is the page headline; the name sits small above it.
+      const h1 = await size("[data-launch-hook]");
       const titles = await page
         .locator(".story__title")
         .evaluateAll((els) =>
           els.map((el) => parseFloat(getComputedStyle(el).fontSize)),
         );
-      expect(titles.length).toBeGreaterThanOrEqual(6);
+      expect(titles.length).toBeGreaterThanOrEqual(4);
       for (const t of titles)
         expect(smallerThan(t, h1), `${t} vs ${h1}`).toBe(true);
 

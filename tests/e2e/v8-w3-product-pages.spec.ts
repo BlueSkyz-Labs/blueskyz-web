@@ -91,6 +91,12 @@ for (const lang of LOCALES) {
         page,
       }) => {
         await page.goto(`/${lang}/products/${slug}/`);
+        // The launch page says the same things in its own sections, once.
+        if (slug === "yenlume") {
+          await expect(page.locator("[data-launch-facts] h3")).toHaveCount(4);
+          await expect(page.locator("[data-what-it-does]")).toHaveCount(0);
+          return;
+        }
         const items = page.locator("[data-what-it-does] > li");
         const count = await items.count();
         expect(count).toBeGreaterThan(0);
@@ -117,7 +123,7 @@ for (const lang of LOCALES) {
       page,
     }) => {
       // v12 S1 replaces the v8 W3 "3 phones + 1 desktop lead" pin: the story
-      // (5 phone chapters + 1 desktop coda) leads, nothing else does, and each
+      // (3 phone chapters + 1 desktop coda) leads, nothing else does, and each
       // of the 10 recorded screens appears exactly once.
       await page.goto(`/${lang}/products/yenlume/`);
       const more = page.locator("[data-showcase-more]");
@@ -136,14 +142,14 @@ for (const lang of LOCALES) {
         ].filter((el) => !el.closest("[data-showcase-more]")).length,
       }));
       expect(lead).toEqual({
-        chapters: ["today", "utilities", "collect", "rooms", "candlelight"],
+        chapters: ["today", "utilities", "collect"],
         coda: "owner-collect",
         otherLead: 0,
       });
       expect(await more.getAttribute("open")).toBeNull();
       await expect(
         more.locator(".showcase__phone, .showcase__desktops > li"),
-      ).toHaveCount(4);
+      ).toHaveCount(6);
       const srcs = await page
         .locator("[data-product-showcase] img")
         .evaluateAll((els) =>

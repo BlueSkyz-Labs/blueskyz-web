@@ -307,22 +307,22 @@ const defaultTrack = wanted
      tests/e2e/wp-c-product-surfaces.spec.ts; re-measure after any layout
      change. Re-measured 2026-12-12 after the intro video was retired: static
      3959-4231 px at 390, 3351-3401 px at 1024, 3391-3441 px at 1440; sticky
-     1225 px / 1265 px + 5 x 51svh. */
+     1225 px / 1265 px + 5 x 51svh. Re-measured 2026-12-28 for the launch page
+     (three chapters), four locales: static 2687-2912 px at 390, 2832-2882 px at 1024, 2977-3027 px at 1440; sticky 1230 px /
+     1375 px + 3 x 51svh. */
   .showcase {
     content-visibility: auto;
-    /* 390px collapsed-gallery height, EX-05 (the 1920px sheet is not drawn
-       below 40rem): measured 4288-4524px across the four locales, reduced
-       motion; retain the strict 6% CLS guard. */
-    contain-intrinsic-size: auto 4110px;
+    /* 390px collapsed-gallery height; retain the strict 6% CLS guard. */
+    contain-intrinsic-size: auto 2800px;
   }
   @media (min-width: 64rem) {
     .showcase {
-      contain-intrinsic-size: auto 3380px;
+      contain-intrinsic-size: auto 2865px;
     }
   }
   @media (min-width: 80rem) {
     .showcase {
-      contain-intrinsic-size: auto 3420px;
+      contain-intrinsic-size: auto 3005px;
     }
   }
   .showcase__lead {
@@ -593,14 +593,14 @@ const defaultTrack = wanted
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) and (timeline-scope: --story) {
       .showcase:has([data-feature-story]) {
-        contain-intrinsic-size: auto calc(1225px + 255svh);
+        contain-intrinsic-size: auto calc(1230px + 153svh);
       }
     }
   }
   @media (min-width: 80rem) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) and (timeline-scope: --story) {
       .showcase:has([data-feature-story]) {
-        contain-intrinsic-size: auto calc(1265px + 255svh);
+        contain-intrinsic-size: auto calc(1375px + 153svh);
       }
     }
   }

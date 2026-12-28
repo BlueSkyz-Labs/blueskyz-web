@@ -17,11 +17,10 @@ import ProductSides from "@/components/product/ProductSides.astro";
 import ProductMaker from "@/components/product/ProductMaker.astro";
 import ProductScene from "@/components/product/ProductScene.astro";
 import LaunchHero from "@/components/product/LaunchHero.astro";
-import { launchPreloads } from "@/components/product/launch-preload";
-import TryLedger from "@/components/product/TryLedger.astro";
 import LaunchFilm from "@/components/product/LaunchFilm.astro";
 import LaunchFacts from "@/components/product/LaunchFacts.astro";
-import FeedbackSheet from "@/components/product/FeedbackSheet.astro";
+import LaunchBar from "@/components/product/LaunchBar.astro";
+import LaunchAsk from "@/components/product/LaunchAsk.astro";
 import TaskGuide from "@/components/product/TaskGuide.astro";
 import ProductFaq from "@/components/product/ProductFaq.astro";
 import { LAUNCH } from "@/components/product/launch-copy";
@@ -83,7 +82,8 @@ const shownMedia = displayableMedia(media);
 const copy = productCopy(data, "en");
 const page = productPageCopy(data, "en");
 const showcase = (await getShowcase(data.slug))?.data ?? null;
-const heroShot = heroScreen(showcase);
+// The launch page opens on its own stage, so it carries no phone poster.
+const heroShot = LAUNCH[data.slug] ? null : heroScreen(showcase);
 const journalPosts = journalPostsForProduct(
   await getCollection("journal"),
   lang,
@@ -157,8 +157,8 @@ const launchScene = LAUNCH[data.slug]?.["en"]
 ---
 
 <BaseLayout
-  preloadImages={launchPreloads(data.slug)}
   journeyPrimary={awaitingScreens ? "contact" : undefined}
+  journeyLead={launchScene ? openApp : undefined}
   lastUpdated
   title={meta.title}
   description={meta.description}
@@ -178,7 +178,7 @@ const launchScene = LAUNCH[data.slug]?.["en"]
       set:html={safeJsonLd(breadcrumbStructuredData)}
     ></script>
   ) : null}
-  <article class="py-12 sm:py-16">
+  <article class={launchScene ? "pt-2 pb-16" : "py-12 sm:py-16"}>
     <Container>
       <nav
         aria-label="Breadcrumb"
@@ -202,7 +202,13 @@ const launchScene = LAUNCH[data.slug]?.["en"]
         </ol>
       </nav>
 
-      <LaunchHero slug={data.slug} lang="en" hook={launchScene?.hook ?? ""}>
+      <LaunchHero
+        slug={data.slug}
+        lang="en"
+        hook={launchScene?.hook ?? ""}
+        appHref={openApp?.href}
+        appLabel={openApp?.label}
+      >
         <ProductHero art={heroShot} lang="en">
           <Fragment slot="intro">
             <!-- Text zoom: the icon is rem-sized and grows with 200% text, so the
@@ -264,24 +270,20 @@ const launchScene = LAUNCH[data.slug]?.["en"]
                 {PAGE_LABELS.seeScreens[lang]}
               </ButtonLink>
             ) : null}
-            {launchScene ? (
-              <ButtonLink
-                href="#try"
-                variant="secondary"
-                icon="none"
-                data-launch-try
-              >
-                {LAUNCH[data.slug]?.["en"]?.hero.tryHere}
-              </ButtonLink>
-            ) : null}
-            <ProductContactAction
-              appAccess={data.appAccess}
-              lang="en"
-              webPreview={webPreviewOpen(data)}
-            />
+            {/* The launch page keeps one action on the stage; contact follows
+               the questions below. */}
+            {launchScene ? null : (
+              <ProductContactAction
+                appAccess={data.appAccess}
+                lang="en"
+                webPreview={webPreviewOpen(data)}
+              />
+            )}
           </Fragment>
           <Fragment slot="status">
-            <ProductSides showcase={showcase} lang="en" />
+            {launchScene ? null : (
+              <ProductSides showcase={showcase} lang="en" />
+            )}
             <AppAccess
               appAccess={data.appAccess}
               lang="en"
@@ -299,7 +301,9 @@ const launchScene = LAUNCH[data.slug]?.["en"]
                 {appLanguage}
               </p>
             ) : null}
-            <ProductLadder lifecycle={data.lifecycle} lang="en" />
+            {launchScene ? null : (
+              <ProductLadder lifecycle={data.lifecycle} lang="en" />
+            )}
           </Fragment>
         </ProductHero>
       </LaunchHero>
@@ -320,19 +324,19 @@ const launchScene = LAUNCH[data.slug]?.["en"]
 
       {launchScene ? (
         <>
-          <TryLedger
+          <LaunchFilm slug={data.slug} lang="en" />
+          <LaunchFacts
             slug={data.slug}
             lang="en"
             appHref={openApp?.href}
             appLabel={openApp?.label}
           />
-          <LaunchFilm slug={data.slug} lang="en" />
         </>
       ) : (
         <ProductScene slug={data.slug} lang="en" />
       )}
 
-      {page.whatItDoes.length > 0 ? (
+      {page.whatItDoes.length > 0 && !launchScene ? (
         <section class="profile-jobs mt-14" aria-labelledby="profile-jobs">
           <h2
             id="profile-jobs"
@@ -381,18 +385,22 @@ const launchScene = LAUNCH[data.slug]?.["en"]
             guideHref={`/en/products/${data.slug}/guide/`}
           />
           <ProductFaq slug={data.slug} lang="en" />
-          <LaunchFacts
-            slug={data.slug}
-            lang="en"
-            appHref={openApp?.href}
-            appLabel={openApp?.label}
-          />
-          {SITE.contactEmail ? (
-            <FeedbackSheet
-              name={data.name}
+          <div class="launch-contact">
+            <ProductContactAction
+              appAccess={data.appAccess}
               lang="en"
-              email={SITE.contactEmail}
+              webPreview={webPreviewOpen(data)}
             />
+          </div>
+          {openApp ? (
+            <>
+              <LaunchAsk lang="en" origin={new URL(openApp.href).origin} />
+              <LaunchBar
+                name={data.name}
+                href={openApp.href}
+                label={openApp.label}
+              />
+            </>
           ) : null}
         </>
       ) : null}
