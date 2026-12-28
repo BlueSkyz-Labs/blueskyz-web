@@ -136,6 +136,7 @@ const base = FILM[slug];
   }
 
   .lf-player {
+    container: film / inline-size;
     position: relative;
     min-width: 0;
     max-width: 100%;
@@ -175,6 +176,15 @@ const base = FILM[slug];
     text-align: start;
     transform: translateY(-50%);
     box-shadow: 0 1rem 2rem -0.75rem rgba(0, 0, 0, 0.7);
+  }
+
+  /* At 200% text the words on the button must not break. */
+  @container film (max-width: 17rem) {
+    .lf-play {
+      padding: 0.35rem 0.75rem;
+      font-size: var(--size-3);
+      overflow-wrap: normal;
+    }
   }
 
   .lf-play[hidden] {

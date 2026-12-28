@@ -310,6 +310,13 @@ const imageSuffix =
     }
   }
 
+  /* At 200% text on a phone, one task a line with whole words. */
+  @container guide (max-width: 17rem) {
+    .tg-tabs.tg-tabs {
+      grid-template-columns: 1fr;
+    }
+  }
+
   /* Phones: the same three screens stand just above in the story. */
   @container guide (max-width: 736px) {
     .tg-media {
