@@ -10,7 +10,7 @@
 
 ## Source
 
-- Glyph: `docs/design/brand-kit/production/marks/mark-master.svg` in the Sổ Tâm app repository (Brand Kit v1.2, "Sen + Sách"). The vector files use a simplified trace of that outline; `icon.png` and `identity.png` are drawn from the full one.
+- Glyph: `docs/design/brand-kit/production/marks/mark-master.svg` in the Sổ Tâm app repository (Brand Kit v1.2, "Sen + Sách"). The files here redraw that shape with clean strokes, so it stays smooth when enlarged.
 - Lockups: the kit's own product name and "A BlueSkyz Labs product" outlines, with the glyph replaced and the retired line removed.
 - `icon-112.png` is resized from `icon.png`, as for the other products, to stay under the 12,000 byte budget for small tiles.
 

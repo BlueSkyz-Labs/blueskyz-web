@@ -19,25 +19,25 @@ const KIT = "brand/blueskyz-production-v4";
 /** sha256 of every published file of the mark. */
 const CURRENT = {
   "public/brand/blueskyz/v4/products/sotam.svg":
-    "69c3efd8459d7cd8371048c93ac46cf444b6b131380c82b0ae6f3b5dbf296b1a",
+    "426b0d18c2fa5fea633d024b6c8408ee0b571baa3fd0c953f73e16154e77995a",
   "public/products/sotam/icon.svg":
-    "6fb61b250cc7034e0fc1772268de2af098e765a73fca65ac934b869bec49b914",
+    "32cc45df8721dacee6de1404462659e16275570c3eed5329f0612d745b3bf6f1",
   "public/products/sotam/icon.png":
-    "78e031de605e7fb3ff43fae20f5e0f5c161334dd67bdbc61a6a84a292973267a",
+    "2b285388046dcd6b0cfe5d537c882cb813702027d629ada13daf0132fad53415",
   "public/products/sotam/icon-112.png":
-    "f78752ed9f534a51253271563b1a06e79023074721de83bb3eb0a077e6469aa4",
+    "11acc705c175771f5f54fa5915faa99a5784a810d4a1e274f564e5de93452cf6",
   "public/products/sotam/identity.png":
-    "3dd99bf018f466660f37c299a35a092b5981ab9ec0261eace3417be79b0f78b7",
+    "2c75eccd483d83fe165578a323524322508d5241f134042efd57b4e148749ca9",
   "public/products/sotam/identity.webp":
-    "24c8a121310bfb1817c27e6e6728f5f988f119d790cc4893be548da7e7f574f9",
+    "e57284e8ae33337ee490f88f780d171a7df825d61be17b85c6482ba20a374f22",
   "public/products/sotam/identity-480.webp":
-    "c3583f26df3c22830730117eccc11bd6f241f28ca736914b6974da2ca5f1b814",
+    "d760c9d66c2e73517d0af1a33321aff0d8f2cfd30a70fd358b18160c33e8937a",
   "public/products/sotam/identity-768.webp":
-    "75361db7ed48734eb312e8025586a519c1e63b3fa28292bbae563e3151696d43",
+    "5ef933b1a0382a386b08b6984eda83605e5d33c5d9b23ba42f462091ba968bbc",
   "public/brand/blueskyz/v4/products/sotam_endorsed_lockup_light.svg":
-    "cd58a6cd1bedcfb3feb365c212e29d14bea189088336794c37862c1458687a68",
+    "c4604c7958aea95ace6723de75f14a7c72798ca096f4273f1bdb0187a692f81e",
   "public/brand/blueskyz/v4/products/sotam_endorsed_lockup_dark.svg":
-    "77ec1c77680ba77763ec34e55c5e5669c7034b74575022590799e13e49e93d6f",
+    "7173dac7f2edd8f7eab39ba43fa56476c38c65223b21be904613d87685074494",
 };
 
 /** sha256 of the blue-lotus file each one replaced. */
@@ -114,7 +114,7 @@ test("every published Sổ Tâm mark is the recorded lotus and book", () => {
 test("the vector mark is the gold glyph on the dark tile, with no script", () => {
   for (const file of Object.keys(CURRENT).filter((f) => f.endsWith(".svg"))) {
     const svg = readFileSync(file, "utf8");
-    assert.match(svg, /fill="#C5B492"/, file);
+    assert.match(svg, /stroke="#C5B492"/, file);
     assert.match(svg, /fill="#171815"/, file);
     assert.match(svg, /aria-label="Sổ Tâm/, file);
     assert.doesNotMatch(svg, /<script|\son\w+=|href=/i, file);
