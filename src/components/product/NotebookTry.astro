@@ -1,0 +1,141 @@
+---
+import type { Language } from "@/data/site";
+import { NOTEBOOK, NOTEBOOK_ART, TERMS } from "./notebook-copy";
+
+/**
+ * One practice page: write a line, close it, and the picture of today's solar
+ * term and the date seal appear, as they do in the app. The line lives in the
+ * field only: no storage, no request, no form submission. Without JavaScript
+ * the section keeps its heading, the open book and the link to the real app.
+ */
+interface Props {
+  slug: string;
+  lang: Language;
+  appHref: string;
+}
+const { slug, lang, appHref } = Astro.props;
+const copy = NOTEBOOK[slug]?.[lang]?.try;
+const monthFirst = lang === "zh" || lang === "zh-hant";
+---
+
+{copy ? (
+  <section
+    class="nb-try"
+    id="try"
+    aria-labelledby="nb-try-title"
+    data-notebook-try
+    data-lang={
+      lang === "zh" ? "zh-Hans" : lang === "zh-hant" ? "zh-Hant" : lang
+    }
+    data-terms={JSON.stringify(copy.terms)}
+    data-slugs={JSON.stringify(TERMS)}
+    data-art={NOTEBOOK_ART}
+    data-empty={copy.empty}
+    data-month-first={monthFirst ? "true" : undefined}
+  >
+    <header class="nb-head">
+      <h2 class="nb-title type-d2" id="nb-try-title">
+        {copy.heading}
+      </h2>
+      <p class="nb-lede">{copy.lede}</p>
+    </header>
+
+    <div class="nb-book">
+      <img
+        class="nb-book__leather"
+        src={`${NOTEBOOK_ART}/open-book.webp`}
+        alt=""
+        width="1600"
+        height="1040"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="nb-leaf nb-leaf--left">
+        <div class="nb-face nb-face--open">
+          <p class="nb-date">
+            <span class="nb-date__day hero-headline" data-try-day></span>
+            <span class="nb-date__month" data-try-month></span>
+          </p>
+          <p class="nb-ask hero-headline">{copy.ask}</p>
+        </div>
+        <div class="nb-face nb-face--closed">
+          <img
+            class="nb-scene"
+            data-try-scene
+            alt=""
+            width="800"
+            height="434"
+            decoding="async"
+          />
+          <div class="nb-turn">
+            <h3 class="nb-closed hero-headline" data-try-closed tabindex="-1">
+              {copy.closed}
+            </h3>
+            <p
+              class="nb-after"
+              data-try-body
+              data-template={copy.closedBody}
+            ></p>
+          </div>
+        </div>
+      </div>
+      <div class="nb-leaf nb-leaf--right">
+        <div class="nb-face nb-face--open">
+          <label class="sr-only" for="nb-field">
+            {copy.label}
+          </label>
+          <textarea
+            class="nb-field hero-headline"
+            id="nb-field"
+            data-try-field
+            maxlength="280"
+            autocomplete="off"
+            placeholder={copy.placeholder}
+          ></textarea>
+        </div>
+        <div class="nb-face nb-face--closed">
+          <div class="nb-turn">
+            <p class="nb-kept hero-headline" data-try-kept></p>
+          </div>
+          <svg
+            class="nb-seal"
+            data-try-seal
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+          >
+            <g transform="rotate(-2 60 60)">
+              <rect x="6" y="6" width="108" height="108" rx="7" />
+              <g data-try-figures></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <p class="nb-status" data-try-status role="status"></p>
+    <div class="nb-actions">
+      <button class="nb-btn nb-btn--close" type="button" data-try-close>
+        {copy.close}
+      </button>
+      <a class="nb-btn nb-btn--open" href={appHref} rel="noopener noreferrer">
+        {copy.open}
+      </a>
+      <button class="nb-btn nb-btn--quiet" type="button" data-try-again>
+        {copy.again}
+      </button>
+    </div>
+  </section>
+) : null}
+
+<script>
+  import { mountTry } from "./notebook-try";
+
+  for (const year of document.querySelectorAll("[data-notebook-year]")) {
+    year.textContent = String(new Date().getFullYear());
+  }
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-notebook-try]",
+  )) {
+    mountTry(root);
+  }
+</script>

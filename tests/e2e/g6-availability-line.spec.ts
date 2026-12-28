@@ -3,7 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 /**
  * G6 / ACQ-03 / ACQ-11 (Owner 2026-10-20): a product profile has ONE
  * availability line, no separate prose paragraph, a de-emphasised stage row,
- * and the Sổ Tâm card chip says "Web · in development".
+ * and a card chip names what is open: Sổ Tâm's web app opened as a beta on
+ * 2026-12-28, so its chip reads "Web" like YENLUME's.
  *
  * Experience wave E (EX-01, 2026-10-23): the contact link that used to close
  * the line is now the secondary button beside the primary action
@@ -19,19 +20,19 @@ const SLUGS = ["yenlume", "sotam"] as const;
 const LINE: Record<Lang, Record<(typeof SLUGS)[number], string>> = {
   en: {
     yenlume: "Web: open to everyone · Android and iOS: in development.",
-    sotam: "Web: in development · Android and iOS: in development.",
+    sotam: "Web: open to everyone · Android and iOS: in development.",
   },
   vi: {
     yenlume: "Web: đã mở cho mọi người · Android và iOS: đang phát triển.",
-    sotam: "Web: đang phát triển · Android và iOS: đang phát triển.",
+    sotam: "Web: đã mở cho mọi người · Android và iOS: đang phát triển.",
   },
   zh: {
     yenlume: "网页：已开放使用 · Android 与 iOS：开发中。",
-    sotam: "网页：开发中 · Android 与 iOS：开发中。",
+    sotam: "网页：已开放使用 · Android 与 iOS：开发中。",
   },
   "zh-hant": {
     yenlume: "網頁：已開放使用 · Android 與 iOS：開發中。",
-    sotam: "網頁：開發中 · Android 與 iOS：開發中。",
+    sotam: "網頁：已開放使用 · Android 與 iOS：開發中。",
   },
 };
 
@@ -47,10 +48,10 @@ const OLD_PROSE =
   /Not yet open for sign-up|The web preview is open to a limited|Chưa mở đăng ký|Bản xem trước trên web đã mở cho|目前尚未開?放|網頁預覽版已向|网页预览版已向/;
 
 const CHIP: Record<Lang, string> = {
-  en: "Web · in development",
-  vi: "Web · đang phát triển",
-  zh: "网页 · 开发中",
-  "zh-hant": "網頁 · 開發中",
+  en: "Web",
+  vi: "Web",
+  zh: "网页",
+  "zh-hant": "網頁",
 };
 
 /** Violations of the one-line contract on a product profile (empty = pass). */
@@ -118,7 +119,8 @@ async function stageViolations(page: Page) {
     if (!row || !strong || !line) return ["stage row or line missing"];
     const probe = document.createElement("span");
     probe.style.color = "var(--text-muted)";
-    document.body.append(probe);
+    // Beside the row: a page may set its own tokens (Sổ Tâm's paper).
+    row.parentElement!.append(probe);
     const muted = getComputedStyle(probe).color;
     probe.remove();
     const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
@@ -191,14 +193,12 @@ for (const lang of LANGS) {
     }
   }
 
-  test(`/${lang}/products/ Sổ Tâm chip reads "${CHIP[lang]}", Sổ Trọ stays "Web"`, async ({
+  test(`/${lang}/products/ open products' chips read "${CHIP[lang]}"`, async ({
     page,
   }) => {
     await page.goto(`/${lang}/products/`);
     expect((await chipText(page, "sotam")).trim()).toBe(CHIP[lang]);
-    expect((await chipText(page, "yenlume")).trim()).toBe(
-      CHIP[lang].split(" · ")[0],
-    );
+    expect((await chipText(page, "yenlume")).trim()).toBe(CHIP[lang]);
   });
 }
 
@@ -290,7 +290,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
     ).toBe(true);
   });
 
-  test("a restored plain Web chip is caught", async ({ page }) => {
+  test("a chip that still says in development is caught", async ({ page }) => {
     await page.goto("/vi/products/");
     expect((await chipText(page, "sotam")).trim()).toBe(CHIP.vi);
     await page
@@ -298,7 +298,7 @@ test.describe("negative proofs (the same predicates, invariant broken live)", ()
       .first()
       .locator('[role="group"] span')
       .first()
-      .evaluate((el) => (el.textContent = "Web"));
+      .evaluate((el) => (el.textContent = "Web · đang phát triển"));
     expect((await chipText(page, "sotam")).trim()).not.toBe(CHIP.vi);
   });
 });

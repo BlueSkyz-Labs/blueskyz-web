@@ -25,9 +25,9 @@
     "sotam": {
       "repository": "BlueSkyz-Labs/sotam",
       "defaultBranch": "main",
-      "sourceRevision": "ffb771b5f47886b581df0c1409c7f1b5ea758724",
-      "checkedDefaultHead": "c7fa89c6464d1bb82d49aa285a42d9370c877158",
-      "relationship": "ANCESTOR_OF_DEFAULT_HEAD"
+      "sourceRevision": "1e5ca1b2c8e89ac81322c1abb08fca3d5e3b38a0",
+      "checkedDefaultHead": "1e5ca1b2c8e89ac81322c1abb08fca3d5e3b38a0",
+      "relationship": "EXACT_DEFAULT_HEAD"
     },
     "yenlume": {
       "repository": "BlueSkyz-Labs/Sotro",

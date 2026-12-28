@@ -54,7 +54,7 @@ for (const lang of LOCALES) {
       // in "negative proofs" below).
     });
 
-    test("profile: one primary step (the screens), no early row or lockup", async ({
+    test("profile: one primary step (open the app), no early row or lockup", async ({
       page,
     }) => {
       await page.goto(`/${lang}/products/sotam/`);
@@ -63,7 +63,7 @@ for (const lang of LOCALES) {
       await expect(page.locator("main a.btn--primary")).toHaveCount(1);
       await expect(page.locator("main a.btn--primary")).toHaveAttribute(
         "href",
-        "#profile-showcase",
+        "https://sotam.blueskyzlabs.com/",
       );
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator(".profile-lockup")).toHaveCount(0);

@@ -34,10 +34,14 @@ test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 });
 
-for (const slug of ["sotam", "vungtaylai"]) {
+for (const [slug, art1] of [
+  // Sổ Tâm's first picture is the chosen book cover (2026-12-28).
+  ["sotam", ".nb-cover img"],
+  ["vungtaylai", ".phero__art img"],
+] as const) {
   test(`${slug} hero capture is eager and high priority`, async ({ page }) => {
     await page.goto(`/en/products/${slug}/`);
-    const [art] = await readImgs(page, ".phero__art img");
+    const [art] = await readImgs(page, art1);
     expect(art).toBeDefined();
     expect(art.loading).not.toBe("lazy");
     expect(art.priority).toBe("high");

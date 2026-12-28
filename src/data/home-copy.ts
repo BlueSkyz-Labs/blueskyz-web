@@ -11,7 +11,7 @@ type Localized = Record<Language, string>;
 
 /**
  * hom-2: product line under the H1, as segments around the two product names.
- * Preview 2026-10-15: YENLUME is in preview, Sổ Tâm in development.
+ * 2026-12-28: both web apps are open.
  */
 export const HOME_PRODUCT_LINE: Record<
   Language,
@@ -19,22 +19,22 @@ export const HOME_PRODUCT_LINE: Record<
 > = {
   en: {
     lead: "Now open: ",
-    a: ", a rent ledger for landlords. In development: ",
+    a: ", a rent ledger for landlords, and ",
     b: ", a private journal.",
   },
   vi: {
     lead: "Đã mở: ",
-    a: ", cuốn sổ thu tiền cho người có nhà cho thuê. Đang phát triển: ",
+    a: ", cuốn sổ thu tiền cho người có nhà cho thuê, và ",
     b: ", cuốn nhật ký của riêng bạn.",
   },
   zh: {
     lead: "已开放：",
-    a: "，给房东用的收租账本。开发中：",
+    a: "，给房东用的收租账本；还有 ",
     b: "，只属于你的私密日记。",
   },
   "zh-hant": {
     lead: "已開放：",
-    a: "，給房東用的收租帳本。開發中：",
+    a: "，給房東用的收租帳本；還有 ",
     b: "，只屬於你的私密日記。",
   },
 };

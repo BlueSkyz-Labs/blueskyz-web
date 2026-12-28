@@ -1,0 +1,83 @@
+---
+import type { Language } from "@/data/site";
+import { NOTEBOOK, NOTEBOOK_ART } from "./notebook-copy";
+
+/**
+ * The year painting. As served it is a strip the visitor can scroll sideways,
+ * partly in colour, which is also what reduced motion and no JavaScript get.
+ * With motion allowed the section grows tall and the page's own scroll walks
+ * the year from January to December. Some stretches always stay ink: those are
+ * the days nobody wrote.
+ */
+interface Props {
+  slug: string;
+  lang: Language;
+}
+const { slug, lang } = Astro.props;
+const copy = NOTEBOOK[slug]?.[lang]?.year;
+const strip = (kind: "ink" | "colour") => ({
+  src: `${NOTEBOOK_ART}/year-${kind}-2870.webp`,
+  srcset: `${NOTEBOOK_ART}/year-${kind}-2870.webp 2870w, ${NOTEBOOK_ART}/year-${kind}-5740.webp 5740w`,
+});
+---
+
+{copy ? (
+  <section
+    class="nb-yearly"
+    aria-labelledby="nb-year-title"
+    data-notebook-painting
+  >
+    <div class="nb-stage" data-year-stage>
+      <header class="nb-head">
+        <h2 class="nb-title type-d2" id="nb-year-title">
+          {copy.heading}
+        </h2>
+        <p class="nb-lede">{copy.lede}</p>
+      </header>
+      <div
+        class="nb-window"
+        tabindex="0"
+        role="group"
+        aria-labelledby="nb-year-title"
+      >
+        <div class="nb-track" data-year-track>
+          <img
+            {...strip("ink")}
+            sizes="max(200rem, 380vh)"
+            alt={copy.alt}
+            width="2870"
+            height="320"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="nb-colour" data-year-colour>
+            <img
+              {...strip("colour")}
+              sizes="max(200rem, 380vh)"
+              alt=""
+              width="2870"
+              height="320"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <ol class="nb-months" aria-hidden="true">
+            {Array.from({ length: 12 }, (_, month) => (
+              <li data-year-month>{month + 1}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+) : null}
+
+<script>
+  import { mountYear } from "./notebook-year";
+
+  for (const root of document.querySelectorAll<HTMLElement>(
+    "[data-notebook-painting]",
+  )) {
+    mountYear(root);
+  }
+</script>

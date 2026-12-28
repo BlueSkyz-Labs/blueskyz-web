@@ -3,18 +3,19 @@ import { webPreviewOpen } from "../../src/components/product/product-page-copy";
 
 /**
  * Preview 2026-10-15: Sổ Trọ's web app is open as a preview (lifecycle beta,
- * availability preview, label "Preview"); Sổ Tâm stays in development. Every
+ * availability preview, label "Preview"). Sổ Tâm's web app is open too since
+ * 2026-12-28 (beta). Every
  * preview surface derives from the registry through `webPreviewOpen`, and a
  * product that is not open keeps the closed wording.
  */
 const LANGS = ["en", "vi", "zh", "zh-hant"] as const;
 
 const HOME_LINE = {
-  en: "Now open: YENLUME, a rent ledger for landlords. In development: Sổ Tâm, a private journal.",
-  vi: "Đã mở: YENLUME, cuốn sổ thu tiền cho người có nhà cho thuê. Đang phát triển: Sổ Tâm, cuốn nhật ký của riêng bạn.",
-  zh: "已开放：YENLUME，给房东用的收租账本。开发中：Sổ Tâm，只属于你的私密日记。",
+  en: "Now open: YENLUME, a rent ledger for landlords, and Sổ Tâm, a private journal.",
+  vi: "Đã mở: YENLUME, cuốn sổ thu tiền cho người có nhà cho thuê, và Sổ Tâm, cuốn nhật ký của riêng bạn.",
+  zh: "已开放：YENLUME，给房东用的收租账本；还有 Sổ Tâm，只属于你的私密日记。",
   "zh-hant":
-    "已開放：YENLUME，給房東用的收租帳本。開發中：Sổ Tâm，只屬於你的私密日記。",
+    "已開放：YENLUME，給房東用的收租帳本；還有 Sổ Tâm，只屬於你的私密日記。",
 } as const;
 
 const OPEN_LABEL = {
@@ -46,9 +47,7 @@ test("negative proof: webPreviewOpen needs web, an early-or-later lifecycle and 
 });
 
 for (const lang of LANGS) {
-  test(`${lang}: Sổ Trọ shows the open web preview, Sổ Tâm stays closed`, async ({
-    page,
-  }) => {
+  test(`${lang}: both web apps show as open`, async ({ page }) => {
     await page.goto(`/${lang}/products/yenlume/`);
     await expect(page.locator("[data-web-state]")).toHaveAttribute(
       "data-web-state",
@@ -83,17 +82,15 @@ for (const lang of LANGS) {
     await page.goto(`/${lang}/products/sotam/`);
     await expect(page.locator("[data-web-state]")).toHaveAttribute(
       "data-web-state",
-      "in-development",
+      "open",
     );
     await expect(page.locator("[data-interim-note]")).toHaveAttribute(
       "data-interim-state",
-      "closed",
+      "web-preview",
     );
   });
 
-  test(`${lang}: home names YENLUME as open and Sổ Tâm in development`, async ({
-    page,
-  }) => {
+  test(`${lang}: home names YENLUME and Sổ Tâm as open`, async ({ page }) => {
     await page.goto(`/${lang}/`);
     await expect(page.locator("main")).toContainText(HOME_LINE[lang]);
   });
@@ -144,10 +141,12 @@ for (const lang of LANGS) {
       GUIDE_NOTE[lang],
     );
 
-    // Sổ Tâm is still in development: its wording does not change.
+    // Sổ Tâm's web app is open too, so its captures are not called a
+    // development build, and they are never called YENLUME's.
     await page.goto(`/${lang}/products/sotam/`);
-    await expect(
-      page.locator("[data-showcase-disclosure]").first(),
-    ).toContainText(OLD_SHOWCASE[lang]);
+    const sotam = page.locator("[data-showcase-disclosure]").first();
+    await expect(sotam).toContainText(/2026/);
+    await expect(sotam).not.toContainText(OLD_SHOWCASE[lang]);
+    await expect(sotam).not.toContainText("YENLUME");
   });
 }
