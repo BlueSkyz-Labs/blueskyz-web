@@ -117,10 +117,10 @@ export const SHARED_LABELS = {
     "zh-hant": "精選產品",
   },
   continuationHeading: {
-    en: "In development",
-    vi: "Đang phát triển",
-    zh: "开发中",
-    "zh-hant": "開發中",
+    en: "More products",
+    vi: "Sản phẩm khác",
+    zh: "更多产品",
+    "zh-hant": "更多產品",
   },
   viewProfile: {
     en: "View profile",

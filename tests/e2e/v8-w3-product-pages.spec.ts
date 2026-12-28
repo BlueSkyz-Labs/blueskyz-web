@@ -42,22 +42,18 @@ test("negative proof: the height and store-CTA predicates can fail", () => {
 
 for (const lang of LOCALES) {
   test.describe(lang, () => {
-    // Sổ Tâm gained real screens (#698), so it now has the same single
-    // primary action as Sổ Trọ: an in-page anchor, never an app link.
     for (const slug of ["yenlume", "sotam"]) {
-      test(`${slug} has exactly one primary action, anchored to the screens`, async ({
+      test(`${slug} has exactly one primary action, opening its app`, async ({
         page,
       }) => {
         await page.goto(`/${lang}/products/${slug}/`);
         const primary = page.locator("[data-primary-action]");
         await expect(primary).toHaveCount(1);
-        // Sổ Trọ opened public sign-up (Owner 2026-11-22): its primary action
-        // opens the app origin. Sổ Tâm keeps the in-page anchor.
+        // Both web apps are open: YENLUME since 2026-11-22, Sổ Tâm's web beta
+        // since 2026-12-28.
         await expect(primary).toHaveAttribute(
           "href",
-          slug === "yenlume"
-            ? "https://yenlume.blueskyzlabs.com/"
-            : "#profile-showcase",
+          `https://${slug}.blueskyzlabs.com/`,
         );
         await expect(page.locator("#profile-showcase")).toHaveCount(1);
         // Owner 2026-10-12: no public app sign-in link.

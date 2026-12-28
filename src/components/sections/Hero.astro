@@ -84,9 +84,8 @@ const proposition = labelFor(
   lang,
 );
 // Product line under the H1 (hom-2, verbatim from the copy deck), each name
-// linking to its profile. Preview 2026-10-15: the line states Sổ Trọ is in
-// preview and Sổ Tâm in development, so it renders only while the registry
-// agrees; otherwise it is dropped rather than left stating a stale state.
+// linking to its profile. The line says both web apps are open, so it renders
+// only while the registry agrees; otherwise it is dropped rather than left stating a stale state.
 const lineFirst = products.find((product) => product.data.slug === "yenlume");
 const lineSecond = products.find((product) => product.data.slug === "sotam");
 const productLine =
@@ -94,7 +93,7 @@ const productLine =
   lineFirst &&
   lineSecond &&
   webPreviewOpen(lineFirst.data) &&
-  !webPreviewOpen(lineSecond.data)
+  webPreviewOpen(lineSecond.data)
     ? HOME_PRODUCT_LINE[lang]
     : null;
 const flagshipLine =

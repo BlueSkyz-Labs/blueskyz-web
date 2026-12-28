@@ -1,0 +1,805 @@
+/* Sổ Tâm's own paper, ink and seal red. `.nb` sits on the page's article and
+   re-points the site's colour tokens, so shared parts (status card, buttons)
+   sit on the same paper instead of a second palette. Values come from the
+   product's book pages (sotam repo, OD-40). */
+.nb {
+  --nb-paper: #f4eddf;
+  --nb-raise: #fbf6ea;
+  --nb-ink: #2a251e;
+  --nb-soft: #5f5647;
+  --nb-red: #a02f1b;
+  --nb-green: #33473a;
+  --nb-on-green: #f7f1e4;
+  --nb-line: #d9cdb6;
+  --text-primary: var(--nb-ink);
+  --text-secondary: var(--nb-soft);
+  --text-muted: var(--nb-soft);
+  --surface-raised: var(--nb-raise);
+  --border-hairline: var(--nb-line);
+  --border-subtle: var(--nb-line);
+  --nb-dim: none;
+  --nb-rod: 0px;
+  background: var(--nb-paper);
+  color: var(--nb-ink);
+}
+[data-theme="dark"] .nb {
+  --nb-paper: #12110e;
+  --nb-raise: #1c1a15;
+  --nb-ink: #efe6d3;
+  --nb-soft: #bdb29c;
+  --nb-red: #ee8c74;
+  --nb-green: #c9d6c4;
+  --nb-on-green: #16201a;
+  --nb-line: #39342a;
+  --nb-dim: brightness(0.86) saturate(0.95);
+  --nb-rod: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nb {
+    --nb-paper: #12110e;
+    --nb-raise: #1c1a15;
+    --nb-ink: #efe6d3;
+    --nb-soft: #bdb29c;
+    --nb-red: #ee8c74;
+    --nb-green: #c9d6c4;
+    --nb-on-green: #16201a;
+    --nb-line: #39342a;
+    --nb-dim: brightness(0.86) saturate(0.95);
+    --nb-rod: 4px;
+  }
+}
+.nb-title {
+  max-width: 13em;
+  margin: 0;
+  color: var(--nb-ink);
+}
+@media (min-width: 48rem) {
+  .nb-title.nb-title {
+    font-size: var(--size-8);
+  }
+}
+.nb-lede {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: var(--nb-soft);
+  font-size: var(--size-4);
+  line-height: 1.6;
+}
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--nb-green);
+  border-radius: var(--radius-pill);
+  background: var(--nb-green);
+  color: var(--nb-on-green);
+  font-size: var(--size-3);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+.nb-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.nb-btn:active {
+  transform: scale(0.98);
+}
+.nb-btn--quiet {
+  background: transparent;
+  color: var(--nb-ink);
+}
+
+/* First screen */
+.nb-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 1rem 3.5rem;
+}
+.nb-hook.nb-hook {
+  margin: 0;
+  color: var(--nb-ink);
+  font-size: var(--size-8);
+}
+.nb-hook em {
+  display: block;
+  color: var(--nb-red);
+  font-style: normal;
+}
+.nb-tagline {
+  margin: 1rem 0 0;
+  color: var(--nb-soft);
+  font-size: var(--size-5);
+}
+.nb-hero__copy {
+  min-width: 0;
+}
+@media (min-width: 80rem) {
+  .nb-hook.nb-hook {
+    font-size: var(--size-9);
+  }
+  .nb-hook em {
+    white-space: nowrap;
+  }
+}
+/* The campaign line leads here, so the name row and lead step down a size. */
+.nb-hero .phero {
+  margin-top: 1.75rem;
+}
+.nb-hero .phero__intro header {
+  gap: 0.875rem;
+}
+.nb-hero .phero__intro header > [aria-hidden] {
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-card);
+}
+.nb nav li[aria-hidden] {
+  color: var(--nb-soft);
+}
+.nb-hero .phero__intro > p {
+  max-width: 34rem;
+  margin-top: 1rem;
+}
+.nb-hero a.btn[data-launch-try] {
+  display: inline-flex;
+}
+.nb-note {
+  flex-basis: 100%;
+  max-width: 34rem;
+  margin: 0;
+  color: var(--nb-soft);
+  font-size: var(--size-2);
+  line-height: 1.55;
+}
+.nb-shelf {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.nb-cover {
+  position: relative;
+  width: min(62vw, 30rem);
+  aspect-ratio: 1080 / 1320;
+}
+.nb-cover img {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  filter: var(--nb-dim);
+}
+.nb-year {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+/* The gilt of the pressed year, light to dark across the figures. */
+#nb-gilt stop {
+  stop-color: #9a7434;
+}
+#nb-gilt stop:nth-child(2) {
+  stop-color: #e6c27a;
+}
+#nb-gilt stop:nth-child(3) {
+  stop-color: #b98b3f;
+}
+#nb-gilt stop:nth-child(4) {
+  stop-color: #f2d798;
+}
+#nb-gilt stop:last-child {
+  stop-color: #a07a38;
+}
+/* `color` and `background-color` state the ink and the leather behind it for
+   contrast tools and forced colours; the gilt gradient is what is painted. */
+.nb-year text {
+  background-color: #33473a;
+  color: #e6c27a;
+  fill: url("#nb-gilt");
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.nb-pick {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.nb-pick legend {
+  margin-inline: auto;
+  color: var(--nb-soft);
+  font-size: var(--size-2);
+}
+.nb-pick__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 22rem;
+  margin: 0.5rem auto 0;
+  padding-bottom: 2.25rem;
+}
+.nb-swatch {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+}
+.nb-swatch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.nb-swatch__dot {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--nb-ink) 32%, transparent);
+  border-radius: 50%;
+  background: var(--dot);
+  transition: transform 160ms ease;
+}
+.nb-swatch:hover .nb-swatch__dot {
+  transform: scale(1.12);
+}
+.nb-swatch input:checked + .nb-swatch__dot {
+  outline: 2px solid var(--nb-ink);
+  outline-offset: 3px;
+}
+.nb-swatch input:focus-visible + .nb-swatch__dot {
+  outline: 3px solid var(--focus-ring, var(--nb-red));
+  outline-offset: 4px;
+}
+/* Only the chosen book says its name, under the row; the others keep it for
+   assistive technology and on hover. */
+.nb-swatch__name {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  color: var(--nb-ink);
+  font-size: var(--size-4);
+  pointer-events: none;
+}
+.nb-swatch input:checked ~ .nb-swatch__name {
+  opacity: 1;
+}
+[data-swatch="reu"] {
+  --dot: #3a4c3b;
+}
+[data-swatch="son"] {
+  --dot: #8c2b1d;
+}
+[data-swatch="cham"] {
+  --dot: #26344f;
+}
+[data-swatch="lua"] {
+  --dot: #d3b98a;
+}
+[data-swatch="mun"] {
+  --dot: #241d19;
+}
+[data-swatch="dong"] {
+  --dot: conic-gradient(#4d6a56, #9c7a3c, #4d6a56);
+}
+[data-swatch="diep"] {
+  --dot: conic-gradient(#ece2cf, #c98f76, #ece2cf);
+}
+[data-swatch="phap"] {
+  --dot: conic-gradient(#2f6c9c, #e3b74a, #2f6c9c);
+}
+[data-swatch="lam"] {
+  --dot: conic-gradient(#eef1ee, #3f649b, #eef1ee);
+}
+[data-swatch="lanh"] {
+  --dot: conic-gradient(#17120f, #5a3a2a, #17120f);
+}
+.nb-shelf:has(#nb-reu:checked) [data-cover="reu"],
+.nb-shelf:has(#nb-son:checked) [data-cover="son"],
+.nb-shelf:has(#nb-cham:checked) [data-cover="cham"],
+.nb-shelf:has(#nb-lua:checked) [data-cover="lua"],
+.nb-shelf:has(#nb-mun:checked) [data-cover="mun"],
+.nb-shelf:has(#nb-dong:checked) [data-cover="dong"],
+.nb-shelf:has(#nb-diep:checked) [data-cover="diep"],
+.nb-shelf:has(#nb-phap:checked) [data-cover="phap"],
+.nb-shelf:has(#nb-lam:checked) [data-cover="lam"],
+.nb-shelf:has(#nb-lanh:checked) [data-cover="lanh"] {
+  display: block;
+}
+/* The heritage covers leave room for the year a little lower. */
+.nb-shelf:has(:is(#nb-dong, #nb-diep, #nb-phap, #nb-lam, #nb-lanh):checked)
+  .nb-year
+  text {
+  translate: 2px 43px;
+}
+.nb-shelf:has(#nb-lua:checked) .nb-year text {
+  fill: #3a2508;
+}
+.nb-shelf:has(#nb-phap:checked) .nb-year text {
+  fill: #141b42;
+}
+.nb-shelf:has(#nb-lam:checked) .nb-year text {
+  fill: #1e3f6e;
+}
+@supports not selector(:has(*)) {
+  .nb-cover [data-cover="reu"] {
+    display: block;
+  }
+  .nb-pick {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  .nb-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 30rem);
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+  .nb-hook,
+  .nb-tagline,
+  .nb-hero__copy {
+    grid-column: 1;
+  }
+  .nb-shelf {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
+  }
+  .nb-cover {
+    width: 100%;
+  }
+}
+
+/* The practice page */
+.nb-try {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+.nb-book {
+  position: relative;
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+  overflow: hidden;
+  border: 7px solid #33473a;
+  border-radius: var(--radius-card);
+  background: #f8f1e2;
+  color: #2a251e;
+}
+.nb-book .hero-headline {
+  color: #2a251e;
+}
+.nb-book__leather {
+  display: none;
+}
+.nb-leaf {
+  padding: 1.5rem 1.375rem;
+}
+.nb-leaf--right {
+  position: relative;
+  min-height: 13rem;
+  background-image: linear-gradient(
+    #f8f1e2 calc(100% - 1px),
+    #dccfb4 calc(100% - 1px)
+  );
+  background-position: 0 1.5rem;
+  background-size: 100% 2.25rem;
+}
+.nb-try:not([data-state="closed"]) .nb-face--closed,
+.nb-try[data-state="closed"] .nb-face--open {
+  display: none;
+}
+.nb-date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+}
+.nb-date__day.nb-date__day {
+  font-size: var(--size-9);
+  line-height: 1;
+}
+.nb-date__month {
+  color: #5f5647;
+  font-size: var(--size-2);
+}
+.nb-ask.nb-ask {
+  max-width: 7.5em;
+  margin: 1.25rem 0 0;
+  font-size: var(--size-7);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.nb-field.nb-field {
+  display: block;
+  width: 100%;
+  min-height: 11.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #2a251e;
+  caret-color: #a02f1b;
+  font-size: var(--size-6);
+  line-height: 2.25rem;
+  resize: none;
+}
+.nb-field::placeholder {
+  color: #786d59;
+  opacity: 1;
+}
+.nb-field:focus-visible {
+  outline: 2px solid #a02f1b;
+  outline-offset: 6px;
+}
+.nb-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.nb-closed.nb-closed {
+  margin: 1.25rem 0 0;
+  font-size: var(--size-7);
+  line-height: 1.25;
+}
+.nb-closed:focus {
+  outline: none;
+}
+.nb-after {
+  margin: 0.5rem 0 0;
+  color: #5f5647;
+  font-size: var(--size-2);
+  line-height: 1.55;
+}
+.nb-kept.nb-kept {
+  margin: 0;
+  padding-bottom: 6.5rem;
+  font-size: var(--size-6);
+  line-height: 2.25rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.nb-seal {
+  position: absolute;
+  right: 1.375rem;
+  bottom: 1.25rem;
+  width: 5.25rem;
+  height: 5.25rem;
+  fill: none;
+  stroke: #a02f1b;
+  stroke-width: 5.4;
+}
+.nb-status {
+  min-height: 1.6em;
+  margin: 0.75rem 0 0;
+  color: var(--nb-red);
+  text-align: center;
+}
+.nb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.nb-btn--close,
+.nb-btn--quiet {
+  display: none;
+}
+.nb-try[data-state="open"] .nb-btn--open {
+  display: none;
+}
+.nb-try[data-state="open"] .nb-btn--close,
+.nb-try[data-state="closed"] .nb-btn--quiet {
+  display: inline-flex;
+}
+/* No JavaScript: a field that cannot close would be a dead end. */
+.nb-try:not([data-ready]) .nb-field {
+  visibility: hidden;
+}
+@media (min-width: 48rem) {
+  .nb-try .nb-head {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .nb-book {
+    --book: min(100%, 66rem, 120svh);
+    width: var(--book);
+    margin-inline: auto;
+    overflow: visible;
+    border: 0;
+    /* The leaves of the picture are translucent; this is the paper under
+       them, kept inside the leather by the padding. */
+    padding: calc(var(--book) * 0.058) calc(var(--book) * 0.087);
+    background: #f3e9d3 content-box;
+    aspect-ratio: 1600 / 1040;
+  }
+  .nb-book__leather {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 30px 40px rgb(42 30 14 / 0.28));
+  }
+  .nb-leaf,
+  .nb-leaf--right {
+    position: absolute;
+    top: 13%;
+    bottom: 13%;
+    min-height: 0;
+    padding: 0;
+    overflow-y: auto;
+    background: none;
+  }
+  .nb-leaf--left {
+    left: 13%;
+    width: 31.5%;
+  }
+  .nb-leaf--right {
+    right: 12.5%;
+    width: 32.5%;
+  }
+  .nb-leaf--right .nb-face--open {
+    height: 100%;
+    background-image: linear-gradient(
+      transparent calc(100% - 1px),
+      rgb(150 128 88 / 0.34) calc(100% - 1px)
+    );
+    background-size: 100% 2.25rem;
+  }
+  .nb-field.nb-field {
+    height: 100%;
+  }
+  .nb-field:focus-visible {
+    outline-offset: -2px;
+  }
+  .nb-date {
+    flex-wrap: wrap;
+  }
+  .nb-ask.nb-ask {
+    margin-top: 2rem;
+  }
+  .nb-seal {
+    right: 0;
+    bottom: 0;
+    width: 6.5rem;
+    height: 6.5rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nb-try[data-state="closed"] .nb-scene {
+    animation: nb-bloom 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .nb-try[data-state="closed"] .nb-turn {
+    animation: nb-rise 700ms 350ms ease-out both;
+  }
+  .nb-try[data-state="closed"] .nb-seal {
+    animation: nb-stamp 420ms 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+}
+@keyframes nb-bloom {
+  from {
+    clip-path: circle(0 at 50% 60%);
+    filter: grayscale(1);
+  }
+  to {
+    clip-path: circle(80% at 50% 60%);
+    filter: none;
+  }
+}
+@keyframes nb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes nb-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* The year */
+.nb-stage {
+  display: grid;
+  align-content: center;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.nb-window {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.nb-track {
+  --colour: 100%;
+  position: relative;
+  width: max-content;
+}
+.nb-track img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: clamp(13rem, 48vh, 30rem);
+  /* On the dark page the painting hangs between two rods, as in the app. */
+  border-block: var(--nb-rod) solid #7a5f30;
+  filter: var(--nb-dim);
+}
+.nb-colour {
+  position: absolute;
+  top: 0;
+  left: 0;
+  -webkit-mask-image: var(--nb-gaps);
+  mask-image: var(--nb-gaps);
+  --nb-gaps: linear-gradient(
+    90deg,
+    #000 7.5%,
+    transparent 8.3% 9.6%,
+    #000 10.4% 18%,
+    transparent 18.6% 19.2%,
+    #000 20% 31%,
+    transparent 32% 35.4%,
+    #000 36.4% 47%,
+    transparent 47.6% 48.2%,
+    #000 49% 59%,
+    transparent 59.8% 62%,
+    #000 63% 74%,
+    transparent 74.6% 75.4%,
+    #000 76.2% 86%,
+    transparent 87% 89.4%,
+    #000 90.4%
+  );
+}
+.nb-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin: 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+  color: var(--nb-soft);
+  font-size: var(--size-2);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.nb-yearly[data-motion] {
+  height: 340vh;
+}
+.nb-yearly[data-motion] .nb-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-block: 4.5rem 1.5rem;
+}
+.nb-yearly[data-motion] .nb-window {
+  overflow: hidden;
+}
+.nb-yearly[data-motion] .nb-track {
+  transform: translate3d(var(--shift, 0), 0, 0);
+}
+.nb-yearly[data-motion] .nb-colour {
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      #000 calc(var(--paint, 0%) - 5%),
+      transparent var(--paint, 0%)
+    ),
+    var(--nb-gaps);
+  mask-image:
+    linear-gradient(
+      90deg,
+      #000 calc(var(--paint, 0%) - 5%),
+      transparent var(--paint, 0%)
+    ),
+    var(--nb-gaps);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.nb-yearly[data-motion] [data-year-month] {
+  transition: color 300ms ease;
+}
+.nb-yearly[data-motion] [data-year-month][data-on] {
+  color: var(--nb-red);
+  font-weight: 700;
+}
+
+/* Plain facts */
+.nb-facts {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.nb-list {
+  display: grid;
+  gap: 0;
+  margin: 2.5rem 0 0;
+}
+.nb-list > div {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--nb-line);
+}
+.nb-list dt {
+  font-size: var(--size-4);
+  font-weight: 600;
+}
+.nb-list dd {
+  max-width: 34rem;
+  margin: 0.4rem 0 0;
+  color: var(--nb-soft);
+  line-height: 1.6;
+}
+@media (min-width: 48rem) {
+  .nb-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+}
+.nb-end {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  text-align: center;
+}
+.nb-end__ask.nb-end__ask {
+  margin: 0;
+  color: var(--nb-ink);
+  font-size: var(--size-7);
+}
+@media (min-width: 48rem) {
+  .nb-end__ask.nb-end__ask {
+    font-size: var(--size-8);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nb *,
+  .nb-btn {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .nb-swatch__dot {
+    forced-color-adjust: none;
+  }
+}
+/* An open book-style foldable shows two panels with a hinge between them.
+   Everything stays on the first panel: one column, and the painting stands
+   still, cropped to the panel, instead of travelling across the hinge. */
+@media (horizontal-viewport-segments: 2) {
+  .nb-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nb-shelf {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 2.5rem;
+  }
+  .nb-cover {
+    width: min(100%, 24rem);
+  }
+  .nb-window,
+  .nb-track {
+    width: 100%;
+    margin-left: 0;
+  }
+  .nb-track img {
+    width: 100%;
+    object-fit: cover;
+    object-position: left;
+  }
+}

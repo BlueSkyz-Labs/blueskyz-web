@@ -22,6 +22,11 @@ import TryLedger from "@/components/product/TryLedger.astro";
 import LaunchFilm from "@/components/product/LaunchFilm.astro";
 import LaunchFacts from "@/components/product/LaunchFacts.astro";
 import FeedbackSheet from "@/components/product/FeedbackSheet.astro";
+import NotebookHero from "@/components/product/NotebookHero.astro";
+import NotebookTry from "@/components/product/NotebookTry.astro";
+import NotebookYear from "@/components/product/NotebookYear.astro";
+import NotebookFacts from "@/components/product/NotebookFacts.astro";
+import { NOTEBOOK } from "@/components/product/notebook-copy";
 import TaskGuide from "@/components/product/TaskGuide.astro";
 import ProductFaq from "@/components/product/ProductFaq.astro";
 import { LAUNCH } from "@/components/product/launch-copy";
@@ -81,7 +86,9 @@ const shownMedia = displayableMedia(media);
 const copy = productCopy(data, "zh-hant");
 const page = productPageCopy(data, "zh-hant");
 const showcase = (await getShowcase(data.slug))?.data ?? null;
-const heroShot = heroScreen(showcase);
+const notebook = NOTEBOOK[data.slug]?.[lang];
+// The notebook hero shows the book itself, so it takes no phone poster.
+const heroShot = notebook ? null : heroScreen(showcase);
 
 // This page already *is* the recorded status surface, so the mapper only adds
 // an action when it yields an eligible first-party Try destination and the
@@ -97,7 +104,10 @@ const cta = resolveLifecycleCta(
   "zh-hant",
 );
 const openApp = appOpenAction(data.slug, data.appAccess, lang);
-const showTryCta = cta.verb === "try" && !data.appAccess?.signInUrl;
+// Sổ Tâm's web app needs no account, so its sign-in address does not close the
+// door the way it does for an app that starts with one.
+const showTryCta =
+  cta.verb === "try" && (!data.appAccess?.signInUrl || Boolean(notebook));
 
 const privacyHref = data.proof.privacyUrl
   ? localizeSiteHref(data.proof.privacyUrl, lang)
@@ -171,7 +181,7 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
       set:html={safeJsonLd(breadcrumbStructuredData)}
     ></script>
   ) : null}
-  <article class="py-12 sm:py-16">
+  <article class:list={["py-12 sm:py-16", notebook && "nb"]}>
     <Container>
       <nav
         aria-label="Breadcrumb"
@@ -195,111 +205,115 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
         </ol>
       </nav>
 
-      <LaunchHero
-        slug={data.slug}
-        lang="zh-hant"
-        hook={launchScene?.hook ?? ""}
-      >
-        <ProductHero art={heroShot} lang="zh-hant">
-          <Fragment slot="intro">
-            <!-- Text zoom: the icon is rem-sized and grows with 200% text, so the
+      <NotebookHero slug={data.slug} lang={lang}>
+        <LaunchHero
+          slug={data.slug}
+          lang="zh-hant"
+          hook={launchScene?.hook ?? ""}
+        >
+          <ProductHero art={heroShot} lang="zh-hant">
+            <Fragment slot="intro">
+              <!-- Text zoom: the icon is rem-sized and grows with 200% text, so the
                title block may drop under it instead of squeezing to ~40px. -->
-            <header class="flex flex-wrap items-center gap-5 sm:gap-6">
-              <div
-                class="relative flex size-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 shadow-[0_12px_32px_-8px_rgba(11,16,32,0.35)] ring-1 ring-inset ring-white/10 sm:size-28 sm:p-2.5"
-                aria-hidden="true"
-              >
-                <img
-                  src={getProductIconThumbPath(data.slug)}
-                  alt=""
-                  class="h-full w-full rounded-[22%] object-contain"
-                  loading="eager"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="128"
-                  height="128"
-                />
-              </div>
-              <div class="min-w-0 flex-1 basis-40">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <h1
-                    class="type-d2 profile-title text-[var(--text-primary)]"
-                    style={productTransitionStyle("card", data.slug)}
-                    data-product-profile-title
-                  >
-                    {data.name}
-                  </h1>
-                  <ProductStatus label={data.publicLabel} lang="zh-hant" />
+              <header class="flex flex-wrap items-center gap-5 sm:gap-6">
+                <div
+                  class="relative flex size-20 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white/5 p-2 shadow-[0_12px_32px_-8px_rgba(11,16,32,0.35)] ring-1 ring-inset ring-white/10 sm:size-28 sm:p-2.5"
+                  aria-hidden="true"
+                >
+                  <img
+                    src={getProductIconThumbPath(data.slug)}
+                    alt=""
+                    class="h-full w-full rounded-[22%] object-contain"
+                    loading="eager"
+                    fetchpriority="low"
+                    decoding="async"
+                    width="128"
+                    height="128"
+                  />
                 </div>
-              </div>
-            </header>
-            <HorizonSeam class="horizon-rule" data-horizon-rule />
+                <div class="min-w-0 flex-1 basis-40">
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <h1
+                      class="type-d2 profile-title text-[var(--text-primary)]"
+                      style={productTransitionStyle("card", data.slug)}
+                      data-product-profile-title
+                    >
+                      {data.name}
+                    </h1>
+                    <ProductStatus label={data.publicLabel} lang="zh-hant" />
+                  </div>
+                </div>
+              </header>
+              <HorizonSeam class="horizon-rule" data-horizon-rule />
 
-            <p class="mt-8 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl">
-              {page.oneLiner}
-            </p>
-          </Fragment>
-          <Fragment slot="actions">
-            {openApp ? (
-              <ButtonLink
-                href={openApp.href}
-                data-primary-action
-                data-product-cta="try"
-              >
-                {openApp.label}
-              </ButtonLink>
-            ) : showTryCta ? (
-              <ButtonLink
-                href={cta.href}
-                data-primary-action
-                data-product-cta={cta.verb}
-              >
-                {cta.label}
-              </ButtonLink>
-            ) : showcase ? (
-              <ButtonLink href="#profile-showcase" data-primary-action>
-                {PAGE_LABELS.seeScreens[lang]}
-              </ButtonLink>
-            ) : null}
-            {launchScene ? (
-              <ButtonLink
-                href="#try"
-                variant="secondary"
-                icon="none"
-                data-launch-try
-              >
-                {LAUNCH[data.slug]?.["zh-hant"]?.hero.tryHere}
-              </ButtonLink>
-            ) : null}
-            <ProductContactAction
-              appAccess={data.appAccess}
-              lang="zh-hant"
-              webPreview={webPreviewOpen(data)}
-            />
-          </Fragment>
-          <Fragment slot="status">
-            <ProductSides showcase={showcase} lang="zh-hant" />
-            <AppAccess
-              appAccess={data.appAccess}
-              lang="zh-hant"
-              web={data.platforms.includes("web")}
-              webPreview={webPreviewOpen(data)}
-              webOpen={data.availability === "public"}
-            />
-            {appLanguage ? (
-              <p
-                class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]"
-                data-app-language
-              >
-                {PAGE_LABELS.appLanguage[lang]}
-                {AVAILABILITY.colon[lang]}
-                {appLanguage}
+              <p class="mt-8 max-w-3xl text-lg leading-relaxed text-[var(--text-secondary)] sm:text-xl">
+                {page.oneLiner}
               </p>
-            ) : null}
-            <ProductLadder lifecycle={data.lifecycle} lang="zh-hant" />
-          </Fragment>
-        </ProductHero>
-      </LaunchHero>
+            </Fragment>
+            <Fragment slot="actions">
+              {openApp ? (
+                <ButtonLink
+                  href={openApp.href}
+                  data-primary-action
+                  data-product-cta="try"
+                >
+                  {openApp.label}
+                </ButtonLink>
+              ) : showTryCta ? (
+                <ButtonLink
+                  href={cta.href}
+                  data-primary-action
+                  data-product-cta={cta.verb}
+                >
+                  {notebook?.hero.open ?? cta.label}
+                </ButtonLink>
+              ) : showcase ? (
+                <ButtonLink href="#profile-showcase" data-primary-action>
+                  {PAGE_LABELS.seeScreens[lang]}
+                </ButtonLink>
+              ) : null}
+              {launchScene || notebook ? (
+                <ButtonLink
+                  href="#try"
+                  variant="secondary"
+                  icon="none"
+                  data-launch-try
+                >
+                  {LAUNCH[data.slug]?.["zh-hant"]?.hero.tryHere ??
+                    notebook?.hero.tryHere}
+                </ButtonLink>
+              ) : null}
+              <ProductContactAction
+                appAccess={data.appAccess}
+                lang="zh-hant"
+                webPreview={webPreviewOpen(data)}
+              />
+              {notebook ? <p class="nb-note">{notebook.hero.note}</p> : null}
+            </Fragment>
+            <Fragment slot="status">
+              <ProductSides showcase={showcase} lang="zh-hant" />
+              <AppAccess
+                appAccess={data.appAccess}
+                lang="zh-hant"
+                web={data.platforms.includes("web")}
+                webPreview={webPreviewOpen(data)}
+                webOpen={data.availability === "public"}
+              />
+              {appLanguage ? (
+                <p
+                  class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]"
+                  data-app-language
+                >
+                  {PAGE_LABELS.appLanguage[lang]}
+                  {AVAILABILITY.colon[lang]}
+                  {appLanguage}
+                </p>
+              ) : null}
+              <ProductLadder lifecycle={data.lifecycle} lang="zh-hant" />
+            </Fragment>
+          </ProductHero>
+        </LaunchHero>
+      </NotebookHero>
       {!showcase && shownMedia && !isIdentityArt ? (
         <NoCaptureStage media={shownMedia} lang="zh-hant" />
       ) : null}
@@ -325,8 +339,14 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
           />
           <LaunchFilm slug={data.slug} lang="zh-hant" />
         </>
+      ) : notebook ? (
+        <>
+          <NotebookTry slug={data.slug} lang={lang} appHref={cta.href} />
+          <NotebookYear slug={data.slug} lang={lang} />
+          <LaunchFilm slug={data.slug} lang={lang} />
+        </>
       ) : (
-        <ProductScene slug={data.slug} lang="zh-hant" />
+        <ProductScene slug={data.slug} lang={lang} />
       )}
 
       {page.whatItDoes.length > 0 ? (
@@ -392,6 +412,10 @@ const launchScene = LAUNCH[data.slug]?.["zh-hant"]
             />
           ) : null}
         </>
+      ) : null}
+
+      {notebook ? (
+        <NotebookFacts slug={data.slug} lang={lang} appHref={cta.href} />
       ) : null}
 
       <ProductMaker slug={data.slug} lang="zh-hant" />

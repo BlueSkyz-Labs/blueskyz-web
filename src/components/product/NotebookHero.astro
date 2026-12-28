@@ -1,0 +1,93 @@
+---
+import "@/styles/notebook.css";
+import type { Language } from "@/data/site";
+import { BOOKS, NOTEBOOK, NOTEBOOK_ART } from "./notebook-copy";
+
+/**
+ * The first screen of the Sổ Tâm page: the campaign line, the page's own hero
+ * slots, and one of the ten books. Picking another book is ten radio buttons
+ * and CSS, so it works from the keyboard and without JavaScript. Hidden covers
+ * are lazy and out of layout, so only the chosen cover is downloaded.
+ */
+interface Props {
+  slug: string;
+  lang: Language;
+}
+const { slug, lang } = Astro.props;
+const copy = NOTEBOOK[slug]?.[lang]?.hero;
+const year = new Date().getFullYear();
+---
+
+{copy ? (
+  <div class="nb-hero" data-notebook-hero>
+    <p class="nb-hook hero-headline" data-launch-hook>
+      {copy.hook[0]} <em>{copy.hook[1]}</em>
+    </p>
+    <p class="nb-tagline">{copy.tagline}</p>
+    <div class="nb-hero__copy">
+      <slot />
+    </div>
+    <div class="nb-shelf" data-notebook-shelf>
+      <div class="nb-cover">
+        {BOOKS.map((book, index) => (
+          <img
+            data-cover={book}
+            src={`${NOTEBOOK_ART}/book-${book}-1080.webp`}
+            srcset={`${NOTEBOOK_ART}/book-${book}-540.webp 540w, ${NOTEBOOK_ART}/book-${book}-1080.webp 1080w`}
+            sizes="(min-width: 64rem) 30rem, 62vw"
+            alt=""
+            width="1080"
+            height="1320"
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : undefined}
+            decoding="async"
+          />
+        ))}
+        <svg
+          class="nb-year hero-headline"
+          viewBox="0 0 1080 1320"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="nb-gilt" x1="0" y1="0" x2="1" y2="0.18">
+              <stop offset="0" />
+              <stop offset="0.28" />
+              <stop offset="0.48" />
+              <stop offset="0.7" />
+              <stop offset="1" />
+            </linearGradient>
+          </defs>
+          <text
+            x="590"
+            y="841"
+            font-size="100"
+            transform="rotate(2.2 590 841)"
+            data-notebook-year
+          >
+            {year}
+          </text>
+        </svg>
+      </div>
+      <fieldset class="nb-pick">
+        <legend>{copy.pick}</legend>
+        <div class="nb-pick__row">
+          {BOOKS.map((book, index) => (
+            <label class="nb-swatch" data-swatch={book}>
+              <input
+                type="radio"
+                name="nb-book"
+                id={`nb-${book}`}
+                value={book}
+                checked={index === 0}
+              />
+              <span class="nb-swatch__dot" aria-hidden="true"></span>
+              <span class="nb-swatch__name">{copy.names[book]}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </div>
+) : (
+  <slot />
+)}

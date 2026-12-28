@@ -1,0 +1,40 @@
+---
+import "@/styles/notebook.css";
+import type { Language } from "@/data/site";
+import { NOTEBOOK } from "./notebook-copy";
+
+/** What a visitor should know before writing, including what can go wrong. */
+interface Props {
+  slug: string;
+  lang: Language;
+  appHref: string;
+}
+const { slug, lang, appHref } = Astro.props;
+const entry = NOTEBOOK[slug]?.[lang];
+---
+
+{entry ? (
+  <section
+    class="nb-facts"
+    aria-labelledby="nb-facts-title"
+    data-notebook-facts
+  >
+    <h2 class="nb-title type-d2" id="nb-facts-title">
+      {entry.facts.heading}
+    </h2>
+    <dl class="nb-list">
+      {entry.facts.items.map((item) => (
+        <div>
+          <dt>{item.title}</dt>
+          <dd>{item.body}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="nb-end">
+      <p class="nb-end__ask hero-headline">{entry.facts.end}</p>
+      <a class="nb-btn" href={appHref} rel="noopener noreferrer">
+        {entry.hero.open}
+      </a>
+    </div>
+  </section>
+) : null}

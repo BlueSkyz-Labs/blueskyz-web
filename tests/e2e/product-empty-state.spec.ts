@@ -70,7 +70,12 @@ test.describe("published registry listing", () => {
           );
         expect(new Set(actionLinks).size).toBe(actionLinks.length);
         for (const href of actionLinks) {
-          expect(href).toContain(`/${lang}/products/`);
+          // An open product's card leads to its own app; the rest stay here.
+          expect(href).toMatch(
+            new RegExp(
+              `^(/${lang}/products/|https://sotam\\.blueskyzlabs\\.com/$)`,
+            ),
+          );
         }
       }
     }

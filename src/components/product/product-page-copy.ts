@@ -72,44 +72,47 @@ const DECK: Record<
   },
   sotam: {
     en: {
-      oneLiner: "A private, local-first journal for reflections and memories.",
+      oneLiner:
+        "A private journal shaped like a real book. Write a line, close the page, and meet it again another year.",
       whatItDoes: [
-        "Write private reflections at your own pace",
-        "Reread your entries and memories",
-        "Your writing stays on your own device first, in a private Personal Vault",
-        "Export your reflections to your device whenever you choose",
-        "Vault storage that states plainly what can and cannot be recovered",
+        "Write one line or many, at your own pace",
+        "Close a page and get its season painting and date seal",
+        "Meet a page again on the same day a year later",
+        "Write a letter to yourself and choose the day it opens",
+        "Bind the whole year into one book to read or print",
       ],
     },
     vi: {
       oneLiner:
-        "Cuốn nhật ký riêng tư, ưu tiên lưu trên máy, để viết suy nghĩ và giữ kỷ niệm.",
+        "Cuốn nhật ký riêng tư mang hình hài một cuốn sổ thật. Viết một dòng, khép trang, rồi năm sau gặp lại.",
       whatItDoes: [
-        "Viết suy nghĩ riêng tư theo nhịp của bạn",
-        "Đọc lại nhật ký và kỷ niệm",
-        "Nhật ký của bạn lưu trên máy trước tiên, trong kho cá nhân riêng tư",
-        "Tự xuất bài viết ra máy khi bạn muốn",
-        "Lưu trong kho cá nhân riêng tư, nói rõ điều gì khôi phục được và điều gì không",
+        "Viết một dòng hay thật nhiều, theo nhịp của bạn",
+        "Khép trang để nhận bức tranh của tiết trời và con dấu ghi ngày",
+        "Đúng ngày này năm sau, gặp lại trang cũ",
+        "Viết thư cho chính mình và chọn ngày mở",
+        "Gom cả năm thành một cuốn để đọc hoặc in ra",
       ],
     },
     zh: {
-      oneLiner: "私密、本地优先的日记，用来写下所思所想、留住回忆。",
+      oneLiner:
+        "一本像真正的本子那样的私密日记。写一行，合上这一页，来年再相遇。",
       whatItDoes: [
-        "按自己的节奏写下私密想法",
-        "重读自己的日记与回忆",
-        "在私有的个人保险库中本地优先写作",
-        "在你需要时把日记导出到你的设备",
-        "私有个人保险库存储，恢复范围有明确界定",
+        "写一行或写很多，按自己的节奏",
+        "合上一页，得到当季的画和日期印章",
+        "来年的同一天，再遇见这一页",
+        "给自己写一封信，选好哪天打开",
+        "把一整年汇成一册，可以翻看或打印",
       ],
     },
     "zh-hant": {
-      oneLiner: "私密、本機優先的日記，用來寫下所思所想、留住回憶。",
+      oneLiner:
+        "一本像真正的本子那樣的私密日記。寫一行，合上這一頁，來年再相遇。",
       whatItDoes: [
-        "按自己的節奏寫下私密想法",
-        "重讀自己的日記與回憶",
-        "在私有的個人保險庫中以本機優先的方式寫作",
-        "在你需要時把日記匯出到你的裝置",
-        "私有個人保險庫儲存，復原範圍有明確界定",
+        "寫一行或寫很多，按自己的節奏",
+        "合上一頁，得到當季的畫和日期印章",
+        "來年的同一天，再遇見這一頁",
+        "給自己寫一封信，選好哪天打開",
+        "把一整年匯成一冊，可以翻看或列印",
       ],
     },
   },
