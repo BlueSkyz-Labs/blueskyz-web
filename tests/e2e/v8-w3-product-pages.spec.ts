@@ -50,10 +50,10 @@ for (const lang of LOCALES) {
         const primary = page.locator("[data-primary-action]");
         await expect(primary).toHaveCount(1);
         // Both web apps are open: YENLUME since 2026-11-22, Sổ Tâm's web beta
-        // since 2026-12-28.
+        // since 2026-12-28. YENLUME opens on its sample ledger, no account.
         await expect(primary).toHaveAttribute(
           "href",
-          `https://${slug}.blueskyzlabs.com/`,
+          `https://${slug}.blueskyzlabs.com/${slug === "yenlume" ? "dung-thu" : ""}`,
         );
         await expect(page.locator("#profile-showcase")).toHaveCount(1);
         // Owner 2026-10-12: no public app sign-in link.

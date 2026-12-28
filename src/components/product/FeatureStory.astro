@@ -415,6 +415,9 @@ const DESKTOP_SIZES = "(min-width: 64rem) 64rem, calc(100vw - 2.5rem)";
         min-height: 51svh;
         view-timeline-name: var(--story-tl);
         view-timeline-axis: block;
+        /* Measure the whole viewport: `auto` would subtract the page's
+           scroll-padding and leave the stage empty between two chapters. */
+        view-timeline-inset: 0px;
       }
       .story__frame,
       .story__screen {

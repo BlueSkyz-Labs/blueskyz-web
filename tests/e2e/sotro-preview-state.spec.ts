@@ -75,7 +75,7 @@ for (const lang of LANGS) {
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(appLinks.length).toBeGreaterThanOrEqual(1);
     expect(new Set(appLinks)).toEqual(
-      new Set(["https://yenlume.blueskyzlabs.com/"]),
+      new Set(["https://yenlume.blueskyzlabs.com/dung-thu"]),
     );
     await expect(page.locator("[data-app-signin]")).toHaveCount(0);
 

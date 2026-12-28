@@ -28,7 +28,7 @@ test("publicSignup false or absent: no action (decision #575 holds)", () => {
   }
 });
 
-test("publicSignup true: the action points at the origin, with the existing label", () => {
+test("publicSignup true: the action opens the public sample, with the existing label", () => {
   for (const lang of LANGS) {
     const action = appOpenAction(
       "yenlume",
@@ -36,7 +36,7 @@ test("publicSignup true: the action points at the origin, with the existing labe
       lang,
     );
     assert.deepEqual(action, {
-      href: "https://yenlume.blueskyzlabs.com/",
+      href: "https://yenlume.blueskyzlabs.com/dung-thu",
       label: lifecycleCtaVerbLabel("try", lang),
     });
   }
